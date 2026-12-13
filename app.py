@@ -3,7 +3,11 @@ from flask import Flask, render_template, request
 from chatbot_logic import analyze_symptoms
 from emergency_detector import detect_emergency
 
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    static_folder="public",
+    static_url_path=""
+)
 
 DEMO_REPORTS = [
     {
