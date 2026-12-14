@@ -1,47 +1,22 @@
 {% extends "base.html" %}
-
-{% block title %}Emergency Guide | Medical AI Advisor{% endblock %}
-{% block page_title %}Emergency Escalation Guide{% endblock %}
-
 {% block content %}
-<section class="emergency-hero">
-    <div class="panel emergency-panel">
-        <p class="eyebrow">Immediate response</p>
-        <h3>Seek urgent medical support when red-flag symptoms are present.</h3>
-        <p>Use this page to review high-priority warning signs and basic steps while waiting for care.</p>
-    </div>
-    <div class="emergency-side">
-        <div class="metric-card emergency-metric">
-            <strong>High alert</strong>
-            <span>critical symptoms</span>
-        </div>
-        <div class="metric-card emergency-metric">
-            <strong>Safety first</strong>
-            <span>urgent action guidance</span>
-        </div>
-    </div>
+<section class="urgent-banner">
+  <p class="eyebrow">{{ icon("alert") }} Emergency centre</p>
+  <h1>Get immediate help</h1>
+  <p><strong>In danger? Call local emergency services now.</strong> Do not wait for chat or a facility search.</p>
+  <a class="primary danger" href="tel:112">In India? Call 112</a>
+  <p>Outside India, use your local emergency number. This link opens your dialer. MedInsight cannot send an ambulance or share your location.</p>
 </section>
-
-<section class="cards">
-    <article class="card">
-        <h3>Call emergency help if there is</h3>
-        <ul class="clean-list">
-            {% for item in emergency_support.when_to_call %}
-            <li>{{ item }}</li>
-            {% endfor %}
-        </ul>
-    </article>
-    <article class="card">
-        <h3>While waiting for help</h3>
-        <ul class="clean-list">
-            {% for item in emergency_support.while_waiting %}
-            <li>{{ item }}</li>
-            {% endfor %}
-        </ul>
-    </article>
-    <article class="card highlight-card">
-        <h3>Important note</h3>
-        <p>If symptoms are severe or rapidly worsening, contact emergency services or visit the nearest emergency department.</p>
-    </article>
-</section>
+<div class="pair">
+  <section class="panel"><h2>Warning signs</h2>
+    <ul>{% for item in emergency_support.when_to_call %}<li>{{ item }}</li>{% endfor %}</ul>
+    <p>Other symptoms may also be emergencies.</p>
+  </section>
+  <section class="panel"><h2>While waiting for help</h2>
+    <p>Follow the emergency operator’s instructions. Tell them where help is needed and what has happened.</p>
+    <a href="https://www.mha.gov.in/emergency-response-support-system-erss" rel="noreferrer">India’s emergency response service ↗</a>
+    <a href="https://www.nhs.uk/conditions/first-aid/" rel="noreferrer">NHS first aid guidance ↗</a>
+  </section>
+</div>
+<div class="actions"><a class="primary" href="/">Return to chat</a><a href="/care">Find medical care</a></div>
 {% endblock %}

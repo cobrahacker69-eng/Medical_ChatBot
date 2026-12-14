@@ -1,0 +1,215 @@
+"use strict";
+function showError(error, retry) {
+  const area = byId("error");
+  area.hidden = false;
+  area.textContent = error.message + " If this could be an emergency, call local emergency services now.";
+  const button = element("button", "Retry");
+  button.onclick = retry;
+  area.append(button);
+}
+
+function disclosure(title, text) {
+  const details = element("details", "", "more");
+  if (["Warnings", "Boxed warning", "When not to use"].includes(title)) details.dataset.risk = "true";
+  if (title === "Boxed warning") details.open = true;
+  details.append(element("summary", title), element("p", text));
+  return details;
+}
+
+function medicationCard(card) {
+  const panel = element("section", "", "medicine");
+  panel.append(element("strong", card.generic, "drug-title"),
+    element("small", card.origin + (card.version ? " · Version " + card.version : "")));
+  if (card.purpose) panel.append(element("p", card.purpose));
+  const facts = element("dl", "");
+  for (const [key, value] of Object.entries(card.fields)) {
+    facts.append(element("dt", key), element("dd", value));
+  }
+  panel.append(facts);
+  panel.append(element("small", "One US product example. Check your exact formulation. Missing sections do not mean there are no risks."));
+  for (const [key, text] of Object.entries(card.sections)) {
+    panel.append(disclosure(key, text));
+  }
+  if (card.terminology) panel.append(disclosure("RxNorm identifier", card.terminology));
+  if (!card.daily) panel.append(element("small", "Exact DailyMed version unavailable."));
+  return panel;
+}
+
+function sourceCard(source) {
+  const url = new URL(source.url);
+  if (url.origin !== "https://medlineplus.gov" &&
+      !(url.origin === "https://dailymed.nlm.nih.gov" && url.pathname === "/dailymed/drugInfo.cfm")) return null;
+  const link = element("a", "", "source");
+  link.append(element("strong", (source.provider || "MedlinePlus") + " · " + source.title + " ↗"),
+    element("small", source.origin));
+  link.href = url.href;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+
+function actionCard(text, priority) {
+  const card = element("section", "", "action");
+  card.append(element("strong", priority ? "Act now" : "Next step"), element("div", text));
+  return card;
+}
+
+function warnings(items, priority) {
+  const section = element("section", "", "warnings");
+  const list = element("ul", "");
+  items.forEach(item => list.append(element("li", item)));
+  section.append(element("strong", priority ? "Important" : "Warning signs"), list);
+  return section;
+}
+
+function replyHeading(reply) {
+  const heading = element("div", "", "reply-head");
+  heading.append(element("strong", reply.label, "level"), element("small", reply.status));
+  return heading;
+}
+
+function explanation(reply) {
+  const section = element("section", "", "explanation");
+  if (reply.summary) section.append(element("p", reply.summary, "meta"));
+  if (reply.answer) section.append(element("p", reply.answer));
+  for (const reason of reply.reasons || []) section.append(element("p", reason, "meta"));
+  return section;
+}
+
+function questionCard(text) {
+  return element("p", text, "question");
+}
+
+function render(reply) {
+  const box = element("article", "", "reply " + reply.level);
+  box.append(replyHeading(reply));
+  const priority = ["emergency", "urgent"].includes(reply.level);
+  if (priority) box.append(actionCard(reply.action, true));
+  box.append(explanation(reply));
+  if (!priority && reply.action) box.append(actionCard(reply.action, false));
+  if (reply.warnings.length) box.append(warnings(reply.warnings, priority));
+  for (const card of reply.medications || []) box.append(medicationCard(card));
+  const links = [];
+  const references = element("div", "", "references");
+  for (const source of reply.sources) {
+    const link = sourceCard(source);
+    if (!link) continue;
+    links.push(link.href);
+    references.append(link);
+  }
+  if (links.length) box.append(references);
+  if (reply.notice) box.append(element("p", reply.notice, "meta"));
+  if (reply.question) box.append(questionCard(reply.question));
+  thread.append(box);
+  const content = [box.innerText, ...links, "Unvalidated educational prototype. Cannot diagnose or rule out emergencies."].join("\n");
+  const copy = element("button", "Copy response", "copy");
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(content);
+      copy.textContent = "Copied";
+    } catch {
+      copy.textContent = "Copy blocked. Select the text manually.";
+    }
+  };
+  box.append(copy);
+  if (reply.action && !priority) {
+    const care = element("a", "Find medical care", "care-link");
+    care.href = "/care";
+    box.append(care);
+  }
+  box.scrollIntoView({block: "start"});
+}
+
+function update() {
+  byId("send").disabled = busy || !message.value.trim();
+  byId("new").disabled = busy;
+  byId("count").textContent = message.value.length + " / 1,000";
+}
+
+async function send(data, bubble) {
+  if (busy) return;
+  busy = true;
+  update();
+  byId("error").hidden = true;
+  byId("welcome").hidden = true;
+  const loading = element("p", "Checking your message…", "pending");
+  thread.append(bubble, loading);
+  loading.scrollIntoView();
+  try {
+    if (!data.conversation) {
+      conversation = data.conversation = (await post("new", {})).id;
+      sessionStorage.setItem("thread", conversation);
+    }
+    const reply = await post("chat", data);
+    loading.remove();
+    render(reply);
+    turn++;
+  } catch (error) {
+    loading.remove();
+    bubble.remove();
+    if (!message.value) message.value = data.message;
+    showError(error, () => {
+      if (message.value === data.message) message.value = "";
+      send(data, bubble);
+    });
+  } finally {
+    busy = false;
+    update();
+  }
+}
+
+byId("composer").onsubmit = event => {
+  event.preventDefault();
+  const text = message.value.trim();
+  if (!text || busy) return;
+  message.value = "";
+  message.focus();
+  send({conversation, turn, message:text, id:crypto.randomUUID()}, element("p", text, "mine"));
+};
+message.oninput = update;
+message.onkeydown = event => {
+  if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+    event.preventDefault();
+    byId("composer").requestSubmit();
+  }
+};
+document.querySelectorAll("[data-prompt]").forEach(button => {
+  button.onclick = () => {
+    message.value = button.dataset.prompt;
+    update();
+    byId("composer").requestSubmit();
+  };
+});
+
+async function restoreChat() {
+  busy = true;
+  update();
+  byId("error").hidden = true;
+  try {
+    if (!conversation) {
+      const {items} = await readChats();
+      if (!items.length) return;
+      conversation = items[0].id;
+      sessionStorage.setItem("thread", conversation);
+    }
+    const snapshot = await readChats(conversation);
+    turn = snapshot.turn;
+    thread.replaceChildren();
+    byId("welcome").hidden = turn > 0;
+    for (const entry of snapshot.messages) {
+      if (entry.role === "user") thread.append(element("p", entry.text, "mine"));
+      else render(entry.reply);
+    }
+  } catch (error) {
+    byId("welcome").hidden = true;
+    message.disabled = true;
+    showError(error, () => { message.disabled = false; restoreChat(); });
+  } finally {
+    busy = false;
+    update();
+  }
+}
+restoreChat();
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && !busy && conversation) restoreChat();
+});

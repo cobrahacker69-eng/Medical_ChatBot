@@ -1,100 +1,193 @@
-# Medical AI Advisor Prototype
+# MedInsight | Phase 2.2
 
-[![Python](https://img.shields.io/badge/Python-3.x-2f6690?style=for-the-badge)](https://www.python.org/)
-[![Flask](https://img.shields.io/badge/Flask-Web_App-0f766e?style=for-the-badge)](https://flask.palletsprojects.com/)
-[![Vercel](https://img.shields.io/badge/Deploy-Vercel-1d1d1d?style=for-the-badge)](https://vercel.com/)
+[Phase 2.2 setup and verification](docs/phase22.md) covers the shared interface,
+temporary conversations and Bengaluru care directory. It supersedes earlier
+instructions for those features. [View browser screenshots](docs/phase22-screenshots/).
 
-A Flask-based medical chatbot prototype for symptom input, emergency detection, and structured triage-style guidance.
+[Free provider setup and verification](docs/free-development.md) covers Groq,
+live MedlinePlus, US drug references and optional regional OpenStreetMap files.
+All providers default off. OpenAI and Google Places are disconnected.
 
-## Overview
+Local Flask/Jinja research prototype for **synthetic examples only**. MedInsight
+cannot diagnose, rule out danger or monitor a patient. It is **not clinically
+validated**. Contact local emergency services immediately in an emergency.
 
-This project lets a user describe symptoms in natural language and receive a structured response that includes:
+Start at **/** for a conversation. Try “What causes kidney stones?” followed by
+“Symptoms?” or describe a cough and fever, then answer “two days”. The secondary
+form is at **/assessment**. Emergency guidance, sample reports and read-only
+settings remain available. New chat clears the current thread.
 
-- possible condition categories
-- risk level
-- urgency
-- care advice
-- red-flag symptoms
-- follow-up questions
+By default the demo uses local safety rules, questions and a small library of
+linked notes. The free adapters are opt-in.
+See [architecture](docs/phase2.md) and [provider review](docs/providers.md).
 
-The app also includes separate pages for emergency guidance, reports, and settings to make the prototype more complete for presentation.
+## Run locally
 
-## Features
+Use Python 3.11+ for the test suite and Flask 3.1+ for the request protections.
+Local checks used Python 3.14 and Flask 3.1.3. No new runtime packages are needed.
 
-- Symptom input using free-text form
-- Emergency keyword detection
-- Structured medical response layout
-- Separate dashboard, result, emergency, reports, and settings pages
-- Responsive interface
-- Vercel-ready configuration
+On Windows PowerShell, with the existing environment:
 
-## Tech Stack
+```powershell
+.\.venv\Scripts\python.exe -B app.py
+```
 
-- Python
-- Flask
-- HTML
-- CSS
-- JavaScript
+For a fresh environment:
 
-## Project Structure
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -B app.py
+```
+
+Open `http://127.0.0.1:5000`. This starts the local development server with debug
+disabled. It is not a production deployment procedure. Dependency locking and
+production hosting remain future work. Do not expose this unauthenticated demo.
+
+## Project structure
 
 ```text
 Medical_ChatBot/
-├── api/
-│   └── index.py
-├── static/
+├── local_demo.py             # Configuration, local access, CSRF, headers and limits
+├── chat.py                   # Temporary state, API, response composition and checks
+├── conversation.py           # Context, topics, follow-up choices and urgency floor
+├── providers.py              # Provider interfaces and bounded HTTPS transport
+├── evidence.py               # MedlinePlus client, parser, cache and saved notes
+├── ai.py                     # OpenAI Responses adapter and usage budget
+├── care.py                   # Optional location provider
+├── app.py                    # Flask routes, validation, shared dashboard context
+├── symptom_processing.py     # Normalization, aliases, mention context and descriptors
+├── emergency_detector.py     # Mandatory urgency assessment
+├── chatbot_logic.py          # Structured result and legacy template fields
+├── prompts.py                # 23 educational patterns and urgency floors
+├── public/
+│   ├── chat.css, chat.js, mark.svg, care.js
 │   ├── script.js
 │   └── style.css
 ├── templates/
+│   ├── chat.html
 │   ├── base.html
-│   ├── emergency.html
 │   ├── index.html
-│   ├── reports.html
 │   ├── result.html
+│   ├── emergency.html
+│   ├── reports.html
 │   └── settings.html
-├── app.py
-├── chatbot_logic.py
-├── emergency_detector.py
-├── prompts.py
-├── requirements.txt
-└── vercel.json
+├── tests/
+│   ├── test_chat.py, test_providers.py, care.test.js
+│   ├── __init__.py
+│   ├── test_assessment.py
+│   ├── test_app.py
+│   └── test_regressions.py
+├── docs/
+│   ├── phase2.md, providers.md
+│   ├── medical-safety.md
+│   └── phase1-verification.md
+└── requirements.txt
 ```
 
-## Run Locally
+The previous `static/`, `api/index.py` and `vercel.json` structure is obsolete.
+This phase does not add or verify deployment configuration.
 
-```bash
-pip install -r requirements.txt
-python app.py
+## How the secondary symptom checker works
+
+1. Flask accepts a form POST to `/analyze`. A shared renderer preserves the dashboard
+   context on errors. Exactly one symptom field and no files are allowed. JSON is not
+   supported by this HTML form endpoint.
+2. The recognizer normalizes case, whitespace/newlines, supported contractions and
+   punctuation. Word-boundary matching maps supported aliases to canonical concepts.
+   Negated, historical and uncertain mentions are retained separately from active ones.
+3. All matching educational patterns are collected. The mandatory safety assessment
+   evaluates independent warning signs, supported combinations and **all** pattern
+   urgency floors. The highest applicable urgency wins.
+4. Educational selection uses urgency floor and specificity, with a stable tie-break.
+   It cannot lower the already determined urgency. Pneumonia therefore no longer loses
+   to a general respiratory pattern, and urgent abdominal findings cannot be hidden
+   by unrelated respiratory symptoms.
+5. A dataclass-backed result is rendered through Jinja. Emergency results show the next
+   action prominently and omit routine explanations and follow-up questions. Unknown
+   descriptions remain undetermined, with clarification and warnings rather than reassurance.
+
+`analyze_symptoms(text, emergency=False)` still returns a dictionary, including the
+legacy `title`, `risk_level`, `urgency`, `summary`, `care_advice`, `red_flags`,
+`follow_up_questions`, `matched_pattern`, `input_summary` and `disclaimer` fields.
+`possible_conditions` is now an empty compatibility list rather than an unsupported
+diagnosis list. An explicit `emergency=True` can only escalate; false cannot disable safety.
+
+The structured fields include recognized/negated/historical/uncertain symptoms,
+mention evidence, reported duration/severity, urgency level and reasons, uncertainty,
+limitations, next action, educational explanations, warnings, matched pattern IDs and
+`rules_version`. IDs are for traceability, not diagnoses. They remain available internally
+even when emergency education is suppressed in the UI.
+
+The levels `emergency`, `urgent`, `clinical_review` and `undetermined` describe proposed
+next steps. They are not disease probabilities or a calibrated medical risk score.
+
+## Input limits and errors
+
+- Maximum raw symptom text: **4,000 characters**, checked before trimming.
+- Maximum request body: **64 KiB**; multipart field memory also limited to 64 KiB,
+  with at most 10 parts. These require the current Flask environment.
+- Empty, duplicate, numeric/punctuation-only, oversized text or unsupported control
+  characters: HTTP **400**, with a visible error and intact sample dashboard context.
+- Oversized request body: HTTP **413**.
+- Unsupported media type, such as JSON: HTTP **415**.
+- Uploads are rejected. Errors do not echo large rejected bodies or exception details.
+- Unicode text without a supported English phrase is not assumed to be medically safe.
+
+Reports, counts and activity are explicitly labeled synthetic demonstration data.
+Settings are read-only capability descriptions. Mandatory safety and limitations
+cannot be switched off. The form has no history. Chat temporarily retains turns
+in server memory. All POSTs require a session-bound CSRF token.
+
+## Automated tests
+
+`unittest` was chosen because it is part of Python, adds no dependencies, supports
+table-driven cases and mocking, and works with Flask's built-in test client.
+Fixtures are synthetic descriptions only. Assertions describe desired outcomes;
+they do not simply reproduce the matching implementation.
+
+Run the full suite from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -B -m unittest discover -v
 ```
 
-Open:
+Run just the audit regressions:
 
-```text
-http://127.0.0.1:5000
+```powershell
+.\.venv\Scripts\python.exe -B -m unittest tests.test_regressions -v
 ```
 
-## Deploy on Vercel
+Additional checks:
 
-This project includes:
+```powershell
+node --check public/script.js
+node --check public/chat.js
+node --check public/care.js
+node tests/care.test.js
+.\.venv\Scripts\python.exe -B -m pip check
+git diff --check
+```
 
-- `api/index.py`
-- `vercel.json`
+Tests cover all 23 topic areas, priority independence, audited emergency failures,
+negation, ambiguity, history, supported variants, multiple symptoms, descriptors,
+unknown input, consistent emergency output, form validation, routes, template
+escaping and static assets. See [verification and manual checks](docs/phase1-verification.md).
 
-Deployment steps:
+## Medical references and limitations
 
-1. Push the project to GitHub.
-2. Open [Vercel](https://vercel.com/).
-3. Import the GitHub repository.
-4. Keep the framework preset as `Other`.
-5. Deploy the project.
+Read [medical safety policy and references](docs/medical-safety.md) for the source
+mapping, deliberate conservative departures from guidance, all 23 pattern reviews,
+known language limitations and required professional review.
 
-## Disclaimer
+This finite ruleset can both miss emergencies and over-escalate harmless/historical
+descriptions. Negation, time, subject attribution, severity and medical context are
+only partially understood. General questions may trigger precautionary responses.
+No reliable pediatric, pregnancy/postpartum, comorbidity or vital-sign assessment exists.
+The secondary form starts fresh each time. Chat retains limited context within a thread.
 
-This project is a prototype for academic and demonstration purposes only.
+## Phase boundary
 
-It does not provide a real medical diagnosis and should not be used as a replacement for professional medical advice.
-
-## Credits
-
-- Original repository by the project owner
-- Prototype refinement and deployment setup added for demo readiness
+Authentication, distributed security, PostgreSQL/Supabase, saved history,
+verified live integrations and clinical review remain later work.
+The application is not ready for real patient information or public clinical use.

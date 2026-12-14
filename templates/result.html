@@ -1,26 +1,29 @@
 {% extends "base.html" %}
 
-{% block title %}Analysis Result | Medical AI Advisor{% endblock %}
-{% block page_title %}Symptom Analysis Result{% endblock %}
 
 {% block content %}
 <section class="result-banner">
     <div>
         <p class="eyebrow">Assessment Summary</p>
-        <h3>Review the triage response</h3>
+        <h3>Assessment results</h3>
     </div>
-    <p>See the current risk level, likely concern areas, and suggested follow-up actions.</p>
+    <p>{{ analysis.disclaimer }}</p>
 </section>
 
 <section class="result-grid">
     <article class="panel result-main">
-        <p class="eyebrow">Input summary</p>
-        <blockquote class="input-quote">{{ symptoms }}</blockquote>
         <div class="result-heading">
             <h3>{{ analysis.title }}</h3>
             <span class="risk-badge risk-{{ analysis.risk_level|lower|replace(' ', '-') }}">{{ analysis.risk_level }}</span>
         </div>
         <p class="summary">{{ analysis.summary }}</p>
+        <div class="safety-notice {% if analysis.urgency_level == 'emergency' %}emergency-action{% endif %}">
+            <h3>Next action</h3>
+            <p><strong>{{ analysis.recommended_next_action }}</strong></p>
+            {% if analysis.urgency_level == 'emergency' %}<a href="/emergency">Emergency guidance</a>{% endif %}
+        </div>
+        <p class="eyebrow">Input summary</p>
+        <blockquote class="input-quote">{{ symptoms }}</blockquote>
 
         <div class="detail-grid">
             <div class="detail-card">
@@ -28,51 +31,79 @@
                 <p>{{ analysis.urgency }}</p>
             </div>
             <div class="detail-card">
-                <h4>Matched pattern</h4>
+                <h4>Interpretation</h4>
                 <p>{{ analysis.matched_pattern }}</p>
             </div>
         </div>
     </article>
 
     <article class="panel stack-panel">
-        <h3>Possible conditions</h3>
+        <h3>Why this urgency was suggested</h3>
         <ul class="clean-list">
-            {% for item in analysis.possible_conditions %}
+            {% for item in analysis.urgency_reasons %}
             <li>{{ item }}</li>
             {% endfor %}
         </ul>
     </article>
 
     <article class="panel stack-panel">
-        <h3>Care advice</h3>
+        <h3>Recognized symptom wording</h3>
+        <p>These are text matches, not verified clinical findings. Uncertain mentions are included conservatively.</p>
         <ul class="clean-list">
-            {% for item in analysis.care_advice %}
+            {% for item in analysis.recognized_symptoms %}
             <li>{{ item }}</li>
+            {% else %}
+            <li>No current supported symptom phrase recognized. This does not rule out illness.</li>
             {% endfor %}
         </ul>
+        {% if analysis.negated_symptoms %}<p>Reported absent: {{ analysis.negated_symptoms|join(', ') }}.</p>{% endif %}
+        {% if analysis.historical_symptoms %}<p>Reported in the past: {{ analysis.historical_symptoms|join(', ') }}.</p>{% endif %}
+        {% if analysis.uncertain_symptoms %}<p>Uncertain context: {{ analysis.uncertain_symptoms|join(', ') }}.</p>{% endif %}
+        {% if analysis.reported_duration %}<p>Reported timing: {{ analysis.reported_duration|join('; ') }}.</p>{% endif %}
+        {% if analysis.reported_severity %}<p>Reported severity: {{ analysis.reported_severity|join(', ') }}. Descriptors are not reliably linked to individual symptoms.</p>{% endif %}
     </article>
 
     <article class="panel stack-panel attention-panel">
-        <h3>Red-flag symptoms</h3>
+        <h3>Safety warnings</h3>
         <ul class="clean-list">
-            {% for item in analysis.red_flags %}
+            {% for item in analysis.safety_warnings %}
             <li>{{ item }}</li>
             {% endfor %}
         </ul>
     </article>
 
+    {% if analysis.educational_explanations %}
+    <article class="panel stack-panel">
+        <h3>Educational context, not a diagnosis</h3>
+        <ul class="clean-list">
+            {% for item in analysis.educational_explanations %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+    </article>
+    {% endif %}
+
+    {% if analysis.follow_up_questions %}
     <article class="panel stack-panel">
         <h3>Follow-up questions</h3>
+        <p>Use these to clarify a new submission or discuss symptoms with a clinician. The checker is separate from temporary chat history.</p>
         <ul class="clean-list">
             {% for item in analysis.follow_up_questions %}
             <li>{{ item }}</li>
             {% endfor %}
         </ul>
     </article>
+    {% endif %}
+    <article class="panel stack-panel">
+        <h3>Uncertainty and limitations</h3>
+        <ul class="clean-list">
+            {% for item in analysis.uncertainty + analysis.limitations %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+        <p>Rules version: {{ analysis.rules_version }}</p>
+    </article>
 </section>
 
 <section class="panel disclaimer-panel">
     <p class="disclaimer">{{ analysis.disclaimer }}</p>
-    <a class="secondary-button" href="/">Analyze another case</a>
+    <a href="/care">Find medical care</a>
+    <a class="secondary-button" href="/assessment">Analyze another case</a>
 </section>
 {% endblock %}

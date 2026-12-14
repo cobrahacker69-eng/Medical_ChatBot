@@ -1,37 +1,16 @@
 {% extends "base.html" %}
-
-{% block title %}Settings | Medical AI Advisor{% endblock %}
-{% block page_title %}Settings{% endblock %}
-
 {% block content %}
-<section class="panel settings-hero">
-    <div>
-        <p class="eyebrow">System Preferences</p>
-        <h3>Assistant modules</h3>
-    </div>
-    <p>Review the core modules currently active in the assistant workflow.</p>
+<p class="eyebrow">{{ icon("settings") }} Settings</p>
+<h1>Preferences &amp; privacy</h1>
+<section class="panel"><h2>Appearance &amp; accessibility</h2>
+  <p>These two display preferences stay in this browser.</p>
+  <label><input type="checkbox" id="large"> Larger text</label>
+  <label><input type="checkbox" id="contrast"> Stronger contrast</label>
 </section>
-
-<section class="cards">
-    {% for item in settings_preview %}
-    <article class="card setting-card">
-        <div class="setting-head">
-            <div>
-                <p class="eyebrow">Module</p>
-                <h3>{{ item.title }}</h3>
-            </div>
-            <button
-                type="button"
-                class="toggle-button {% if item.enabled %}is-on{% endif %}"
-                role="switch"
-                aria-checked="{{ 'true' if item.enabled else 'false' }}"
-                aria-label="{{ item.title }}"
-            >
-                <span class="toggle-thumb"></span>
-            </button>
-        </div>
-        <p>{{ item.description }}</p>
-    </article>
-    {% endfor %}
-</section>
+<div class="pair">
+  <section class="panel"><h2>Account</h2><p>Profiles and sign-in are unavailable. Use only synthetic examples.</p></section>
+  <section class="panel"><h2>Privacy</h2><p>Temporary chat content stays in server memory. Enabled services can receive selected information.</p><button id="privacy-link">Review data use</button></section>
+  <section class="panel"><h2>Data management</h2><p>Open Temporary chats to rename or delete individual threads. Permanent history and exports are unavailable.</p></section>
+  <section class="panel"><h2>Medical safeguards</h2><p>Independent safety checks cannot be disabled. They can miss emergencies and are not clinically validated.</p><small>{{ rules_version }}</small></section>
+</div>
 {% endblock %}

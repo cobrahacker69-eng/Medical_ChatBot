@@ -1,0 +1,97 @@
+"""Process-local configuration, request protection and usage ceilings."""
+from collections import deque
+import os
+import secrets
+from threading import Lock
+from time import monotonic
+
+from flask import abort, jsonify, request, session
+
+
+class Window:
+    def __init__(self, capacity, seconds=60):
+        self.capacity, self.seconds = capacity, seconds
+        self.calls = deque()
+        self.lock = Lock()
+
+    def take(self):
+        with self.lock:
+            now = monotonic()
+            while self.calls and self.calls[0] <= now - self.seconds:
+                self.calls.popleft()
+            if len(self.calls) >= self.capacity:
+                return False
+            self.calls.append(now)
+            return True
+
+
+def config():
+    env = os.environ
+    return dict(
+        SECRET_KEY=env.get("MEDINSIGHT_SECRET") or secrets.token_hex(32),
+        SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Strict",
+        SESSION_COOKIE_SECURE=env.get("MEDINSIGHT_SECURE_COOKIE") == "1",
+        SESSION_COOKIE_NAME="medinsight_demo",
+        TRUSTED_HOSTS=["localhost", "127.0.0.1", "[::1]"],
+        MEDLINE=env.get("MEDINSIGHT_MEDLINE") == "1",
+        AI=env.get("MEDINSIGHT_AI", "off"),
+        GROQ_KEY=env.get("GROQ_API_KEY", ""),
+        GROQ_MODEL=env.get("MEDINSIGHT_GROQ_MODEL", "openai/gpt-oss-20b"),
+        FREE_CONFIRMED=env.get("MEDINSIGHT_GROQ_FREE") == "1",
+        DRUGS=env.get("MEDINSIGHT_DRUGS") == "1",
+        OSM=env.get("MEDINSIGHT_OSM", "1") == "1",
+        MODEL=env.get("MEDINSIGHT_MODEL", "gpt-5.4-mini"),
+        AI_KEY=env.get("OPENAI_API_KEY", ""),
+        AI_CALLS=min(100, max(0, int(env.get("MEDINSIGHT_AI_CALLS") or 20))),
+        AI_TOKENS=min(500000, max(0, int(env.get("MEDINSIGHT_AI_TOKENS") or 100000))),
+        PLACES=env.get("MEDINSIGHT_PLACES") == "1",
+        PLACES_KEY=env.get("GOOGLE_PLACES_API_KEY", ""),
+    )
+
+
+def csrf_token():
+    return session.setdefault("csrf", secrets.token_urlsafe(32))
+
+
+def protect(app):
+    app.config.update(config())
+    app.jinja_env.globals["csrf_token"] = csrf_token
+    app.extensions["requests"] = Window(40)
+
+    @app.before_request
+    def local_request():
+        if request.endpoint == "static":
+            return
+        # No reverse proxy trust or hosted operation in this single-process demo.
+        if (os.getenv("VERCEL") or request.remote_addr not in {"127.0.0.1", "::1"}
+                or any(h in request.headers for h in ("Forwarded", "X-Forwarded-For", "X-Real-IP"))):
+            abort(403)
+        if request.method != "POST":
+            return
+        if request.content_length and request.content_length > app.config["MAX_CONTENT_LENGTH"]:
+            abort(413)
+        origin = request.headers.get("Origin")
+        if origin and origin != request.host_url.rstrip("/"):
+            abort(403)
+        token = request.headers.get("X-CSRF-Token", "")
+        if request.endpoint == "analyze" and not token:
+            token = request.form.get("csrf_token", "")
+        if not token or not token.isascii() or not secrets.compare_digest(token, session.get("csrf", "")):
+            abort(403)
+        if not app.extensions["requests"].take():
+            abort(429)
+
+    @app.after_request
+    def headers(response):
+        response.headers.update({
+            "Content-Security-Policy": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+            "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY",
+            # Browser form POSTs need a same-origin Origin header. Suppress external referrers.
+            "Referrer-Policy": "same-origin", "Permissions-Policy": "geolocation=(self), microphone=(), camera=()",
+            "Cache-Control": "no-store",
+        })
+        return response
+
+
+def failure(message, status):
+    return jsonify(error=message), status

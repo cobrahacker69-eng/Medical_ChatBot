@@ -1,0 +1,150 @@
+:root {
+  --ink:#203833; --green:#086046; --muted:#526962; --line:#dbe5de; --mint:#e1efe6;
+  font:16px/1.5 "Segoe UI", system-ui, sans-serif;
+  color:var(--ink); background:#fdfdf9;
+}
+* {box-sizing:border-box}
+body {margin:0; display:flex; height:100vh; height:100dvh}
+h1,h2,p {margin:0}
+[hidden],.symbols {display:none!important}
+.icon {height:20px; width:20px; flex:none; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round}
+button,input,select,textarea {font:inherit; color:inherit}
+button,a {cursor:pointer; color:var(--green); text-underline-offset:3px}
+button {border:0; background:none; padding:0}
+button:hover,a:hover {color:#06392b}
+button:disabled {opacity:.55; cursor:default}
+:focus-visible {outline:3px solid #307e76; outline-offset:2px}
+aside {padding:26px 18px; background:#f0f5ef; width:256px; flex:none; border-right:1px solid var(--line); display:flex; flex-direction:column; overflow:auto}
+.brand,.brand span,#new,nav>*,.plain,header,header a,.privacy strong,.tools,.tools button,.suggestions button,.tile {display:flex; align-items:center; gap:11px}
+.brand {font-size:22px; letter-spacing:-.8px; font-weight:700; color:#103f32; padding-left:6px}
+.brand span,#send,#new {color:white; background:var(--green); border-radius:12px; justify-content:center}
+.brand span {width:36px; height:36px}
+.brand .icon:first-child {stroke-width:2.1}
+.plain {width:36px; height:36px; justify-content:center; border-radius:9px; color:var(--muted)}
+#hide {margin-left:auto}
+#new {min-height:47px; font-weight:600; margin:33px 0 25px}
+#new:hover,#send:enabled:hover {background:#074e3b}
+nav>* {width:100%; text-decoration:none; padding:12px 14px; color:#38544c; font-size:.95rem; font-weight:500; border-radius:10px; margin-bottom:4px}
+nav [aria-current],nav a:hover,nav button:hover,.plain:hover {background:#dbece1; color:#064f3c}
+nav hr {padding:0; border:none; border-top:1px solid #d3e1d7; margin:16px auto}
+nav {padding-bottom:36px}
+.privacy {margin:auto 6px 0; font-size:.875rem; color:var(--muted)}
+.privacy strong {color:#245542; gap:7px}
+.privacy p {margin:8px 0}
+.privacy button,.copy,#error button {text-decoration:underline; text-underline-offset:3px}
+main {flex:1; min-width:0; display:grid; grid-template-rows:auto 1fr auto}
+header {padding:18px 4%; border-bottom:1px solid #e9ede7}
+header strong {letter-spacing:-.3px}
+.status {font-size:.8rem; background:#edf4ec; color:#315c4b; border-radius:7px; padding:4px 10px; font-weight:500}
+header a {margin-left:auto; gap:6px; text-decoration:none; color:#943629; font-size:.9rem; font-weight:600}
+header a span {margin-left:-6px}
+#scroll {min-height:0; overflow:auto; padding:24px; display:flex; flex-direction:column; scroll-padding:20px}
+#scroll:focus-visible {outline-offset:-4px}
+#welcome,#thread,footer {width:100%; max-width:790px; margin-inline:auto}
+#welcome {margin-block:auto; text-align:center; padding-bottom:14px; max-width:740px}
+.botanical {width:150px; display:block; margin:0 auto 18px}
+h1 {font:normal clamp(2.35rem,4.2vw,3.6rem)/1.15 Georgia,serif; letter-spacing:-.045em}
+em {color:var(--green)}
+h1 em {margin-left:.08em}
+#welcome p {color:var(--muted); margin:13px 0 34px; font-size:1.04rem}
+.suggestions {display:grid; grid-template-columns:1fr 1fr; gap:13px; text-align:left}
+.suggestions button {padding:19px 16px; border:1px solid var(--line); border-radius:17px; text-align:left; background:white; color:var(--muted); font-size:.9rem; transition:border-color .2s,box-shadow .2s}
+.suggestions button:hover,#composer:focus-within {border-color:#80a897; box-shadow:0 5px 20px #0d45230d}
+.suggestions strong {display:block; font-size:1rem; color:var(--ink); margin-bottom:3px; line-height:1.3; font-weight:600}
+.tile {background:var(--mint); color:var(--green); border-radius:13px; width:42px; height:42px; flex:none; justify-content:center}
+.suggestions button:nth-child(2) .tile {background:#fcf0de; color:#875524}
+.suggestions button:nth-child(3) .tile {background:#ecebf9; color:#555082}
+.suggestions button:nth-child(4) .tile {background:#e3eff4; color:#306480}
+.suggestions button>.icon {margin-left:auto; width:16px; color:#789087}
+footer {padding:10px 20px 16px}
+#composer {border:1px solid #b8cfc1; padding:15px 16px 12px; background:white; border-radius:23px; box-shadow:0 5px 26px #103b2810}
+textarea {width:100%; border:0; resize:none; padding:0 4px; outline:0!important; max-height:20vh; background:transparent}
+.tools {font-size:.86rem; color:var(--muted)}
+.tools button {font-weight:500; gap:6px; min-height:36px}
+#count {margin-left:auto}
+#send {border-radius:50%; width:39px; height:39px}
+footer p {text-align:center; font-size:.82rem; line-height:1.45; color:var(--muted); margin-top:10px}
+footer p a {color:#853729}
+#thread {overflow-wrap:anywhere; line-height:1.65}
+.mine {background:var(--green); color:white; margin:6px 0 22px auto; white-space:pre-wrap; width:fit-content; max-width:85%; padding:11px 18px; border-radius:20px 20px 4px 20px}
+.reply,.pending {width:fit-content; max-width:94%; padding:18px 22px; background:white; border:1px solid var(--line); border-radius:5px 20px 20px; margin-bottom:22px}
+.reply p,.reply ul,.source,.reply h3 {margin:9px 0}
+.reply h3 {font-size:.95rem}
+.reply ul {padding-left:20px}
+.reply .meta,.copy,.source,small {font-size:.875rem}
+.meta,small {color:var(--muted)}
+.level {font-weight:650; color:#245542}
+.action {padding:12px 16px; border-left:4px solid #64867a; background:#f2f6f3}
+.urgent .action,.urgent .level {color:#87400b; background:#fff4e3}
+.emergency .action,.emergency .level,#error {color:#902c24; background:#fff0ed}
+.emergency .action,.urgent .action {font-weight:650; border-color:currentColor}
+.question {font-weight:600}
+.source {display:block; border:1px solid var(--line); border-radius:12px; padding:10px 14px; text-decoration:none}
+.source:hover {background:var(--mint)}
+.copy {margin-right:15px}
+.reply {width:min(100%,715px); line-height:1.48; box-shadow:0 3px 16px #174d3210}
+.reply-head,.medicine>small:first-of-type {display:flex; align-items:center; flex-wrap:wrap; gap:5px 14px; justify-content:space-between}
+.level {border-radius:9px; padding:4px 10px; background:#edf5ef; font-size:.92rem}
+.undetermined .level {color:#42535a; background:#edf0f2}
+.reply .action {margin:12px 0; border-radius:0 12px 12px 0}
+.action strong,.warnings strong {font-size:.92rem}
+.warnings {padding:0 2px; color:#78420f}
+.warnings ul {margin:2px 0 10px; font-size:.94rem}
+.question {color:#07583f; padding-top:9px; border-top:1px solid var(--line)}
+.medicine {padding:12px 15px; background:#f5f8f3; border:1px solid #dce7dc; border-radius:14px; margin:10px 0}
+.drug-title {text-transform:capitalize; font-size:1.2rem; color:#104833}
+.medicine dl {display:grid; grid-template-columns:minmax(100px,25%) 1fr; gap:5px 12px; font-size:.9rem; margin:10px 0}
+.medicine dt {font-weight:600}
+.medicine dd {margin:0}
+.medicine small,.references small {display:block}
+.more {border-top:1px solid var(--line); font-size:.9rem}
+.more:first-of-type {margin-top:10px}
+.more summary {cursor:pointer; padding:7px 0; color:#174f42; font-weight:600}
+.more[data-risk] summary {color:#8b3b16}
+.more p {white-space:pre-wrap; overflow-wrap:anywhere}
+.references {display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr)); margin:10px 0}
+.references .source {margin:0; padding:8px 12px}
+.reply .copy {font-size:.85rem}
+@media(max-width:540px) {
+  .medicine dl {display:block}
+  .medicine dd {margin-bottom:5px}
+  .medicine {padding:10px}
+  .reply-head small {width:100%}
+}
+#error {border-radius:12px; margin-bottom:10px; padding:12px}
+#error button {margin-left:12px}
+dialog {border:1px solid var(--line); border-radius:20px; width:min(92%,510px); color:inherit; padding:26px}
+dialog::backdrop {background:#19312870}
+dialog p {margin:14px 0}
+.close {float:right; margin-left:12px}
+fieldset {border:0; display:grid; gap:14px; padding:0; min-width:0}
+fieldset button,fieldset input,fieldset select {display:block; padding:10px; border-radius:10px; width:100%; border:1px solid #8ca999}
+fieldset button {background:var(--mint)}
+fieldset:disabled {opacity:.65}
+.maps {margin:16px 0 10px; color:#5e5e5e; font:500 16px Arial,sans-serif; white-space:nowrap}
+@media(max-height:800px) {
+  .botanical {width:108px; margin-bottom:10px}
+  #welcome p {margin:8px 0 22px}
+  .suggestions button {padding:14px}
+}
+@media(max-width:980px) {
+  aside {position:fixed; inset:0 auto 0 0; z-index:2; width:min(90%,290px); box-shadow:0 0 0 100vw #132f2444}
+  .suggestions button {padding:12px}
+}
+@media(max-width:680px) {
+  header {padding:10px; gap:7px}
+  header strong,header a span {display:none}
+  .status {font-size:.78rem; padding:3px 7px}
+  #scroll {padding:16px}
+  #welcome {padding:0}
+  .botanical {width:96px; margin-bottom:8px}
+  #welcome p {font-size:.96rem; margin:10px auto 18px; max-width:330px}
+  .suggestions {grid-template-columns:1fr; gap:8px}
+  .suggestions button {padding:10px; font-size:.85rem}
+  .suggestions strong {font-size:.94rem; margin:0}
+  .reply {max-width:100%; padding:14px}
+  footer {padding:6px 12px 10px}
+  footer p {font-size:.78rem; margin:6px 4px 0}
+  #composer {padding:10px}
+  textarea {height:35px}
+}

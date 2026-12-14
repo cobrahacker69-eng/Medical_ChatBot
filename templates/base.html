@@ -1,48 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Medical AI Advisor{% endblock %}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Source+Serif+4:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{{ page }} | MedInsight</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/chat.css">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/shell.js"></script>
+  {% block scripts %}{% endblock %}
 </head>
 <body>
-    <div class="shell">
-        <aside class="sidebar">
-            <div class="sidebar-header">
-                <div class="brand-mark">+</div>
-                <div>
-                    <p class="eyebrow">Digital Health Assistant</p>
-                    <h1 class="brand">MedInsight AI</h1>
-                </div>
-            </div>
-            <nav class="menu">
-                <a class="menu-link {% if request.path == '/' %}is-active{% endif %}" href="/">Dashboard</a>
-                <a class="menu-link {% if request.path == '/emergency' %}is-active{% endif %}" href="/emergency">Emergency</a>
-                <a class="menu-link {% if request.path == '/reports' %}is-active{% endif %}" href="/reports">Reports</a>
-                <a class="menu-link {% if request.path == '/settings' %}is-active{% endif %}" href="/settings">Settings</a>
-            </nav>
-            <div class="sidebar-card">
-                <h2>Care Overview</h2>
-                <p>Track symptoms, review triage guidance, and escalate urgent cases quickly.</p>
-            </div>
-        </aside>
-
-        <main class="main-container">
-            <header class="topbar">
-                <div>
-                    <p class="eyebrow">Patient Support</p>
-                    <h2>{% block page_title %}Medical AI Advisor{% endblock %}</h2>
-                </div>
-                <div class="status-pill">System online</div>
-            </header>
-
-            {% block content %}{% endblock %}
-        </main>
-    </div>
-    <script src="/script.js"></script>
+{% macro icon(name) -%}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#{{ name }}"/></svg>{%- endmacro %}
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
+  <defs>
+    <path id="panel" d="M4 4h16q1 0 1 1v14q0 1-1 1H4q-1 0-1-1V5q0-1 1-1M9 4v16"/>
+    <path id="plus" d="M12 4v16M4 12h16"/>
+    <path id="bubble" d="M21 11a9 8 0 1 1-17 4l-1 6 6-2M3 11a9 8 0 0 1 18 0M8 11h8"/>
+    <path id="pulse" d="M2 12h5l3-9 4 18 3-9h5"/>
+    <path id="pin" d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/>
+    <path id="paper" d="M5 2h10l4 4v16H5zM14 2v5h5M9 12h6m-6 4h4"/>
+    <path id="settings" d="M3 7h4m4 0h10M3 17h10m4 0h4M7 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0M13 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/>
+    <path id="alert" d="M11 4q1-2 2 0l9 15q1 2-1 2H3q-2 0-1-2zM12 10v4m0 3v.3"/>
+    <path id="book" d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/>
+    <path id="moon" d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12M17 3v6m-3-3h6"/>
+    <path id="cross" d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>
+    <path id="shield" d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6"/>
+    <path id="arrow" d="M5 19 19 5M6 5h13v13"/>
+    <path id="up" d="M12 21V4m-7 7 7-7 7 7"/>
+  </defs>
+</svg>
+<aside id="rail" aria-label="Navigation">
+  <div class="brand"><span>{{ icon("cross") }}</span>MedInsight
+    <button id="hide" class="plain" aria-label="Close navigation">{{ icon("panel") }}</button>
+  </div>
+  <button id="new">{{ icon("plus") }} New chat</button>
+  <nav aria-label="Main">
+    {% for path,label,symbol in menu %}
+    <a href="{{ path }}" {% if active == path %}aria-current="page"{% endif %}>{{ icon(symbol) }} {{ label }}</a>
+    {% endfor %}
+  </nav>
+  <details class="history">
+    <summary>Temporary chats</summary>
+    <div id="history-list"></div>
+    <p id="history-note" role="status"></p>
+  </details>
+  <section class="privacy">
+    <strong>{{ icon("shield") }} Research prototype</strong>
+    <p>Synthetic examples only. Chats are temporary and expire after 20 minutes of inactivity.</p>
+    <button id="details">Privacy &amp; data use</button>
+  </section>
+</aside>
+<main>
+  <header>
+    <button id="show" class="plain" aria-label="Open navigation" aria-controls="rail">{{ icon("panel") }}</button>
+    <strong>{{ page }}</strong>
+    {% if active == "/" %}<span class="status">{{ 'Groq configured' if ai else 'AI off' }}{{ ' · Search on' if medline else '' }}</span>{% endif %}
+    <a href="/emergency">{{ icon("alert") }} Emergency<span>&nbsp;help</span></a>
+  </header>
+  {% block main %}
+  <div class="page-scroll" tabindex="0" role="region" aria-label="{{ page }}">
+    <div class="page-body">{% block content %}{% endblock %}</div>
+  </div>
+  {% endblock %}
+</main>
+<dialog id="privacy">
+  <form method="dialog"><button class="close">Close</button></form>
+  <h2>About this demo</h2>
+  <p>Educational only. No clinical validation or monitoring. Never enter real health or identifying details.</p>
+  <p>Up to 16 messages and about 3,800 characters per chat. Context is held in server memory. Inactive chats expire after 20 minutes and are removed on later chat requests. New chat starts a separate thread. Use Temporary chats to reopen or delete one. All threads disappear on server restart.</p>
+  <p>{{ "Groq receives each eligible synthetic message, selected concepts and evidence." if ai else "AI requests are off." }}
+  {{ "US medication services receive selected generic drug names." if config.DRUGS else "" }}
+  {{ "MedlinePlus receives selected search terms." if medline else "Live medical search is off. A limited set of saved notes is available." }}</p>
+  {% if not places %}<p>Location search unavailable. No regional data loaded.</p>{% endif %}
+</dialog>
 </body>
 </html>

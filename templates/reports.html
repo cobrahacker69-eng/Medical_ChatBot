@@ -1,86 +1,12 @@
 {% extends "base.html" %}
-
-{% block title %}Reports | Medical AI Advisor{% endblock %}
-{% block page_title %}Reports{% endblock %}
-
 {% block content %}
-<section class="report-hero panel">
-    <div>
-        <p class="eyebrow">Case Overview</p>
-        <h3>Recent assessment categories</h3>
-    </div>
-    <p>Review the main categories captured across recent assessment flows.</p>
-</section>
-
-<section class="report-grid">
-    <article class="panel report-summary-panel">
-        <div class="section-head">
-            <div>
-                <p class="eyebrow">Summary</p>
-                <h3>Case snapshot</h3>
-            </div>
-        </div>
-        <div class="summary-stats">
-            <div class="summary-stat">
-                <strong>{{ report_summary.total_cases }}</strong>
-                <span>Total cases</span>
-            </div>
-            <div class="summary-stat">
-                <strong>{{ report_summary.urgent_cases }}</strong>
-                <span>Urgent escalations</span>
-            </div>
-            <div class="summary-stat">
-                <strong>{{ report_summary.common_pattern }}</strong>
-                <span>Most common pattern</span>
-            </div>
-        </div>
-    </article>
-
-    <article class="panel trend-panel">
-        <div class="section-head">
-            <div>
-                <p class="eyebrow">Distribution</p>
-                <h3>Assessment volume</h3>
-            </div>
-        </div>
-        <div class="trend-list">
-            {% for report in reports %}
-            <div class="trend-row">
-                <div class="trend-copy">
-                    <strong>{{ report.title }}</strong>
-                    <span>{{ report.risk }} risk focus</span>
-                </div>
-                <div class="trend-bar-shell">
-                    <div class="trend-bar trend-{{ report.risk|lower }}" style="width: {{ report.volume }}%;"></div>
-                </div>
-                <span class="trend-value">{{ report.volume }}%</span>
-            </div>
-            {% endfor %}
-        </div>
-    </article>
-</section>
-
-<section class="cards">
-    {% for report in reports %}
-    <article class="card">
-        <p class="eyebrow">Sample Report</p>
-        <h3>{{ report.title }}</h3>
-        <p>{{ report.summary }}</p>
-        <span class="inline-badge">{{ report.risk }} focus</span>
-    </article>
-    {% endfor %}
-</section>
-
-<section class="panel report-bottom">
-    <div class="detail-grid">
-        <div class="detail-card">
-            <h4>Trend focus</h4>
-            <p>Recurring symptom patterns can be grouped for quick review.</p>
-        </div>
-        <div class="detail-card">
-            <h4>Care visibility</h4>
-            <p>Structured summaries support triage monitoring and escalation review.</p>
-        </div>
-    </div>
+<p class="eyebrow">{{ icon("paper") }} Reports</p>
+<h1>Your reports</h1>
+<section class="panel empty">
+  <span class="tile">{{ icon("paper") }}</span>
+  <h2>No saved reports</h2>
+  <p>Report uploads, assessment summaries and personal history will require an account and secure storage. Neither is available in this prototype.</p>
+  <p>This page shows no hardcoded demonstration data. Chat messages remain temporary.</p>
+  <a class="primary" href="/assessment">Open symptom checker</a>
 </section>
 {% endblock %}

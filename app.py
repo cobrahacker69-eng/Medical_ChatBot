@@ -1,57 +1,57 @@
+import unicodedata
+
 from flask import Flask, render_template, request
+from werkzeug.exceptions import BadRequest, RequestEntityTooLarge, UnsupportedMediaType
 
 from chatbot_logic import analyze_symptoms
-from emergency_detector import detect_emergency
+from chat import Chats, api, payload
+from care import valid
+from providers import Unavailable
+from free_services import RegionalCare, Medicines
+from groq_ai import free_ai
+from evidence import Medline
+from local_demo import protect, failure
+from prompts import DISCLAIMER, GENERAL_WARNING
+from symptom_processing import MAX_SYMPTOM_LENGTH, RULES_VERSION
 
 app = Flask(
     __name__,
     static_folder="public",
     static_url_path=""
 )
+app.config.update(
+    MAX_CONTENT_LENGTH=64 * 1024,
+    MAX_FORM_MEMORY_SIZE=64 * 1024,
+    MAX_FORM_PARTS=10,
+)
 
-DEMO_REPORTS = [
-    {
-        "title": "Respiratory Triage",
-        "summary": "Cough + fever cases were the most common sample input in testing.",
-        "risk": "Medium",
-        "volume": 68,
-    },
-    {
-        "title": "Emergency Escalation",
-        "summary": "Chest pain and breathing difficulty trigger urgent guidance instantly.",
-        "risk": "High",
-        "volume": 24,
-    },
-    {
-        "title": "Follow-up Quality",
-        "summary": "Fallback prompts ask for duration, severity, age, and red-flag symptoms.",
-        "risk": "Low",
-        "volume": 52,
-    },
+protect(app)
+app.extensions["references"] = Medline() if app.config["MEDLINE"] else None
+app.extensions["ai"] = free_ai(app.config)
+app.extensions["drugs"] = Medicines() if app.config["DRUGS"] else None
+app.extensions["places"] = RegionalCare.load() if app.config["OSM"] else None
+app.extensions["chats"] = Chats()
+app.register_blueprint(api)
+
+MENU = [
+    ("/", "Health chat", "bubble"), ("/assessment", "Symptom checker", "pulse"),
+    ("/care", "Find medical care", "pin"), ("/emergency", "Emergency centre", "alert"),
+    ("/reports", "Reports", "paper"), ("/settings", "Settings", "settings")
 ]
 
-SETTINGS_PREVIEW = [
-    {
-        "title": "Symptom-based triage mode",
-        "description": "Analyze free-text symptom input and organize it into structured care guidance.",
-        "enabled": True,
-    },
-    {
-        "title": "Emergency keyword escalation",
-        "description": "Prioritize high-risk phrases such as chest pain and breathing difficulty.",
-        "enabled": True,
-    },
-    {
-        "title": "Patient-friendly advice formatting",
-        "description": "Present likely concerns, urgency, and next steps in simple language.",
-        "enabled": True,
-    },
-    {
-        "title": "Prototype-safe medical disclaimer",
-        "description": "Keep the interface clearly non-diagnostic and clinician-aware.",
-        "enabled": True,
-    },
-]
+
+@app.context_processor
+def shell_context():
+    active = "/assessment" if request.path == "/analyze" else request.path
+    page = next((label for path, label, _ in MENU if path == active), "MedInsight")
+    return dict(menu=MENU, active=active, page=page, ai=bool(app.extensions.get("ai")),
+                medline=app.config["MEDLINE"], places=bool(app.extensions.get("places")))
+
+
+@app.get("/care")
+def find_care():
+    return render_template("care.html", region=app.extensions.get("places"))
+
 
 QUICK_CASES = [
     {"label": "Respiratory", "text": "I have fever and cough for 2 days, and I feel weak."},
@@ -60,31 +60,106 @@ QUICK_CASES = [
 ]
 
 RECENT_ACTIVITY = [
-    {"time": "2 min ago", "title": "Respiratory case reviewed", "meta": "Medium risk • Home monitoring"},
-    {"time": "18 min ago", "title": "Emergency escalation triggered", "meta": "High risk • Immediate support"},
-    {"time": "1 hr ago", "title": "Headache symptom check completed", "meta": "Low to medium risk"},
+    {"time": "Example 1", "title": "Respiratory sample", "meta": "Synthetic demonstration • Not patient history"},
+    {"time": "Example 2", "title": "Emergency sample", "meta": "Synthetic demonstration • Not a live alert"},
+    {"time": "Example 3", "title": "Headache sample", "meta": "Synthetic demonstration • Not patient history"},
 ]
+
+
+def dashboard_context(error=None, symptoms=""):
+    """Every dashboard render, including errors, gets the same required data."""
+    return dict(quick_cases=QUICK_CASES, recent_activity=RECENT_ACTIVITY,
+                disclaimer=DISCLAIMER, safety_warning=GENERAL_WARNING,
+                max_symptom_length=MAX_SYMPTOM_LENGTH, error=error, symptoms=symptoms)
+
+
+def render_dashboard(error=None, status=200, symptoms=""):
+    return render_template("index.html", **dashboard_context(error, symptoms)), status
 
 
 @app.route("/")
 def home():
-    return render_template(
-        "index.html",
-        quick_cases=QUICK_CASES,
-        recent_activity=RECENT_ACTIVITY,
-    )
+    return render_template("chat.html", ai=bool(app.extensions.get("ai")),
+                           medline=app.config["MEDLINE"], places=bool(app.extensions.get("places")))
+
+
+@app.post("/api/care")
+def care():
+    finder = app.extensions["places"]
+    if not finder:
+        return failure("Location search is not configured.", 503)
+    data = payload({"location", "kind"}) or payload({"location", "kind", "radius"})
+    if not data or not valid(data["location"], data["kind"]):
+        return failure("Enter just a city or postal code, or allow location access.", 400)
+    radius = data.get("radius", 25)
+    if type(radius) is not int or radius not in (2, 5, 10, 25):
+        return failure("Choose a supported radius.", 400)
+    try:
+        if isinstance(finder, RegionalCare):
+            location = data["location"]
+            if not finder.supports(location):
+                return failure("Outside coverage or unknown area. Try Bengaluru, a listed neighbourhood or a mapped postal code.", 422)
+            return {"places": finder.find(location, data["kind"], radius)}
+        return {"places": finder.find(data["location"], data["kind"])}
+    except (Unavailable, TimeoutError):
+        return failure("Location search unavailable. Try again later.", 503)
+
+
+@app.route("/assessment")
+def assessment():
+    return render_dashboard()
 
 
 @app.route("/analyze", methods=["POST"])
 def analyze():
-    symptoms = request.form.get("symptoms", "").strip()
-    if not symptoms:
-        return render_template("index.html", error="Please enter symptoms before analyzing.")
-
-    emergency = detect_emergency(symptoms)
-    analysis = analyze_symptoms(symptoms, emergency=emergency)
+    if request.content_length == 0 or (request.content_length is None and not request.mimetype):
+        return render_dashboard("Please describe symptoms in words before submitting.", 400)
+    if request.mimetype not in {"application/x-www-form-urlencoded", "multipart/form-data"}:
+        raise UnsupportedMediaType()
+    values = request.form.getlist("symptoms")
+    if len(values) != 1 or request.files:
+        return render_dashboard("Submit one symptom description using the form; files are not supported.", 400)
+    raw = values[0]
+    if len(raw) > MAX_SYMPTOM_LENGTH:
+        return render_dashboard(f"Use at most {MAX_SYMPTOM_LENGTH} characters for symptoms.", 400)
+    if any(unicodedata.category(char).startswith("C") and char not in "\r\n\t" for char in raw):
+        return render_dashboard("Remove unsupported control or hidden characters from the description.", 400)
+    symptoms = raw.strip()
+    if not symptoms or not any(char.isalpha() for char in symptoms):
+        return render_dashboard("Please describe symptoms in words before submitting.", 400, symptoms)
+    # Safety is part of analysis and cannot be disabled by a client field or setting.
+    analysis = analyze_symptoms(symptoms)
 
     return render_template("result.html", analysis=analysis, symptoms=symptoms)
+
+
+@app.errorhandler(BadRequest)
+def malformed_request(_error):
+    if request.path.startswith("/api/"):
+        return failure("Invalid request.", 400)
+    return render_dashboard("The request could not be read. Submit a symptom description using the form.", 400)
+
+
+@app.errorhandler(RequestEntityTooLarge)
+def request_too_large(_error):
+    if request.path.startswith("/api/"):
+        return failure("Request is too large.", 413)
+    return render_dashboard("The submission is too large. Use the symptom form without attachments.", 413)
+
+
+@app.errorhandler(UnsupportedMediaType)
+def unsupported_media(_error):
+    return render_dashboard("Unsupported submission format. Use the symptom form; JSON and files are not supported.", 415)
+
+
+@app.errorhandler(403)
+@app.errorhandler(429)
+def blocked(error):
+    message = ("Too many requests. Wait a minute before retrying." if error.code == 429
+               else "Local access only. Refresh the page and retry.")
+    if request.path.startswith("/api/"):
+        return failure(message, error.code)
+    return message, error.code
 
 
 @app.route("/emergency")
@@ -95,6 +170,8 @@ def emergency():
             "Trouble breathing or bluish lips",
             "Severe bleeding, collapse, or unconsciousness",
             "Sudden confusion, seizure, or one-sided weakness",
+            "Sudden severe headache or tongue/throat swelling",
+            "Immediate danger of self-harm or inability to stay safe",
         ],
         "while_waiting": [
             "Stay with the patient and keep them calm.",
@@ -102,22 +179,17 @@ def emergency():
             "Keep prescribed emergency medicines nearby if available.",
         ],
     }
-    return render_template("emergency.html", emergency_support=emergency_support)
+    return render_template("emergency.html", emergency_support=emergency_support, disclaimer=DISCLAIMER)
 
 
 @app.route("/reports")
 def reports():
-    report_summary = {
-        "total_cases": 144,
-        "urgent_cases": 12,
-        "common_pattern": "Respiratory symptoms",
-    }
-    return render_template("reports.html", reports=DEMO_REPORTS, report_summary=report_summary)
+    return render_template("reports.html")
 
 
 @app.route("/settings")
 def settings():
-    return render_template("settings.html", settings_preview=SETTINGS_PREVIEW)
+    return render_template("settings.html", rules_version=RULES_VERSION)
 
 
 if __name__ == "__main__":

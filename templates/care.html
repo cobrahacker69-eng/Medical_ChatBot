@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block scripts %}{% if region %}<script defer src="/care.js"></script>{% endif %}{% endblock %}
+{% block content %}
+<section id="care">
+<p class="eyebrow">{{ icon("pin") }} Local directory</p>
+<h1>Find medical care</h1>
+<p><a href="/emergency">Emergency?</a> Call local emergency services immediately. Do not wait for a search.</p>
+{% if region %}
+<form id="care-search" class="panel" autocomplete="off">
+  <h2>{{ region.region or 'Regional' }} hospitals &amp; clinics</h2>
+  <fieldset>
+    <label>City, mapped area or postal code
+      <input id="area" list="areas" required minlength="2" maxlength="60" placeholder="Bengaluru">
+      <datalist id="areas">{% for name in region.areas|sort %}<option value="{{ name }}">{% endfor %}</datalist>
+    </label>
+    <label>Type of facility
+      <select id="kind"><option value="hospital">Hospital</option><option value="medical_clinic">Clinic</option></select>
+    </label>
+    <label>Radius for device location
+      <select id="radius">{% for km in (2,5,10,25) %}<option value="{{ km }}" {% if km == 10 %}selected{% endif %}>{{ km }} km</option>{% endfor %}</select>
+    </label>
+    <small class="wide">Manual search matches up to ten listings by name of area or postal code. Choosing device location sends coordinates only to your local Flask server for a straight-line search. We do not save them.</small>
+    <button class="primary" type="submit">Search area</button>
+    <button type="button" id="locate">Use my location &amp; search</button>
+  </fieldset>
+</form>
+<p>Listings may be incomplete. Confirm hours and services directly. Emergency departments and bed availability have not been verified.</p>
+<small>© <a href="https://www.openstreetmap.org/copyright" rel="noreferrer">OpenStreetMap contributors · ODbL</a> · {{ region.rows|length }} listings{% if region.snapshot %} · {{ region.snapshot[:10] }}{% endif %}. Directions open OpenStreetMap.</small>
+<div id="care-results" aria-live="polite"></div>
+{% else %}
+<div class="panel"><h2>Location search unavailable</h2><p>No regional extract is loaded. No location will be requested.</p></div>
+{% endif %}
+</section>
+{% endblock %}

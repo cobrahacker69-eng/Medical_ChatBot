@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block scripts %}<script defer src="/chat.js"></script>{% endblock %}
+{% block main %}
+  <div id="scroll" tabindex="0" role="region" aria-label="Current conversation">
+    <div id="welcome">
+      <svg class="botanical" viewBox="0 0 170 98" aria-hidden="true">
+        <circle cx="85" cy="49" r="44" fill="#e2f1e7"/>
+        <path d="M84 87C59 88 34 76 25 55Q66 52 84 87" fill="#a6cdb4"/>
+        <path d="M93 87Q104 48 147 36Q141 77 93 87" fill="#82b79c"/>
+        <path d="M89 86Q100 27 61 14Q50 62 89 86" fill="#347e63"/>
+        <path d="M85 90Q66 68 37 61M94 90Q112 66 137 47M89 87 68 30" fill="none" stroke="#125742" stroke-width="1.6"/>
+        <path d="M77 62 68 30" stroke="#cbe6d6" stroke-width="1.6"/>
+        <path d="M107 16v15m-7-8h14M39 28v10m-5-5h10M151 66v9m-5-5h10" stroke="#407c63" stroke-width="2.7" stroke-linecap="round"/>
+      </svg>
+      <h1>What’s on your <em>mind?</em></h1>
+      <p>Describe symptoms, explore a condition or ask about a medical term.</p>
+      <div class="suggestions">
+        {% for symbol, title, prompt in [
+          ('pulse', 'Talk through symptoms', 'I have a cough and a fever.'),
+          ('book', 'Understand a condition', 'What causes kidney stones?'),
+          ('moon', 'Explore sleep health', 'What are the signs of insomnia?'),
+          ('cross', 'Learn about medicines', 'What are drug interactions?')] %}
+        <button data-prompt="{{ prompt }}"><span class="tile">{{ icon(symbol) }}</span>
+          <span><strong>{{ title }}</strong>{{ prompt }}</span>{{ icon("arrow") }}</button>
+        {% endfor %}
+      </div>
+    </div>
+    <div id="thread" role="log" aria-live="polite" aria-label="Messages"></div>
+  </div>
+  <footer>
+    <div id="error" role="alert" hidden></div>
+    <form id="composer">
+      <textarea rows="2" id="message" aria-label="Message MedInsight" maxlength="1000" placeholder="Ask MedInsight a health question…" required></textarea>
+      <div class="tools">
+        <a href="/care" data-care>{{ icon("pin") }} Find care</a>
+        <span id="count">0 / 1,000</span>
+        <button id="send" aria-label="Send message" disabled>{{ icon("up") }}</button>
+      </div>
+    </form>
+    <p>Synthetic examples only. {% if ai %}Eligible messages go to Groq. {% endif %}MedInsight can miss emergencies and cannot diagnose.
+      <a href="/emergency">In danger? Call local emergency services.</a></p>
+  </footer>
+{% endblock %}

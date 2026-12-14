@@ -1,34 +1,41 @@
 {% extends "base.html" %}
-
-{% block title %}Dashboard | Medical AI Advisor{% endblock %}
-{% block page_title %}Clinical Triage Dashboard{% endblock %}
-
+{% block scripts %}<script defer src="/script.js"></script>{% endblock %}
 {% block content %}
-<section class="hero">
-    <div class="hero-copy">
-        <span class="hero-badge">Smart symptom assessment</span>
-        <h3>Understand symptoms faster with clear, structured guidance.</h3>
-        <div class="hero-actions">
-            <a class="secondary-button" href="#triage-form">Start assessment</a>
-            <a class="ghost-link" href="/emergency">Emergency support</a>
-        </div>
+<p class="eyebrow">{{ icon("pulse") }} Symptom checker</p>
+<h1>Describe your symptoms</h1>
+<p>A separate, one-time assessment. This prototype is not clinically validated.</p>
+{% if error %}
+<div class="alert" id="validation-error" role="alert">{{ error }}</div>
+{% endif %}
+
+<section class="panel intake-panel" id="triage-form">
+    <div class="safety-notice">
+        <p id="medical-limitations">{{ disclaimer }} Use synthetic examples; do not enter names or real patient information.</p>
+        <p><strong>{{ safety_warning }}</strong> <a href="/emergency">Read emergency guidance</a>.</p>
     </div>
-    <div class="hero-metrics">
-        <div class="metric-card">
-            <strong>24/7</strong>
-            <span>assistant access</span>
+    <form action="/analyze" method="POST" class="triage-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="symptoms">Describe current symptoms, duration and severity</label>
+        <p id="input-help">Up to {{ max_symptom_length }} characters. State clearly which symptoms are absent or happened in the past.</p>
+        <textarea id="symptoms" name="symptoms" maxlength="{{ max_symptom_length }}" aria-describedby="medical-limitations input-help{% if error %} validation-error{% endif %}" {% if error %}aria-invalid="true"{% endif %} placeholder="Enter synthetic symptoms, duration, severity, and relevant context..." required>{{ symptoms }}</textarea>
+        <div class="chip-row">
+            <button type="button" class="chip">Fever</button>
+            <button type="button" class="chip">Cough</button>
+            <button type="button" class="chip">Headache</button>
+            <button type="button" class="chip">Vomiting</button>
+            <button type="button" class="chip">Chest pain</button>
         </div>
-        <div class="metric-card">
-            <strong>3-step</strong>
-            <span>triage workflow</span>
+        <div class="sample-cases">
+            {% for case in quick_cases %}
+            <button type="button" class="sample-case" data-text="{{ case.text }}">{{ case.label }}</button>
+            {% endfor %}
         </div>
-        <div class="metric-card">
-            <strong>Safe</strong>
-            <span>patient-friendly guidance</span>
-        </div>
-    </div>
+        <button type="submit">Analyze symptoms</button>
+    </form>
 </section>
 
+
+<details class="panel"><summary>Sample cases and sample activity</summary>
 <section class="dashboard-grid">
     <article class="panel quick-cases-panel">
         <div class="section-head">
@@ -51,8 +58,8 @@
     <article class="panel activity-panel">
         <div class="section-head">
             <div>
-                <p class="eyebrow">Recent Activity</p>
-                <h3>Assessment feed</h3>
+                <p class="eyebrow">Sample activity</p>
+                <h3>Synthetic demonstration feed</h3>
             </div>
         </div>
         <div class="activity-list">
@@ -69,57 +76,6 @@
     </article>
 </section>
 
-{% if error %}
-<div class="alert">{{ error }}</div>
-{% endif %}
 
-<section class="panel intake-panel" id="triage-form">
-    <div class="panel-header">
-        <div>
-            <p class="eyebrow">Patient Input</p>
-            <h3>Describe symptoms</h3>
-        </div>
-        <p class="panel-note">Example: "I have fever and cough since yesterday, and I feel weak."</p>
-    </div>
-
-    <form action="/analyze" method="POST" class="triage-form">
-        <textarea name="symptoms" placeholder="Enter symptoms, duration, severity, and any important history..." required></textarea>
-        <div class="chip-row">
-            <button type="button" class="chip">Fever</button>
-            <button type="button" class="chip">Cough</button>
-            <button type="button" class="chip">Headache</button>
-            <button type="button" class="chip">Vomiting</button>
-            <button type="button" class="chip">Chest pain</button>
-        </div>
-        <div class="sample-cases">
-            {% for case in quick_cases %}
-            <button type="button" class="sample-case" data-text="{{ case.text }}">{{ case.label }}</button>
-            {% endfor %}
-        </div>
-        <button type="submit">Analyze symptoms</button>
-    </form>
-</section>
-
-<section class="dashboard-bottom">
-    <article class="panel compact-panel">
-        <div class="section-head">
-            <div>
-                <p class="eyebrow">Modes</p>
-                <h3>Assessment tools</h3>
-            </div>
-        </div>
-        <div class="tool-pills">
-            <span class="tool-pill is-active">Triage</span>
-            <span class="tool-pill">Symptoms</span>
-            <span class="tool-pill">Urgency</span>
-            <span class="tool-pill">Follow-up</span>
-        </div>
-    </article>
-
-    <article class="panel compact-panel compact-panel-accent">
-        <p class="eyebrow">Status</p>
-        <h3>Emergency detection active</h3>
-        <p>Red-flag symptoms are monitored during every analysis.</p>
-    </article>
-</section>
+</details>
 {% endblock %}

@@ -1,0 +1,2238 @@
+{
+ "abdominal pain": [
+  "bellyache"
+ ],
+ "abortion": [
+  "induced abortion"
+ ],
+ "abscess": [],
+ "acne": [
+  "pimples"
+ ],
+ "acoustic neuroma": [
+  "acoustic neurilemmoma",
+  "acoustic neurinoma",
+  "auditory tumor",
+  "vestibular schwannoma"
+ ],
+ "acupuncture": [],
+ "acute bronchitis": [
+  "chest cold"
+ ],
+ "acute flaccid myelitis": [],
+ "acute lymphocytic leukemia": [
+  "acute lymphoblastic leukemia"
+ ],
+ "acute myeloid leukemia": [
+  "acute myelogenous leukemia"
+ ],
+ "addison disease": [
+  "adrenocortical hypofunction",
+  "hypocortisolism",
+  "primary adrenal insufficiency"
+ ],
+ "adenoids": [],
+ "adhesions": [
+  "abdominal adhesions"
+ ],
+ "adrenal gland cancer": [],
+ "adrenal gland disorders": [],
+ "advance directives": [],
+ "after surgery": [
+  "postoperative care",
+  "recovery from surgery"
+ ],
+ "air pollution": [],
+ "alcohol": [
+  "drinking"
+ ],
+ "alcohol use disorder (aud)": [
+  "alcohol abuse",
+  "alcohol dependence",
+  "alcoholism"
+ ],
+ "alcohol use disorder (aud) treatment": [
+  "alcohol abuse treatment",
+  "alcoholism treatment"
+ ],
+ "allergy": [
+  "hypersensitivity"
+ ],
+ "alpha-1 antitrypsin deficiency": [
+  "alpha-1",
+  "inherited emphysema"
+ ],
+ "alzheimer's caregivers": [],
+ "alzheimer's disease": [],
+ "amblyopia": [
+  "lazy eye"
+ ],
+ "amino acid metabolism disorders": [],
+ "amyloidosis": [],
+ "amyotrophic lateral sclerosis": [
+  "lou gehrig's disease"
+ ],
+ "anabolic steroids": [
+  "anabolic-androgenic steroids"
+ ],
+ "anal cancer": [],
+ "anal disorders": [
+  "anorectal diseases"
+ ],
+ "anaphylaxis": [
+  "anaphylactic shock"
+ ],
+ "anatomy": [],
+ "anemia": [
+  "iron poor blood"
+ ],
+ "anesthesia": [],
+ "aneurysms": [],
+ "angina": [
+  "angina pectoris"
+ ],
+ "angioplasty": [
+  "balloon angioplasty",
+  "coronary angioplasty",
+  "percutaneous coronary intervention (pci)"
+ ],
+ "animal bites": [
+  "cat bites",
+  "dog bites"
+ ],
+ "animal diseases and your health": [
+  "zoonoses"
+ ],
+ "ankle injuries and disorders": [],
+ "ankylosing spondylitis": [
+  "rheumatoid spondylitis"
+ ],
+ "anthrax": [],
+ "antibiotic resistance": [],
+ "antibiotics": [],
+ "antidepressants": [
+  "depression medicines"
+ ],
+ "antioxidants": [],
+ "anxiety": [],
+ "aortic aneurysm": [],
+ "aphasia": [],
+ "aplastic anemia": [],
+ "appendicitis": [],
+ "arm injuries and disorders": [],
+ "arrhythmia": [
+  "irregular heartbeat"
+ ],
+ "arsenic": [],
+ "arteriovenous malformations": [],
+ "arthritis": [
+  "joint inflammation"
+ ],
+ "artificial limbs": [],
+ "asbestos": [],
+ "aspergillosis": [],
+ "assisted living": [
+  "residential care"
+ ],
+ "assisted reproductive technology": [
+  "in vitro fertilization"
+ ],
+ "assistive devices": [
+  "assistive technology"
+ ],
+ "asthma": [],
+ "asthma in children": [
+  "childhood asthma",
+  "pediatric asthma"
+ ],
+ "ataxia telangiectasia": [],
+ "atherosclerosis": [
+  "arteriosclerosis"
+ ],
+ "athlete's foot": [
+  "tinea pedis"
+ ],
+ "atrial fibrillation": [],
+ "attention deficit hyperactivity disorder": [],
+ "autism spectrum disorder": [
+  "pervasive developmental disorder (pdd)"
+ ],
+ "autoimmune diseases": [],
+ "autonomic nervous system disorders": [
+  "dysautonomia"
+ ],
+ "b vitamins": [],
+ "baby health checkup": [],
+ "back injuries": [],
+ "back pain": [
+  "backache",
+  "lumbago"
+ ],
+ "bacterial infections": [],
+ "bad breath": [
+  "halitosis"
+ ],
+ "balance problems": [],
+ "barotrauma": [],
+ "bed bugs": [],
+ "behcet's syndrome": [
+  "behcet's disease"
+ ],
+ "bell's palsy": [],
+ "benefits of exercise": [],
+ "benign tumors": [
+  "benign neoplasms",
+  "noncancerous tumors"
+ ],
+ "bereavement": [
+  "grief"
+ ],
+ "bile duct cancer": [
+  "cholangiocarcinoma"
+ ],
+ "bile duct diseases": [],
+ "biodefense and bioterrorism": [],
+ "biopsy": [],
+ "bipolar disorder": [
+  "manic depression",
+  "manic-depressive illness"
+ ],
+ "bird flu": [
+  "avian flu",
+  "avian influenza"
+ ],
+ "birth control": [
+  "contraception"
+ ],
+ "birth defects": [],
+ "birth weight": [],
+ "birthmarks": [
+  "congenital nevus"
+ ],
+ "bladder cancer": [],
+ "bladder diseases": [],
+ "bleeding": [
+  "hematoma",
+  "hemorrhage"
+ ],
+ "bleeding disorders": [
+  "clotting disorders"
+ ],
+ "blisters": [
+  "bulla",
+  "vesicle"
+ ],
+ "blood": [],
+ "blood clots": [
+  "hypercoagulability"
+ ],
+ "blood count tests": [
+  "complete blood count",
+  "hematologic tests"
+ ],
+ "blood disorders": [
+  "hematologic diseases"
+ ],
+ "blood glucose": [
+  "blood sugar"
+ ],
+ "blood pressure medicines": [
+  "antihypertensive medicines",
+  "high blood pressure medicines"
+ ],
+ "blood thinners": [
+  "anti-platelet drugs",
+  "anticoagulants"
+ ],
+ "blood transfusion and donation": [],
+ "body lice": [],
+ "body weight": [],
+ "bone cancer": [],
+ "bone density": [
+  "bone mass",
+  "bone mineral density"
+ ],
+ "bone diseases": [],
+ "bone grafts": [],
+ "bone infections": [],
+ "bone marrow diseases": [],
+ "bone marrow transplantation": [],
+ "botox": [
+  "botulinum toxin injections"
+ ],
+ "botulism": [],
+ "bowel incontinence": [
+  "encopresis",
+  "fecal incontinence",
+  "stool soiling"
+ ],
+ "bowel movement": [
+  "feces",
+  "stool"
+ ],
+ "brachial plexus injuries": [],
+ "brain aneurysm": [
+  "berry aneurysm",
+  "cerebral aneurysm",
+  "intracranial aneurysm"
+ ],
+ "brain diseases": [],
+ "brain malformations": [
+  "cephalic disorders"
+ ],
+ "brain tumors": [],
+ "breast cancer": [],
+ "breast diseases": [],
+ "breast reconstruction": [],
+ "breastfeeding": [
+  "lactation",
+  "nursing"
+ ],
+ "breathing problems": [
+  "dyspnea",
+  "shortness of breath"
+ ],
+ "bronchial disorders": [],
+ "bruises": [
+  "contusions",
+  "ecchymoses"
+ ],
+ "bullying and cyberbullying": [],
+ "burns": [],
+ "bursitis": [],
+ "c. diff infections": [
+  "clostridioides difficile infections",
+  "clostridium difficile infections",
+  "clostridium enterocolitis",
+  "pseudomembranous colitis"
+ ],
+ "caffeine": [],
+ "calcium": [],
+ "campylobacter infections": [],
+ "cancer": [
+  "carcinoma",
+  "malignancy",
+  "neoplasms",
+  "tumor"
+ ],
+ "cancer alternative therapies": [],
+ "cancer chemotherapy": [],
+ "cancer immunotherapy": [],
+ "cancer in children": [],
+ "cancer--living with cancer": [],
+ "canker sores": [
+  "aphthous ulcers"
+ ],
+ "cannabis": [
+  "blunt",
+  "ganja",
+  "grass",
+  "joint",
+  "marijuana",
+  "mary jane",
+  "reefer"
+ ],
+ "carbohydrate metabolism disorders": [],
+ "carbohydrates": [
+  "carbs"
+ ],
+ "carbon monoxide poisoning": [
+  "co poisoning"
+ ],
+ "carcinoid tumors": [],
+ "cardiac rehabilitation": [],
+ "cardiomyopathy": [
+  "arrhythmogenic right ventricular cardiomyopathy",
+  "dilated cardiomyopathy",
+  "hypertrophic cardiomyopathy",
+  "myocardiopathy",
+  "restrictive cardiomyopathy"
+ ],
+ "caregiver health": [
+  "caring for the caregiver"
+ ],
+ "caregivers": [],
+ "carotid artery disease": [],
+ "carpal tunnel syndrome": [
+  "median nerve entrapment"
+ ],
+ "cartilage disorders": [],
+ "cat scratch disease": [
+  "cat scratch fever"
+ ],
+ "cataract": [],
+ "celiac disease": [
+  "celiac sprue",
+  "gluten-sensitive enteropathy",
+  "nontropical sprue"
+ ],
+ "cellulitis": [],
+ "cerebellar disorders": [],
+ "cerebral palsy": [],
+ "cervical cancer": [],
+ "cervical cancer screening": [],
+ "cervix disorders": [],
+ "cesarean delivery": [
+  "c-section",
+  "cesarean section"
+ ],
+ "chagas disease": [
+  "american trypanosomiasis",
+  "south american trypanosomiasis"
+ ],
+ "charcot-marie-tooth disease": [
+  "hereditary motor and sensory neuropathy",
+  "peroneal muscular atrophy"
+ ],
+ "chemical emergencies": [],
+ "chest injuries and disorders": [],
+ "chest pain": [],
+ "chiari malformation": [
+  "arnold-chiari malformation"
+ ],
+ "chickenpox": [
+  "varicella"
+ ],
+ "chikungunya": [],
+ "child abuse": [],
+ "child behavior disorders": [
+  "conduct disorders"
+ ],
+ "child dental health": [],
+ "child development": [],
+ "child mental health": [],
+ "child nutrition": [],
+ "child safety": [],
+ "child sexual abuse": [],
+ "childbirth": [],
+ "childbirth problems": [],
+ "childhood brain tumors": [],
+ "childhood leukemia": [],
+ "childhood vaccines": [
+  "shots"
+ ],
+ "children's health": [],
+ "chiropractic": [],
+ "chlamydia infections": [],
+ "choking": [],
+ "cholera": [],
+ "cholesterol": [
+  "hypercholesterolemia",
+  "hyperlipidemia",
+  "hyperlipoproteinemia"
+ ],
+ "cholesterol levels: what you need to know": [],
+ "cholesterol medicines": [],
+ "choosing a doctor or health care service": [],
+ "chronic bronchitis": [],
+ "chronic kidney disease": [],
+ "chronic lymphocytic leukemia": [],
+ "chronic myeloid leukemia": [
+  "chronic granulocytic leukemia",
+  "chronic myelogenous leukemia"
+ ],
+ "chronic pain": [],
+ "circumcision": [],
+ "cirrhosis": [],
+ "cleaning, disinfecting, and sanitizing": [],
+ "cleft lip and palate": [],
+ "climate change": [],
+ "clinical trials": [],
+ "cloning": [],
+ "club drugs": [
+  "party drugs"
+ ],
+ "cocaine": [
+  "crack",
+  "flake",
+  "soda cot"
+ ],
+ "cochlear implants": [],
+ "cold and cough medicines": [],
+ "cold sores": [
+  "fever blisters",
+  "oral herpes"
+ ],
+ "collapsed lung": [],
+ "college health": [],
+ "colonic diseases": [
+  "large intestine diseases"
+ ],
+ "colonic polyps": [
+  "colon polyps",
+  "colorectal polyps"
+ ],
+ "colonoscopy": [],
+ "color blindness": [],
+ "colorectal cancer": [
+  "colon cancer",
+  "rectal cancer"
+ ],
+ "coma": [],
+ "common cold": [],
+ "common infant and newborn problems": [],
+ "complementary and integrative medicine": [],
+ "complex regional pain syndrome": [
+  "causalgia",
+  "reflex sympathetic dystrophy"
+ ],
+ "compulsive gambling": [
+  "gambling addiction"
+ ],
+ "concussion": [
+  "brain concussion"
+ ],
+ "congenital heart defects": [],
+ "connective tissue disorders": [],
+ "constipation": [],
+ "copd": [
+  "chronic obstructive pulmonary disease"
+ ],
+ "coping with chronic illness": [],
+ "coping with disasters": [],
+ "corneal disorders": [],
+ "corns and calluses": [],
+ "coronary artery bypass surgery": [
+  "bypass surgery",
+  "coronary artery bypass graft"
+ ],
+ "coronary artery disease": [
+  "coronary arteriosclerosis",
+  "coronary atherosclerosis",
+  "coronary heart disease"
+ ],
+ "cosmetics": [
+  "makeup"
+ ],
+ "cough": [],
+ "covid-19 (coronavirus disease 2019)": [
+  "covid-19",
+  "coronavirus"
+ ],
+ "covid-19 testing": [
+  "covid-19 antibody test",
+  "covid-19 viral test",
+  "sars-cov-2 testing"
+ ],
+ "covid-19 vaccines": [],
+ "craniofacial abnormalities": [],
+ "creutzfeldt-jakob disease": [],
+ "critical care": [
+  "intensive care"
+ ],
+ "crohn's disease": [
+  "regional enteritis",
+  "regional ileitis"
+ ],
+ "croup": [
+  "spasmodic croup",
+  "viral croup"
+ ],
+ "cryptosporidiosis": [
+  "crypto"
+ ],
+ "ct scans": [
+  "cat scan"
+ ],
+ "cushing syndrome": [
+  "hypercortisolism"
+ ],
+ "cystic fibrosis": [],
+ "cytomegalovirus infections": [],
+ "dandruff, cradle cap, and other scalp conditions": [
+  "seborrhea",
+  "seborrheic dermatitis"
+ ],
+ "dash eating plan": [
+  "dash diet",
+  "dietary approaches to stop hypertension"
+ ],
+ "deep vein thrombosis": [],
+ "degenerative nerve diseases": [
+  "neurodegenerative diseases"
+ ],
+ "dehydration": [],
+ "delirium": [],
+ "dementia": [
+  "senility"
+ ],
+ "dengue": [
+  "break-bone fever",
+  "dengue fever"
+ ],
+ "dental health": [
+  "oral health",
+  "oral hygiene"
+ ],
+ "dentures": [
+  "false teeth"
+ ],
+ "depression": [
+  "clinical depression",
+  "dysthymic disorder",
+  "major depressive disorder",
+  "unipolar depression"
+ ],
+ "developmental disabilities": [],
+ "diabetes": [
+  "diabetes mellitus"
+ ],
+ "diabetes and kidney disease": [
+  "diabetic kidney problems",
+  "diabetic nephropathy"
+ ],
+ "diabetes and pregnancy": [
+  "gestational diabetes"
+ ],
+ "diabetes complications": [
+  "diabetic complications"
+ ],
+ "diabetes in children and teens": [],
+ "diabetes insipidus": [],
+ "diabetes medicines": [],
+ "diabetes type 1": [
+  "insulin-dependent diabetes",
+  "juvenile diabetes",
+  "type i diabetes"
+ ],
+ "diabetes type 2": [
+  "type 2 diabetes"
+ ],
+ "diabetic diet": [
+  "diabetic meal plan"
+ ],
+ "diabetic eye problems": [
+  "diabetic retinopathy"
+ ],
+ "diabetic foot": [],
+ "diabetic heart disease": [],
+ "diabetic nerve problems": [
+  "diabetic neuropathy"
+ ],
+ "diagnostic imaging": [
+  "imaging"
+ ],
+ "dialysis": [
+  "renal dialysis"
+ ],
+ "diarrhea": [
+  "dysentery",
+  "the runs"
+ ],
+ "dietary fats": [
+  "lipids",
+  "monounsaturated fat",
+  "polyunsaturated fat",
+  "saturated fat"
+ ],
+ "dietary fiber": [
+  "roughage"
+ ],
+ "dietary proteins": [],
+ "dietary supplements": [],
+ "diets": [],
+ "digestive diseases": [
+  "gastrointestinal diseases"
+ ],
+ "diphtheria": [],
+ "disabilities": [],
+ "disaster preparation and recovery": [],
+ "dislocated shoulder": [],
+ "dislocations": [],
+ "diverticulosis and diverticulitis": [
+  "diverticular disease"
+ ],
+ "dizziness and vertigo": [],
+ "down syndrome": [
+  "trisomy 21"
+ ],
+ "drinking water": [],
+ "drowning": [],
+ "drug reactions": [
+  "side effects"
+ ],
+ "drug safety": [],
+ "drug use and addiction": [
+  "drug abuse",
+  "substance use"
+ ],
+ "drugs and young people": [
+  "adolescent drug use",
+  "teen drug use"
+ ],
+ "dry mouth": [
+  "xerostomia"
+ ],
+ "dual diagnosis": [],
+ "dwarfism": [
+  "little person"
+ ],
+ "dystonia": [],
+ "e-cigarettes": [
+  "e-cigs",
+  "electric nicotine delivery systems",
+  "electronic cigarettes",
+  "vape pens",
+  "vapes"
+ ],
+ "e.\u00a0coli infections": [
+  "escherichia coli"
+ ],
+ "ear disorders": [],
+ "ear infections": [
+  "otitis media"
+ ],
+ "earthquakes": [],
+ "eating disorders": [
+  "anorexia nervosa",
+  "binge eating",
+  "bulimia"
+ ],
+ "ebola": [
+  "ebola disease",
+  "ebola hemorrhagic fever",
+  "ebola virus disease"
+ ],
+ "ectopic pregnancy": [
+  "abdominal pregnancy",
+  "tubal pregnancy"
+ ],
+ "eczema": [
+  "dermatitis"
+ ],
+ "edema": [
+  "dropsy",
+  "swelling"
+ ],
+ "ehlers-danlos syndrome": [
+  "cutis elastica"
+ ],
+ "elbow injuries and disorders": [],
+ "elder abuse": [],
+ "electrical injuries": [
+  "electric shock",
+  "electrical burn"
+ ],
+ "electromagnetic fields": [],
+ "emergency medical services": [],
+ "emphysema": [
+  "pulmonary emphysema"
+ ],
+ "encephalitis": [],
+ "end of life issues": [
+  "death and dying",
+  "terminal care"
+ ],
+ "endocarditis": [],
+ "endocrine diseases": [],
+ "endometriosis": [],
+ "endoscopy": [],
+ "enlarged prostate (bph)": [
+  "benign prostatic hyperplasia"
+ ],
+ "environmental health": [],
+ "eosinophilic disorders": [
+  "eosinophilia"
+ ],
+ "eosinophilic esophagitis": [],
+ "epilepsy": [],
+ "erectile dysfunction": [
+  "impotence"
+ ],
+ "ergonomics": [],
+ "esophageal cancer": [],
+ "esophagus disorders": [],
+ "evaluating health information": [],
+ "exercise and physical fitness": [],
+ "exercise for children": [],
+ "exercise for older adults": [
+  "seniors' fitness"
+ ],
+ "eye cancer": [],
+ "eye care": [
+  "eye health",
+  "eye safety"
+ ],
+ "eye diseases": [],
+ "eye infections": [],
+ "eye injuries": [],
+ "eye movement disorders": [],
+ "eyelid disorders": [],
+ "eyewear": [
+  "contact lenses",
+  "eyeglasses"
+ ],
+ "facial injuries and disorders": [],
+ "fainting": [
+  "syncope"
+ ],
+ "falls": [],
+ "family history": [],
+ "family issues": [],
+ "fatigue": [
+  "tiredness",
+  "weariness"
+ ],
+ "female infertility": [],
+ "fetal alcohol spectrum disorders": [],
+ "fetal health and development": [],
+ "fever": [
+  "pyrexia"
+ ],
+ "fibromyalgia": [
+  "fibro"
+ ],
+ "fifth disease": [
+  "erythema infectiosum",
+  "parvovirus b19 infection"
+ ],
+ "financial assistance": [],
+ "finger injuries and disorders": [],
+ "fire safety": [
+  "fire prevention"
+ ],
+ "first aid": [],
+ "fistulas": [],
+ "floods": [],
+ "flu shot": [
+  "flu vaccine"
+ ],
+ "fluid and electrolyte balance": [],
+ "folic acid": [
+  "folacin",
+  "folate",
+  "pteroylglutamic acid",
+  "vitamin b9"
+ ],
+ "food allergy": [],
+ "food labeling": [
+  "nutrition labeling"
+ ],
+ "food safety": [],
+ "foodborne illness": [
+  "food poisoning"
+ ],
+ "foot health": [],
+ "foot injuries and disorders": [],
+ "foreign bodies": [],
+ "fractures": [
+  "broken bone"
+ ],
+ "fragile x syndrome": [
+  "fraxa"
+ ],
+ "friedreich ataxia": [],
+ "frostbite": [],
+ "fungal infections": [
+  "mycoses"
+ ],
+ "g6pd deficiency": [
+  "glucose-6-phosphate dehydrogenase deficiency"
+ ],
+ "gallbladder cancer": [],
+ "gallbladder diseases": [],
+ "gallstones": [
+  "cholelithiasis"
+ ],
+ "gangrene": [],
+ "gastroenteritis": [
+  "stomach flu"
+ ],
+ "gastrointestinal bleeding": [
+  "gi bleeding"
+ ],
+ "gaucher disease": [],
+ "genes and gene therapy": [],
+ "genetic brain disorders": [
+  "inborn genetic brain disorders"
+ ],
+ "genetic counseling": [],
+ "genetic disorders": [],
+ "genetic testing": [],
+ "genital herpes": [
+  "herpes genitalis"
+ ],
+ "genital warts": [
+  "condylomata acuminata",
+  "venereal warts"
+ ],
+ "gerd": [
+  "gastroesophageal reflux disease"
+ ],
+ "germs and hygiene": [],
+ "giant cell arteritis": [
+  "cranial arteritis",
+  "temporal arteritis"
+ ],
+ "giardia infections": [],
+ "glaucoma": [],
+ "global health": [
+  "international health"
+ ],
+ "gluten sensitivity": [
+  "gluten intolerance"
+ ],
+ "gonorrhea": [
+  "the clap"
+ ],
+ "gout": [
+  "gouty arthritis"
+ ],
+ "granulomatosis with polyangiitis": [
+  "wegener's granulomatosis"
+ ],
+ "growth disorders": [],
+ "guide to good posture": [],
+ "guillain-barre syndrome": [
+  "acute idiopathic polyneuritis",
+  "acute inflammatory polyneuropathy",
+  "infectious polyneuritis",
+  "landry-guillain-barre syndrome"
+ ],
+ "gum disease": [
+  "periodontal disease"
+ ],
+ "h1n1 flu (swine flu)": [
+  "swine flu"
+ ],
+ "haemophilus infections": [],
+ "hair loss": [
+  "alopecia"
+ ],
+ "hair problems": [],
+ "hand injuries and disorders": [],
+ "hantavirus infections": [
+  "hanta virus"
+ ],
+ "hay fever": [
+  "pollen allergy"
+ ],
+ "hdl: the \"good\" cholesterol": [
+  "high-density lipoprotein"
+ ],
+ "head and neck cancer": [],
+ "head injuries": [
+  "cranial injuries",
+  "skull fractures",
+  "skull injuries"
+ ],
+ "head lice": [
+  "pediculosis"
+ ],
+ "headache": [],
+ "health checkup": [
+  "annual checkup",
+  "annual physical examination",
+  "routine physical examination"
+ ],
+ "health disparities": [],
+ "health facilities": [
+  "health care facilities"
+ ],
+ "health fraud": [
+  "health scams",
+  "quackery"
+ ],
+ "health insurance": [],
+ "health literacy": [],
+ "health occupations": [
+  "health careers",
+  "health professions",
+  "medical occupations",
+  "medical professions"
+ ],
+ "health problems in pregnancy": [],
+ "health risks of an inactive lifestyle": [
+  "sedentary lifestyle",
+  "sitting disease"
+ ],
+ "health screening": [
+  "screening tests"
+ ],
+ "health statistics": [],
+ "healthy aging": [],
+ "healthy living": [],
+ "healthy sleep": [
+  "sleep hygiene"
+ ],
+ "hearing aids": [],
+ "hearing disorders and deafness": [
+  "hearing loss",
+  "presbycusis"
+ ],
+ "hearing problems in children": [],
+ "heart attack": [
+  "myocardial infarction"
+ ],
+ "heart disease in women": [],
+ "heart diseases": [
+  "cardiac diseases"
+ ],
+ "heart failure": [
+  "cardiac failure",
+  "congestive heart failure",
+  "left-sided heart failure",
+  "right-sided heart failure"
+ ],
+ "heart health tests": [
+  "cardiac diagnostic tests"
+ ],
+ "heart surgery": [
+  "cardiac surgery"
+ ],
+ "heart transplantation": [],
+ "heart valve diseases": [
+  "valvular heart disease"
+ ],
+ "heartburn": [
+  "acid indigestion",
+  "pyrosis"
+ ],
+ "heat illness": [
+  "heat exhaustion",
+  "heat stroke",
+  "sunstroke"
+ ],
+ "heel injuries and disorders": [],
+ "helicobacter\u00a0pylori infections": [
+  "h. pylori infections"
+ ],
+ "hemochromatosis": [
+  "iron overload disease"
+ ],
+ "hemophilia": [
+  "christmas disease",
+  "factor ix deficiency",
+  "factor viii deficiency"
+ ],
+ "hemorrhagic fevers": [],
+ "hemorrhagic stroke": [
+  "intracerebral hemorrhage",
+  "subarachnoid hemorrhage"
+ ],
+ "hemorrhoids": [
+  "piles"
+ ],
+ "hepatitis": [],
+ "hepatitis a": [],
+ "hepatitis b": [],
+ "hepatitis c": [],
+ "herbal medicine": [
+  "botanicals",
+  "phytotherapy"
+ ],
+ "hernia": [
+  "enterocele"
+ ],
+ "herniated disk": [
+  "bulging disk",
+  "compressed disk",
+  "herniated intervertebral disk",
+  "herniated nucleus pulposus",
+  "prolapsed disk",
+  "ruptured disk",
+  "slipped disk"
+ ],
+ "heroin": [
+  "big h",
+  "black tar",
+  "chiva",
+  "hell dust",
+  "horse",
+  "smack",
+  "thunder"
+ ],
+ "herpes simplex": [],
+ "hiatal hernia": [],
+ "hiccups": [
+  "hiccough"
+ ],
+ "hidradenitis suppurativa": [
+  "acne inversa",
+  "suppurative hidradenitis"
+ ],
+ "high blood pressure": [
+  "benign essential hypertension",
+  "essential hypertension",
+  "hypertension"
+ ],
+ "high blood pressure in pregnancy": [],
+ "high cholesterol in children and teens": [],
+ "hip injuries and disorders": [],
+ "hip replacement": [
+  "hip arthroplasty",
+  "hip prosthesis"
+ ],
+ "histoplasmosis": [],
+ "hiv and infections": [
+  "aids-related opportunistic infections"
+ ],
+ "hiv and pregnancy": [],
+ "hiv in women": [],
+ "hiv medicines": [
+  "antiretroviral therapy"
+ ],
+ "hiv: prep and pep": [
+  "post-exposure prophylaxis",
+  "pre-exposure prophylaxis"
+ ],
+ "hives": [
+  "urticaria"
+ ],
+ "hodgkin lymphoma": [
+  "hodgkin disease"
+ ],
+ "home care services": [
+  "in-home care"
+ ],
+ "homelessness and health": [],
+ "hormone therapy for menopause": [
+  "estrogen replacement therapy",
+  "hormone replacement therapy",
+  "menopausal hormone therapy"
+ ],
+ "hormones": [],
+ "hospice care": [
+  "end-of-life care"
+ ],
+ "household products": [],
+ "how much exercise do i need?": [],
+ "how to improve mental health": [
+  "boost emotional wellness",
+  "improve emotional health",
+  "stay positive"
+ ],
+ "how to lower cholesterol": [],
+ "how to lower cholesterol with diet": [
+  "low cholesterol diet",
+  "tlc diet",
+  "therapeutic lifestyle changes diet"
+ ],
+ "how to prevent diabetes": [],
+ "how to prevent heart disease": [],
+ "how to prevent high blood pressure": [
+  "lowering high blood pressure"
+ ],
+ "huntington's disease": [
+  "huntington's chorea"
+ ],
+ "hurricanes": [
+  "cyclones",
+  "typhoons"
+ ],
+ "hydrocephalus": [
+  "water on the brain"
+ ],
+ "hyperglycemia": [
+  "high blood glucose",
+  "high blood sugar"
+ ],
+ "hyperthyroidism": [
+  "overactive thyroid"
+ ],
+ "hypoglycemia": [
+  "low blood sugar"
+ ],
+ "hypothermia": [
+  "cold-related illness"
+ ],
+ "hypothyroidism": [
+  "underactive thyroid"
+ ],
+ "hysterectomy": [],
+ "immune system and disorders": [],
+ "impaired driving": [
+  "distracted driving",
+  "drugged driving",
+  "drunk driving"
+ ],
+ "impetigo": [],
+ "indigestion": [
+  "dyspepsia",
+  "upset stomach"
+ ],
+ "indoor air pollution": [],
+ "infant and newborn care": [
+  "baby care"
+ ],
+ "infant and newborn development": [],
+ "infant and newborn nutrition": [],
+ "infection control": [],
+ "infections and pregnancy": [],
+ "infectious arthritis": [
+  "septic arthritis"
+ ],
+ "infectious diseases": [
+  "communicable diseases"
+ ],
+ "infectious mononucleosis": [
+  "glandular fever",
+  "kissing disease",
+  "mononucleosis"
+ ],
+ "infertility": [
+  "sterility"
+ ],
+ "inhalants": [
+  "huffing"
+ ],
+ "inhalation injuries": [],
+ "insect bites and stings": [
+  "bug bites"
+ ],
+ "insomnia": [],
+ "interstitial cystitis": [
+  "bladder pain syndrome",
+  "painful bladder syndrome"
+ ],
+ "interstitial lung diseases": [],
+ "intestinal cancer": [
+  "duodenal cancer",
+  "ileal cancer",
+  "jejunal cancer",
+  "small intestine cancer"
+ ],
+ "intestinal obstruction": [
+  "bowel obstruction"
+ ],
+ "intimate partner violence": [
+  "battery",
+  "domestic violence",
+  "partner abuse",
+  "spousal abuse"
+ ],
+ "iron": [],
+ "irritable bowel syndrome": [
+  "irritable colon"
+ ],
+ "ischemic stroke": [
+  "embolic stroke",
+  "thrombotic stroke"
+ ],
+ "islet cell transplantation": [],
+ "itching": [
+  "pruritus"
+ ],
+ "jaundice": [
+  "icterus"
+ ],
+ "jaw injuries and disorders": [],
+ "joint disorders": [],
+ "juvenile arthritis": [
+  "childhood arthritis",
+  "juvenile idiopathic arthritis",
+  "still's disease"
+ ],
+ "kaposi sarcoma": [],
+ "kawasaki disease": [
+  "mucocutaneous lymph node syndrome"
+ ],
+ "kidney cancer": [
+  "hypernephroma",
+  "renal cancer"
+ ],
+ "kidney cysts": [],
+ "kidney diseases": [
+  "renal diseases"
+ ],
+ "kidney failure": [
+  "end-stage renal disease",
+  "renal failure"
+ ],
+ "kidney stones": [
+  "nephrolithiasis"
+ ],
+ "kidney tests": [
+  "kidney function panel",
+  "kidney function tests",
+  "kidney panel",
+  "renal function panel"
+ ],
+ "kidney transplantation": [
+  "renal transplantation"
+ ],
+ "klinefelter syndrome": [
+  "xxy male"
+ ],
+ "knee injuries and disorders": [],
+ "knee replacement": [
+  "knee arthroplasty"
+ ],
+ "laboratory tests": [],
+ "lactose intolerance": [
+  "dairy product intolerance",
+  "lactase deficiency",
+  "milk intolerance"
+ ],
+ "laser eye surgery": [
+  "keratectomy",
+  "lasik"
+ ],
+ "latex allergy": [],
+ "ldl: the \"bad\" cholesterol": [
+  "low-density lipoprotein"
+ ],
+ "lead poisoning": [
+  "plumbism"
+ ],
+ "learning disabilities": [
+  "learning differences",
+  "learning disorders"
+ ],
+ "leg injuries and disorders": [],
+ "legionnaires' disease": [
+  "legionellosis"
+ ],
+ "leishmaniasis": [
+  "kala-azar"
+ ],
+ "leukemia": [],
+ "leukodystrophies": [],
+ "lewy body dementia": [
+  "dementia with lewy bodies",
+  "lewy body disease",
+  "parkinson's disease dementia"
+ ],
+ "limb loss": [],
+ "lipid metabolism disorders": [],
+ "listeria infections": [
+  "listeriosis"
+ ],
+ "liver cancer": [
+  "hepatocellular carcinoma"
+ ],
+ "liver diseases": [
+  "hepatic diseases"
+ ],
+ "liver transplantation": [
+  "hepatic transplantation"
+ ],
+ "living with hiv": [],
+ "long covid": [
+  "chronic covid",
+  "long-haul covid",
+  "long-term effects of covid",
+  "post-covid conditions",
+  "post-acute covid-19",
+  "post-acute sequelae of sars-cov-2 (pasc)"
+ ],
+ "low blood pressure": [
+  "hypotension"
+ ],
+ "lung cancer": [
+  "bronchogenic carcinoma"
+ ],
+ "lung diseases": [],
+ "lung transplantation": [],
+ "lupus": [
+  "discoid lupus",
+  "subacute cutaneous lupus",
+  "systemic lupus erythematosus"
+ ],
+ "lyme disease": [
+  "borreliosis"
+ ],
+ "lymphatic diseases": [],
+ "lymphedema": [
+  "lymphatic obstruction"
+ ],
+ "lymphoma": [
+  "non-hodgkin lymphoma"
+ ],
+ "macular degeneration": [
+  "age-related macular degeneration"
+ ],
+ "malabsorption syndromes": [],
+ "malaria": [],
+ "male breast cancer": [],
+ "male infertility": [],
+ "malnutrition": [],
+ "mammography": [],
+ "managed care": [],
+ "marfan syndrome": [],
+ "mastectomy": [],
+ "measles": [
+  "rubeola"
+ ],
+ "medicaid": [],
+ "medical device safety": [],
+ "medical ethics": [],
+ "medicare": [],
+ "medication errors": [],
+ "medicines": [
+  "drugs",
+  "medications"
+ ],
+ "medicines and children": [],
+ "melanoma": [],
+ "memory": [],
+ "men's health": [],
+ "meniere's disease": [],
+ "meningitis": [
+  "spinal meningitis"
+ ],
+ "meningococcal disease": [
+  "meningococcal infections"
+ ],
+ "menopause": [
+  "change of life"
+ ],
+ "menstruation": [
+  "menses",
+  "menstrual period",
+  "period"
+ ],
+ "mental disorders": [
+  "mental illness"
+ ],
+ "mental health": [],
+ "mercury": [],
+ "mesothelioma": [
+  "malignant mesothelioma"
+ ],
+ "metabolic disorders": [],
+ "metabolic syndrome": [
+  "insulin resistance syndrome",
+  "metabolic syndrome x"
+ ],
+ "methamphetamine": [
+  "chalk",
+  "crystal",
+  "glass",
+  "speed"
+ ],
+ "migraine": [],
+ "mild cognitive impairment": [],
+ "minerals": [],
+ "miscarriage": [
+  "spontaneous abortion"
+ ],
+ "mitochondrial diseases": [],
+ "mitral valve prolapse": [
+  "barlow's syndrome",
+  "floppy valve syndrome"
+ ],
+ "mobility aids": [
+  "ambulation devices"
+ ],
+ "molds": [
+  "fungi"
+ ],
+ "moles": [
+  "nevus"
+ ],
+ "mood disorders": [],
+ "mosquito bites": [],
+ "motion sickness": [
+  "airsickness",
+  "carsickness",
+  "seasickness"
+ ],
+ "motor vehicle safety": [
+  "automobile safety",
+  "car safety",
+  "vehicle safety"
+ ],
+ "mouth disorders": [],
+ "movement disorders": [],
+ "mpox": [
+  "monkeypox"
+ ],
+ "mri scans": [
+  "magnetic resonance imaging",
+  "nuclear magnetic resonance"
+ ],
+ "mrsa": [
+  "methicillin-resistant staphylococcus aureus"
+ ],
+ "multiple myeloma": [
+  "plasma-cell myeloma"
+ ],
+ "multiple sclerosis": [],
+ "mumps": [],
+ "muscle cramps": [
+  "charley horse"
+ ],
+ "muscle disorders": [
+  "myopathy"
+ ],
+ "muscular dystrophy": [],
+ "myalgic encephalomyelitis/chronic fatigue syndrome": [
+  "chronic fatigue syndrome",
+  "me/cfs",
+  "myalgic encephalomyelitis",
+  "systemic exertion intolerance disease"
+ ],
+ "myasthenia gravis": [],
+ "mycobacterial infections": [],
+ "myelodysplastic syndromes": [],
+ "myositis": [],
+ "nail diseases": [],
+ "nasal cancer": [
+  "cancer of the nasal cavity",
+  "cancer of the paranasal sinus"
+ ],
+ "nausea and vomiting": [
+  "emesis"
+ ],
+ "neck injuries and disorders": [],
+ "neural tube defects": [],
+ "neuroblastoma": [],
+ "neurofibromatosis": [
+  "recklinghausen's disease",
+  "von recklinghausen's disease"
+ ],
+ "neurologic diseases": [
+  "nervous system diseases"
+ ],
+ "neuromuscular disorders": [],
+ "newborn screening": [],
+ "noise": [],
+ "non-drug pain management": [],
+ "norovirus infections": [
+  "norwalk virus infections"
+ ],
+ "nose injuries and disorders": [
+  "nasal disorders"
+ ],
+ "nuclear scans": [
+  "radioisotope scans",
+  "radionuclide scans"
+ ],
+ "nursing homes": [],
+ "nutrition": [],
+ "nutrition for older adults": [],
+ "nutritional support": [
+  "artificial feeding",
+  "artificial hydration and nutrition",
+  "hyperalimentation",
+  "parenteral nutrition",
+  "tube feeding"
+ ],
+ "obesity": [],
+ "obesity in children": [],
+ "obsessive-compulsive disorder": [],
+ "occupational health": [],
+ "occupational health for health care providers": [],
+ "oil spills": [],
+ "older adult health": [],
+ "older adult mental health": [
+  "senior mental health"
+ ],
+ "opioid overdose": [],
+ "opioid use disorder (oud) treatment": [
+  "medications for opioid use disorder (moud)",
+  "opioid abuse and addiction treatment"
+ ],
+ "opioids and opioid use disorder (oud)": [
+  "opioid abuse",
+  "opioid addiction",
+  "opioid misuse"
+ ],
+ "optic nerve disorders": [],
+ "oral cancer": [],
+ "organ donation": [],
+ "organ transplantation": [],
+ "orthodontia": [
+  "braces"
+ ],
+ "osteoarthritis": [
+  "degenerative joint disease",
+  "osteoarthrosis"
+ ],
+ "osteogenesis imperfecta": [
+  "brittle bone disease"
+ ],
+ "osteonecrosis": [
+  "aseptic necrosis",
+  "avascular necrosis",
+  "ischemic necrosis"
+ ],
+ "osteoporosis": [],
+ "ostomy": [],
+ "ovarian cancer": [],
+ "ovarian cysts": [],
+ "ovarian disorders": [],
+ "over-the-counter medicines": [
+  "non-prescription drugs",
+  "otc medicines"
+ ],
+ "overactive bladder": [],
+ "oxygen therapy": [],
+ "ozone": [],
+ "pacemakers and implantable defibrillators": [],
+ "paget's disease of bone": [
+  "osteitis deformans"
+ ],
+ "pain": [],
+ "pain relievers": [
+  "analgesics",
+  "pain medicines",
+  "painkillers"
+ ],
+ "palliative care": [],
+ "pancreas transplantation": [],
+ "pancreatic cancer": [],
+ "pancreatic diseases": [],
+ "pancreatitis": [],
+ "panic disorder": [],
+ "paralysis": [
+  "hemiplegia",
+  "palsy",
+  "paraplegia",
+  "quadriplegia"
+ ],
+ "parasitic diseases": [],
+ "parathyroid disorders": [],
+ "parenting": [],
+ "parkinson's disease": [
+  "paralysis agitans",
+  "shaking palsy"
+ ],
+ "patient rights": [],
+ "patient safety": [],
+ "pelvic floor disorders": [
+  "cystocele",
+  "enterocele",
+  "pelvic prolapse",
+  "rectocele"
+ ],
+ "pelvic inflammatory disease": [],
+ "pelvic pain": [],
+ "pemphigus": [],
+ "penis disorders": [
+  "penile disorders"
+ ],
+ "peptic ulcer": [
+  "duodenal ulcer",
+  "gastric ulcer",
+  "stomach ulcer",
+  "ulcer"
+ ],
+ "pericardial disorders": [],
+ "period pain": [
+  "dysmenorrhea",
+  "menstrual cramps",
+  "menstrual pain"
+ ],
+ "peripheral arterial disease": [],
+ "peripheral nerve disorders": [
+  "neuritis",
+  "peripheral neuritis",
+  "peripheral neuropathy"
+ ],
+ "peritoneal disorders": [],
+ "personal health records": [
+  "electronic health records",
+  "patient health record"
+ ],
+ "personality disorders": [],
+ "pesticides": [
+  "fungicides",
+  "herbicides",
+  "rodenticides"
+ ],
+ "pet health": [],
+ "phenylketonuria": [],
+ "pheochromocytoma": [],
+ "phobias": [],
+ "piercing and tattoos": [
+  "body art",
+  "body piercing"
+ ],
+ "pink eye": [
+  "conjunctivitis"
+ ],
+ "pinworms": [
+  "enterobiasis",
+  "oxyuriasis",
+  "seatworm infection",
+  "threadworm infection"
+ ],
+ "pituitary disorders": [],
+ "pituitary tumors": [],
+ "plague": [
+  "bubonic plague",
+  "pneumonic plague"
+ ],
+ "plastic and cosmetic surgery": [
+  "cosmetic surgery"
+ ],
+ "platelet disorders": [
+  "thrombocyte disorders"
+ ],
+ "pleural disorders": [],
+ "pneumococcal infections": [
+  "streptococcus pneumoniae infections"
+ ],
+ "pneumocystis infections": [],
+ "pneumonia": [
+  "bronchopneumonia"
+ ],
+ "poison ivy, oak, and sumac": [
+  "ivy poison",
+  "rhus dermatitis",
+  "toxicodendron dermatitis"
+ ],
+ "poisoning": [],
+ "polio and post-polio syndrome": [
+  "infantile paralysis",
+  "poliomyelitis"
+ ],
+ "polycystic ovary syndrome": [
+  "stein-leventhal syndrome"
+ ],
+ "polymyalgia rheumatica": [],
+ "porphyria": [],
+ "post-traumatic stress disorder": [],
+ "postpartum care": [
+  "post-pregnancy health"
+ ],
+ "postpartum depression": [
+  "post-pregnancy depression"
+ ],
+ "potassium": [],
+ "prader-willi syndrome": [],
+ "preconception care": [],
+ "prediabetes": [],
+ "pregnancy": [],
+ "pregnancy and medicines": [],
+ "pregnancy and nutrition": [],
+ "pregnancy and opioids": [],
+ "pregnancy and substance use": [],
+ "premature babies": [
+  "preemies"
+ ],
+ "premenstrual syndrome": [],
+ "prenatal care": [],
+ "prenatal testing": [],
+ "prescription drug misuse": [
+  "prescription drug abuse"
+ ],
+ "pressure sores": [
+  "bed sores",
+  "decubitus ulcers",
+  "pressure ulcers"
+ ],
+ "preterm labor": [
+  "early labor",
+  "premature birth",
+  "premature labor",
+  "preterm birth"
+ ],
+ "primary ovarian insufficiency": [
+  "ovarian insufficiency",
+  "premature ovarian failure"
+ ],
+ "progressive supranuclear palsy": [
+  "richardson-steele-olszewski syndrome",
+  "steele-richardson-olszewski syndrome"
+ ],
+ "prostate cancer": [],
+ "prostate cancer screening": [],
+ "prostate diseases": [],
+ "psoriasis": [],
+ "psoriatic arthritis": [],
+ "psychotic disorders": [
+  "psychoses"
+ ],
+ "puberty": [],
+ "pubic lice": [
+  "crabs"
+ ],
+ "pulmonary embolism": [
+  "blood clots in the lung"
+ ],
+ "pulmonary fibrosis": [
+  "idiopathic pulmonary fibrosis"
+ ],
+ "pulmonary hypertension": [
+  "pulmonary arterial hypertension"
+ ],
+ "pulmonary rehabilitation": [],
+ "quitting smoking": [
+  "smoking cessation"
+ ],
+ "rabies": [
+  "hydrophobia"
+ ],
+ "radiation emergencies": [],
+ "radiation exposure": [],
+ "radiation therapy": [
+  "brachytherapy",
+  "radiotherapy"
+ ],
+ "radon": [],
+ "rare diseases": [],
+ "rashes": [
+  "dermatitis",
+  "skin rash"
+ ],
+ "raynaud phenomenon": [
+  "raynaud's disease",
+  "raynaud's syndrome"
+ ],
+ "rectal disorders": [],
+ "reflux in children": [
+  "ger in children",
+  "gerd in children"
+ ],
+ "reflux in infants": [
+  "ger in infants",
+  "gerd in infants",
+  "pediatric gastroesophageal reflux"
+ ],
+ "refractive errors": [
+  "farsightedness",
+  "hyperopia",
+  "myopia",
+  "nearsightedness"
+ ],
+ "rehabilitation": [
+  "rehab"
+ ],
+ "reproductive hazards": [],
+ "respiratory failure": [],
+ "respiratory syncytial virus infections": [],
+ "restless legs": [
+  "willis-ekbom disease"
+ ],
+ "retinal detachment": [],
+ "retinal disorders": [],
+ "rett syndrome": [],
+ "reye syndrome": [],
+ "rh incompatibility": [],
+ "rheumatoid arthritis": [],
+ "rickets": [
+  "rachitis"
+ ],
+ "rosacea": [
+  "acne rosacea"
+ ],
+ "rotator cuff injuries": [],
+ "rotavirus infections": [],
+ "rubella": [
+  "german measles",
+  "three day measles"
+ ],
+ "rural health concerns": [],
+ "safe opioid use": [],
+ "safety": [
+  "accident prevention"
+ ],
+ "salivary gland cancer": [],
+ "salivary gland disorders": [],
+ "salmonella infections": [],
+ "sarcoidosis": [],
+ "scabies": [],
+ "scars": [
+  "cicatrix",
+  "keloid scar"
+ ],
+ "schizophrenia": [],
+ "school health": [],
+ "sciatica": [],
+ "scleroderma": [
+  "circumscribed scleroderma",
+  "dermatosclerosis",
+  "systemic sclerosis"
+ ],
+ "scoliosis": [],
+ "seasonal affective disorder": [
+  "major depressive disorder with seasonal pattern",
+  "seasonal depression",
+  "seasonal mood disorder"
+ ],
+ "secondhand smoke": [
+  "environmental tobacco smoke",
+  "passive smoking",
+  "tobacco smoke pollution"
+ ],
+ "seizures": [],
+ "self-harm": [
+  "self-injury"
+ ],
+ "sepsis": [],
+ "sexual assault": [],
+ "sexual health": [],
+ "sexual problems in men": [],
+ "sexual problems in women": [],
+ "sexually transmitted infections": [
+  "sexually transmitted diseases",
+  "venereal disease"
+ ],
+ "shingles": [
+  "herpes zoster"
+ ],
+ "shock": [],
+ "shoulder injuries and disorders": [],
+ "sickle cell disease": [
+  "hemoglobin ss disease",
+  "sickle cell anemia"
+ ],
+ "sinusitis": [],
+ "sj\u00f6gren's disease": [
+  "sj\u00f6gren's syndrome"
+ ],
+ "skin aging": [],
+ "skin cancer": [],
+ "skin conditions": [
+  "cutaneous disorders",
+  "dermatologic disorders"
+ ],
+ "skin infections": [],
+ "skin pigmentation disorders": [
+  "hyperpigmentation",
+  "hypopigmentation"
+ ],
+ "sleep apnea": [
+  "sleep-disordered breathing"
+ ],
+ "sleep disorders": [],
+ "small intestine disorders": [],
+ "smallpox": [],
+ "smokeless tobacco": [
+  "chewing tobacco",
+  "oral tobacco",
+  "snuff",
+  "spit tobacco"
+ ],
+ "smoking": [
+  "cigar smoking",
+  "cigarette smoking",
+  "pipe smoking",
+  "tobacco smoking"
+ ],
+ "smoking and youth": [
+  "teen smoking"
+ ],
+ "snoring": [],
+ "sodium": [],
+ "soft tissue sarcoma": [],
+ "sore throat": [
+  "pharyngitis"
+ ],
+ "speech and communication disorders": [
+  "communication disorders"
+ ],
+ "speech and language problems in children": [],
+ "spider bites": [],
+ "spina bifida": [
+  "cleft spine",
+  "open spine"
+ ],
+ "spinal cord diseases": [],
+ "spinal cord injuries": [],
+ "spinal muscular atrophy": [],
+ "spinal stenosis": [],
+ "spine injuries and disorders": [],
+ "spleen diseases": [
+  "splenic diseases"
+ ],
+ "sports fitness": [],
+ "sports injuries": [],
+ "sports safety": [],
+ "sprains and strains": [],
+ "staphylococcal infections": [
+  "staph"
+ ],
+ "statins": [
+  "hmg-coa reductase inhibitors"
+ ],
+ "steatotic liver disease": [
+  "alcohol-associated liver disease",
+  "alcoholic fatty liver disease",
+  "fatty liver disease",
+  "masld",
+  "metabolic dysfunction-associated steatotic liver disease",
+  "nafld",
+  "nonalcoholic fatty liver disease"
+ ],
+ "stem cells": [],
+ "steroids": [
+  "corticosteroids",
+  "glucocorticoids"
+ ],
+ "stillbirth": [],
+ "stomach cancer": [
+  "gastric cancer"
+ ],
+ "stomach disorders": [
+  "gastric disorders"
+ ],
+ "streptococcal infections": [
+  "strep"
+ ],
+ "stress": [
+  "psychological stress"
+ ],
+ "stroke": [
+  "brain attack",
+  "cerebrovascular accident"
+ ],
+ "stroke rehabilitation": [],
+ "stuttering": [
+  "stammering"
+ ],
+ "sudden cardiac arrest": [
+  "cardiac arrest"
+ ],
+ "sudden infant death syndrome": [
+  "crib death"
+ ],
+ "suicide": [],
+ "sun exposure": [
+  "sunburn"
+ ],
+ "surgery": [
+  "operation"
+ ],
+ "swallowing disorders": [
+  "dysphagia"
+ ],
+ "sweat": [
+  "perspiration"
+ ],
+ "syphilis": [],
+ "syringomyelia": [],
+ "tailbone disorders": [
+  "coccyx disorders"
+ ],
+ "talking with your doctor": [],
+ "tanning": [],
+ "taste and smell disorders": [],
+ "tay-sachs disease": [],
+ "tears": [
+  "lacrimation"
+ ],
+ "teen depression": [],
+ "teen development": [
+  "adolescent development"
+ ],
+ "teen health": [
+  "adolescent health"
+ ],
+ "teen mental health": [],
+ "teen sexual health": [],
+ "teen violence": [
+  "youth violence"
+ ],
+ "teenage pregnancy": [
+  "adolescent pregnancy"
+ ],
+ "telehealth": [
+  "telemedicine"
+ ],
+ "temporomandibular disorders": [
+  "tmj disorders",
+  "temporomandibular joint dysfunction"
+ ],
+ "tendinitis": [
+  "tendonitis"
+ ],
+ "testicular cancer": [],
+ "testicular disorders": [],
+ "tetanus": [],
+ "tetanus, diphtheria, and pertussis vaccines": [
+  "dtap/tdap/td",
+  "td vaccination booster",
+  "tetanus booster"
+ ],
+ "thalassemia": [
+  "cooley's anemia",
+  "mediterranean anemia"
+ ],
+ "thoracic outlet syndrome": [],
+ "throat cancer": [
+  "hypopharyngeal cancer",
+  "laryngeal cancer",
+  "laryngopharyngeal cancer",
+  "nasopharyngeal cancer",
+  "oropharyngeal cancer",
+  "pharyngeal cancer"
+ ],
+ "throat disorders": [
+  "pharyngeal disorders"
+ ],
+ "thymus cancer": [
+  "thymoma"
+ ],
+ "thyroid cancer": [],
+ "thyroid diseases": [],
+ "thyroid tests": [],
+ "tick bites": [],
+ "tinea infections": [
+  "ringworm"
+ ],
+ "tinnitus": [],
+ "toddler development": [],
+ "toddler health": [],
+ "toddler nutrition": [],
+ "toe injuries and disorders": [],
+ "tongue disorders": [],
+ "tonsillitis": [
+  "tonsil inflammation"
+ ],
+ "tooth decay": [
+  "cavities",
+  "dental caries"
+ ],
+ "tooth disorders": [],
+ "tornadoes": [],
+ "tourette syndrome": [],
+ "toxoplasmosis": [],
+ "tracheal disorders": [
+  "windpipe disorders"
+ ],
+ "transient ischemic attack": [
+  "mini-stroke"
+ ],
+ "traumatic brain injury": [
+  "acquired brain injury"
+ ],
+ "traveler's health": [],
+ "tremor": [],
+ "trichomoniasis": [
+  "trich"
+ ],
+ "trigeminal neuralgia": [
+  "tic douloureux"
+ ],
+ "triglycerides": [],
+ "tsunamis": [],
+ "tubal ligation": [],
+ "tuberculosis": [],
+ "tuberous sclerosis": [
+  "tuberous sclerosis complex"
+ ],
+ "tumors and pregnancy": [],
+ "turner syndrome": [],
+ "twins, triplets, multiple births": [],
+ "ulcerative colitis": [
+  "colitis",
+  "distal colitis",
+  "pancolitis",
+  "ulcerative proctitis"
+ ],
+ "uncommon infant and newborn problems": [],
+ "underage drinking": [
+  "teenage drinking"
+ ],
+ "understanding medical research": [],
+ "ureteral disorders": [],
+ "urethral disorders": [],
+ "urinalysis": [
+  "urine analysis",
+  "urine test"
+ ],
+ "urinary incontinence": [
+  "bladder control problems"
+ ],
+ "urinary tract infections": [],
+ "urine and urination": [],
+ "usher syndrome": [],
+ "uterine cancer": [
+  "endometrial cancer"
+ ],
+ "uterine diseases": [],
+ "uterine fibroids": [
+  "fibroids",
+  "uterine leiomyomata"
+ ],
+ "vaccine safety": [],
+ "vaccines": [
+  "immunization",
+  "vaccination"
+ ],
+ "vaginal bleeding": [
+  "dysfunctional uterine bleeding",
+  "uterine bleeding"
+ ],
+ "vaginal cancer": [],
+ "vaginal diseases": [],
+ "vaginitis": [],
+ "valley fever": [
+  "coccidioidomycosis"
+ ],
+ "varicose veins": [],
+ "vascular diseases": [],
+ "vasculitis": [
+  "angiitis"
+ ],
+ "vasectomy": [],
+ "vegetarian diet": [],
+ "veterans and military family health": [],
+ "veterans and military health": [],
+ "viral infections": [],
+ "vision impairment and blindness": [
+  "low vision"
+ ],
+ "vital signs": [],
+ "vitamin a": [],
+ "vitamin c": [
+  "ascorbic acid"
+ ],
+ "vitamin d": [
+  "cholecalciferol",
+  "ergocalciferol"
+ ],
+ "vitamin d deficiency": [
+  "hypovitaminosis d",
+  "low vitamin d"
+ ],
+ "vitamin e": [],
+ "vitamin k": [],
+ "vitamins": [],
+ "vitiligo": [],
+ "vldl cholesterol": [],
+ "voice disorders": [
+  "vocal disorders"
+ ],
+ "volcanoes": [],
+ "von hippel-lindau syndrome": [],
+ "vulvar cancer": [],
+ "vulvar disorders": [],
+ "walking problems": [],
+ "warts": [
+  "verruca"
+ ],
+ "water pollution": [],
+ "water safety (recreational)": [],
+ "weight control": [],
+ "weight loss surgery": [
+  "bariatric surgery",
+  "bypass surgery",
+  "gastric banding",
+  "obesity surgery"
+ ],
+ "west nile virus": [],
+ "whooping cough": [
+  "pertussis"
+ ],
+ "wildfires": [
+  "forest fire",
+  "wildland fire"
+ ],
+ "wilms tumor": [
+  "nephroblastoma"
+ ],
+ "wilson disease": [
+  "copper storage disease",
+  "hepatolenticular degeneration"
+ ],
+ "winter weather emergencies": [],
+ "women's health": [],
+ "women's health checkup": [],
+ "wounds and injuries": [
+  "traumatic injuries"
+ ],
+ "wrist injuries and disorders": [],
+ "x-rays": [
+  "radiography"
+ ],
+ "yeast infections": [
+  "candidiasis",
+  "moniliasis"
+ ],
+ "zika virus": []
+}
