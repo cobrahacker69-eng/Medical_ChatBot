@@ -1,4 +1,7 @@
-# MedInsight | Phase 2.2
+# MedInsight | Phase 3 database foundation
+
+[Database review, setup, SQL lessons and authentication plan](docs/database.md).
+Guest chat stays in memory. Hosted changes require separate approval.
 
 [Phase 2.2 setup and verification](docs/phase22.md) covers the shared interface,
 temporary conversations and Bengaluru care directory. It supersedes earlier

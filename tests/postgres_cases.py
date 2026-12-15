@@ -1,0 +1,118 @@
+"""Real database checks invoked only by the disposable cluster launcher."""
+import json
+import os
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from unittest import TestCase
+from uuid import UUID, uuid4
+
+import psycopg
+from sqlalchemy import text
+from database.connection import engine, transaction, DatabaseUnavailable
+from database.history import History, memory
+
+check = TestCase()
+
+
+def snapshot(repo, cid):
+    revision, state = repo.restore(cid)
+    return json.dumps([revision, state.title, state.created.isoformat(), state.updated.isoformat(),
+                       memory(state), state.turns, state.messages, state.floor, state.reasons,
+                       state.last_id, state.last_input, state.last_reply], sort_keys=True)
+
+
+def verify(admin):
+    os.environ.update(MEDINSIGHT_AI="off", MEDINSIGHT_MEDLINE="0", MEDINSIGHT_DRUGS="0")
+    from app import app
+    from chat import respond
+    from database.verify import main
+    main()
+    a, b = uuid4(), uuid4()
+    for uid in (a, b):
+        admin.execute("INSERT INTO auth.users VALUES (%s)", (uid,))
+        admin.execute("INSERT INTO medinsight.profiles(id) VALUES (%s)", (uid,))
+    check.assertEqual(admin.execute("SELECT count(*) FROM pg_class WHERE relnamespace="
+                                    "'medinsight'::regnamespace AND relkind='r' AND relrowsecurity "
+                                    "AND relforcerowsecurity").fetchone()[0], 14)
+    admin.execute("SET ROLE anon")
+    with check.assertRaises(psycopg.errors.InsufficientPrivilege):
+        admin.execute("SELECT * FROM medinsight.conversations")
+    admin.execute("RESET ROLE")
+    db = engine()
+    first, other = History(db, a), History(db, b)
+    cid = first.create()
+    first.rename(cid, "Synthetic")
+    check.assertEqual(first.list_owned()[0].title, "Synthetic")
+    check.assertEqual(other.list_owned(), [])
+    with check.assertRaises(LookupError):
+        other.restore(cid)
+    with db.connect() as c:
+        check.assertFalse(c.scalar(text("SELECT current_setting('medinsight.owner',true)")))
+        check.assertEqual(c.scalar(text("SELECT count(*) FROM medinsight.conversations")), 0)
+    with transaction(db, b) as s:
+        for sql in ("UPDATE medinsight.conversations SET title='wrong'", "DELETE FROM medinsight.conversations"):
+            check.assertEqual(s.execute(text(sql)).rowcount, 0)
+    for query in ("INSERT INTO medinsight.conversations(user_id,title) VALUES (:a,'wrong')",
+                  "UPDATE medinsight.conversations SET user_id=:a", "DELETE FROM medinsight.messages",
+                  "SELECT * FROM medinsight.health_profiles", "CREATE TABLE medinsight.extra(id int)",
+                  "INSERT INTO medinsight.messages(user_id,conversation_id,role,content,source_references,"
+                  "sequence_number,request_id) VALUES (:b,:cid,'user','test','[]',1,'test')"):
+        with check.assertRaises(DatabaseUnavailable), transaction(db, b) as s:
+            s.execute(text(query), dict(a=a, b=b, cid=cid))
+    with check.assertRaises(psycopg.errors.ForeignKeyViolation):
+        admin.execute("INSERT INTO medinsight.feedback(user_id,conversation_id,category) VALUES (%s,%s,'test')", (b,cid))
+    with check.assertRaises(DatabaseUnavailable), transaction(db, a) as s:
+        s.execute(text("DELETE FROM medinsight.conversations"))
+        s.execute(text("SELECT 1/0"))
+    print("PASS restricted login, RLS, anonymous denial, grants, ownership, pool reuse, rollback")
+    _, state = first.restore(cid)
+    with app.app_context():
+        reply = respond(state, "I have a cough and fever")
+    check.assertTrue(state.pending)
+    check.assertTrue(state.topics)
+    reply["sources"] = [{"url": "https://example.org/synthetic", "title": "Synthetic fixture"}]
+    second_db = engine()
+    def submit(repo):
+        try:
+            return repo.append(cid, 0, "one", state, reply)
+        except ValueError:
+            return 0
+    with ThreadPoolExecutor(2) as pool:
+        check.assertEqual(sorted(pool.map(submit, (first, History(second_db, a)))), [0, 1])
+    second_db.dispose()
+    with check.assertRaises(psycopg.errors.UniqueViolation):
+        admin.execute("INSERT INTO medinsight.messages(user_id,conversation_id,role,content,source_references,"
+                      "sequence_number,request_id) VALUES (%s,%s,'user','test','[]',1,'another')", (a,cid))
+    for n, message in enumerate(("two days", "I have chest pain", "hello"), 1):
+        _, state = first.restore(cid)
+        with app.app_context():
+            reply = respond(state, message)
+        if n == 1:
+            with check.assertRaises(ValueError):
+                first.append(cid, n, "one", state, reply)
+        else:
+            check.assertEqual(reply["level"], "emergency")
+        first.append(cid, n, str(n), state, reply)
+    with check.assertRaises(DatabaseUnavailable), transaction(db, a) as s:
+        s.execute(text("UPDATE medinsight.conversation_context SET urgency_floor='undetermined'"))
+    before = snapshot(first, cid)
+    db.dispose()
+    env = os.environ.copy()
+    env.pop("MIGRATION_DATABASE_URL")
+    subprocess.run([sys.executable, "-B", "-m", "tests.postgres_cases", str(a), str(cid)],
+                   input=before, text=True, check=True, env=env)
+    first.delete(cid)
+    for table in ("conversations", "messages", "conversation_context"):
+        check.assertEqual(admin.execute("SELECT count(*) FROM medinsight." + table).fetchone()[0], 0)
+    db.dispose()
+    print("PASS concurrent update, ordered messages, duplicate rejection, emergency, restart and cascade")
+
+
+if __name__ == "__main__":
+    from app import app
+    db = engine()
+    with app.app_context():
+        if snapshot(History(db, UUID(sys.argv[1])), UUID(sys.argv[2])) != sys.stdin.read():
+            raise AssertionError("Restart state mismatch")
+    db.dispose()
