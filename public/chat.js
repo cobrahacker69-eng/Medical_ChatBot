@@ -186,8 +186,17 @@ async function restoreChat() {
   update();
   byId("error").hidden = true;
   try {
+    const {items} = await readChats();
+    if (conversation && !items.some(item => item.id === conversation)) {
+      thread.replaceChildren();
+      sessionStorage.removeItem("thread");
+      conversation = null;
+      turn = 0;
+      message.value = "";
+      message.disabled = false;
+      byId("welcome").hidden = false;
+    }
     if (!conversation) {
-      const {items} = await readChats();
       if (!items.length) return;
       conversation = items[0].id;
       sessionStorage.setItem("thread", conversation);

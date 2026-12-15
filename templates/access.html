@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ page }} · MedInsight</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/access.css">
+  <script defer src="/access.js?v=signup2"></script>
+</head>
+<body>
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+{% macro field(key,label,type='text',auto='off',value='') %}
+<label for="{{ key }}">{{ label }}</label>
+<div class="input">{{ glyph("mail" if key=="email" else "user" if key=="name" else "lock") }}
+<input id="{{ key }}" name="{{ key }}" type="{{ type }}" autocomplete="{{ auto }}" required
+ {% if key=='name' %}maxlength="64" value="{{ value }}" placeholder="Your display name"
+ {% elif key=='email' %}maxlength="254" placeholder="you@example.com"
+ {% elif key=='code' %}inputmode="numeric" pattern="[0-9]{6,10}" placeholder="Code from your email"
+ {% else %}maxlength="128" {% if auto=='new-password' %}minlength="12"{% endif %} placeholder="{{ 'Enter your password' if auto=='current-password' else label }}"{% endif %}>
+{% if type=='password' %}<button type="button" data-reveal="{{ key }}" aria-label="Show {{ label|lower }}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>{% endif %}
+</div>
+{% endmacro %}
+{% macro submit(text) %}<button class="primary" type="submit">{{ text }} <span aria-hidden="true">→</span></button>{% endmacro %}
+{% macro logout() %}<form action="/logout" method="post">{{ csrf() }}<button class="link">Sign out</button></form>{% endmacro %}
+{% macro glyph(key) -%}
+<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="{{ {
+'mail':'M3 5h18v14H3z M3 6l9 7 9-7',
+'lock':'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 15v2',
+'user':'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21a8 7 0 0 1 16 0',
+'book':'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+'pin':'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+'shield':'M12 2L3 6v5q0 7 9 11 9-4 9-11V6z M8 12l3 3 5-6',
+'alert':'M12 8v5m0 3v.3 M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
+'chat':'M3 11a9 8 0 1 1 4 7l-5 2 2-5q-1-2-1-4 M8 10h8m-8 4h5'
+}[key] }}"/></svg>
+{%- endmacro %}
+<header>
+<a href="/" class="brand"><img src="/mark.svg" alt="" width="36" height="36">MedInsight AI</a>
+{% if view=='sign-in' %}<nav><a href="#about">About MedInsight</a><a href="#features">Features</a><a href="#steps">How it works</a></nav>{% endif %}
+<a href="/emergency" class="urgent">{{ glyph("alert") }} Emergency help</a>
+</header>
+<main>
+<section class="intro">
+<div class="story">
+<div class="tag">Your health education assistant</div>
+<h1>Understand more.<br><em>Ask better questions.</em></h1>
+<p>Describe symptoms, ask about a condition or unpack a medical term. MedInsight follows your conversation and helps you prepare for a clinician visit.</p>
+<div class="example" id="demo">
+<small>{{ glyph("chat") }} Illustrative conversation</small>
+<div class="ask">What should I tell my doctor about my headaches?</div>
+<div class="reply"><img src="/mark.svg" alt="" width="32" height="32"><span>Let’s start with timing. When did they begin, and how often do they happen?</span></div>
+<details><summary>Reply with “Twice this week”</summary>
+<div class="reply"><img src="/mark.svg" width="32" height="32" alt=""><span>You mentioned two headaches this week. Bring that timeline to your visit and ask which changes to watch for.<br><a href="https://medlineplus.gov/headache.html" rel="noreferrer" target="_blank">Read about headaches · MedlinePlus ↗</a></span></div>
+</details>
+</div>
+<ul>
+<li>{{ glyph('book') }}<div><strong>Explore medical references</strong><p>Check MedlinePlus topics and medicine labels when available.</p></div></li>
+<li>{{ glyph('shield') }}<div><strong>Recognize warning signs</strong><p>Independent safety checks run even when AI is offline.</p></div></li>
+<li>{{ glyph('pin') }}<div><strong>Find care in Bengaluru</strong><p>Search mapped hospitals and clinics by area or location.</p></div></li>
+</ul>
+<p class="limit">Guest access needs no account. Chats are temporary. Use fictional examples only. MedInsight cannot diagnose illness and can miss emergencies.</p>
+</div>
+</section>
+<section class="form-side">
+<div class="card" aria-labelledby="title">
+<h2 id="title">{{ 'Welcome to MedInsight' if view=='sign-in' else page }}</h2>
+{% if error %}<p role="alert" tabindex="-1">{{ error }}</p>{% endif %}
+{% if view=='account' %}
+{% if account %}
+<p>{{ session.identity.email }} · Verified<br>Profile created {{ account.created }}</p>
+{% if saved %}<p role="status">Changes saved.</p>{% endif %}
+<form method="post">{{ csrf() }}<input type="hidden" name="action" value="profile">
+{{ field('name','Display name','text','nickname',account.name) }}{{ submit("Save name") }}</form>
+<h3 id="choices">Privacy choices</h3>
+<p>Chat retention and health memory are future features. Your choices are recorded now. Chats remain temporary.</p>
+<form method="post">{{ csrf() }}<input type="hidden" name="action" value="consent">
+{% for key,label in [('notice','I acknowledge the terms and privacy notice'),('external_ai','Allow selected chat text to go to Groq when enabled'),('chat_retention','Allow future conversation retention'),('health_memory','Allow future long-term health memory')] %}
+<label class="check"><input type="checkbox" name="{{ key }}" value="yes" {% if key=='notice' %}required{% endif %} {% if account.choices.get('privacy_notice' if key=='notice' else key) %}checked{% endif %}>{{ label }}</label>
+{% endfor %}
+<p>Clear an optional choice and save to withdraw it. <a href="/notice">Review notice</a></p>
+{{ submit('Save privacy choices') }}</form>
+{% if session.identity.provider == "Email" %}<p><a href="/forgot">Change password by email</a></p>
+{% else %}<p>Manage your Google password through your Google account.</p>{% endif %}
+{% endif %}
+{{ logout() }}
+{% elif view=='notice' %}
+<p>Use MedInsight for education with synthetic examples only. It cannot diagnose illness or guarantee that emergencies will be detected. For immediate danger, contact local emergency services.</p>
+<p>Supabase Auth processes your email and password. The app stores your verified ID, display name and dated privacy choices. Your browser holds a session ID. Signing in starts a separate temporary workspace.</p>
+<p>When enabled, medical search services receive topic or medicine terms. Guest chat can use configured AI services. Signed-in AI use requires your consent. Avoid identifiers and real records. Chats expire after 20 minutes of inactivity.</p>
+{% elif view=='recovered' %}<p>Use your new password to sign in again.</p><a href="/sign-in">Back to sign in</a>
+{% else %}
+<p>{{ {'sign-in':'Sign in to your account.', 'register':'Set up a profile. Sharing with AI and future memory features are optional.', 'verify':'If eligible, you’ll receive a confirmation code. Enter it with your email to verify and open your account.', 'forgot':'Enter your email to request a one-time password reset code.', 'reset':'If an account matches, a recovery code will arrive by email. Enter it below with a new password.', 'resend':'Request a fresh verification code for your email.'}.get(view,'') }}</p>
+{% if view=='sign-in' %}
+<button type="button" id="google" {% if not google %}disabled aria-describedby="setup"{% endif %}>
+<svg viewBox="0 0 24 24" aria-hidden="true" class="google-mark">
+<path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.57c2.09-1.92 3.27-4.74 3.27-8.09"/>
+<path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.56-2.76c-.99.66-2.25 1.05-3.72 1.05-2.86 0-5.29-1.93-6.16-4.53H2.16v2.84A11 11 0 0 0 12 23"/>
+<path fill="#FBBC05" d="M5.84 14.1A6.6 6.6 0 0 1 5.5 12c0-.73.12-1.44.34-2.1V7.06H2.16A11 11 0 0 0 1 12c0 1.78.43 3.46 1.16 4.94z"/>
+<path fill="#EA4335" d="M12 5.37c1.62 0 3.06.56 4.2 1.64l3.15-3.15A10.6 10.6 0 0 0 12 1a11 11 0 0 0-9.84 6.06L5.84 9.9C6.71 7.3 9.14 5.37 12 5.37"/>
+</svg>Continue with Google</button>
+<p id="google-error" role="status" hidden></p>
+{% if not google %}<p class="setup" id="setup">{{ 'Google sign-in is not configured for this site.' if enabled else 'Google and email sign-in need local account setup. Guest access is available.' }}</p>{% endif %}
+<div class="divider">or sign in with email</div>
+{% elif not enabled %}<p class="setup">Account services are not configured. Use guest access for now.</p>{% endif %}
+<form method="post" action="/{{ view }}">
+{% if view=='register' %}<p id="signup-status" role="status" hidden></p>{% endif %}
+{{ csrf() }}
+{% if view=='register' %}{{ field('name','Display name','text','nickname') }}{% endif %}
+{{ field('email','Email address','email','username') }}
+{% if view in ['verify','reset'] %}{{ field('code','One-time code','text','one-time-code') }}{% endif %}
+{% if view=='sign-in' %}
+<a class="forgot" href="/forgot">Forgot password?</a>
+{{ field('password','Password','password','current-password') }}
+{% elif view in ['register','reset'] %}
+{{ field('password','New password','password','new-password') }}
+<small>Use 12–128 characters. Try four unrelated words unique to this account.</small>
+{{ field('confirm','Confirm password','password','new-password') }}
+{% if view=='register' %}<label class="check"><input type="checkbox" name="notice" value="yes" required><span>I agree to the <a href="/notice" target="_blank" rel="noopener">terms and privacy notice</a>.</span></label>{% endif %}
+{% endif %}
+{{ submit({'verify':'Verify and continue','forgot':'Send recovery code','resend':'Send new code'}.get(view,page)) }}
+</form>
+{% if view=='sign-in' %}<p class="center">New here? <a href="/register">Create account</a></p>
+{% elif view=='verify' %}<p><a href="/resend">Request another code</a></p>
+{% elif view=='reset' %}<p><a href="/forgot">Request a new recovery code</a></p>
+{% else %}<p class="center"><a href="/sign-in">Back to sign in</a></p>{% endif %}
+{% if view=='sign-in' %}<a class="verify" href="/verify">Enter an email verification code</a>{% endif %}
+{% endif %}
+{% if session.identity %}
+<a class="guest" href="/">Return to health chat</a>
+{% elif session.guest %}
+<a class="guest" href="/">Return to guest chat</a>
+{% else %}
+<form action="/guest" method="post">{{ csrf() }}<button class="guest">{{ glyph('user') }} Continue as guest</button></form>
+{% endif %}
+<p class="privacy">{{ glyph('lock') }} Chats are temporary. <a href="/notice">Terms &amp; privacy</a></p>
+</div>
+</section>
+</main>
+{% if view=='sign-in' %}{% include "tour.html" %}{% endif %}
+</body></html>

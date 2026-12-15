@@ -8,6 +8,7 @@
   <link rel="icon" href="/mark.svg">
   <link rel="stylesheet" href="/chat.css">
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/member.css">
   <script defer src="/shell.js"></script>
   {% block scripts %}{% endblock %}
 </head>
@@ -35,13 +36,13 @@
   <div class="brand"><span>{{ icon("cross") }}</span>MedInsight
     <button id="hide" class="plain" aria-label="Close navigation">{{ icon("panel") }}</button>
   </div>
-  <button id="new">{{ icon("plus") }} New chat</button>
+  <button id="new" {% if not session.guest and not session.identity %}hidden{% endif %}>{{ icon("plus") }} New chat</button>
   <nav aria-label="Main">
     {% for path,label,symbol in menu %}
     <a href="{{ path }}" {% if active == path %}aria-current="page"{% endif %}>{{ icon(symbol) }} {{ label }}</a>
     {% endfor %}
   </nav>
-  <details class="history">
+  <details class="history" {% if not session.guest and not session.identity %}hidden{% endif %}>
     <summary>Temporary chats</summary>
     <div id="history-list"></div>
     <p id="history-note" role="status"></p>
@@ -70,7 +71,7 @@
   <h2>About this demo</h2>
   <p>Educational only. No clinical validation or monitoring. Never enter real health or identifying details.</p>
   <p>Up to 16 messages and about 3,800 characters per chat. Context is held in server memory. Inactive chats expire after 20 minutes and are removed on later chat requests. New chat starts a separate thread. Use Temporary chats to reopen or delete one. All threads disappear on server restart.</p>
-  <p>{{ "Groq receives each eligible synthetic message, selected concepts and evidence." if ai else "AI requests are off." }}
+  <p>{{ "Groq receives eligible synthetic messages, selected concepts and evidence. Signed-in use also requires your AI sharing choice." if ai else "AI requests are off." }}
   {{ "US medication services receive selected generic drug names." if config.DRUGS else "" }}
   {{ "MedlinePlus receives selected search terms." if medline else "Live medical search is off. A limited set of saved notes is available." }}</p>
   {% if not places %}<p>Location search unavailable. No regional data loaded.</p>{% endif %}

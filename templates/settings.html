@@ -2,13 +2,31 @@
 {% block content %}
 <p class="eyebrow">{{ icon("settings") }} Settings</p>
 <h1>Preferences &amp; privacy</h1>
+<section class="panel membership" id="account">
+  <h2>Account</h2>
+  {% if session.identity %}
+  <div class="person">
+    <b class="avatar" aria-hidden="true">{{ (session.label or 'M')[0]|upper }}</b>
+    <div><strong>{{ session.label }}</strong> <span>Verified</span><br>{{ session.identity.email }}<br>Signed in with {{ session.identity.provider }}</div>
+  </div>
+  <div class="member-actions">
+    <a href="/account">Edit profile</a>
+    {% if session.identity.provider == "Email" %}<a href="/forgot">Change password</a>{% else %}<a href="https://myaccount.google.com/security" rel="noreferrer">Google security</a>{% endif %}
+    <a href="/account#choices">Privacy &amp; consent</a>
+    <form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Sign out</button></form>
+  </div>
+  {% else %}
+  <div class="person"><b class="avatar">{{ icon("shield") }}</b><strong>{{ "Guest account" if session.guest else "Not signed in" }}</strong></div>
+  <p>Sign in to manage your display name, password and privacy choices. Guest chats stay separate and expire after 20 minutes of inactivity.</p>
+  <div class="member-actions"><a href="/sign-in">Sign in</a><a href="/register">Create account</a></div>
+  {% endif %}
+</section>
 <section class="panel"><h2>Appearance &amp; accessibility</h2>
   <p>These two display preferences stay in this browser.</p>
   <label><input type="checkbox" id="large"> Larger text</label>
   <label><input type="checkbox" id="contrast"> Stronger contrast</label>
 </section>
 <div class="pair">
-  <section class="panel"><h2>Account</h2><p>Profiles and sign-in are unavailable. Use only synthetic examples.</p></section>
   <section class="panel"><h2>Privacy</h2><p>Temporary chat content stays in server memory. Enabled services can receive selected information.</p><button id="privacy-link">Review data use</button></section>
   <section class="panel"><h2>Data management</h2><p>Open Temporary chats to rename or delete individual threads. Permanent history and exports are unavailable.</p></section>
   <section class="panel"><h2>Medical safeguards</h2><p>Independent safety checks cannot be disabled. They can miss emergencies and are not clinically validated.</p><small>{{ rules_version }}</small></section>

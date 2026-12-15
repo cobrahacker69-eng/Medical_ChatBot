@@ -1,0 +1,53 @@
+<div class="tour">
+<section id="about">
+<div class="tag">About MedInsight AI</div>
+<h2>From an unfamiliar term to a useful question</h2>
+<p>MedInsight brings conversational AI, educational medical references and local care search into one workspace. Ask what a term means, explore a symptom, then turn your follow-up answers into questions for a healthcare professional.</p>
+<h3>What makes MedInsight different?</h3>
+<p>You can move from chat to a structured assessment or a map listing without leaving the workspace. Safety screening runs independently of AI, and you can explore as a guest.</p>
+</section>
+<section id="features">
+<div class="tag">Explore the workspace</div>
+<h2>What you can do today</h2>
+<div class="grid">
+{% for icon,title,copy in [
+('chat','Talk in your own words','Describe several concerns in one message. Answer focused follow-ups about timing or severity.'),
+('book','Explore medical references','Check the sources shown with an explanation when relevant results are available.'),
+('shield','Check for warning signs','Independent rules can highlight urgent concerns even if AI is unavailable. They can miss emergencies.'),
+('pin','Find care in Bengaluru','Search mapped clinics and hospitals by area or optional location. Coverage is incomplete. Confirm services and hours directly.'),
+('chat','Keep your place','Continue a temporary conversation after a refresh without repeating your previous answers.'),
+('book','Look up medicines','Explore supported brand and generic names and available US label warnings. This is not an interaction checker.'),
+('shield','Explore symptoms systematically','The symptom checker organizes reported symptoms, uncertainty and possible next steps for professional review.'),
+('lock','Control your account','Sign in with Google or configured email to manage your profile and optional data-sharing choices.')] %}
+<article>{{ glyph(icon) }}<h3>{{ title }}</h3><p>{{ copy }}</p></article>
+{% endfor %}
+</div></section>
+<section id="steps"><div class="tag">How it works</div>
+<div class="grid steps">
+{% for title,body in [('Describe a concern','Try a fictional example or ask about a health term.'),('Explore the details','Answer a follow-up and review the educational sources.'),('Plan your next step','Bring your questions to a qualified clinician for medical decisions.')] %}
+<article><b>0{{ loop.index }}</b><h3>{{ title }}</h3><p>{{ body }}</p></article>{% endfor %}
+</div><a href="#demo">Try the example conversation ↑</a></section>
+<section><h2>Where information comes from</h2>
+<p>References depend on your question, enabled services and available responses. These sources do not endorse MedInsight.</p>
+<div class="grid">
+{% for label,url,role in [('MedlinePlus','https://medlineplus.gov/','Educational health topics'),('RxNorm','https://www.nlm.nih.gov/research/umls/rxnorm/','Standardized medicine names'),('DailyMed','https://dailymed.nlm.nih.gov/','Published US drug labels'),('openFDA','https://open.fda.gov/','Searchable US label data')] %}
+<article><a href="{{ url }}" rel="noreferrer" target="_blank">{{ label }} ↗</a><p>{{ role }}</p></article>{% endfor %}
+</div></section>
+<section><div class="tag">Account benefits</div><h2>Choose how you use MedInsight</h2>
+<p>Guest access includes chat, assessment and care discovery. Signing in adds a private profile, session access and consent controls. Guest chats never transfer to your account.</p>
+<p><strong>Planned for later</strong> · Permanent history, a personal dashboard, optional health memory and report management remain disabled.</p>
+<a href="#title">Return to sign in ↑</a></section>
+<section><h2>Frequently asked questions</h2>
+{% for q,a in [
+('What is MedInsight?','An educational health assistant for exploring symptoms, medical terms and care options.'),
+('Can it replace a doctor?','No. It cannot diagnose or prescribe. Consult a qualified healthcare professional.'),
+('Can I use it without registering?','Yes. Choose Continue as guest on the welcome screen.'),
+('Where do explanations come from?','Available medical references, local educational material and optional AI assistance. Check linked sources when available.'),
+('How does emergency screening work?','Independent rules check reported warning signs across the conversation. There is no monitoring service. For immediate danger call local emergency services.'),
+('Are chats permanent?','No. They expire after 20 minutes of inactivity or a server restart.'),
+('Can I use Google?','Yes, when enabled. Choose Continue with Google and return to the same browser tab.'),
+('Which facilities are covered?','Named OpenStreetMap hospital and clinic points in the Bengaluru area. Listings cannot confirm emergency capabilities or available beds.')] %}
+<details><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}
+</section>
+<footer><strong>MedInsight AI</strong><a href="#about">About</a><a href="/notice">Privacy notice</a><a href="/notice">Terms</a><a href="/emergency">Emergency assistance</a><p>Educational prototype only. Medical decisions require professional care.</p></footer>
+</div>

@@ -1,4 +1,4 @@
-"""Local chat transport. Only a random CSRF nonce lives in the session cookie."""
+"""Local chat transport. Session data lives in server memory."""
 from threading import Lock
 from time import monotonic
 import json
@@ -8,7 +8,8 @@ from datetime import datetime, timezone
 from uuid import uuid4
 from typing import Protocol
 
-from flask import Blueprint, current_app, request, session
+from flask import Blueprint, current_app, request, session, has_request_context
+from accounts import allow_ai
 
 from conversation import Conversation, LABELS, QUESTIONS, TOPICS, advance
 from evidence import retrieve
@@ -132,6 +133,8 @@ def compose_reply(state, message):
         return reply
     context, options = work
     services = current_app.extensions
+    if services["ai"] and has_request_context() and not allow_ai():
+        services = dict(services, ai=None)
     if (isinstance(services["ai"], Groq) and not context["topics"] and context["intent"] == "education"
             and not context["symptoms"] and not context["negated"] and not context["past"]):
         try:
@@ -237,6 +240,12 @@ def chat_key(data):
 @api.get("/conversations")
 def conversations():
     return {"items": current_app.extensions["chats"].list_owned(session.get("csrf"))}
+
+
+@api.before_request
+def require_workspace():
+    if not session.guest and "identity" not in session and request.endpoint != "chat.conversations":
+        return failure("Open MedInsight and choose sign-in or guest access.", 403)
 
 
 @api.post("/new")

@@ -5,7 +5,12 @@ import secrets
 from threading import Lock
 from time import monotonic
 
-from flask import abort, jsonify, request, session
+from flask import abort, jsonify, request, session, g, has_request_context
+
+
+def signup_trace(event):
+    if has_request_context() and hasattr(g, "registration"):
+        print(f"[signup {g.registration}] {event}", flush=True)
 
 
 class Window:
@@ -60,6 +65,9 @@ def protect(app):
 
     @app.before_request
     def local_request():
+        if request.path == "/register" and os.getenv("MEDINSIGHT_TRACE_SIGNUP") == "1":
+            g.registration = secrets.token_hex(4)
+            signup_trace("form POST received" if request.method == "POST" else "registration page requested")
         if request.endpoint == "static":
             return
         # No reverse proxy trust or hosted operation in this single-process demo.
@@ -72,23 +80,30 @@ def protect(app):
             abort(413)
         origin = request.headers.get("Origin")
         if origin and origin != request.host_url.rstrip("/"):
+            signup_trace("origin rejected")
             abort(403)
         token = request.headers.get("X-CSRF-Token", "")
-        if request.endpoint == "analyze" and not token:
+        if (request.endpoint == "analyze" or request.blueprint == "accounts") and not token:
             token = request.form.get("csrf_token", "")
         if not token or not token.isascii() or not secrets.compare_digest(token, session.get("csrf", "")):
+            signup_trace("CSRF rejected")
             abort(403)
+        signup_trace("CSRF passed")
         if not app.extensions["requests"].take():
             abort(429)
 
     @app.after_request
     def headers(response):
+        signup_trace(f"Flask HTTP {response.status_code}")
         response.headers.update({
             "Content-Security-Policy": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
             "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY",
             # Browser form POSTs need a same-origin Origin header. Suppress external referrers.
-            "Referrer-Policy": "same-origin", "Permissions-Policy": "geolocation=(self), microphone=(), camera=()",
-            "Cache-Control": "no-store",
+            "Referrer-Policy": "no-referrer" if request.path == "/auth/callback" and request.method == "GET" else "same-origin",
+            "Permissions-Policy": "geolocation=(self), microphone=(), camera=()",
+            "Cache-Control": ("public, max-age=900" if request.endpoint == "static"
+                              and request.path in ("/access.js", "/access.css", "/mark.svg")
+                              and response.status_code == 200 else "no-store"),
         })
         return response
 

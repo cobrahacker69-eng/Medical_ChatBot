@@ -1,6 +1,6 @@
 import unicodedata
 
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, session
 from werkzeug.exceptions import BadRequest, RequestEntityTooLarge, UnsupportedMediaType
 
 from chatbot_logic import analyze_symptoms
@@ -11,6 +11,7 @@ from free_services import RegionalCare, Medicines
 from groq_ai import free_ai
 from evidence import Medline
 from local_demo import protect, failure
+from accounts import install, page as access_page, workspace
 from prompts import DISCLAIMER, GENERAL_WARNING
 from symptom_processing import MAX_SYMPTOM_LENGTH, RULES_VERSION
 
@@ -26,6 +27,7 @@ app.config.update(
 )
 
 protect(app)
+install(app)
 app.extensions["references"] = Medline() if app.config["MEDLINE"] else None
 app.extensions["ai"] = free_ai(app.config)
 app.extensions["drugs"] = Medicines() if app.config["DRUGS"] else None
@@ -42,7 +44,7 @@ MENU = [
 
 @app.context_processor
 def shell_context():
-    active = "/assessment" if request.path == "/analyze" else request.path
+    active = {"/analyze": "/assessment", "/dashboard": "/"}.get(request.path, request.path)
     page = next((label for path, label, _ in MENU if path == active), "MedInsight")
     return dict(menu=MENU, active=active, page=page, ai=bool(app.extensions.get("ai")),
                 medline=app.config["MEDLINE"], places=bool(app.extensions.get("places")))
@@ -78,7 +80,11 @@ def render_dashboard(error=None, status=200, symptoms=""):
 
 
 @app.route("/")
+@app.route("/dashboard")
+@workspace
 def home():
+    if not session.guest and "identity" not in session:
+        return access_page("sign-in")
     return render_template("chat.html", ai=bool(app.extensions.get("ai")),
                            medline=app.config["MEDLINE"], places=bool(app.extensions.get("places")))
 
@@ -188,6 +194,7 @@ def reports():
 
 
 @app.route("/settings")
+@workspace
 def settings():
     return render_template("settings.html", rules_version=RULES_VERSION)
 

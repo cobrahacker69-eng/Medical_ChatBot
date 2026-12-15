@@ -1,4 +1,13 @@
-# MedInsight | Phase 3 database foundation
+# MedInsight | Phase 4.2 welcome and accounts
+
+Run `.\start-local.ps1 -Full` for the configured free development stack or
+`.\start-local.ps1 -GuestOnly` for offline use. See the guide before opting into encrypted storage.
+
+[Sign-in, email codes, consent and local setup](docs/authentication.md). Open
+[MedInsight](http://127.0.0.1:5000/) after starting Flask. Choose Continue as guest
+or sign in. Account actions are under Settings → Account. Account storage requires
+revision 002_accounts. Run `.\start-local.ps1 -Check` from a restricted runtime shell
+to check database grants and provider settings before testing sign-in.
 
 [Database review, setup, SQL lessons and authentication plan](docs/database.md).
 Guest chat stays in memory. Hosted changes require separate approval.

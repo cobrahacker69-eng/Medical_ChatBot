@@ -37,3 +37,4 @@ pgpass.conf
 *.dump.gz
 *.backup.gz
 *.log.*
+*.dpapi

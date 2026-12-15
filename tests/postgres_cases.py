@@ -31,7 +31,6 @@ def verify(admin):
     a, b = uuid4(), uuid4()
     for uid in (a, b):
         admin.execute("INSERT INTO auth.users VALUES (%s)", (uid,))
-        admin.execute("INSERT INTO medinsight.profiles(id) VALUES (%s)", (uid,))
     check.assertEqual(admin.execute("SELECT count(*) FROM pg_class WHERE relnamespace="
                                     "'medinsight'::regnamespace AND relkind='r' AND relrowsecurity "
                                     "AND relforcerowsecurity").fetchone()[0], 14)
@@ -40,6 +39,28 @@ def verify(admin):
         admin.execute("SELECT * FROM medinsight.conversations")
     admin.execute("RESET ROLE")
     db = engine()
+    from database.accounts import profile
+    for uid in (a, b):
+        profile(db, uid, initial="Synthetic", notice=True)
+        saved = profile(db, uid, initial="Ignored", choices={"external_ai": True})
+        check.assertEqual(saved["name"], "Synthetic")
+        check.assertTrue(saved["choices"]["privacy_notice"])
+        check.assertTrue(saved["choices"]["external_ai"])
+        check.assertFalse(profile(db, uid, choices={})["choices"]["external_ai"])
+    profile(db, a, name="First")
+    with transaction(db, b) as s:
+        check.assertEqual(s.scalar(text("SELECT count(*) FROM medinsight.profiles")), 1)
+        check.assertEqual(s.execute(text("UPDATE medinsight.profiles SET display_name='bad' WHERE id=:a"),
+                                    {"a": a}).rowcount, 0)
+        check.assertEqual(s.scalar(text("SELECT count(*) FROM medinsight.consents WHERE user_id=:a"),
+                                   {"a": a}), 0)
+    for q in ("INSERT INTO medinsight.profiles(id) VALUES (:a)",
+              "DELETE FROM medinsight.profiles", "UPDATE medinsight.consents SET granted=true",
+              "INSERT INTO medinsight.consents(user_id,purpose,policy_version,granted) VALUES (:a,'external_ai','v',true)"):
+        with check.assertRaises(DatabaseUnavailable), transaction(db, b) as s:
+            s.execute(text(q), {"a": a})
+    check.assertEqual(profile(db, a)["name"], "First")
+    print("PASS owner-only profile, editing, notice, consent withdrawal and cross-user denial")
     first, other = History(db, a), History(db, b)
     cid = first.create()
     first.rename(cid, "Synthetic")
