@@ -10,7 +10,7 @@ from flask import abort, jsonify, request, session, g, has_request_context
 
 def signup_trace(event):
     if has_request_context() and hasattr(g, "registration"):
-        print(f"[signup {g.registration}] {event}", flush=True)
+        print(f"[auth {g.registration}] operation={g.operation} elapsed_ms={round(1000*(monotonic()-g.started))} stage={event}", flush=True)
 
 
 class Window:
@@ -65,9 +65,11 @@ def protect(app):
 
     @app.before_request
     def local_request():
-        if request.path == "/register" and os.getenv("MEDINSIGHT_TRACE_SIGNUP") == "1":
+        if request.blueprint == "accounts" and os.getenv("MEDINSIGHT_TRACE_AUTH",os.getenv("MEDINSIGHT_TRACE_SIGNUP")) == "1":
+            g.started = monotonic()
+            g.operation = (request.view_args or {}).get("view", request.endpoint)
             g.registration = secrets.token_hex(4)
-            signup_trace("form POST received" if request.method == "POST" else "registration page requested")
+            signup_trace("form POST received" if request.method == "POST" else "page requested")
         if request.endpoint == "static":
             return
         # No reverse proxy trust or hosted operation in this single-process demo.

@@ -1,6 +1,6 @@
 import unicodedata
 
-from flask import Flask, render_template, request, session
+from flask import Flask, redirect, render_template, request, session
 from werkzeug.exceptions import BadRequest, RequestEntityTooLarge, UnsupportedMediaType
 
 from chatbot_logic import analyze_symptoms
@@ -11,7 +11,7 @@ from free_services import RegionalCare, Medicines
 from groq_ai import free_ai
 from evidence import Medline
 from local_demo import protect, failure
-from accounts import install, page as access_page, workspace
+from accounts import install, page as access_page, member_only
 from prompts import DISCLAIMER, GENERAL_WARNING
 from symptom_processing import MAX_SYMPTOM_LENGTH, RULES_VERSION
 
@@ -42,11 +42,17 @@ MENU = [
 ]
 
 
+GUEST_MENU = [entry for entry in MENU if entry[0] not in ("/reports", "/settings")]
+GUEST_MENU.append(("/preferences", "Display preferences", "settings"))
+PUBLIC_MENU = [entry for entry in GUEST_MENU if entry[0] in ("/assessment", "/care", "/emergency")]
+
+
 @app.context_processor
 def shell_context():
     active = {"/analyze": "/assessment", "/dashboard": "/"}.get(request.path, request.path)
-    page = next((label for path, label, _ in MENU if path == active), "MedInsight")
-    return dict(menu=MENU, active=active, page=page, ai=bool(app.extensions.get("ai")),
+    menu = MENU if session.get("identity") else GUEST_MENU if session.guest else PUBLIC_MENU
+    page = next((label for path, label, _ in menu if path == active), "MedInsight")
+    return dict(menu=menu, active=active, page=page, ai=bool(app.extensions.get("ai")),
                 medline=app.config["MEDLINE"], places=bool(app.extensions.get("places")))
 
 
@@ -80,11 +86,19 @@ def render_dashboard(error=None, status=200, symptoms=""):
 
 
 @app.route("/")
-@app.route("/dashboard")
-@workspace
 def home():
-    if not session.guest and "identity" not in session:
-        return access_page("sign-in")
+    if session.get("identity"):
+        return dashboard()
+    return chat_page() if session.guest else access_page("sign-in")
+
+
+@app.get("/dashboard")
+@member_only
+def dashboard():
+    return chat_page()
+
+
+def chat_page():
     return render_template("chat.html", ai=bool(app.extensions.get("ai")),
                            medline=app.config["MEDLINE"], places=bool(app.extensions.get("places")))
 
@@ -189,14 +203,25 @@ def emergency():
 
 
 @app.route("/reports")
+@member_only
 def reports():
     return render_template("reports.html")
 
 
-@app.route("/settings")
-@workspace
-def settings():
+@app.get("/preferences")
+def guest_preferences():
+    if session.get("identity"):
+        return redirect("/settings")
+    if not session.guest:
+        return redirect("/sign-in")
     return render_template("settings.html", rules_version=RULES_VERSION)
+
+
+@app.route("/settings")
+@member_only
+def settings():
+    return render_template("settings.html", rules_version=RULES_VERSION,
+                           profile_saved=session.pop("profile_saved", False))
 
 
 if __name__ == "__main__":

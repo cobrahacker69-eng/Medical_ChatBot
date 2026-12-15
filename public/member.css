@@ -7,3 +7,10 @@
 .member-actions a:first-child{padding:10px 16px;background:#07533e;color:white;border-radius:10px;text-decoration:none;margin:0}
 .member-actions button{color:#963629}
 .member-actions form{margin:0}
+
+.rail-account {display:grid;gap:3px;padding:10px 12px;border-radius:12px;color:#174c3d;background:#e5f4ec;text-decoration:none;overflow-wrap:anywhere}
+.rail-account span {font-size:.875rem}
+.rail-account:hover,.rail-account:focus-visible {text-decoration:underline}
+
+.emergency-entry {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:1rem}
+.emergency-entry a {color:inherit;text-decoration:underline;text-underline-offset:3px}

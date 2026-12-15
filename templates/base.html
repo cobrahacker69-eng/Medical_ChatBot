@@ -8,7 +8,7 @@
   <link rel="icon" href="/mark.svg">
   <link rel="stylesheet" href="/chat.css">
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/member.css">
+  <link rel="stylesheet" href="/member.css?v=guest1">
   <script defer src="/shell.js"></script>
   {% block scripts %}{% endblock %}
 </head>
@@ -42,6 +42,16 @@
     <a href="{{ path }}" {% if active == path %}aria-current="page"{% endif %}>{{ icon(symbol) }} {{ label }}</a>
     {% endfor %}
   </nav>
+  {% if session.identity or session.guest %}
+  <a class="rail-account" href="{{ '/settings#account' if session.identity else '/preferences' }}">
+    {% if session.identity %}
+    <strong>{{ session.label }}</strong>
+    <span>Signed in with {{ session.identity.provider }}</span>
+    {% else %}
+    <strong>Guest Mode</strong>
+    {% endif %}
+  </a>
+  {% endif %}
   <details class="history" {% if not session.guest and not session.identity %}hidden{% endif %}>
     <summary>Temporary chats</summary>
     <div id="history-list"></div>

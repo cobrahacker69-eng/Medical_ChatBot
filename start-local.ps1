@@ -1,6 +1,6 @@
 param([switch]$Accounts,[switch]$Medical,[switch]$Groq,[switch]$Google,[switch]$Check,
       [switch]$Full,[switch]$GuestOnly,[switch]$SaveProfile,[switch]$ForgetProfile,[switch]$Smoke,
-      [switch]$RepairUri,[switch]$HostedTests)
+      [switch]$RepairUri,[switch]$HostedTests,[switch]$InspectCleanup)
 $ErrorActionPreference = 'Stop'
 $python = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
 $vault = Join-Path $PSScriptRoot 'instance\runtime.dpapi'
@@ -19,6 +19,7 @@ if ($GuestOnly -and ($Accounts -or $Medical -or $Google -or $Full -or $Groq -or 
 }
 if ($Full) { $Accounts=$Google=$Medical=$Groq=$true }
 if ($SaveProfile -and $env:OS -ne 'Windows_NT') { throw 'Saving requires Windows DPAPI.' }
+if ($InspectCleanup) { $HostedTests=$true }
 if ($RepairUri -or $HostedTests) { $Accounts=$true }
 if ($GuestOnly -and $Accounts) { throw 'Guest mode cannot run account checks.' }
 if (!$GuestOnly -and ($Accounts -or $Google -or $Groq -or $Check -or $SaveProfile) -and (Test-Path -LiteralPath $vault)) {
@@ -103,12 +104,13 @@ if ($Check -or $SaveProfile -or $Full -or $HostedTests) {
     }
     if ($Check) { return }
     if ($HostedTests) {
-        if ((Read-Host 'Type TEST to create and remove temporary chats for two approved synthetic accounts') -cne 'TEST') { return }
+        if (!$InspectCleanup -and (Read-Host 'Type TEST to create and remove temporary chats for two approved synthetic accounts') -cne 'TEST') { return }
         Push-Location $PSScriptRoot
         try {
+            $env:MEDINSIGHT_CLEANUP_CHECK = if ($InspectCleanup) { '1' } else { '0' }
             $env:MEDINSIGHT_TEST_ACCOUNTS='approved'
             & $python -B -m tests.hosted_accounts
-        } finally { $env:MEDINSIGHT_TEST_ACCOUNTS=$null; Pop-Location }
+        } finally { $env:MEDINSIGHT_TEST_ACCOUNTS=$null; $env:MEDINSIGHT_CLEANUP_CHECK=$null; Pop-Location }
         return
     }
 }

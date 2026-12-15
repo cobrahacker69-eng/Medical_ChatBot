@@ -1,8 +1,104 @@
-# Phase 4.2 · MedInsight welcome and accounts
+# Phase 4 | Authentication, accounts and privacy
 
-## Remaining local steps
+## Run without shared credentials
 
-The operator confirmed the optimized Google return, dashboard refresh, Settings account details, logout and protected redirect. The first email registration attempt did not deliver a code. Check the Auth log before requesting another message. Google-only identities cannot use the hosted password test.
+Use Python 3.14 (tested on Windows) and Node for the JavaScript tests. From the repository root, run these PowerShell commands separately. The guest demo needs no provider accounts or private files.
+
+~~~powershell
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\start-local.ps1 -GuestOnly
+~~~
+
+Open http://127.0.0.1:5000/ and select Continue as guest. The regional map requires the separate local dataset described in [care setup](phase22.md). For accounts use your own test project, [database instructions](database.md), approved migrations through 002_accounts and the runtime steps below. The sanitized [.env.example](../.env.example) lists variables. The launcher reads process variables or the current Windows user's saved profile. Never copy another developer's encrypted file. Use a separate administrator shell for migrations only.
+
+## Phase 4E verification summary
+
+| Check | Result and scope |
+| --- | --- |
+| Python unittest | 235 passed across 14 modules, including 26 account and 15 entry tests. External providers simulated. |
+| JavaScript | 1 Node regression passed. Syntax checks passed for 6 browser scripts and 1 test file. |
+| PostgreSQL 19 | Disposable loopback database, both revisions applied. Four integration groups passed covering profile permissions, consent, restricted runtime and conversation repository behavior. No hosted migrations performed. |
+| Consent | All eight combinations plus final withdrawal. Fresh login and refresh, separate owner, emergency access and simulated AI enforcement passed. Chat activity created no persistent conversations, messages, context, assessments or health profiles. |
+| Browser | Eight isolated Chrome scenarios, four states at each of 1366 x 850 and 390 x 844. Signed-out entry, guest navigation and simulated Email and Google workspaces passed. No emergency calls. |
+| Startup and dependencies | Offline Flask smoke returned HTTP 200. pip check passed. PyPI release metadata initially flagged pip 25.2. Following the local installer upgrade to 26.3.1, all 23 installed versions had no listed non-withdrawn advisories or yanked releases at review time. This is a point-in-time check. |
+| Source review | Git diff whitespace check passed. Credential pattern checks found only constructed runtime URLs and synthetic test values. Candidate screenshots were visually reviewed. |
+
+### Security boundaries
+
+- Account and consent SQL uses ORM expressions and bound values. Composite relationships, restricted grants and owner RLS add enforcement. The server sets the owner for each transaction from a verified subject. Anyone controlling the runtime credential or server remains inside this trust boundary.
+- Public emergency guidance is independent of login, database lookups and AI consent. Guest Mode on that page grants no chat rights. Guest chat requires explicit entry. The local provider configuration may allow guest AI use. A signed-in AI request requires current consent. A missing session or failed permission lookup denies AI access.
+- Protected pages require a verified account. Temporary conversation operations require a workspace and use a session-specific owner. Profile and consent are stored, but the database history repository remains disconnected from chat routes. Reports are placeholders.
+- Jinja escapes account content. Browser scripts use text rendering, and same-origin CSRF checks protect form and API writes. Werkzeug suppresses callback and query string logs. Keep tracing off except for local diagnostics. Other servers, proxies, browser history and third-party logs require separate review.
+- Token verification and one-time code use depend on Supabase. The displayed resend timer is local to a flow. A fresh browser or process can reset local limits. Sign-out cannot retract already issued access tokens everywhere immediately. A shared revocation strategy and per-account throttling are needed before deployment.
+- The prototype uses loopback HTTP and process-local state. Require HTTPS with Secure cookies, independent review of secrets, backups, audit trails and retention, and a separate clinical and privacy review before using sensitive information. Use only synthetic examples.
+
+## Verification record
+
+The operator confirmed the optimized Google return, dashboard refresh, Settings account details, logout and protected redirect. The operator subsequently confirmed Gmail custom SMTP, branded signup and recovery templates, real registration code delivery, verification, password reset and a successful hosted two-user check. The previous Google-linked address did not receive a fresh signup code. Do not assume that an HTTP success means a message was delivered. Leave SMTP and confirmation enabled. Google-only identities cannot use the hosted password test.
+
+### Six-digit codes
+
+Registration requests the initial email once. Verification uses type email, resend uses signup and password reset uses recovery. The server retains a pending address, purpose and monotonic deadlines for ten minutes, apart from provider expiry. A mask is rendered. No passwords or codes are retained. A fresh browser can resume by entering the email on /verify or /reset without triggering another message. Change email cancels the current flow. The 60-second resend timer is enforced by Flask. The local process limit and Supabase limits also apply. Add distributed per-address and network limits before public use.
+
+Set MEDINSIGHT_TRACE_AUTH=1 only for local diagnostics. Fixed stage labels, random correlation IDs, provider status and elapsed time exclude request bodies. Sending operations allow a 15-second socket timeout to accommodate mail handoff. Other operations retain six seconds. Neither automatically retries. Network failures can have uncertain outcomes.
+
+Run .\start-local.ps1 -InspectCleanup with two approved password accounts to count earlier test titles. Expect two zero counts. A match requires manual review and never triggers deletion. This inspection signs test accounts in and out without creating or deleting chats.
+
+**Live registration and email OTP delivery passed (operator-reported).** Registration redirected automatically to the verification page and the mailbox received a six-digit code.
+
+**Live OTP verification and dashboard redirection passed (operator-reported).** MedInsight accepted the six-digit email code, verified the account and opened the dashboard automatically without another sign-in.
+
+**Step 3A - Live session persistence after refresh passed (operator-reported).** The dashboard reloaded and the newly verified email account remained signed in.
+
+**Hosted cleanup inspection passed (operator-reported).** Both synthetic accounts authenticated, distinct identities were verified and both profiles were accessible. Each owner had zero matching temporary threads. No conversations changed. This inspection did not rerun the cross-user write tests.
+
+**Step 3B passed (operator-reported).** The verified email account showed the expected name, address, verification badge, sign-in method and all four account actions. No credentials or other account details were visible.
+
+**Step 3C passed (operator-reported).** Saving the edited profile returned to Settings > Account instead of the dashboard. The profile saved notification appeared and the updated display name was immediately visible. The account remained signed in with the same verified email and authentication method.
+
+**Step 3D passed (operator-reported).** The updated display name survived both a page refresh and a sign-out followed by a fresh sign-in. The original registration name did not overwrite the edit. The verified email address and authentication method remained correct.
+
+**Step 4A.1 passed (operator-reported).** The dedicated Change Password page explained email identity verification and showed both Email me a code and Cancel and return to Settings. The registered email address could not be edited. Password fields stayed hidden before verification. The page retained the emerald healthcare styling.
+
+**Steps 4A.2 through 4A.8 passed (user-confirmed live tests).** Together with Step 4A.1, all eight signed-in Change Password checks passed.
+
+| Step | Confirmed outcome |
+| --- | --- |
+| 4A.2 | The registered mailbox received the password change code. |
+| 4A.3 | The six-digit OTP verified the account holder. |
+| 4A.4 | New password and confirmation validation worked. |
+| 4A.5 | The password update succeeded. |
+| 4A.6 | The tested session was invalidated and fresh sign-in was required. |
+| 4A.7 | Sign-in with the previous password was rejected. |
+| 4A.8 | Sign-in with the new password succeeded. |
+
+This result covers the signed-in workflow. Signed-out Forgot Password and resend timing are separate checks.
+
+**Step 4B Part 1 passed (user-confirmed live Forgot Password test).** The masked address matched the account and the first recovery email arrived. Resend stayed disabled during the 60-second cooldown, including after a page refresh. Resend became available when the countdown ended. The second recovery email arrived and the cooldown restarted.
+
+**Step 4B Part 2 passed (user-confirmed live recovery test).** The form enforced the minimum password length and rejected mismatched confirmation. The latest recovery OTP was accepted and the password reset succeeded. The application required fresh sign-in, rejected the previous password and accepted the new one. Existing profile information was preserved.
+
+**Step 4B complete.** Both live test groups passed, covering Forgot Password, OTP delivery and resend, cooldown enforcement and account recovery.
+
+**Step 4C, signed-out emergency access passed (user-confirmed).** Emergency Assistance opened without signing in.
+
+**Step 4C, explicit guest access passed (live local HTTP).** The running server returned emergency guidance on initial navigation and refresh, with the guest sidebar and Emergency selected. Settings retained the guest identity. The protected account route redirected to sign-in. No call link was activated.
+
+**Step 4C complete (user-confirmed live Email and Google checks).** Emergency navigation, sidebar identity, refresh, logout, protected account restrictions and cross-tab checks passed for both sign-in methods before the guest navigation correction.
+
+**Guest navigation correction (local verification).** The public emergency screen previously linked to the settings and reports shells. Anonymous conversation listing was allowed but scoped to the current temporary workspace. No private record access was demonstrated. The corrected screen identifies Guest Mode without automatically granting guest chat access. Protected pages require verified membership. Chat APIs require a member or explicit guest session and use temporary session ownership. Permanent chat history and medical record storage remain disconnected from these routes.
+
+Flask regression tests cover direct requests, logout, expiry and isolated guest conversations. An isolated Chrome run passed signed-out, guest, Email and Google navigation at 1366 x 850 and 390 x 844 using synthetic sessions. No real provider sign-in was repeated for the correction. The updated server was started on port 5000 with Accounts and Google enabled. Live local HTTP checks passed for public emergency guidance, guest identification, sign-in redirects for five protected pages in signed-out and guest sessions, denial of six unauthorized chat endpoints and isolation of two guest sessions. Email and Google access to the updated protected routes and consent form passed with simulated identities. Fresh hosted sign-in after the change remains unverified.
+
+**Step 4D complete (11 live checks confirmed by the operator).** Both groups passed. Optional permissions could be activated and withdrawn independently. The saved choices survived refresh and fresh authentication and remained isolated between users. The mandatory privacy acknowledgement stayed in place. Emergency Assistance remained available. This confirmation does not imply that any chat content was transmitted to an AI provider.
+
+### Account edits and password changes
+
+Profile edits commit under the verified owner before returning to Settings with a one-time notice. Cancel and Back return without posting. Check the new name after refresh and a fresh login.
+
+For email sign-ins, Change password sends a recovery code only to the current verified email. The server checks the returned identity against the original account, signs out the temporary recovery session and allows the original session five minutes to submit a new password. Success requests global logout and requires fresh sign-in. Existing access tokens may remain valid until expiry. Google sign-ins use Google security settings.
 
 ### Remember the restricted runtime connection
 
@@ -12,7 +108,7 @@ An existing CA path takes precedence. Otherwise the script checks instance, Down
 
 Once two separate approved synthetic email accounts are verified and have profiles, run `.\start-local.ps1 -HostedTests`. Confirm TEST locally. The check performs reversible profile updates and creates and deletes synthetic test threads. It never deletes accounts. A failed or interrupted check requires verifying cleanup.
 
-The operator subsequently confirmed a live Google account selection, successful return to the dashboard and account details in Settings. The updated callback now returns a small JSON acknowledgment so the browser navigates once. Repeat live Google sign-in after restarting Flask to verify this change. Email delivery, password recovery and hosted two-user isolation still need independent results.
+The operator subsequently confirmed a live Google account selection, successful return to the dashboard and account details in Settings. The updated callback now returns a small JSON acknowledgment so the browser navigates once.
 
 The operator confirmed 002_accounts (head). The subsequent hosted configuration check reported restricted grants and RLS present, email signup enabled, confirmation required, Google provider enabled and local Google switch enabled. The expected local redirect was http://127.0.0.1:5000/auth/callback. This checks provider settings only. It does not inspect the redirect allowlist or prove a successful login.
 
@@ -25,7 +121,7 @@ The check exits after printing results. In that same restricted shell start Flas
 3. Run the two-user checks below only with authorized test identities. The current script requires two password-capable accounts. Google-only login is insufficient for its password grant.
 
 1. Supabase → Authentication → URL Configuration. Site URL = http://127.0.0.1:5000 and Redirect URLs must include http://127.0.0.1:5000/auth/callback exactly. Save changes only if missing. The Google Cloud client redirects to hosted Supabase, never directly to Flask.
-2. Under Authentication → Email Templates verify Confirm signup and Reset password use the numeric Token instructions below. An OAuth test user must also be an existing Supabase organization team recipient for built-in email. Use an eligible test mailbox. Brevo Free is a possible external SMTP option subject to sender verification and account approval. No SMTP was activated.
+2. Keep the configured Gmail custom SMTP sender and branded Confirm signup and Reset password templates. Both emails must include the numeric token described below.
 3. From the project root in the restricted runtime shell run each relevant command separately.
 
 ```powershell
@@ -56,11 +152,11 @@ Run from the repository root in PowerShell. Use a runtime terminal without MIGRA
 .\.venv\Scripts\python.exe -B app.py
 ```
 
-Open http://127.0.0.1:5000/ in a new browser session. Both / and /dashboard render the welcome page until you sign in or submit Continue as guest. This POST rotates the identifier and records an explicit guest choice. Refresh keeps the workspace open. Settings → Account is the place to switch from guest to sign-in or registration, and to edit your profile, change your password, update consent or log out. Guest chat ownership never transfers. Emergency, symptom education and Find Care are public. Use the same hostname throughout. The local server rejects forwarded and non-loopback traffic.
+Open http://127.0.0.1:5000/ to sign in or explicitly continue as a guest. Guest entry rotates the session identifier. Guest chat stays at / and browser-only preferences at /preferences. Guests can sign in from preferences. /dashboard, /settings, /reports, /account and /change-password require sign-in. Use Settings > Account for profile, password, consent and logout actions. Guest chats never transfer. Emergency, symptom education and Find Care remain public. Use the same hostname throughout. The local server rejects forwarded and non-loopback traffic.
 
 ### Current verification
 
-The operator reported hosted revision 001_private initially and confirmed **002_accounts (head)** after applying the approved migration. This resolves the missing profile and consent grants in the earlier schema. A revision check alone cannot verify provider configuration, delivery, identity or cross-user authorization. The disposable PostgreSQL suite verified the new grants, owner checks, idempotent profile creation and consent changes locally. Chrome screenshots use synthetic email and profile fixtures, with Google unconfigured. No Google success was simulated.
+The operator reported hosted revision 001_private initially and confirmed **002_accounts (head)** after applying the approved migration. This resolves the missing profile and consent grants in the earlier schema. A revision check alone cannot verify provider configuration, delivery, identity or cross-user authorization. The disposable PostgreSQL suite verified the new grants, owner checks, idempotent profile creation and consent changes locally. Chrome screenshots use synthetic email and profile fixtures, with Google unconfigured. Separate controller tests simulate a successful Google callback. Live Google acceptance was reported by the operator.
 
 ## Migration and dashboard review
 
@@ -91,7 +187,7 @@ Expect 002_accounts (head). Do not rerun role provisioning. The database guide d
 <p>Never share this code. Ignore this email if you didn't request it.</p>
 ```
 5. Copy the HTTPS project URL and the `sb_publishable_` key from the project Connect/API Keys panel. Never use a secret, service role or database password here.
-6. Built-in SMTP currently limits delivery to project team addresses and two emails per project per hour. Use only existing authorized team recipients. Do not grant team access just for testing. Space out recovery tests. For other recipients use the isolated fixture until a separately reviewed SMTP service is available. No paid setup is necessary for the fixture.
+6. Use approved synthetic mailboxes only. Respect Gmail and Supabase delivery limits. Wait for the countdown before requesting another code and check spam first.
 
 ## Runtime setup
 
@@ -175,11 +271,13 @@ POST /auth/google checks CSRF, the host, configuration and rate limit. It sends 
 
 - Starting app.py in a new shell without auth flags leaves both providers disabled. Use the helper in your configured terminal. Restart after changing variables.
 - An authenticated provider session with missing profile grants cannot enter the workspace. Verify the project and restricted role match. Never substitute migration credentials.
-- A confirmation link instead of a code means the email template needs the Token placeholder above. Request a new email after saving. The free built-in sender is limited to approved project team recipients. Use fixture tests for other addresses. Do not invite outsiders to your project to work around this.
+- A confirmation link instead of a code means the email template needs the Token placeholder above. Request a new email after saving. This project uses Gmail custom SMTP. Keep sender credentials in Supabase only.
 - If Google returns to the root instead of the callback, compare Supabase's exact redirect list and the local base URL. If Google shows redirect_uri_mismatch, compare the Google client URI with the callback copied from Supabase.
 
-Before Phase 5 verify hosted cross-user denial, add distributed sessions, rate controls, token revocation monitoring and protected consent/retention workflows. Only then consider enabling authenticated history.
+Before enabling permanent history, repeat owner isolation tests for the new endpoints, define retention and deletion behavior and require explicit opt-in. Add distributed sessions, rate controls and revocation monitoring before deployment.
 
 ### Official references
+
+[PyPI release metadata and vulnerability fields](https://docs.pypi.org/api/json/)
 
 [Password Auth](https://supabase.com/docs/guides/auth/passwords) · [Sessions](https://supabase.com/docs/guides/auth/sessions) · [User verification](https://supabase.com/docs/reference/python/auth-getuser) · [Email codes](https://supabase.com/docs/guides/auth/auth-email-templates) · [Rate limits](https://supabase.com/docs/guides/auth/rate-limits) · [SMTP](https://supabase.com/docs/guides/auth/auth-smtp) · [Redirects](https://supabase.com/docs/guides/auth/redirect-urls) · [PKCE](https://supabase.com/docs/guides/auth/sessions/pkce-flow) · [Google](https://supabase.com/docs/guides/auth/social-sign-in/auth-google)

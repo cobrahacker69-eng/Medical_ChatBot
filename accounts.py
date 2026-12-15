@@ -1,4 +1,5 @@
 """Local account flow. The browser never supplies a database identity."""
+import math
 import os
 import re
 import time
@@ -18,24 +19,26 @@ from demo_sessions import MemorySessions
 from local_demo import Window, csrf_token, signup_trace
 
 bp = Blueprint("accounts", __name__)
-PAGES = {"sign-in": "Sign in", "register": "Create account", "verify": "Verify your email",
+PAGES = {"change-password": "Change password", "sign-in": "Sign in", "register": "Create account", "verify": "Verify your email",
          "forgot": "Forgot password?", "reset": "Reset password", "account": "My account",
          "recovered": "Password updated", "notice": "Terms & privacy", "resend": "Resend code"}
-MESSAGES = {400: "Check your details and try again. For a new account, verify your email first.",
+MESSAGES = {504: "Provider timed out. Check your inbox before trying again.", 502: "Email service unavailable. Wait before requesting another code.", 400: "Check your details and try again. For a new account, verify your email first.",
             422: "Choose a stronger password that you haven’t used for this account before.",
             429: "Too many attempts. Please wait before trying again.",
             503: "Account service unavailable. You can still use guest chat and emergency help."}
 
 
-class RedactCallback(logging.Filter):
+class RedactRequestSecrets(logging.Filter):
     def filter(self, record):
-        if "/auth/callback" in record.getMessage():
-            record.msg, record.args = "OAuth callback received", ()
+        message = record.getMessage()
+        if "/auth/callback" in message or "?" in message:
+            # Never echo query strings, including misdirected verification links.
+            record.msg, record.args = "Request URL withheld", ()
         return True
 
 
 def install(app):
-    logging.getLogger("werkzeug").addFilter(RedactCallback())
+    logging.getLogger("werkzeug").addFilter(RedactRequestSecrets())
     app.config.update(GOOGLE_ENABLED=os.getenv("MEDINSIGHT_GOOGLE_ENABLED") == "1",
                       BASE_URL=os.getenv("MEDINSIGHT_BASE_URL", "http://127.0.0.1:5000").rstrip("/"))
     app.session_interface = MemorySessions()
@@ -54,19 +57,21 @@ def rotate():
     current_app.session_interface.rotate(session._get_current_object())
 
 
-def workspace(view):
+def member_only(view):
+    """Require an existing identity and revalidate it before serving private pages."""
     @wraps(view)
     def guarded():
-        if "identity" in session:
-            with session.guard:
-                try:
-                    checked()
-                except AuthError as exc:
-                    if exc.status == 400:
-                        rotate()
-                        return redirect("/sign-in")
-                    return page("sign-in", MESSAGES[exc.status], exc.status)
-        return view()
+        with session.guard:
+            if "identity" not in session:
+                return redirect("/sign-in")
+            try:
+                checked()
+            except AuthError as exc:
+                if exc.status == 400:
+                    rotate()
+                    return redirect("/sign-in")
+                return page("sign-in", MESSAGES[exc.status], exc.status)
+            return view()
     return guarded
 
 
@@ -95,7 +100,7 @@ def checked():
 
 def allow_ai():
     if "identity" not in session:
-        return True
+        return session.guest
     try:
         with session.guard:
             user = checked()
@@ -115,7 +120,20 @@ def email():
     value = request.form.get("email", "").strip()
     if len(value) > 254 or not re.fullmatch(r"[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+", value):
         raise ValueError("Enter a valid email address.")
-    return value
+    local, domain = value.split("@")
+    if (len(local)>64 or local.startswith(".") or local.endswith(".") or ".." in local
+            or not all(re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?", label)
+                       for label in domain.split("."))):
+        raise ValueError("Check the address and domain spelling.")
+    return local + "@" + domain.lower()
+
+
+def pending(view):
+    item = session.get("pending")
+    if item and item["expires"] <= time.monotonic():
+        session.pop("pending", None)
+        return None
+    return item if item and item["view"] == view else None
 
 
 def password(new=False):
@@ -128,7 +146,14 @@ def password(new=False):
 
 
 def page(view, error="", status=200, **extra):
-    return render_template("access.html", page=PAGES[view], view=view, error=error,
+    item = pending(view)
+    masked = ""
+    remaining = 0
+    if item:
+        local, domain = item["email"].split("@")
+        masked = local[0] + "***@" + domain
+        remaining = max(0, math.ceil(item["retry"] - time.monotonic()))
+    return render_template("access.html", masked=masked, remaining=remaining, page=PAGES[view], view=view, error=error,
                            google=google_ready(),
                            enabled=bool(current_app.extensions["auth"]), **extra), status
 
@@ -141,7 +166,7 @@ def end(auth, user, scope):
         return False
 
 
-@bp.route("/<any('sign-in','register','verify','forgot','reset','account','logout','recovered','notice','resend'):view>",
+@bp.route("/<any('change-password','sign-in','register','verify','forgot','reset','account','logout','recovered','notice','resend'):view>",
           methods=["GET", "POST"])
 def access(view):
     if view == "logout" and request.method != "POST":
@@ -168,18 +193,23 @@ def dispatch(view):
     db = current_app.extensions["account_db"]
     post = request.method == "POST"
     form = request.form
+    if view == "resend":
+        return redirect("/verify")
+    if post and view in ("verify", "reset") and form.get("action") == "cancel":
+        session.pop("pending", None)
+        return redirect("/register" if view == "verify" else "/forgot")
     if view == "logout":
         user = session.get("identity")
         rotate()
         if user and not end(auth, user, "local"):
             return page("sign-in", "Signed out here. Provider revocation could not be confirmed.", 503)
         return redirect("/sign-in")
-    if view == "account" and "identity" not in session:
+    if view in ("account", "change-password") and "identity" not in session:
         return redirect("/sign-in")
-    if "identity" in session and view not in ("account", "notice", "forgot", "reset"):
+    if "identity" in session and view not in ("account", "notice", "forgot", "reset", "change-password"):
         signup_trace("already signed in")
         return redirect("/account")
-    if not post and view != "account":
+    if not post and view not in ("account", "change-password"):
         return page(view)
     if not auth:
         signup_trace("provider disabled")
@@ -189,6 +219,17 @@ def dispatch(view):
             raise AuthError(429)
         if any(len(form.getlist(k)) != 1 for k in form) or set(form) & {"id","user_id","owner","uid"}:
             return page(view, "Invalid form submission.", 400)
+    if view == "change-password":
+        try:
+            user = checked()
+        except AuthError as exc:
+            if exc.status != 400:
+                raise
+            rotate()
+            return redirect("/sign-in")
+        if user["provider"] != "Email":
+            return redirect("/settings#account")
+        return change_password(auth, user)
     if view == "account":
         user = checked()
         updates = {}
@@ -204,11 +245,36 @@ def dispatch(view):
                 return page(view, "Review the privacy notice first.", 400, account=profile(db, user["uid"]))
         account = profile(db, user["uid"], **updates)
         session["label"] = account["name"]
+        if "name" in updates:
+            session["profile_saved"] = True
+            return redirect("/settings#account", code=303)
         return page(view, account=account, saved=post)
     if view in ("notice", "recovered"):
         return redirect("/sign-in")
     try:
-        address = email()
+        action = form.get("action", "")
+        if view in ("verify", "reset"):
+            item = pending(view)
+            if action == "resume" and not item:
+                address = email()
+                now = time.monotonic()
+                session["pending"] = dict(email=address, view=view, requested=now, retry=now+60, expires=now+600)
+                return redirect("/"+view)
+            if not item or "email" in form:
+                return page(view, "Restart with your email to continue.", 400)
+            address = item["email"]
+            if action == "resend":
+                now = time.monotonic()
+                if now < item["retry"]:
+                    return page(view, "Wait for the countdown before requesting another code.", 429)
+                item.update(requested=now, retry=now+60, expires=now+600)
+                if view == "verify":
+                    auth.call("resend", dict(email=address, type="signup"))
+                else:
+                    auth.call("recover", dict(email=address))
+                return page(view, requested=True)
+        else:
+            address = email()
         if view in ("sign-in", "register", "reset"):
             secret = password(view != "sign-in")
         if view == "register":
@@ -218,12 +284,16 @@ def dispatch(view):
     except ValueError as exc:
         signup_trace("form validation rejected")
         return page(view, str(exc), 400)
-    if view in ("register", "forgot", "resend"):
+    if view in ("register", "forgot"):
+        target = "verify" if view == "register" else "reset"
+        previous = pending(target)
+        now = time.monotonic()
+        if previous and previous["email"] == address and now < previous["retry"]:
+            return redirect("/"+target)
+        session.pop("pending", None)
         path, payload = {"register": "signup", "forgot": "recover", "resend": "resend"}[view], {"email": address}
         if view == "register":
             payload.update(password=secret, data={"display_name": name, "notice": POLICY})
-        elif view == "resend":
-            payload.update(type="signup")
         try:
             signup_trace("validation passed; calling Auth")
             result = auth.call(path, payload)
@@ -233,27 +303,100 @@ def dispatch(view):
         except AuthError as exc:
             if exc.status != 400 or (view == "register" and not exc.duplicate):
                 raise
-        return redirect("/reset" if view == "forgot" else "/verify")
+        now = time.monotonic()
+        session["pending"] = dict(email=address, view=target, requested=now, retry=now+60, expires=now+600)
+        return redirect("/"+target)
     if view in ("verify", "reset"):
         code = form.get("code", "").strip()
-        if not re.fullmatch("[0-9]{6,10}", code):
+        if not re.fullmatch("[0-9]{6}", code):
             raise AuthError(400)
         tokens = auth.call("verify", dict(email=address, token=code,
-                                         type="signup" if view == "verify" else "recovery"))
+                                         type="email" if view == "verify" else "recovery"))
     else:
         tokens = auth.call("token?grant_type=password", dict(email=address, password=secret))
     user = auth.verified(tokens)
     if view == "reset":
-        try:
-            auth.call("user", {"password": secret}, token=user["access_token"], method="PUT")
-        finally:
-            current_app.session_interface.revoke(user["uid"])
-            rotate()
-            revoked = end(auth, user, "global")
-        if not revoked:
-            return page("sign-in", "Password changed. Remote session revocation could not be confirmed.", 503)
-        return redirect("/recovered")
+        return replace_password(auth, user, secret)
     return establish(user, view)
+
+
+def replace_password(auth, user, secret):
+    failure = None
+    try:
+        auth.call("user", {"password": secret}, token=user["access_token"], method="PUT")
+    except AuthError as exc:
+        message = MESSAGES[422] if exc.status == 422 else "Password update could not be confirmed."
+        failure = (message, exc.status)
+    finally:
+        current_app.session_interface.revoke(user["uid"])
+        rotate()
+        revoked = end(auth, user, "global")
+    if failure:
+        return page("sign-in", failure[0] + " Sign in again or request a fresh reset.", failure[1])
+    if not revoked:
+        return page("sign-in", "Password changed. Remote session revocation could not be confirmed.", 503)
+    return redirect("/recovered")
+
+
+def change_password(auth, user):
+    """Only the verified session address can receive this recovery challenge."""
+    view = "change-password"
+    now = time.monotonic()
+    item = pending(view)
+    form = request.form
+    action = form.get("action")
+    if item and (item["uid"] != user["uid"] or item["email"] != user["email"]):
+        session.pop("pending", None)
+        item = None
+    if request.method == "GET":
+        return page(view, verified=bool(item and item.get("verified")))
+    if action == "cancel":
+        session.pop("pending", None)
+        return redirect("/settings#account", code=303)
+    if "email" in form:
+        return page(view, "Use your signed-in account.", 400)
+    if action in ("send", "resend"):
+        if now < session.get("change_retry", 0):
+            return page(view, "Wait one minute before requesting another code.", 429)
+        session["change_retry"] = now + 60
+        session["pending"] = dict(view=view, uid=user["uid"], email=user["email"],
+                                  retry=now+60, expires=now+600)
+        auth.call("recover", {"email": user["email"]})
+        return redirect("/change-password", code=303)
+    if not item:
+        return page(view, "Verification expired. Request another code.", 400)
+    if action == "verify" and not item.get("verified"):
+        code = form.get("code", "").strip()
+        invalid = "Code invalid, expired or already used. Check the latest email."
+        if not re.fullmatch("[0-9]{6}", code):
+            return page(view, invalid, 400)
+        try:
+            tokens = auth.call("verify", dict(type="recovery", token=code, email=user["email"]))
+        except AuthError as exc:
+            if exc.status != 400:
+                raise
+            return page(view, invalid, 400)
+        try:
+            verified = auth.verified(tokens)
+            if verified["uid"] != user["uid"] or verified["email"] != user["email"]:
+                session.pop("pending", None)
+                return page(view, "Account verification failed.", 403)
+        finally:
+            # Only the original signed-in session may use the short-lived proof.
+            if not end(auth, tokens, "local"):
+                session.pop("pending", None)
+                raise AuthError()
+        item.update(verified=True, expires=time.monotonic()+300)
+        session["csrf"] = secrets.token_urlsafe(32)
+        return redirect("/change-password", code=303)
+    if action != "update" or not item.get("verified"):
+        return page(view, "Verify your identity before changing your password.", 403)
+    try:
+        secret = password(new=True)
+    except ValueError as exc:
+        return page(view, str(exc), 400, verified=True)
+    session.pop("pending", None)
+    return replace_password(auth, user, secret)
 
 
 def establish(user, view):
@@ -264,12 +407,14 @@ def establish(user, view):
             initial = display(user["metadata"].get("display_name") or user["metadata"].get("full_name"))
         except ValueError:
             initial = "Member"
+        signup_trace("profile provisioning")
         account = profile(db, user["uid"], initial=initial,
                           notice=view == "verify" and user["metadata"].get("notice") == POLICY)
     except Exception:
         end(auth, user, "local")
         raise AuthError() from None
     rotate()
+    signup_trace("session establishment")
     session.update(identity=user, label=account["name"])
     # Fetch follows redirects automatically. Let the callback navigate exactly once.
     return {"authenticated": True} if view == "google" else redirect("/")

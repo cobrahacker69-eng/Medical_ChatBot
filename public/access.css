@@ -123,3 +123,11 @@ footer p{flex-basis:100%}
 @media(max-width:570px){.grid{grid-template-columns:1fr;gap:8px}#steps{padding:24px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.card,.example{animation:none}}
 @media(min-width:1141px) and (max-height:850px){.card .setup,.card .privacy,.card .center,.divider,#google,.primary,.guest,label{margin-top:12px}.divider{margin-bottom:10px}.forgot{margin-top:12px}.form-side{align-items:start}}
+
+#code{width:100%;height:60px;border:0;padding:0 0 0 calc(8.333% - .32em);font:600 24px monospace;letter-spacing:calc((min(418px,38.7vw) / 6) - .6em);background:repeating-linear-gradient(to right,#e4f1ea 0 15%,transparent 15% 16.6667%);border-radius:8px}
+.card{container-type:inline-size}
+#code{letter-spacing:calc(16.6667cqw - .6em)}
+#resend:disabled{color:#4a655b;background:#eef2ef}
+#resend,.card .link{margin-bottom:14px}
+#code-note:empty{display:none}
+#code:focus{outline:2px solid var(--green);outline-offset:3px}

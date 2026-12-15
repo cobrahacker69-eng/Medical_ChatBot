@@ -4,6 +4,7 @@
 <h1>Preferences &amp; privacy</h1>
 <section class="panel membership" id="account">
   <h2>Account</h2>
+  {% if profile_saved %}<p role="status"><strong>Profile saved.</strong> Your display name is up to date.</p>{% endif %}
   {% if session.identity %}
   <div class="person">
     <b class="avatar" aria-hidden="true">{{ (session.label or 'M')[0]|upper }}</b>
@@ -11,7 +12,7 @@
   </div>
   <div class="member-actions">
     <a href="/account">Edit profile</a>
-    {% if session.identity.provider == "Email" %}<a href="/forgot">Change password</a>{% else %}<a href="https://myaccount.google.com/security" rel="noreferrer">Google security</a>{% endif %}
+    {% if session.identity.provider == "Email" %}<a href="/change-password">Change password</a>{% else %}<a href="https://myaccount.google.com/security" rel="noreferrer">Google security</a>{% endif %}
     <a href="/account#choices">Privacy &amp; consent</a>
     <form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Sign out</button></form>
   </div>

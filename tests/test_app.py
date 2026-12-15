@@ -22,7 +22,7 @@ class FlaskTests(unittest.TestCase):
         return html
 
     def test_existing_pages(self):
-        for path in ["/", "/assessment", "/emergency", "/reports", "/settings"]:
+        for path in ["/", "/assessment", "/emergency", "/preferences"]:
             with self.subTest(path=path):
                 response = self.client.get(path)
                 self.assertEqual(response.status_code, 200)
@@ -121,10 +121,8 @@ class FlaskTests(unittest.TestCase):
         self.assertNotIn("System online", home)
         self.assertNotIn(">Safe<", home)
         self.assertLess(home.index('id="medical-limitations"'), home.index('<form'))
-        reports = self.client.get("/reports").get_data(as_text=True)
-        self.assertIn("hardcoded demonstration data", reports)
-        self.assertNotIn(">68%<", reports)
-        settings = self.client.get("/settings").get_data(as_text=True)
+        self.assertEqual(self.client.get("/reports").location, "/sign-in")
+        settings = self.client.get("/preferences").get_data(as_text=True)
         self.assertIn("cannot be disabled", settings)
         self.assertNotIn('role="switch"', settings)
         self.assertNotIn("toggle-button", settings)

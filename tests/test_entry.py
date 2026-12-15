@@ -1,4 +1,4 @@
-"""No live provider calls. Google tests cover PKCE initiation and rejection only."""
+"""No live provider calls. Google tests simulate PKCE callbacks."""
 import base64
 import hashlib
 from unittest import TestCase
@@ -32,11 +32,11 @@ class EntryTests(TestCase):
         return self.client.post(path, data=data, base_url=self.base)
 
     def test_landing_requires_choice(self):
-        for path in ("/", "/dashboard"):
-            html = self.get(path).text
-            self.assertIn("Welcome to MedInsight", html)
-            self.assertIn('action="/sign-in"', html)
-            self.assertNotIn('id="composer"', html)
+        self.assertEqual(self.get("/dashboard").location, "/sign-in")
+        html = self.get("/").text
+        self.assertIn("Welcome to MedInsight", html)
+        self.assertIn('action="/sign-in"', html)
+        self.assertNotIn('id="composer"', html)
         self.assertEqual(self.post("/api/new").status_code, 403)
         self.assertEqual(self.client.post("/guest", base_url=self.base).status_code, 403)
         self.assertEqual(self.get("/emergency").status_code, 200)
@@ -44,12 +44,12 @@ class EntryTests(TestCase):
 
     def test_explicit_guest_refresh_and_settings(self):
         self.assertEqual(self.post("/guest").location, "/")
-        for path in ("/", "/dashboard", "/", "/care", "/reports", "/emergency"):
+        for path in ("/", "/care", "/assessment"):
             html = self.get(path).text
             self.assertNotIn('href="/sign-in"', html)
             self.assertNotIn('href="/register"', html)
         self.assertIn('id="composer"', self.get("/").text)
-        html = self.get("/settings").text
+        html = self.get("/preferences").text
         for item in ("Guest account", 'href="/sign-in"', 'href="/register"'):
             self.assertIn(item, html)
         self.assertEqual(self.get("/account").location, "/sign-in")
@@ -94,6 +94,108 @@ class EntryTests(TestCase):
             self.assertEqual(script.text.count('location.replace("/")'),1)
             self.assertIn("authenticated !== true", script.text)
         self.assertNotIn("authenticated", self.post("/auth/callback", code="invalid").text)
+
+    def check_emergency(self, provider=None, guest=False):
+        with self.client.session_transaction(base_url=self.base) as before:
+            sid = before.sid
+            uid = before.get("identity", {}).get("uid")
+        # Public guidance must render independently of Auth and PostgreSQL.
+        with patch.object(self.provider, "verified", side_effect=AssertionError()), patch(
+                "accounts.profile", side_effect=AssertionError()):
+            for _ in range(2):
+                response = self.get("/emergency")
+                self.assertEqual(response.status_code, 200)
+                self.assertTrue(response.cache_control.no_store)
+                html = response.text
+                for marker in ('id="rail"', 'href="/emergency" aria-current="page"',
+                               'href="/care"', 'href="tel:112"',
+                               'Get immediate help', 'Warning signs', 'While waiting for help'):
+                    self.assertIn(marker, html)
+                for secret in ("demo@example.org", "fake-access", "fake-refresh"):
+                    self.assertNotIn(secret, html)
+                self.assertEqual('id="new" hidden' in html, not (guest or provider))
+                self.assertEqual('class="history" hidden' in html, not (guest or provider))
+                self.assertEqual("Guest Mode" in html, not provider)
+                self.assertEqual('href="/sign-in"' in html, not provider)
+                self.assertEqual('href="/settings"' in html, bool(provider))
+                self.assertEqual('href="/reports"' in html, bool(provider))
+                if provider:
+                    self.assertIn("<strong>Demo</strong>", html)
+                    self.assertIn("Signed in with " + provider, html)
+                else:
+                    self.assertNotIn("Signed in with", html)
+        with self.client.session_transaction(base_url=self.base) as after:
+            self.assertEqual(after.sid, sid)
+            self.assertEqual(after.guest, guest)
+            self.assertEqual(after.get("identity", {}).get("uid"), uid)
+        if provider:
+            self.assertIsNotNone(uid)
+            self.assertIn("Signed in with " + provider, self.get("/settings").text)
+            self.assertEqual(self.get("/account").status_code, 200)
+
+    def test_emergency_signed_out_and_guest(self):
+        self.check_emergency()
+        self.post("/guest")
+        self.check_emergency(guest=True)
+
+    def assert_private_pages_denied(self):
+        for path in ("/dashboard", "/reports", "/settings", "/account", "/change-password"):
+            response = self.get(path)
+            self.assertEqual((response.status_code, response.location), (302, "/sign-in"), path)
+            self.assertNotIn("demo@example.org", response.text)
+        self.assertEqual(self.post("/account", action="profile", name="Other").location, "/sign-in")
+
+    def test_emergency_does_not_grant_workspace_or_private_routes(self):
+        self.assertIn('href="/emergency"', self.get("/sign-in").text)
+        self.get("/emergency")
+        self.assert_private_pages_denied()
+        self.assertEqual(self.get("/preferences").location, "/sign-in")
+        for path in ("/api/conversations", "/api/restore"):
+            self.assertEqual(self.get(path).status_code, 403)
+        for path in ("/api/new", "/api/chat", "/api/rename", "/api/reset"):
+            self.assertEqual(self.post(path).status_code, 403)
+        self.post("/guest")
+        self.get("/emergency")
+        self.assert_private_pages_denied()
+        self.assertIn("Guest account", self.get("/preferences").text)
+
+    def test_logout_emergency_cannot_reopen_member_threads(self):
+        self.post("/sign-in", email="demo@example.org", password="fixture-only")
+        for path in ("/dashboard", "/reports", "/settings"):
+            self.assertEqual(self.get(path).status_code, 200)
+        self.assertIn("hardcoded demonstration data", self.get("/reports").text)
+        self.assertNotIn(">68%<", self.get("/reports").text)
+        with self.client.session_transaction(base_url=self.base) as member:
+            cid = app.extensions["chats"].create(member["csrf"])
+        self.post("/logout")
+        self.get("/emergency")
+        self.assert_private_pages_denied()
+        self.assertEqual(self.get("/api/conversations").status_code, 403)
+        self.post("/guest")
+        self.assertEqual(self.get("/api/conversations").json["items"], [])
+        self.assertEqual(self.client.get("/api/restore", base_url=self.base,
+                         headers={"X-Conversation": cid}).status_code, 410)
+
+    def test_expired_identity_cannot_open_reports_from_emergency(self):
+        self.post("/sign-in", email="demo@example.org", password="fixture-only")
+        self.provider.failure = 400
+        with self.client.session_transaction(base_url=self.base) as member:
+            member["identity"]["exp"] = 0
+        self.assertEqual(self.get("/emergency").status_code, 200)
+        self.assertEqual(self.get("/reports").location, "/sign-in")
+        self.assert_private_pages_denied()
+
+    def test_emergency_email(self):
+        self.assertEqual(self.post("/sign-in", email="demo@example.org",
+                                   password="synthetic example only").location, "/")
+        self.check_emergency("Email")
+
+    def test_emergency_google(self):
+        state = self.post("/auth/google").json["state"]
+        self.assertTrue(self.post("/auth/callback", state=state, code="a"*36).json["authenticated"])
+        self.check_emergency("Google")
+        self.post("/logout")
+        self.check_emergency()
 
     def test_google_pkce(self):
         result = self.post("/auth/google").json

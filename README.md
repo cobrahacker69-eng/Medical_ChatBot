@@ -1,4 +1,4 @@
-# MedInsight | Phase 4.2 welcome and accounts
+# MedInsight | Phase 4 authentication, accounts and privacy
 
 Run `.\start-local.ps1 -Full` for the configured free development stack or
 `.\start-local.ps1 -GuestOnly` for offline use. See the guide before opting into encrypted storage.

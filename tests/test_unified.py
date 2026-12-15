@@ -2,7 +2,7 @@ from unittest import TestCase
 from unittest.mock import patch
 from uuid import uuid4
 
-from app import app, MENU
+from app import app, GUEST_MENU
 from chat import Chats, TTL
 from free_services import RegionalCare
 from tests import form_client
@@ -29,7 +29,7 @@ class UnifiedTests(TestCase):
         first = self.send("I have a cough and fever", 0)
         self.assertTrue(first["sources"])
         second = self.send("two days", 1)
-        for path, label, _ in MENU:
+        for path, label, _ in GUEST_MENU:
             page = self.client.get(path)
             self.assertEqual(page.status_code, 200)
             self.assertIn('href="' + path + '" aria-current="page"', page.text)
@@ -77,7 +77,7 @@ class UnifiedTests(TestCase):
         self.assertIn("expired", self.restore().json["error"])
 
     def test_entry_points(self):
-        for path in ("/", "/assessment", "/settings", "/reports", "/emergency"):
+        for path in ("/", "/assessment", "/preferences", "/emergency"):
             self.assertIn('href="/care"', self.client.get(path).text)
         self.assertIn("unavailable", self.client.get("/care").text)
         self.assertNotIn('id="locate"', self.client.get("/care").text)

@@ -51,7 +51,7 @@ if (registration) {
 }
 document.querySelectorAll("form").forEach(form => {
   form.onsubmit = () => {
-    const button = form.querySelector("button.primary, button.link");
+    const button = form.querySelector("button.primary, button.link, button.guest");
     if (button) {
       button.disabled = true;
       button.textContent = "Please wait…";
@@ -59,3 +59,54 @@ document.querySelectorAll("form").forEach(form => {
   };
 });
 window.addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
+
+const otp = document.getElementById("code");
+if (otp) {
+  const hint = document.getElementById("code-note");
+  otp.oninput = () => {
+    otp.value = otp.value.replace(/[^0-9]/g, "").slice(0,6);
+    hint.textContent = otp.value.length === 6 ? "Ready to submit" : "Enter all six digits";
+  };
+  otp.onpaste = event => {
+    event.preventDefault();
+    otp.value = event.clipboardData.getData("text");
+    otp.oninput();
+  };
+  const resend = document.getElementById("resend");
+  const label = resend.textContent;
+  const deadline = Date.now() + Number(resend.dataset.seconds)*1000;
+  function tick() {
+    const left = Math.ceil((deadline-Date.now())/1000);
+    resend.disabled = left > 0;
+    resend.textContent = left > 0 ? label + " in " + left + "s" : label;
+    if (left > 0) setTimeout(tick, 500);
+  }
+  tick();
+}
+const address = document.getElementById("email");
+if (address) {
+  const note = document.createElement("small");
+  note.setAttribute("role","status");
+  address.parentNode.after(note);
+  address.oninput = () => {
+    const domain = address.value.split("@").pop().toLowerCase();
+    note.textContent = ["gmial.com","gmai.com","gmail.con"].includes(domain)
+      ? "Did you mean gmail.com? Check the address before submitting." : "";
+  };
+}
+
+const newPassword = document.querySelector('#password[autocomplete="new-password"]');
+if (newPassword) {
+  const feedback = document.createElement("small");
+  feedback.setAttribute("role", "status");
+  newPassword.parentNode.after(feedback);
+  newPassword.addEventListener("input", () => {
+    const value = newPassword.value;
+    const varied = new Set(value).size >= 8;
+    feedback.textContent = !value ? "" : value.trim().length < 12
+      ? "Too short. Use at least 12 characters."
+      : !varied ? "Weak. Avoid repeated characters."
+      : value.length < 16 ? "Fair. Try a longer passphrase."
+      : "Better length and variety. Avoid reused or predictable passwords.";
+  });
+}

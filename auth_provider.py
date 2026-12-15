@@ -3,13 +3,25 @@ import base64
 import json
 import re
 import time
+import socket
+import ssl
 from http.client import HTTPSConnection
 from uuid import UUID
 from local_demo import signup_trace
 
 
+SAFE_CODES = {
+    "invalid_credentials", "email_not_confirmed", "user_banned", "email_provider_disabled",
+    "provider_disabled", "over_request_rate_limit", "captcha_failed", "validation_failed",
+    "unexpected_failure", "request_timeout", "bad_jwt", "session_not_found", "session_expired",
+    "user_not_found", "anonymous_provider_disabled", "email_address_invalid",
+}
+
+
 class AuthError(Exception):
-    def __init__(self, status=503, *, duplicate=False):
+    def __init__(self, status=503, *, duplicate=False, reason="unclassified", http=None):
+        self.reason = reason
+        self.http = http
         self.status = status
         self.duplicate = duplicate
 
@@ -22,19 +34,46 @@ class Supabase:
         self.key = key
 
     def call(self, path, body=None, token=None, method="POST"):
-        conn = HTTPSConnection(self.host, timeout=6)
+        operation = {"signup":"registration", "recover":"recovery-request", "resend":"signup-resend",
+                     "token?grant_type=pkce":"google", "token?grant_type=password":"login",
+                     "token?grant_type=refresh_token":"refresh"}.get(path, "provider")
+        if path == "verify":
+            operation = "recovery-verify" if body.get("type") == "recovery" else "signup-verify"
+        elif path == "user":
+            operation = "password-update" if method == "PUT" else "identity"
+        elif path.startswith("logout"):
+            operation = "logout"
+        signup_trace(operation + " started")
+        sending = path in ("signup", "recover", "resend")
+        conn = HTTPSConnection(self.host, timeout=15 if sending else 6)
         headers = {"apikey": self.key, "Content-Type": "application/json"}
         if token:
             headers["Authorization"] = "Bearer " + token
         try:
             conn.request(method, "/auth/v1/" + path, json.dumps(body) if body else None, headers)
-            signup_trace("POST /auth/v1/signup sent")
+            signup_trace(operation + " request sent")
             response = conn.getresponse()
             signup_trace(f"Supabase HTTP {response.status}")
             raw = response.read(65537)
             if response.status >= 300:
                 # Map known setup failures instead of treating every failed signup as a duplicate.
+                if path in ("token?grant_type=password", "user") and method != "PUT":
+                    try:
+                        payload = json.loads(raw)
+                    except (ValueError, UnicodeError):
+                        payload = {}
+                    code = payload.get("error_code") or payload.get("code") if isinstance(payload, dict) else None
+                    reason = code if isinstance(code, str) and code in SAFE_CODES else "provider_rejected"
+                    status = response.status
+                    mapped = 429 if status == 429 else 400 if status in (400,401,403,422) else 503
+                    if (reason in ("email_provider_disabled", "provider_disabled", "unexpected_failure")
+                            or (status in (401,403) and not token and not code)):
+                        mapped = 503
+                    raise AuthError(mapped, reason=reason, http=status)
                 error = json.loads(raw or b"{}").get("error_code")
+                if sending and error in ("email_address_not_authorized","unexpected_failure","email_provider_disabled"):
+                    signup_trace(error)
+                    raise AuthError(502)
                 if path == "signup":
                     if error in ("email_exists", "user_already_exists"):
                         signup_trace("privacy-preserving response")
@@ -62,7 +101,16 @@ class Supabase:
         except AuthError:
             raise
         except TimeoutError:
-            signup_trace("timeout; delivery unknown")
+            signup_trace("timeout; outcome unknown")
+            raise AuthError(504, reason="timeout") from None
+        except socket.gaierror:
+            raise AuthError(reason="dns_failure") from None
+        except ssl.SSLError:
+            raise AuthError(reason="tls_failure") from None
+        except OSError:
+            raise AuthError(reason="connection_failure") from None
+        except ValueError:
+            raise AuthError(reason="invalid_response") from None
         except Exception:
             signup_trace("connection or response parsing failed")
         finally:
@@ -83,10 +131,10 @@ class Supabase:
                     or claims["role"] != "authenticated" or claims["aud"] != "authenticated"
                     or claims["exp"] <= time.time() or not user.get("email_confirmed_at")
                     or user.get("is_anonymous") or not user["email"]):
-                raise AuthError(400)
+                raise AuthError(400, reason="identity_checks_failed")
             return dict(uid=uid, email=user["email"], exp=claims["exp"], access_token=access,
                         refresh_token=tokens["refresh_token"], metadata=user.get("user_metadata") or {})
         except AuthError:
             raise
         except Exception:
-            raise AuthError(400) from None
+            raise AuthError(400, reason="invalid_session_response") from None

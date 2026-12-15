@@ -244,7 +244,7 @@ def conversations():
 
 @api.before_request
 def require_workspace():
-    if not session.guest and "identity" not in session and request.endpoint != "chat.conversations":
+    if not session.guest and "identity" not in session:
         return failure("Open MedInsight and choose sign-in or guest access.", 403)
 
 

@@ -61,6 +61,7 @@ def verify(admin):
             s.execute(text(q), {"a": a})
     check.assertEqual(profile(db, a)["name"], "First")
     print("PASS owner-only profile, editing, notice, consent withdrawal and cross-user denial")
+    verify_consent(app, db, admin, a, b)
     first, other = History(db, a), History(db, b)
     cid = first.create()
     first.rename(cid, "Synthetic")
@@ -128,6 +129,78 @@ def verify(admin):
         check.assertEqual(admin.execute("SELECT count(*) FROM medinsight." + table).fetchone()[0], 0)
     db.dispose()
     print("PASS concurrent update, ordered messages, duplicate rejection, emergency, restart and cascade")
+
+
+def verify_consent(app, db, admin, a, b):
+    """Flask + disposable PostgreSQL. Only identity and external providers are simulated."""
+    from unittest.mock import Mock, patch
+    from database.accounts import OPTIONS, profile
+    from local_demo import Window
+    from tests.test_accounts import Fixture
+    from chat import Chats
+    from groq_ai import Groq
+
+    auth = Fixture()
+    auth.uid = a
+    ai = Mock(spec=Groq)
+    ai.compose.return_value = ({"passages": [0], "question": ""}, "")
+    other = profile(db, b)["choices"]
+
+    def login():
+        client = app.test_client()
+        client.get("/sign-in")
+        response = post(client, "/sign-in", email="demo@example.org", password="synthetic fixture")
+        check.assertEqual(response.location, "/")
+        return client
+
+    def post(client, path, **form):
+        with client.session_transaction() as store:
+            form["csrf_token"] = store["csrf"]
+        return client.post(path, data=form)
+
+    def message(client, prompt):
+        with client.session_transaction() as store:
+            headers = {"X-CSRF-Token": store["csrf"]}
+        result = client.post("/api/chat", headers=headers, json={
+            "conversation": str(uuid4()), "id": str(uuid4()), "turn": 0, "message": prompt})
+        check.assertEqual(result.status_code, 200)
+        return result.json
+
+    def verify_page(client, enabled):
+        page = client.get("/account")
+        check.assertEqual(page.status_code, 200)
+        for option in OPTIONS:
+            check.assertEqual(f'name="{option}" value="yes" checked' in " ".join(page.text.split()), option in enabled)
+            check.assertIn(f'name="{option}"', page.text)
+
+    with patch.dict(app.extensions, auth=auth, account_db=db, ai=ai, references=None,
+                    drugs=None, chats=Chats(), auth_limit=Window(60), requests=Window(100)):
+        client = login()
+        check.assertEqual(post(client, "/account", action="consent", external_ai="yes").status_code, 400)
+        # Each transition toggles one permission. Visit every combination and finish withdrawn.
+        for mask in (0, 1, 3, 2, 6, 7, 5, 4, 0):
+            enabled = {key for i, key in enumerate(OPTIONS) if mask & (1 << i)}
+            response = post(client, "/account", action="consent", notice="yes",
+                            **{key: "yes" for key in enabled})
+            check.assertEqual(response.status_code, 200)
+            check.assertIn("Changes saved.", response.text)
+            verify_page(client, enabled)
+            check.assertEqual(profile(db, b)["choices"], other)
+            check.assertEqual(post(client, "/logout").location, "/sign-in")
+            client = login()
+            verify_page(client, enabled)
+            ai.reset_mock()
+            message(client, "Explain migraine")
+            check.assertEqual(ai.compose.call_count, int("external_ai" in enabled))
+            if "external_ai" not in enabled:
+                check.assertFalse(ai.method_calls)
+            ai.reset_mock()
+            check.assertEqual(message(client, "I have chest pain")["level"], "emergency")
+            check.assertFalse(ai.method_calls)
+            check.assertIn("Get immediate help", client.get("/emergency").text)
+        for table in ("conversations", "messages", "conversation_context", "health_profiles", "assessments"):
+            check.assertEqual(admin.execute(f"SELECT count(*) FROM medinsight.{table}").fetchone()[0], 0)
+    print("PASS eight consent combinations, refresh, fresh login, account isolation, simulated AI gate, emergency and no durable health records")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,9 @@
 {% extends "base.html" %}
 {% block content %}
 <section class="urgent-banner">
+  {% if not session.identity %}
+  <div class="emergency-entry"><strong>Guest Mode</strong><a href="/sign-in">Return to sign in</a></div>
+  {% endif %}
   <p class="eyebrow">{{ icon("alert") }} Emergency centre</p>
   <h1>Get immediate help</h1>
   <p><strong>In danger? Call local emergency services now.</strong> Do not wait for chat or a facility search.</p>
@@ -18,5 +21,5 @@
     <a href="https://www.nhs.uk/conditions/first-aid/" rel="noreferrer">NHS first aid guidance ↗</a>
   </section>
 </div>
-<div class="actions"><a class="primary" href="/">Return to chat</a><a href="/care">Find medical care</a></div>
+<div class="actions">{% if session.identity or session.guest %}<a class="primary" href="/">Return to chat</a>{% endif %}<a href="/care">Find medical care</a></div>
 {% endblock %}
