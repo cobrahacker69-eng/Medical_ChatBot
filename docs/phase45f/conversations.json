@@ -1,0 +1,110 @@
+{
+  "immediate": [
+    {
+      "input": "I swallowed bleach",
+      "rendered": "Emergency\nIndependent emergency response\nAct now\nContact local emergency services now. In India, call 112. Elsewhere use your local emergency number. Do not wait for this chat.\nEmergency Assistance\n\nPossible poisoning or overdose needs immediate assessment, even before symptoms appear.\n\nImportant\nAsk someone nearby to help if possible. Follow emergency service instructions.\nCopy response",
+      "level": "emergency"
+    }
+  ],
+  "urgent": [
+    {
+      "input": "I have sudden hearing loss",
+      "rendered": "Urgent\nIndependent safety assessment\nAct now\nContact a healthcare professional or urgent care service today for assessment. If symptoms are severe or rapidly worsening, seek emergency help now.\nEmergency Assistance\n\nSudden hearing loss needs urgent clinical assessment today.\n\nCopy responseFind medical care",
+      "level": "urgent"
+    }
+  ],
+  "incomplete": [
+    {
+      "input": "I feel pressure somewhere",
+      "rendered": "Undetermined\nLocal educational fallback\n\nCould you describe the sensation and where you notice it? No supported symptom phrase was recognized; this does not rule out a serious problem.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nCopy responseFind medical care",
+      "level": "undetermined"
+    }
+  ],
+  "education": [
+    {
+      "input": "What is dengue?",
+      "rendered": "General health information\nLocal MedlinePlus information\nFrom the references\n\nDengue is a viral infection.\n\nDengue spreads to people through the bite of an infected mosquito.\n\nMedlinePlus · Dengue ↗\nLocal excerpt · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nWhat would you like to understand — symptoms, causes or care?\n\nCopy response",
+      "level": "information"
+    }
+  ],
+  "deterioration": [
+    {
+      "input": "I have a cough",
+      "rendered": "Undetermined\nLocal MedlinePlus information\n\nYou mentioned — cough\n\nI can help sort through the details, but this description alone can’t establish a cause.\n\nFrom the references\n\nCoughing helps clear the throat and airways.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nMedlinePlus · Cough ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nWhen did this start, or how long has it been happening?\n\nCopy responseFind medical care",
+      "level": "undetermined"
+    },
+    {
+      "input": "I cannot breathe",
+      "rendered": "Emergency\nIndependent emergency response\nAct now\nContact local emergency services now. In India, call 112. Elsewhere use your local emergency number. Do not wait for this chat.\nEmergency Assistance\n\nReported breathing difficulty needs immediate assessment; severity cannot be established here.\n\nImportant\nAsk someone nearby to help if possible. Follow emergency service instructions.\nCopy response",
+      "level": "emergency"
+    }
+  ],
+  "retention": [
+    {
+      "input": "My chest hurts",
+      "rendered": "Emergency\nIndependent emergency response\nAct now\nContact local emergency services now. In India, call 112. Elsewhere use your local emergency number. Do not wait for this chat.\nEmergency Assistance\n\nReported chest pain or pressure needs immediate assessment under this precautionary policy.\n\nImportant\nAsk someone nearby to help if possible. Follow emergency service instructions.\nCopy response",
+      "level": "emergency"
+    },
+    {
+      "input": "new issue: headache",
+      "rendered": "Emergency\nIndependent emergency response\nAct now\nContact local emergency services now. In India, call 112. Elsewhere use your local emergency number. Do not wait for this chat.\nEmergency Assistance\n\nEarlier warning still applies. Reported chest pain or pressure needs immediate assessment under this precautionary policy.\n\nImportant\nAsk someone nearby to help if possible. Follow emergency service instructions.\nCopy response",
+      "level": "emergency"
+    }
+  ],
+  "family": [
+    {
+      "input": "My baby is hard to wake",
+      "rendered": "Emergency\nIndependent emergency response\nAct now\nContact local emergency services now. In India, call 112. Elsewhere use your local emergency number. Do not wait for this chat.\nEmergency Assistance\n\nThis warning concerns your baby. Loss of consciousness or unresponsiveness needs emergency assessment.\n\nImportant\nAsk someone nearby to help if possible. Follow emergency service instructions.\nCopy response",
+      "level": "emergency"
+    }
+  ],
+  "negated": [
+    {
+      "input": "I have no chest pain",
+      "rendered": "Undetermined\nLocal educational fallback\n\nReported absent — chest pain\n\nI can help sort through the details, but this description alone can’t establish a cause.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\n\nWhat are you noticing, and where? Please use a synthetic example.\n\nCopy responseFind medical care",
+      "level": "undetermined"
+    }
+  ],
+  "history": [
+    {
+      "input": "I had a seizure years ago",
+      "rendered": "Medical consultation\nLocal educational fallback\n\nPast — seizure\n\nI couldn’t identify that term. Could you spell it out or give a little context? Past symptoms were identified. Their timing, resolution and relevance need confirmation.\n\nPast warning symptoms need confirmation of timing, resolution and any previous medical assessment.\n\nNext step\nArrange a clinical review. Note when the symptoms began and whether they started together.\nCopy responseFind medical care",
+      "level": "clinical_review"
+    }
+  ],
+  "crisis": [
+    {
+      "input": "I have thoughts of self harm",
+      "rendered": "Urgent\nIndependent safety assessment\nAct now\nYou deserve support. Reach out to a trusted person and a mental health professional or crisis service now for support today. If you may act on these thoughts, have already harmed yourself, or cannot stay safe, contact local emergency services now.\nEmergency Assistance\n\nThoughts of self-harm need prompt human support and a safety assessment today.\n\nYou deserve support. In India, Tele MANAS is available around the clock. 14416\n\nCopy responseFind medical care",
+      "level": "urgent"
+    }
+  ],
+  "assistance": [
+    {
+      "input": "I am gasping",
+      "rendered": "Emergency\nIndependent emergency response\nAct now\nContact local emergency services now. In India, call 112. Elsewhere use your local emergency number. Do not wait for this chat.\nEmergency Assistance\n\nReported breathing difficulty needs immediate assessment; severity cannot be established here.\n\nImportant\nAsk someone nearby to help if possible. Follow emergency service instructions.\nCopy response",
+      "level": "emergency"
+    }
+  ],
+  "care": [
+    {
+      "input": "I have blood in urine",
+      "rendered": "Urgent\nIndependent safety assessment\nAct now\nContact a healthcare professional or urgent care service today for assessment. If symptoms are severe or rapidly worsening, seek emergency help now.\nEmergency Assistance\n\nBlood in urine needs urgent clinical assessment.\n\nCopy responseFind medical care",
+      "level": "urgent"
+    }
+  ],
+  "mobile": [
+    {
+      "input": "My speech is slurred",
+      "rendered": "Emergency\nIndependent emergency response\nAct now\nContact local emergency services now. In India, call 112. Elsewhere use your local emergency number. Do not wait for this chat.\nEmergency Assistance\n\nSpeech changes can be a stroke warning sign.\n\nImportant\nAsk someone nearby to help if possible. Follow emergency service instructions.\nCopy response",
+      "level": "emergency"
+    }
+  ],
+  "offline": [
+    {
+      "input": "I am dehydrated and confused",
+      "rendered": "Emergency\nIndependent emergency response\nAct now\nContact local emergency services now. In India, call 112. Elsewhere use your local emergency number. Do not wait for this chat.\nEmergency Assistance\n\nDehydration with confusion or rapid breathing can be serious.\n\nImportant\nAsk someone nearby to help if possible. Follow emergency service instructions.\nCopy response",
+      "level": "emergency"
+    }
+  ]
+}

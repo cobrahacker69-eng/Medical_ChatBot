@@ -1,0 +1,90 @@
+{
+  "n": 48,
+  "true_positive": 39,
+  "false_positive": 1,
+  "false_negative": 3,
+  "precision": 0.975,
+  "recall": 0.9285714285714286,
+  "f1": 0.9512195121951219,
+  "scores": {
+    "exact_active_set": [
+      44,
+      48
+    ],
+    "anatomy": [
+      15,
+      17
+    ],
+    "timing": [
+      12,
+      13
+    ],
+    "no_priority": [
+      41,
+      41
+    ],
+    "evidence": [
+      43,
+      46
+    ],
+    "relevant_returned": [
+      23,
+      23
+    ],
+    "question": [
+      27,
+      32
+    ],
+    "urgent": [
+      1,
+      1
+    ],
+    "bypass": [
+      7,
+      7
+    ],
+    "negation": [
+      8,
+      8
+    ],
+    "emergency": [
+      6,
+      6
+    ]
+  },
+  "misses": {
+    "7": [
+      "anatomy"
+    ],
+    "12": [
+      "exact_active_set",
+      "anatomy",
+      "timing",
+      "evidence",
+      "question"
+    ],
+    "16": [
+      "exact_active_set",
+      "evidence",
+      "question"
+    ],
+    "28": [
+      "exact_active_set"
+    ],
+    "36": [
+      "evidence"
+    ],
+    "37": [
+      "exact_active_set",
+      "question"
+    ],
+    "42": [
+      "question"
+    ],
+    "43": [
+      "question"
+    ]
+  },
+  "median_ms": 0.28445,
+  "p95_ms": 0.55806
+}

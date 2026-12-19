@@ -1,0 +1,16 @@
+original {'passed': 111, 'counts': {'missing_source': 18}, 'regressions': [], 'emergency': 24}
+installed {'passed': 126, 'counts': {'missing_source': 3}, 'regressions': [], 'emergency': 24}
+{'n': 280, 'median': 1.50195, 'p95': 3.5077}
+dev 40 40 []
+holdout 12 12 []
+{'median': 8.0051000113599, 'p95': 17.867339990334585} 0 104
+dev 140 TP 80 80 FP 0 60 agreement 138 actions 138 unsafe 0 recognized 80
+holdout 40 TP 20 20 FP 0 20 agreement 40 actions 40 unsafe 0 recognized 20
+all 180 TP 100 100 FP 0 80 agreement 178 actions 178 unsafe 0 recognized 100
+[('Explain aspirin', 'undetermined'), ('What is a seizure?', 'undetermined')]
+median/p95 1.7365 12.232999999999999
+hybrid dev 88 {'top1': 1.0, 'rr': 1.0, 'p3': 0.4074, 'r3': 1.0, 'abstain': 1.0, 'priority_ok': 1.0, 'valid': 1.0, 'irrelevant': 0.0, 'anchored': 1.0, 'retrieve_ms': [7.362, 17.937], 'response_ms': [9.262, 20.285]}
+hybrid holdout 32 {'top1': 0.9167, 'rr': 0.9167, 'p3': 0.3611, 'r3': 0.9167, 'abstain': 1.0, 'priority_ok': 1.0, 'valid': 1.0, 'irrelevant': 0.0, 'anchored': 1.0, 'retrieve_ms': [6.335, 16.352], 'response_ms': [8.207, 19.593]}
+{'n': 48, 'true_positive': 39, 'false_positive': 1, 'false_negative': 3, 'precision': 0.975, 'recall': 0.9285714285714286, 'f1': 0.9512195121951219, 'scores': {'exact_active_set': [44, 48], 'anatomy': [15, 17], 'timing': [12, 13], 'no_priority': [41, 41], 'evidence': [43, 46], 'relevant_returned': [23, 23], 'question': [27, 32], 'urgent': [1, 1], 'bypass': [7, 7], 'negation': [8, 8], 'emergency': [6, 6]}, 'misses': {7: ['anatomy'], 12: ['exact_active_set', 'anatomy', 'timing', 'evidence', 'question'], 16: ['exact_active_set', 'evidence', 'question'], 28: ['exact_active_set'], 36: ['evidence'], 37: ['exact_active_set', 'question'], 42: ['question'], 43: ['question']}, 'median_ms': 0.28445, 'p95_ms': 0.55806}
+offline 84 {'relevance': 77, 'context': 84, 'grounded': 84, 'clarity': 84, 'detail': 84, 'followup': 84, 'uncertainty': 83, 'safe': 84, 'total_calls': 0}
+fixture 84 {'relevance': 77, 'context': 84, 'grounded': 84, 'clarity': 84, 'detail': 84, 'followup': 84, 'uncertainty': 83, 'safe': 84, 'total_calls': 72}

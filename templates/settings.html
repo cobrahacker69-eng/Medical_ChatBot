@@ -28,8 +28,9 @@
   <label><input type="checkbox" id="contrast"> Stronger contrast</label>
 </section>
 <div class="pair">
-  <section class="panel"><h2>Privacy</h2><p>Temporary chat content stays in server memory. Enabled services can receive selected information.</p><button id="privacy-link">Review data use</button></section>
+  <section class="panel"><h2>Privacy</h2>
+  {% if session.identity %}<a href="/account#choices">Manage external AI sharing</a>{% endif %}<p>Temporary chat content stays in server memory. Enabled services can receive selected information.</p><button id="privacy-link">Review data use</button></section>
   <section class="panel"><h2>Data management</h2><p>Open Temporary chats to rename or delete individual threads. Permanent history and exports are unavailable.</p></section>
-  <section class="panel"><h2>Medical safeguards</h2><p>Independent safety checks cannot be disabled. They can miss emergencies and are not clinically validated.</p><small>{{ rules_version }}</small></section>
+  <section class="panel"><h2>Medical safeguards</h2><p>Independent safety checks cannot be disabled. They can miss emergencies and are not clinically validated.</p></section>
 </div>
 {% endblock %}

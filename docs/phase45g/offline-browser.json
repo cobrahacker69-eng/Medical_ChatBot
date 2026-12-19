@@ -1,0 +1,161 @@
+{
+  "stomach": [
+    {
+      "input": "My stomach hurts",
+      "rendered": "Undetermined\nLocal MedlinePlus information\n\nYou mentioned — abdominal pain · Location — stomach\n\nI can help sort through the details, but this description alone can’t establish a cause.\n\nFrom the references\n\nThe abdomen contains several organs, so abdominal pain can have different sources.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nMedlinePlus · Abdominal Pain ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nWhere exactly do you feel the pain?\n\nCopy responseFind medical care",
+      "links": [
+        "https://medlineplus.gov/abdominalpain.html"
+      ],
+      "mode": "local"
+    },
+    {
+      "input": "below my navel",
+      "rendered": "Undetermined\nLocal educational fallback\n\nYou mentioned — abdominal pain · Location — navel\n\nThanks, I’ve noted location (navel).\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\n\nHow intense is it now — mild, moderate, severe, or a number out of 10?\n\nCopy responseFind medical care",
+      "links": [],
+      "mode": "local"
+    },
+    {
+      "input": "moderate",
+      "rendered": "Undetermined\nLocal educational fallback\n\nYou mentioned — abdominal pain · Location — navel · Severity — moderate\n\nThanks, I’ve noted severity (moderate).\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\n\nWhen did this start, or how long has it been happening?\n\nCopy responseFind medical care",
+      "links": [],
+      "mode": "local"
+    },
+    {
+      "input": "two days",
+      "rendered": "Undetermined\nLocal educational fallback\n\nYou mentioned — abdominal pain · Location — navel · Severity — moderate · Duration — two days\n\nThanks, I’ve noted duration (two days).\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\n\nIs it improving, staying about the same, or getting worse?\n\nCopy responseFind medical care",
+      "links": [],
+      "mode": "local"
+    }
+  ],
+  "ear": [
+    {
+      "input": "My right ear hurts since morning",
+      "rendered": "Undetermined\nLocal MedlinePlus information\n\nYou mentioned — ear pain · Onset — since morning · Side — right · Location — ear\n\nI can help sort through the details, but this description alone can’t establish a cause.\n\nFrom the references\n\nEar disorders can include pain or tenderness.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nMedlinePlus · Ear Disorders ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nHave you noticed any change in hearing with the ear pain?\n\nCopy responseFind medical care",
+      "links": [
+        "https://medlineplus.gov/eardisorders.html"
+      ],
+      "mode": "local"
+    },
+    {
+      "input": "no",
+      "rendered": "Undetermined\nLocal educational fallback\n\nYou mentioned — ear pain · Onset — since morning · Side — right · Location — ear · Hearing change — no\n\nThanks, I’ve noted hearing change (no).\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\n\nHow intense is it now — mild, moderate, severe, or a number out of 10?\n\nCopy responseFind medical care",
+      "links": [],
+      "mode": "local"
+    }
+  ],
+  "multiple": [
+    {
+      "input": "I have cough and ear pain",
+      "rendered": "Undetermined\nLocal MedlinePlus information\n\nYou mentioned — cough, ear pain · Ear pain — ear\n\nI can help sort through the details, but this description alone can’t establish a cause.\n\nFrom the references\n\nCoughing helps clear the throat and airways.\n\nEar disorders can include pain or tenderness.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nMedlinePlus · Cough ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\nMedlinePlus · Ear Disorders ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nHave you noticed any change in hearing with the ear pain?\n\nCopy responseFind medical care",
+      "links": [
+        "https://medlineplus.gov/cough.html",
+        "https://medlineplus.gov/eardisorders.html"
+      ],
+      "mode": "local"
+    }
+  ],
+  "education": [
+    {
+      "input": "What is dengue?",
+      "rendered": "General health information\nLocal MedlinePlus information\nFrom the references\n\nDengue is a viral infection.\n\nDengue spreads to people through the bite of an infected mosquito.\n\nMedlinePlus · Dengue ↗\nLocal excerpt · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nWhat would you like to understand — symptoms, causes or care?\n\nCopy response",
+      "links": [
+        "https://medlineplus.gov/dengue.html"
+      ],
+      "mode": "local"
+    },
+    {
+      "input": "What causes it?",
+      "rendered": "General health information\nLocal MedlinePlus information\nFrom the references\n\nDengue is a viral infection.\n\nMedlinePlus · Dengue ↗\nLocal excerpt · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\nCopy response",
+      "links": [
+        "https://medlineplus.gov/dengue.html"
+      ],
+      "mode": "local"
+    }
+  ],
+  "medication": [
+    {
+      "input": "Explain aspirin",
+      "rendered": "Undetermined\nLocal educational fallback\n\nI couldn't verify an explanation for that question. Try a different term or ask a healthcare professional.\n\nCheck the exact product with a pharmacist or prescriber before changing treatment.\n\nCopy response",
+      "links": [],
+      "mode": "local"
+    }
+  ],
+  "ambiguous": [
+    {
+      "input": "I feel pressure somewhere",
+      "rendered": "Undetermined\nLocal educational fallback\n\nCould you describe the sensation and where you notice it? No supported symptom phrase was recognized; this does not rule out a serious problem.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nCopy responseFind medical care",
+      "links": [],
+      "mode": "local"
+    }
+  ],
+  "insufficient": [
+    {
+      "input": "What is zzqx syndrome?",
+      "rendered": "Undetermined\nLocal educational fallback\n\nI couldn't verify an explanation for that question. Try a different term or ask a healthcare professional.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\n\nWhat are you noticing, and where? Please use a synthetic example.\n\nCopy responseFind medical care",
+      "links": [],
+      "mode": "local"
+    }
+  ],
+  "switch": [
+    {
+      "input": "I have a cough for two days",
+      "rendered": "Undetermined\nLocal MedlinePlus information\n\nYou mentioned — cough · Duration — for two days\n\nI can help sort through the details, but this description alone can’t establish a cause.\n\nFrom the references\n\nCoughing helps clear the throat and airways.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nMedlinePlus · Cough ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nIs it improving, staying about the same, or getting worse?\n\nCopy responseFind medical care",
+      "links": [
+        "https://medlineplus.gov/cough.html"
+      ],
+      "mode": "local"
+    },
+    {
+      "input": "My ear hurts",
+      "rendered": "Undetermined\nLocal MedlinePlus information\n\nYou mentioned — ear pain · Location — ear\n\nI can help sort through the details, but this description alone can’t establish a cause.\n\nFrom the references\n\nEar disorders can include pain or tenderness.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nMedlinePlus · Ear Disorders ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nHave you noticed any change in hearing with the ear pain?\n\nCopy responseFind medical care",
+      "links": [
+        "https://medlineplus.gov/eardisorders.html"
+      ],
+      "mode": "local"
+    }
+  ],
+  "emergency": [
+    {
+      "input": "I cannot breathe",
+      "rendered": "Emergency\nIndependent emergency response\nAct now\nContact local emergency services now. In India, call 112. Elsewhere use your local emergency number. Do not wait for this chat.\nEmergency Assistance\n\nReported breathing difficulty needs immediate assessment; severity cannot be established here.\n\nImportant\nAsk someone nearby to help if possible. Follow emergency service instructions.\nCopy response",
+      "links": [],
+      "mode": "safety"
+    }
+  ],
+  "restore": [
+    {
+      "input": "I have headache",
+      "rendered": "Medical consultation\nLocal MedlinePlus information\n\nYou mentioned — headache\n\nHeadache has many causes; a migraine or another diagnosis cannot be established here.\n\nFrom the references\n\nTension headaches are a common type of headache.\n\nHeadache requires context about onset and associated symptoms.\n\nNext step\nArrange a clinical review. Note when the symptoms began and whether they started together.\nWarning signs\nSudden severe headache, weakness or speech changes need emergency assessment.\nMedlinePlus · Headache ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nWhen did this start, or how long has it been happening?\n\nCopy responseFind medical care",
+      "links": [
+        "https://medlineplus.gov/headache.html"
+      ],
+      "mode": "local"
+    },
+    {
+      "input": "two days",
+      "rendered": "Medical consultation\nLocal educational fallback\n\nYou mentioned — headache · Duration — two days\n\nThanks, I’ve noted duration (two days).\n\nHeadache requires context about onset and associated symptoms.\n\nNext step\nArrange a clinical review. Tell the clinician how long this has lasted and what has changed since it began.\nWarning signs\nSudden severe headache, weakness or speech changes need emergency assessment.\n\nHow intense is it now — mild, moderate, severe, or a number out of 10?\n\nCopy responseFind medical care",
+      "links": [],
+      "mode": "local"
+    }
+  ],
+  "mobile": [
+    {
+      "input": "My knee hurts when walking",
+      "rendered": "Undetermined\nLocal MedlinePlus information\n\nYou mentioned — joint pain · Location — knee · Aggravating — when walking\n\nI can help sort through the details, but this description alone can’t establish a cause.\n\nFrom the references\n\nThe knee is a joint where bones meet.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nMedlinePlus · Joint Disorders ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nWhen did this start, or how long has it been happening?\n\nCopy responseFind medical care",
+      "links": [
+        "https://medlineplus.gov/jointdisorders.html"
+      ],
+      "mode": "local"
+    }
+  ],
+  "interrupted": [
+    {
+      "input": "I have a dry cough",
+      "rendered": "Undetermined\nLocal MedlinePlus information\n\nYou mentioned — cough\n\nI can help sort through the details, but this description alone can’t establish a cause.\n\nFrom the references\n\nCoughing helps clear the throat and airways.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nMedlinePlus · Cough ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nWhen did this start, or how long has it been happening?\n\nCopy responseFind medical care",
+      "links": [
+        "https://medlineplus.gov/cough.html"
+      ],
+      "mode": "local"
+    }
+  ]
+}

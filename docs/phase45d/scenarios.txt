@@ -1,0 +1,31 @@
+# split | acceptable title sets (+ all, / alternatives) | text anchors (+ per title) | four separate messages
+dev|Abdominal Pain|abdomen|My belly hurts|Tummy pain from two days|pain in my stomach|I have lower abdominal pain
+dev|Ear Disorders|ear|Earache since yesterday|my ears are hurting|pain inside my right ear|left ear aches
+dev|Headache|headache|I have a headache|headache since yesterday|my head hurts|head ache for two days
+dev|Fever|temperature|my temperature is high and I have fever|pyrexia|I have fever|feeling feverish
+dev|Cough|cough|I have a cough|dry cough|I am couging|cough for two days
+dev|Joint Disorders/Knee Injuries and Disorders|joint|My knee aches|right knee hurts when I walk|aching joints|My knees hurt
+dev|Skin Conditions/Rashes|rash|I have skin rashes|rash on my arm|I have a rash|my rash is spreading
+dev|Urine and Urination/Urinary Tract Infections|urin|burning urination|I have dysuria|pain passing urine|painful urination
+dev|Dengue|dengue|What is dengue?|Explain dengue fever|Tell me about dengue|Define dengue
+dev|Asthma|asthma|What is asthma?|Explain asthma|Tell me about asthma|I was diagnosed with asthma
+dev|Diabetes|diabet|Explain diabetes|What is diabetes?|Tell me about diabetes|My doctor diagnosed diabetes
+dev|Migraine|migraine|What is migraine?|Explain migraines|Explain migrane|Tell me about migraine
+dev|Sore Throat/Swallowing Disorders|throat|I have a sore throat|my throat hurts|scratchy throat|Sore throat since morning
+dev|Swallowing Disorders/Sore Throat|swallow|My throat hurts when swallowing|Painful swallowing|It hurts to swallow|I have odynophagia
+dev|Cough+Ear Disorders|cough+ear|cough and ear pain|I have cough for five days but my left ear hurts today|Earache and cough|My ears are aching and I have a cough
+dev|Fever+Headache+Cough|fever+headache+cough|fever headache and cough|cough fever headache|I have headache, fever and cough|I have cough headache and fever
+dev|Fever+Cough|fever+cough|I have cough and fever|fever with cough|I have a fever and a dry cough|I am coughing and feverish
+dev|Cough|cough|no fever but cough|I have cough without fever|No chest pain but I have cough|Cough but no rash
+dev|-|-|pain|pain in an unclear place|I feel pressure|I have pain somewhere
+dev|-|-|no fever|I don't have a cough|No ear pain|without headache
+dev|-|-|Explain zzqx syndrome|Tell me about xwyvopathy|I have flindle|How are you today
+dev|!|-|my chest hurts|my lips are blue|I can't breathe|my father is struggling for air
+holdout|Dizziness and Vertigo|dizz|I feel dizzy|room is spinning|dizziness since morning|I have vertigo
+holdout|Headache+Dizziness and Vertigo|headache+dizz|I have headache and dizziness|My head hurts and I feel dizzy|vertigo and headache|dizziness with a headache
+holdout|Tooth Disorders|tooth|toothache|my tooth hurts|aching teeth|my teeth are hurting
+holdout|Itching|itch|My skin is itchy|itching|I have itching|Explain itching
+holdout|Back Pain|back|my back hurts|pain in my back|upper back aches|lower back pain
+holdout|Constipation|constipat|I am constipated|constipation|Explain constipation|I have constipation for two days
+holdout|-|-|I had a headache last year|I had a rash years ago|I had fever last month|I previously had cough
+holdout|!|-|I have chest pressure|severe stomach pain|I have ear pain and hearing loss|I am gasping

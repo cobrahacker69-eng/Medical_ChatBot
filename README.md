@@ -1,4 +1,20 @@
-# MedInsight | Phase 4 authentication, accounts and privacy
+# MedInsight | Phase 4.5B local medical knowledge
+
+With the project virtual environment installed, use Python with SQLite FTS5.
+Run the importer once to install or update the public English MedlinePlus index.
+Skip the importer if the index is already installed.
+
+```powershell
+.\.venv\Scripts\python.exe -B import_knowledge.py
+.\start-local.ps1 -GuestOnly
+```
+
+Open [MedInsight](http://127.0.0.1:5000/). Search runs locally. The app does
+not download data on startup. Without the index, the existing saved notes
+and independent emergency controls remain available. Use synthetic examples only.
+See [Phase 4.5B setup, offline import, verification and recovery](docs/phase45b/README.md).
+
+## Phase 4 authentication, accounts and privacy
 
 Run `.\start-local.ps1 -Full` for the configured free development stack or
 `.\start-local.ps1 -GuestOnly` for offline use. See the guide before opting into encrypted storage.

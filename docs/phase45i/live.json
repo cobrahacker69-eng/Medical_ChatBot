@@ -1,0 +1,43 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "available": [
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b"
+  ],
+  "rows": [
+    {
+      "topic": "asthma",
+      "input": 567,
+      "output": 128,
+      "provider_ms": 429,
+      "ms": 451,
+      "mode": "ai",
+      "titles": [
+        "Asthma"
+      ],
+      "question": "What would you like to understand \u2014 symptoms, causes or care?"
+    },
+    {
+      "topic": "ear",
+      "input": 617,
+      "output": 118,
+      "provider_ms": 510,
+      "ms": 536,
+      "mode": "ai",
+      "titles": [
+        "Ear Disorders"
+      ],
+      "question": "Have you noticed any change in hearing with the ear pain?"
+    },
+    {
+      "topic": "malaria",
+      "provider_ms": 359,
+      "ms": 379,
+      "mode": "local",
+      "titles": [
+        "Malaria"
+      ],
+      "question": "What would you like to understand \u2014 symptoms, causes or care?"
+    }
+  ]
+}

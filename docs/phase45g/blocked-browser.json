@@ -1,0 +1,12 @@
+{
+  "unavailable": [
+    {
+      "input": "I have a cough",
+      "rendered": "Undetermined\nLocal MedlinePlus information\n\nYou mentioned — cough\n\nI can help sort through the details, but this description alone can’t establish a cause.\n\nFrom the references\n\nCoughing helps clear the throat and airways.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nMedlinePlus · Cough ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nThe AI quota is unavailable. Using local information.\n\nWhen did this start, or how long has it been happening?\n\nCopy responseFind medical care",
+      "links": [
+        "https://medlineplus.gov/cough.html"
+      ],
+      "mode": "local"
+    }
+  ]
+}

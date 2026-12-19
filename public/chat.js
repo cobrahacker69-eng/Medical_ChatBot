@@ -1,4 +1,18 @@
 "use strict";
+const skipGroq = document.getElementById("skip-groq");
+if (skipGroq) {
+  skipGroq.checked = sessionStorage.getItem("skip-groq")==="1";
+  const status = document.querySelector(".status");
+  const configured = status.textContent;
+  function refreshMode() {
+    status.textContent = skipGroq.checked ? "Groq off in tab" : configured;
+  }
+  refreshMode();
+  skipGroq.onchange = () => {
+    sessionStorage.setItem("skip-groq", skipGroq.checked ? "1" : "0");
+    refreshMode();
+  };
+}
 function showError(error, retry) {
   const area = byId("error");
   area.hidden = false;
@@ -41,7 +55,8 @@ function sourceCard(source) {
       !(url.origin === "https://dailymed.nlm.nih.gov" && url.pathname === "/dailymed/drugInfo.cfm")) return null;
   const link = element("a", "", "source");
   link.append(element("strong", (source.provider || "MedlinePlus") + " · " + source.title + " ↗"),
-    element("small", source.origin));
+    element("small", source.provider || source.origin.includes("National Library of Medicine")
+      ? source.origin : source.origin + " · MedlinePlus, National Library of Medicine"));
   link.href = url.href;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
@@ -71,7 +86,11 @@ function replyHeading(reply) {
 function explanation(reply) {
   const section = element("section", "", "explanation");
   if (reply.summary) section.append(element("p", reply.summary, "meta"));
-  if (reply.answer) section.append(element("p", reply.answer));
+  if (reply.education?.length) {
+    if (reply.guidance) section.append(element("p", reply.guidance));
+    section.append(element("strong", "From the references"));
+    for (const passage of reply.education) section.append(element("p", passage));
+  } else if (reply.answer) section.append(element("p", reply.answer));
   for (const reason of reply.reasons || []) section.append(element("p", reason, "meta"));
   return section;
 }
@@ -80,12 +99,24 @@ function questionCard(text) {
   return element("p", text, "question");
 }
 
-function render(reply) {
+function render(reply, latest = true) {
   const box = element("article", "", "reply " + reply.level);
   box.append(replyHeading(reply));
   const priority = ["emergency", "urgent"].includes(reply.level);
   if (priority) box.append(actionCard(reply.action, true));
+  if (priority) {
+    const emergency = element("a", "Emergency Assistance", "care-link");
+    emergency.href = "/emergency";
+    box.append(emergency);
+  }
   box.append(explanation(reply));
+  if (reply.crisis) {
+    const support = element("p", "You deserve support. In India, Tele MANAS is available around the clock. ");
+    const phone = element("a", "14416");
+    phone.href = "tel:+9114416?oai_link_source=model_response_hotline";
+    support.append(phone);
+    box.append(support);
+  }
   if (!priority && reply.action) box.append(actionCard(reply.action, false));
   if (reply.warnings.length) box.append(warnings(reply.warnings, priority));
   for (const card of reply.medications || []) box.append(medicationCard(card));
@@ -97,8 +128,17 @@ function render(reply) {
     links.push(link.href);
     references.append(link);
   }
-  if (links.length) box.append(references);
-  if (reply.notice) box.append(element("p", reply.notice, "meta"));
+  if (links.length) {
+    const details = element("details", "", "evidence");
+    details.append(element("summary", "Educational references (" + links.length + ")"),
+      element("small", "For background reading. Urgency is assessed separately."), references);
+    box.append(details);
+  }
+  if (reply.notice) {
+    const notice = element("p", reply.notice, "meta");
+    if (priority) box.append(notice);
+    else box.querySelector(".reply-head").after(notice);
+  }
   if (reply.question) box.append(questionCard(reply.question));
   thread.append(box);
   const content = [box.innerText, ...links, "Unvalidated educational prototype. Cannot diagnose or rule out emergencies."].join("\n");
@@ -112,10 +152,26 @@ function render(reply) {
     }
   };
   box.append(copy);
-  if (reply.action && !priority) {
+  if (reply.action && reply.level !== "emergency") {
     const care = element("a", "Find medical care", "care-link");
     care.href = "/care";
     box.append(care);
+  }
+  if (!latest) return;
+  if (reply.question && reply.choices?.length) {
+    const group = element("div", "", "choices");
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", reply.question);
+    for (const choice of reply.choices) {
+      const option = element("button", choice);
+      option.onclick = () => {
+        if (busy || message.value.trim()) return;
+        message.value = choice;
+        byId("composer").requestSubmit();
+      };
+      group.append(option);
+    }
+    box.querySelector(".question").after(group);
   }
   box.scrollIntoView({block: "start"});
 }
@@ -123,6 +179,9 @@ function render(reply) {
 function update() {
   byId("send").disabled = busy || !message.value.trim();
   byId("new").disabled = busy;
+  for (const option of thread.querySelectorAll(".choices button")) {
+    option.disabled = busy || !!message.value.trim();
+  }
   byId("count").textContent = message.value.length + " / 1,000";
 }
 
@@ -142,6 +201,7 @@ async function send(data, bubble) {
     }
     const reply = await post("chat", data);
     loading.remove();
+    thread.querySelector(".choices")?.remove();
     render(reply);
     turn++;
   } catch (error) {
@@ -207,7 +267,7 @@ async function restoreChat() {
     byId("welcome").hidden = turn > 0;
     for (const entry of snapshot.messages) {
       if (entry.role === "user") thread.append(element("p", entry.text, "mine"));
-      else render(entry.reply);
+      else render(entry.reply, entry === snapshot.messages.at(-1));
     }
   } catch (error) {
     byId("welcome").hidden = true;

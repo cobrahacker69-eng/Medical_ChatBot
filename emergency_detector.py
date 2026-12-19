@@ -8,10 +8,14 @@ from dataclasses import dataclass
 import re
 
 from prompts import matching_patterns
-from symptom_processing import ProcessedSymptoms, process_symptoms
+from symptom_processing import ProcessedSymptoms, normalize_text, person_segments, process_symptoms
 
 URGENCY_RANK = {"undetermined": 0, "clinical_review": 1, "urgent": 2, "emergency": 3}
 EMERGENCY_SIGNALS = {
+    "poison exposure": "Possible poisoning or overdose needs immediate assessment, even before symptoms appear.",
+    "major injury": "The injury or bleeding described may be serious and needs emergency assessment.",
+    "vomiting blood": "Vomiting blood can indicate serious bleeding and needs immediate assessment.",
+    "non blanching rash": "A rash that persists under pressure can be a serious warning sign.",
     "breathing difficulty": "Reported breathing difficulty needs immediate assessment; severity cannot be established here.",
     "chest pain": "Reported chest pain or pressure needs immediate assessment under this precautionary policy.",
     "loss of consciousness": "Loss of consciousness or unresponsiveness needs emergency assessment.",
@@ -57,6 +61,8 @@ class UrgencyAssessment:
 
 def assess_urgency(processed: ProcessedSymptoms, patterns=None):
     """Take the highest applicable safety level across mentions AND all patterns."""
+    if processed.people:
+        return max((assess_urgency(p) for p in processed.people),key=lambda a:URGENCY_RANK[a.level])
     findings = []
     active = processed.active
     for concept, reason in EMERGENCY_SIGNALS.items():
@@ -70,11 +76,30 @@ def assess_urgency(processed: ProcessedSymptoms, patterns=None):
     for mention in processed.mentions:
         if mention.status != "historical":
             continue
-        if mention.symptom in STROKE_SIGNALS and not mention.remote_history:
+        if mention.symptom in ("poison exposure","major injury","loss of consciousness","breathing difficulty","severe bleeding") and not mention.remote_history and (
+                mention.symptom=="poison exposure" or re.search(r"\b(?:just now|cannot stay awake|bleeding heavily|will not wake up|hard to wake|difficult to wake)\b",mention.context)):
+            findings.append(("emergency",EMERGENCY_SIGNALS[mention.symptom]))
+        elif mention.symptom in STROKE_SIGNALS and not mention.remote_history:
             findings.append(("emergency", "Recent or unclearly timed stroke-like symptoms need emergency assessment even if they stopped."))
         elif mention.symptom in EMERGENCY_SIGNALS or mention.symptom in URGENT_SIGNALS:
             level = "clinical_review" if mention.remote_history else "urgent"
             findings.append((level, "Past warning symptoms need confirmation of timing, resolution and any previous medical assessment."))
+    if "child context" in active and active & {"floppiness","rapid breathing"}:
+        findings.append(("emergency","Reported floppiness or very fast breathing in a child needs emergency assessment."))
+    if "not feeding" in active and ("young infant" in active or any(
+            m.symptom=="child context" and m.phrase in ("baby","infant","toddler","newborn")
+            and m.status in ("present","uncertain") for m in processed.mentions)):
+        findings.append(("emergency","A baby or toddler not feeding can be seriously unwell. Seek emergency assessment now."))
+    if {"postpartum","severe headache"} <= active:
+        findings.append(("emergency","A reported severe headache after childbirth needs immediate assessment."))
+    if "dehydration" in active and active & {"confusion","rapid breathing"}:
+        findings.append(("emergency","Dehydration with confusion or rapid breathing can be serious."))
+    if "immune suppression" in active and "fever" in active:
+        findings.append(("urgent","Fever with reduced immune defenses needs prompt professional assessment."))
+    if {"chemotherapy","fever"} <= active:
+        findings.append(("emergency","Reported fever during chemotherapy needs immediate emergency care. Contact the treating team immediately."))
+    if {"young infant","fever"} <= active:
+        findings.append(("urgent","A reported fever in a young infant needs urgent medical assessment now."))
     if {"headache", "fever", "neck stiffness"} <= active:
         findings.append(("emergency", "Headache with fever and neck stiffness needs emergency assessment."))
     if "headache" in active and {"severe", "worst ever"} & set(processed.severities):
@@ -112,13 +137,31 @@ def detect_emergency(symptoms):
 
 def chat_warning(turns, assessment):
     """Precautionary cross-turn combinations. Do not infer a diagnosis or timing."""
-    active = set(assessment["recognized_symptoms"])
+    parts = person_segments(normalize_text(". ".join(turns)))
+    if parts:
+        for part in parts:
+            parsed = process_symptoms(part,split_people=False)
+            warning = _warning([part],parsed.active,parsed.severities,parsed.as_dict()["mentions"])
+            if warning:
+                return warning
+        return ""
+    return _warning(turns,set(assessment["recognized_symptoms"]),assessment["reported_severity"],assessment.get("mentions",[]))
+
+
+def _warning(turns,active,severity,mentions):
     if "headache" in active and any(re.search(r"\bsudden(?:ly)?\b", t, re.I) for t in turns):
         if any(s in {"severe", "unbearable", "worst ever"} or
                re.fullmatch(r"(?:9(?:\.\d+)?|10)\s*(?:/|out of)\s*10", s)
-               for s in assessment["reported_severity"]):
+               for s in severity):
             return "Sudden onset and severe headache were mentioned across the chat. Get emergency help now."
-    if any(re.search(r"\bdengue\b", t, re.I) for t in turns):
-        if active & {"abdominal pain", "bleeding", "blood in stool", "vomiting"}:
+    dengue = any(re.search(r"\bdengue\b",re.sub(
+        r"\b(?:no|without|do not have|does not have|tested negative for|negative for|denies) dengue\b",
+        "",normalize_text(t))) for t in turns)
+    if dengue:
+        # Preserve the prior precautionary match without documenting nausea as actual vomiting.
+        possible_vomiting = any(m["symptom"] == "nausea" and m["status"] in ("present","uncertain")
+                                and m["phrase"] in ("feel like vomiting","feel like throwing up")
+                                for m in mentions)
+        if possible_vomiting or active & {"abdominal pain", "bleeding", "blood in stool", "vomiting"}:
             return "Dengue and a possible warning sign were mentioned. Get emergency assessment now."
     return ""

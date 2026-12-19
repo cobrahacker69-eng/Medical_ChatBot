@@ -1,0 +1,70 @@
+{
+  "stomach": [
+    {
+      "input": "My stomach is hurting from two days",
+      "rendered": "Undetermined\nLocal educational fallback\n\nYou mentioned — abdominal pain · Duration — from two days · Location — stomach\n\nI can help sort through the details, but this description alone can’t establish a cause. Your abdomen extends from below your chest to your groin.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nMedlinePlus · Abdominal Pain ↗\nLocal excerpt · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nWhere exactly do you feel the pain?\n\nCopy responseFind medical care"
+    }
+  ],
+  "ear": [
+    {
+      "input": "My left ear has been aching since morning",
+      "rendered": "Undetermined\nLocal educational fallback\n\nYou mentioned — ear pain · Onset — since morning · Side — left · Location — ear\n\nI can help sort through the details, but this description alone can’t establish a cause. Ear disorders can include pain or tenderness.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nMedlinePlus · Ear Disorders ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nHave you noticed any change in hearing with the ear pain?\n\nCopy responseFind medical care"
+    }
+  ],
+  "timelines": [
+    {
+      "input": "I have had a cough for five days, but my ear started hurting this morning.",
+      "rendered": "Undetermined\nLocal educational fallback\n\nYou mentioned — cough, ear pain · Cough — for five days · Ear pain — ear, this morning\n\nI can help sort through the details, but this description alone can’t establish a cause. Coughing is a reflex that keeps your throat and airways clear. Ear disorders can include pain or tenderness.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nMedlinePlus · Cough ↗\nLocal excerpt · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\nMedlinePlus · Ear Disorders ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nHave you noticed any change in hearing with the ear pain?\n\nCopy responseFind medical care"
+    }
+  ],
+  "correction": [
+    {
+      "input": "My left ear hurts",
+      "rendered": "Undetermined\nLocal educational fallback\n\nYou mentioned — ear pain · Side — left · Location — ear\n\nI can help sort through the details, but this description alone can’t establish a cause. Ear disorders can include pain or tenderness.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nMedlinePlus · Ear Disorders ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nHave you noticed any change in hearing with the ear pain?\n\nCopy responseFind medical care"
+    },
+    {
+      "input": "Actually my right ear hurts",
+      "rendered": "Undetermined\nLocal educational fallback\n\nYou mentioned — ear pain · Side — right · Location — ear\n\nThanks, I’ve noted side (right), location (ear). I can help sort through the details, but this description alone can’t establish a cause. Ear disorders can include pain or tenderness.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nMedlinePlus · Ear Disorders ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nHave you noticed any change in hearing with the ear pain?\n\nCopy responseFind medical care"
+    }
+  ],
+  "switch": [
+    {
+      "input": "I have stomach pain for two days",
+      "rendered": "Undetermined\nLocal educational fallback\n\nYou mentioned — abdominal pain · Duration — for two days · Location — stomach\n\nI can help sort through the details, but this description alone can’t establish a cause. Your abdomen extends from below your chest to your groin.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nMedlinePlus · Abdominal Pain ↗\nLocal excerpt · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nWhere exactly do you feel the pain?\n\nCopy responseFind medical care"
+    },
+    {
+      "input": "My ear hurts since morning",
+      "rendered": "Undetermined\nLocal educational fallback\n\nYou mentioned — ear pain · Onset — since morning · Location — ear\n\nThanks, I’ve noted onset (since morning), location (ear). I can help sort through the details, but this description alone can’t establish a cause. Ear disorders can include pain or tenderness.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nMedlinePlus · Ear Disorders ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nHave you noticed any change in hearing with the ear pain?\n\nCopy responseFind medical care"
+    }
+  ],
+  "absent": [
+    {
+      "input": "I have a cough but no fever",
+      "rendered": "Undetermined\nLocal educational fallback\n\nYou mentioned — cough · Reported absent — fever\n\nI can help sort through the details, but this description alone can’t establish a cause. Coughing is a reflex that keeps your throat and airways clear.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nMedlinePlus · Cough ↗\nLocal excerpt · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nWhen did this start, or how long has it been happening?\n\nCopy responseFind medical care"
+    }
+  ],
+  "emergency": [
+    {
+      "input": "My chest feels tight",
+      "rendered": "Emergency\nIndependent emergency response\nAct now\nContact local emergency services now. Do not wait for this chat.\n\nReported chest pain or pressure needs immediate assessment under this precautionary policy.\n\nImportant\nAsk someone nearby to help if possible. Follow emergency service instructions.\nCopy response"
+    }
+  ],
+  "ambiguous": [
+    {
+      "input": "I feel pressure",
+      "rendered": "Undetermined\nLocal educational fallback\n\nCould you describe the sensation and where you notice it? No supported symptom phrase was recognized; this does not rule out a serious problem.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nCopy responseFind medical care"
+    }
+  ],
+  "greeting": [
+    {
+      "input": "Hello",
+      "rendered": "General health information\nLocal educational fallback\n\nHello. I can explain a health topic or walk through a synthetic symptom example.\n\nWhat would you like to explore?\n\nCopy response"
+    }
+  ],
+  "spelling": [
+    {
+      "input": "I have a headeche",
+      "rendered": "Medical consultation\nLocal educational fallback\n\nYou mentioned — headache\n\nHeadache has many causes; a migraine or another diagnosis cannot be established here. Almost everyone has had a headache.\n\nHeadache requires context about onset and associated symptoms.\n\nNext step\nArrange a clinical review. Note when the symptoms began and whether they started together.\nWarning signs\nSudden severe headache, weakness or speech changes need emergency assessment.\nMedlinePlus · Headache ↗\nLocal excerpt · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nWhen did this start, or how long has it been happening?\n\nCopy responseFind medical care"
+    }
+  ]
+}

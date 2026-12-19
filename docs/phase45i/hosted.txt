@@ -1,0 +1,7 @@
+Restricted account grants and RLS present.
+Email signup enabled: True
+Confirmation required: True
+Google provider enabled: True
+Local Google switch enabled: True
+Expected local redirect URL: http://127.0.0.1:5000/auth/callback
+Configuration checks only. Test actual delivery and sign-in separately.

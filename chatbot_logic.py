@@ -7,7 +7,7 @@ from prompts import DISCLAIMER, FALLBACK_QUESTIONS, GENERAL_WARNING, matching_pa
 from symptom_processing import RULES_VERSION, process_symptoms
 
 NEXT_ACTION = {
-    "emergency": "Contact local emergency services now or get immediate emergency assessment. Do not wait for further chatbot responses.",
+    "emergency": "Contact local emergency services now. In India, call 112. Elsewhere use your local emergency number. Do not wait for this chat.",
     "urgent": "Contact a healthcare professional or urgent care service today for assessment. If symptoms are severe or rapidly worsening, seek emergency help now.",
     "clinical_review": "Arrange a clinical review to clarify these symptoms. This prototype cannot decide that home care alone is appropriate.",
     "undetermined": "Clarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.",
@@ -65,8 +65,10 @@ def analyze_symptoms(symptoms, emergency=False):
     questions = list(dict.fromkeys([q for p in ordered for q in p.questions] + FALLBACK_QUESTIONS))
     warnings = list(dict.fromkeys([GENERAL_WARNING] + [w for p in ordered for w in p.warnings]))
     action = NEXT_ACTION[level]
+    if level=="urgent" and {"young infant","fever"} <= processed.active:
+        action = "Contact an urgent medical service now for assessment of the infant."
     if "self harm thoughts" in processed.active and level != "emergency":
-        action = ("Reach out to a trusted person and a mental health professional or crisis service now for support today. "
+        action = ("You deserve support. Reach out to a trusted person and a mental health professional or crisis service now for support today. "
                   "If you may act on these thoughts, have already harmed yourself, or cannot stay safe, contact local emergency services now.")
     if "reduced fetal movement" in processed.active and level != "emergency":
         action = "Contact your maternity unit or midwife immediately; do not wait until tomorrow. " + action

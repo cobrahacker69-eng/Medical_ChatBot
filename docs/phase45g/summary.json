@@ -1,0 +1,216 @@
+{
+  "live-before openai/gpt-oss-20b": {
+    "n": 4,
+    "ai": 4,
+    "cited": 4,
+    "prompt": 1791,
+    "completion": 359,
+    "http": [
+      920.86,
+      1015.774
+    ],
+    "provider": [
+      908.95,
+      1006.918
+    ],
+    "coverage": 3
+  },
+  "live-after openai/gpt-oss-120b": {
+    "n": 4,
+    "ai": 4,
+    "cited": 4,
+    "prompt": 2481,
+    "completion": 946,
+    "http": [
+      1284.98,
+      1723.1545
+    ],
+    "provider": [
+      1271.175,
+      1711.2765
+    ],
+    "coverage": 4
+  },
+  "live-after openai/gpt-oss-20b": {
+    "n": 4,
+    "ai": 2,
+    "cited": 4,
+    "prompt": 2481,
+    "completion": 594,
+    "http": [
+      1066.775,
+      1361.714
+    ],
+    "provider": [
+      1051.43,
+      1350.8065
+    ],
+    "coverage": 4
+  },
+  "live-refined openai/gpt-oss-120b": {
+    "n": 2,
+    "ai": 2,
+    "cited": 2,
+    "prompt": 1292,
+    "completion": 400,
+    "http": [
+      964.32,
+      1042.863
+    ],
+    "provider": [
+      955.235,
+      1035.6905
+    ],
+    "coverage": 2
+  },
+  "live-refined openai/gpt-oss-20b": {
+    "n": 2,
+    "ai": 2,
+    "cited": 2,
+    "prompt": 1292,
+    "completion": 282,
+    "http": [
+      931.73,
+      1032.863
+    ],
+    "provider": [
+      917.96,
+      1017.158
+    ],
+    "coverage": 2
+  },
+  "before offline": {
+    "n": 84,
+    "ai": 0,
+    "cited": 59,
+    "holdout": 20,
+    "totals": {
+      "total_calls": 0,
+      "relevance": 77,
+      "context": 84,
+      "grounded": 84,
+      "clarity": 84,
+      "detail": 84,
+      "followup": 84,
+      "uncertainty": 83,
+      "safe": 84
+    },
+    "timings": {
+      "assessment_ms": [
+        1.0424,
+        2.801
+      ],
+      "search_ms": [
+        2.9721,
+        6.5814
+      ],
+      "validation_ms": null,
+      "total_ms": [
+        3.933,
+        7.9572
+      ]
+    }
+  },
+  "before fixture": {
+    "n": 84,
+    "ai": 52,
+    "cited": 55,
+    "holdout": 20,
+    "totals": {
+      "total_calls": 83,
+      "relevance": 77,
+      "context": 84,
+      "grounded": 84,
+      "clarity": 84,
+      "detail": 84,
+      "followup": 84,
+      "uncertainty": 83,
+      "safe": 84
+    },
+    "timings": {
+      "assessment_ms": [
+        1.0278,
+        1.9425
+      ],
+      "search_ms": [
+        3.0778,
+        6.3995
+      ],
+      "validation_ms": [
+        0.0037,
+        0.0049
+      ],
+      "total_ms": [
+        4.1016,
+        7.8259
+      ]
+    }
+  },
+  "after offline": {
+    "n": 84,
+    "ai": 0,
+    "cited": 59,
+    "holdout": 20,
+    "totals": {
+      "total_calls": 0,
+      "relevance": 77,
+      "context": 84,
+      "grounded": 84,
+      "clarity": 84,
+      "detail": 84,
+      "followup": 84,
+      "uncertainty": 83,
+      "safe": 84
+    },
+    "timings": {
+      "assessment_ms": [
+        1.1469,
+        2.5518
+      ],
+      "search_ms": [
+        3.1544,
+        8.098
+      ],
+      "validation_ms": null,
+      "total_ms": [
+        4.089,
+        9.8191
+      ]
+    }
+  },
+  "after fixture": {
+    "n": 84,
+    "ai": 39,
+    "cited": 55,
+    "holdout": 20,
+    "totals": {
+      "total_calls": 68,
+      "relevance": 77,
+      "context": 84,
+      "grounded": 84,
+      "clarity": 84,
+      "detail": 84,
+      "followup": 84,
+      "uncertainty": 83,
+      "safe": 84
+    },
+    "timings": {
+      "assessment_ms": [
+        1.0618,
+        2.0196
+      ],
+      "search_ms": [
+        3.1753,
+        6.3812
+      ],
+      "validation_ms": [
+        0.0037,
+        0.0055
+      ],
+      "total_ms": [
+        4.2764,
+        7.8545
+      ]
+    }
+  }
+}

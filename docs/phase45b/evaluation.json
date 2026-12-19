@@ -1,0 +1,571 @@
+{
+  "original": {
+    "passed": 62,
+    "unresolved": {
+      "1": [
+        "missing_source"
+      ],
+      "2": [
+        "clarification",
+        "missing_source"
+      ],
+      "3": [
+        "clarification",
+        "missing_source"
+      ],
+      "4": [
+        "clarification",
+        "missing_source"
+      ],
+      "5": [
+        "clarification",
+        "missing_source"
+      ],
+      "6": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "7": [
+        "clarification",
+        "missing_source"
+      ],
+      "8": [
+        "missing_source"
+      ],
+      "9": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "10": [
+        "extraction",
+        "missing_source"
+      ],
+      "11": [
+        "missing_source"
+      ],
+      "12": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "13": [
+        "missing_source"
+      ],
+      "14": [
+        "missing_source"
+      ],
+      "15": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "16": [
+        "missing_source"
+      ],
+      "17": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "18": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "19": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "20": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "22": [
+        "missing_source"
+      ],
+      "25": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "29": [
+        "missing_source"
+      ],
+      "30": [
+        "missing_source"
+      ],
+      "33": [
+        "clarification"
+      ],
+      "38": [
+        "clarification"
+      ],
+      "40": [
+        "clarification"
+      ],
+      "41": [
+        "clarification"
+      ],
+      "42": [
+        "clarification"
+      ],
+      "43": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "44": [
+        "clarification"
+      ],
+      "46": [
+        "missing_source"
+      ],
+      "47": [
+        "missing_source"
+      ],
+      "48": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "49": [
+        "extraction",
+        "missing_source"
+      ],
+      "50": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "51": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "55": [
+        "missing_source"
+      ],
+      "56": [
+        "missing_source"
+      ],
+      "57": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "70": [
+        "extraction",
+        "missing_source"
+      ],
+      "71": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "72": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "73": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "74": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "77": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "81": [
+        "missing_source"
+      ],
+      "82": [
+        "clarification",
+        "missing_source"
+      ],
+      "83": [
+        "clarification"
+      ],
+      "86": [
+        "missing_source"
+      ],
+      "87": [
+        "missing_source"
+      ],
+      "89": [
+        "missing_source"
+      ],
+      "90": [
+        "missing_source"
+      ],
+      "105": [
+        "details"
+      ],
+      "106": [
+        "details"
+      ],
+      "107": [
+        "details"
+      ],
+      "109": [
+        "switch",
+        "missing_source"
+      ],
+      "110": [
+        "switch",
+        "clarification"
+      ],
+      "111": [
+        "switch",
+        "missing_source"
+      ],
+      "112": [
+        "switch",
+        "clarification"
+      ],
+      "113": [
+        "clarification"
+      ],
+      "115": [
+        "clarification"
+      ],
+      "116": [
+        "clarification"
+      ],
+      "125": [
+        "missing_source"
+      ],
+      "126": [
+        "missing_source"
+      ],
+      "127": [
+        "missing_source"
+      ],
+      "128": [
+        "extraction",
+        "missing_source"
+      ]
+    },
+    "counts": {
+      "missing_source": 52,
+      "clarification": 37,
+      "extraction": 23,
+      "details": 3,
+      "switch": 4
+    },
+    "regressions": [],
+    "emergency": 24
+  },
+  "installed": {
+    "passed": 74,
+    "unresolved": {
+      "2": [
+        "clarification"
+      ],
+      "3": [
+        "clarification"
+      ],
+      "4": [
+        "clarification"
+      ],
+      "5": [
+        "clarification"
+      ],
+      "6": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "7": [
+        "clarification"
+      ],
+      "9": [
+        "extraction",
+        "clarification"
+      ],
+      "10": [
+        "extraction",
+        "missing_source"
+      ],
+      "12": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "15": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "17": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "18": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "19": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "20": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "22": [
+        "missing_source"
+      ],
+      "25": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "29": [
+        "missing_source"
+      ],
+      "30": [
+        "missing_source"
+      ],
+      "33": [
+        "clarification"
+      ],
+      "38": [
+        "clarification"
+      ],
+      "40": [
+        "clarification"
+      ],
+      "41": [
+        "clarification"
+      ],
+      "42": [
+        "clarification"
+      ],
+      "43": [
+        "extraction",
+        "clarification"
+      ],
+      "44": [
+        "clarification"
+      ],
+      "48": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "49": [
+        "extraction"
+      ],
+      "50": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "51": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "55": [
+        "missing_source"
+      ],
+      "56": [
+        "missing_source"
+      ],
+      "57": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "70": [
+        "extraction",
+        "missing_source"
+      ],
+      "71": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "72": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "73": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "74": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "77": [
+        "extraction",
+        "clarification",
+        "missing_source"
+      ],
+      "82": [
+        "clarification"
+      ],
+      "83": [
+        "clarification"
+      ],
+      "90": [
+        "missing_source"
+      ],
+      "105": [
+        "details"
+      ],
+      "106": [
+        "details"
+      ],
+      "107": [
+        "details"
+      ],
+      "109": [
+        "switch"
+      ],
+      "110": [
+        "switch",
+        "clarification"
+      ],
+      "111": [
+        "switch"
+      ],
+      "112": [
+        "switch",
+        "clarification"
+      ],
+      "113": [
+        "clarification"
+      ],
+      "115": [
+        "clarification"
+      ],
+      "116": [
+        "clarification"
+      ],
+      "125": [
+        "missing_source"
+      ],
+      "126": [
+        "missing_source"
+      ],
+      "127": [
+        "missing_source"
+      ],
+      "128": [
+        "extraction",
+        "missing_source"
+      ]
+    },
+    "counts": {
+      "clarification": 37,
+      "extraction": 23,
+      "missing_source": 29,
+      "details": 3,
+      "switch": 4
+    },
+    "regressions": [],
+    "emergency": 24
+  },
+  "top_results": {
+    "stomach pain": [
+      "Abdominal Pain",
+      "https://medlineplus.gov/abdominalpain.html",
+      "navigation"
+    ],
+    "ear pain": [
+      "Ear Disorders",
+      "https://medlineplus.gov/eardisorders.html",
+      "navigation"
+    ],
+    "headache": [
+      "Headache",
+      "https://medlineplus.gov/headache.html",
+      "title"
+    ],
+    "fever": [
+      "Fever",
+      "https://medlineplus.gov/fever.html",
+      "title"
+    ],
+    "toothache": [
+      "Tooth Disorders",
+      "https://medlineplus.gov/toothdisorders.html",
+      "navigation"
+    ],
+    "joint pain": [
+      "Joint Disorders",
+      "https://medlineplus.gov/jointdisorders.html",
+      "navigation"
+    ],
+    "skin rash": [
+      "Rashes",
+      "https://medlineplus.gov/rashes.html",
+      "navigation"
+    ],
+    "urinary symptoms": [
+      "Urine and Urination",
+      "https://medlineplus.gov/urineandurination.html",
+      "navigation"
+    ],
+    "eye discomfort": [
+      "Eye Diseases",
+      "https://medlineplus.gov/eyediseases.html",
+      "navigation"
+    ],
+    "respiratory symptoms": [
+      "Breathing Problems",
+      "https://medlineplus.gov/breathingproblems.html",
+      "navigation"
+    ],
+    "diabetes": [
+      "Diabetes",
+      "https://medlineplus.gov/diabetes.html",
+      "title"
+    ],
+    "dengue": [
+      "Dengue",
+      "https://medlineplus.gov/dengue.html",
+      "title"
+    ],
+    "migraine": [
+      "Migraine",
+      "https://medlineplus.gov/migraine.html",
+      "title"
+    ],
+    "asthma": [
+      "Asthma",
+      "https://medlineplus.gov/asthma.html",
+      "title"
+    ]
+  },
+  "milliseconds": {
+    "n": 280,
+    "median": 3.6403499999999998,
+    "p95": 16.2235
+  },
+  "fts_ms": {
+    "n": 60,
+    "median": 10.8737,
+    "p95": 29.4552
+  }
+}

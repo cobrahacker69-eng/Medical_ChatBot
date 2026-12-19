@@ -21,6 +21,10 @@
             <h3>Next action</h3>
             <p><strong>{{ analysis.recommended_next_action }}</strong></p>
             {% if analysis.urgency_level == 'emergency' %}<a href="/emergency">Emergency guidance</a>{% endif %}
+            {% if 'self harm thoughts' in analysis.recognized_symptoms or 'immediate self harm danger' in analysis.recognized_symptoms %}
+            <p>In India, Tele MANAS offers round-the-clock support at <a href="tel:+9114416?oai_link_source=model_response_hotline">14416</a>.</p>
+            {% endif %}
+            {% if analysis.urgency_level in ('urgent', 'clinical_review') %}<a href="/care">Find medical care</a>{% endif %}
         </div>
         <p class="eyebrow">Input summary</p>
         <blockquote class="input-quote">{{ symptoms }}</blockquote>

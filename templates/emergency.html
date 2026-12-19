@@ -11,13 +11,13 @@
   <p>Outside India, use your local emergency number. This link opens your dialer. MedInsight cannot send an ambulance or share your location.</p>
 </section>
 <div class="pair">
-  <section class="panel"><h2>Warning signs</h2>
+  <section class="panel"><h2>{{ icon("alert") }} Warning signs</h2>
     <ul>{% for item in emergency_support.when_to_call %}<li>{{ item }}</li>{% endfor %}</ul>
     <p>Other symptoms may also be emergencies.</p>
   </section>
-  <section class="panel"><h2>While waiting for help</h2>
+  <section class="panel"><h2>{{ icon("shield") }} While waiting for help</h2>
     <p>Follow the emergency operator’s instructions. Tell them where help is needed and what has happened.</p>
-    <a href="https://www.mha.gov.in/emergency-response-support-system-erss" rel="noreferrer">India’s emergency response service ↗</a>
+    <a href="https://www.mha.gov.in/scheme/dial-112-emergency-response-support-system-erss" rel="noreferrer">India’s emergency response service ↗</a>
     <a href="https://www.nhs.uk/conditions/first-aid/" rel="noreferrer">NHS first aid guidance ↗</a>
   </section>
 </div>

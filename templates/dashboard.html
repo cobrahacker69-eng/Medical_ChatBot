@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">{{ icon('shield') }} Verified · {{ session.identity.provider }}</p>
+  <h1>Welcome, {{ session.label }}</h1>
+  <p>Explore a health question using synthetic examples only.</p>
+  <a class="primary" href="/">Open health chat</a>
+</section>
+<div class="pair">
+{% for path,title,symbol in menu if path in ['/assessment','/care','/reports','/emergency'] %}
+  <a class="shortcut" href="{{ path }}">{{ icon(symbol) }} {{ title }} {{ icon('arrow') }}</a>
+{% endfor %}
+</div>
+<section class="panel">
+  <h2>Continue a conversation</h2>
+  <p>Each chat expires after 20 minutes of inactivity.</p>
+  {% for chat in chats %}
+    <button class="resume" data-chat="{{ chat.id }}">{{ chat.title }} {{ icon('arrow') }}</button>
+  {% else %}<p>No chats in this session yet.</p>{% endfor %}
+</section>
+<div class="actions"><a href="/account#choices">Privacy &amp; consent</a><a href="/settings">Account settings</a></div>
+{% endblock %}

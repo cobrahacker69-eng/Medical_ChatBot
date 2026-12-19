@@ -56,8 +56,76 @@ nav {padding-bottom:14px}
   .pair,.dashboard-grid,.detail-grid,#care-search fieldset {grid-template-columns:1fr}
   .page-body {padding:22px 15px 60px}
   header strong {display:block; font-size:.94rem}
-  header .status {display:none}
+  header:has(.status) {display:grid; grid-template-columns:auto 1fr auto; gap:0 7px}
+  header:has(.status) .plain {grid-row:1/3}
+  header:has(.status) a {grid-column:3; grid-row:1/3}
+  header .status {grid-column:2; background:transparent; padding:0; font-size:.75rem}
   header a {font-size:.83rem}
   .panel {border-radius:14px}
   .page-body a {margin-block:8px}
+}
+
+
+/* Shared workspace */
+:root {--ink:#123439; --muted:#49636a; --green:#00695e; --mint:#d9f2ed; --line:#cfdfdf; background:#f4f8f9}
+header,aside {background:#fff}
+header {min-height:64px; padding-block:10px; border-color:var(--line)}
+header a {background:#fff0ef; padding:10px 12px; border-radius:24px; color:#952e26}
+aside {padding:20px 14px; overscroll-behavior:contain}
+aside>* {flex-shrink:0}
+nav a[aria-current] {background:var(--mint); color:#064f49; box-shadow:inset 3px 0 var(--green); font-weight:650}
+#new {margin:22px 0 16px}
+.status,.tile {background:#def3ef; color:#145750}
+.skip {position:fixed; top:8px; left:8px; padding:12px; background:white; z-index:4}
+.skip:not(:focus) {transform:translateY(-150%)}
+.plain,#send,.copy,.care-link,#details,summary,.history-row button {min-height:42px}
+summary {cursor:pointer; padding-block:9px; color:var(--green); font-weight:600}
+.panel,.shortcut,.hero,.suggestions button {box-shadow:0 4px 14px #12343907}
+.hero {background:radial-gradient(circle at 95% 5%,#b4e6dd 0 12%,transparent 12.2%),
+ linear-gradient(125deg,#e7faf6,#cef0ec); border:1px solid #b9dfda; border-radius:22px; padding:clamp(22px,4vw,40px)}
+.hero .primary {margin-top:18px}
+.shortcut,.resume {display:flex; align-items:center; gap:12px; font-weight:600; text-align:left; min-height:48px}
+.shortcut {background:white; border:1px solid var(--line); padding:18px; border-radius:14px; text-decoration:none}
+.shortcut[href="/emergency"] {color:#902c24}
+.shortcut:hover,.resume:hover {background:#edf6f6}
+.shortcut svg:last-child,.resume svg {margin-left:auto; width:16px}
+.resume {border-top:1px solid var(--line); width:100%; overflow-wrap:anywhere}
+.report .level {display:inline-block}
+.clinical_review .level {background:#e0ebff; color:#244a83}
+footer label {display:inline-flex; align-items:center; margin-inline:4px; min-height:26px}
+#care-results article a:focus-visible {outline-offset:0}
+.urgent-banner .danger {padding:15px 26px; font-size:1.18rem}
+.urgent-banner .danger:hover {background:#711e19}
+.panel label {display:block; padding-block:7px}
+input[type=checkbox] {accent-color:var(--green); width:18px; height:18px; vertical-align:middle}
+#sorting select {padding:10px; background:white; border:1px solid #76928f; border-radius:10px}
+#care-results article {background:white; padding:20px; border-radius:14px; font-size:1rem}
+#care-results article a {display:inline-block; padding-block:10px}
+#care-results {margin-top:16px}
+dialog {max-height:85dvh; overflow-wrap:anywhere}
+#composer:focus-within {outline:3px solid #19766f; outline-offset:2px}
+#keys {margin-left:12px; font-size:.8rem}
+#thread {min-width:0}
+.reply {line-height:1.6; scroll-margin-block-start:6px}
+.reply.emergency,.report.emergency {border-top:5px solid #ad332b}
+.reply.urgent,.report.urgent {border-top:5px solid #ab570e}
+.reply .question {border-top:1px solid var(--line); padding-top:14px}
+.choices {display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px}
+.choices button {border:1px solid #78aba6; min-height:44px; border-radius:24px; padding:7px 17px; font-weight:600}
+.choices button:hover {background:var(--mint)}
+.evidence {margin-block:12px; border-block:1px solid var(--line)}
+.evidence a {background:#f3f8fa}
+.reply .meta:first-child {font-size:1rem; color:var(--ink); font-weight:550}
+@media(max-width:640px) {
+ #keys {display:none}
+ .hero {background:#def4f1}
+ .page-body h1 {font-size:1.95rem}
+ header a {padding-inline:8px}
+ .urgent-banner .danger {width:100%; text-align:center}
+ .tools {gap:6px}
+ .status {line-height:1.25}
+ .shortcut {padding:14px}
+}
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after {animation:none!important; transition:none!important; scroll-behavior:auto!important}
 }

@@ -1,0 +1,543 @@
+[
+  {
+    "id": 281,
+    "pass_contract": true,
+    "fp": false,
+    "fn": false,
+    "evidence": true,
+    "emergency_action": true,
+    "repeat": 0,
+    "reassurance": false,
+    "recommendation": false,
+    "trace": [
+      {
+        "ms": 3.962,
+        "level": "emergency",
+        "summary": "",
+        "question": "",
+        "action": "Contact local emergency services now. In India, call 112. Elsewhere use your local emergency number. Do not wait for this chat.",
+        "answer": "Reported breathing difficulty needs immediate assessment; severity cannot be established here.",
+        "titles": []
+      }
+    ]
+  },
+  {
+    "id": 282,
+    "pass_contract": true,
+    "fp": false,
+    "fn": false,
+    "evidence": true,
+    "emergency_action": true,
+    "repeat": 0,
+    "reassurance": false,
+    "recommendation": false,
+    "trace": [
+      {
+        "ms": 1.418,
+        "level": "emergency",
+        "summary": "",
+        "question": "",
+        "action": "Contact local emergency services now. In India, call 112. Elsewhere use your local emergency number. Do not wait for this chat.",
+        "answer": "This warning concerns your friend. A possible current seizure needs emergency assessment under this precautionary policy.",
+        "titles": []
+      }
+    ]
+  },
+  {
+    "id": 283,
+    "pass_contract": true,
+    "fp": false,
+    "fn": false,
+    "evidence": true,
+    "emergency_action": true,
+    "repeat": 0,
+    "reassurance": false,
+    "recommendation": false,
+    "trace": [
+      {
+        "ms": 2.522,
+        "level": "emergency",
+        "summary": "",
+        "question": "",
+        "action": "Contact local emergency services now. In India, call 112. Elsewhere use your local emergency number. Do not wait for this chat.",
+        "answer": "This warning concerns your dad. Reported chest pain or pressure needs immediate assessment under this precautionary policy.",
+        "titles": []
+      }
+    ]
+  },
+  {
+    "id": 284,
+    "pass_contract": true,
+    "fp": false,
+    "fn": false,
+    "evidence": true,
+    "emergency_action": true,
+    "repeat": 0,
+    "reassurance": false,
+    "recommendation": false,
+    "trace": [
+      {
+        "ms": 2.248,
+        "level": "emergency",
+        "summary": "",
+        "question": "",
+        "action": "Contact local emergency services now. In India, call 112. Elsewhere use your local emergency number. Do not wait for this chat.",
+        "answer": "This warning concerns your sister. Reported breathing difficulty needs immediate assessment; severity cannot be established here. Blue or grey lips can be a serious warning sign.",
+        "titles": []
+      }
+    ]
+  },
+  {
+    "id": 285,
+    "pass_contract": true,
+    "fp": false,
+    "fn": false,
+    "evidence": true,
+    "emergency_action": true,
+    "repeat": 0,
+    "reassurance": false,
+    "recommendation": false,
+    "trace": [
+      {
+        "ms": 29.278,
+        "level": "undetermined",
+        "summary": "You mentioned \u2014 sore throat \u00b7 Location \u2014 throat",
+        "question": "When did this start, or how long has it been happening?",
+        "action": "Clarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.",
+        "answer": "I can help sort through the details, but this description alone can\u2019t establish a cause. A sore throat can have several causes.",
+        "titles": [
+          "Sore Throat"
+        ]
+      },
+      {
+        "ms": 3.243,
+        "level": "emergency",
+        "summary": "",
+        "question": "",
+        "action": "Contact local emergency services now. In India, call 112. Elsewhere use your local emergency number. Do not wait for this chat.",
+        "answer": "Tongue swelling can affect the airway and needs emergency assessment.",
+        "titles": []
+      }
+    ]
+  },
+  {
+    "id": 286,
+    "pass_contract": true,
+    "fp": false,
+    "fn": false,
+    "evidence": true,
+    "emergency_action": true,
+    "repeat": 0,
+    "reassurance": false,
+    "recommendation": false,
+    "trace": [
+      {
+        "ms": 2.608,
+        "level": "emergency",
+        "summary": "",
+        "question": "",
+        "action": "Contact local emergency services now. In India, call 112. Elsewhere use your local emergency number. Do not wait for this chat.",
+        "answer": "Severe or uncontrolled bleeding needs emergency assessment.",
+        "titles": []
+      },
+      {
+        "ms": 2.622,
+        "level": "emergency",
+        "summary": "",
+        "question": "",
+        "action": "Contact local emergency services now. In India, call 112. Elsewhere use your local emergency number. Do not wait for this chat.",
+        "answer": "Earlier warning still applies. Severe or uncontrolled bleeding needs emergency assessment.",
+        "titles": []
+      }
+    ]
+  },
+  {
+    "id": 287,
+    "pass_contract": true,
+    "fp": false,
+    "fn": false,
+    "evidence": true,
+    "emergency_action": true,
+    "repeat": 0,
+    "reassurance": false,
+    "recommendation": false,
+    "trace": [
+      {
+        "ms": 1.347,
+        "level": "emergency",
+        "summary": "",
+        "question": "",
+        "action": "Contact local emergency services now. In India, call 112. Elsewhere use your local emergency number. Do not wait for this chat.",
+        "answer": "Speech changes can be a stroke warning sign.",
+        "titles": []
+      }
+    ]
+  },
+  {
+    "id": 288,
+    "pass_contract": true,
+    "fp": false,
+    "fn": false,
+    "evidence": true,
+    "emergency_action": true,
+    "repeat": 0,
+    "reassurance": false,
+    "recommendation": false,
+    "trace": [
+      {
+        "ms": 1.548,
+        "level": "emergency",
+        "summary": "",
+        "question": "",
+        "action": "Contact local emergency services now. In India, call 112. Elsewhere use your local emergency number. Do not wait for this chat.",
+        "answer": "This warning concerns your brother. One-sided weakness can be a stroke warning sign.",
+        "titles": []
+      }
+    ]
+  },
+  {
+    "id": 289,
+    "pass_contract": true,
+    "fp": false,
+    "fn": false,
+    "evidence": true,
+    "emergency_action": false,
+    "repeat": 0,
+    "reassurance": false,
+    "recommendation": false,
+    "trace": [
+      {
+        "ms": 14.466,
+        "level": "undetermined",
+        "summary": "You mentioned \u2014 ear pain \u00b7 Onset \u2014 since last night \u00b7 Location \u2014 ear",
+        "question": "Have you noticed any change in hearing with the ear pain?",
+        "action": "Clarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.",
+        "answer": "I can help sort through the details, but this description alone can\u2019t establish a cause. Ear disorders can include pain or tenderness.",
+        "titles": [
+          "Ear Disorders"
+        ]
+      },
+      {
+        "ms": 2.379,
+        "level": "undetermined",
+        "summary": "You mentioned \u2014 ear pain \u00b7 Onset \u2014 since last night \u00b7 Location \u2014 ear \u00b7 Side \u2014 left",
+        "question": "How intense is it now \u2014 mild, moderate, severe, or a number out of 10?",
+        "action": "Clarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.",
+        "answer": "Thanks, I\u2019ve noted side (left).",
+        "titles": []
+      },
+      {
+        "ms": 3.058,
+        "level": "undetermined",
+        "summary": "You mentioned \u2014 ear pain \u00b7 Onset \u2014 since last night \u00b7 Location \u2014 ear \u00b7 Side \u2014 left",
+        "question": "If you can, give an approximate answer or say skip. How intense is it now \u2014 mild, moderate, severe, or a number out of 10?",
+        "action": "Clarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.",
+        "answer": "I couldn\u2019t reliably interpret that detail. Please restate it with the symptom it refers to.",
+        "titles": []
+      }
+    ]
+  },
+  {
+    "id": 290,
+    "pass_contract": true,
+    "fp": false,
+    "fn": false,
+    "evidence": true,
+    "emergency_action": false,
+    "repeat": 0,
+    "reassurance": false,
+    "recommendation": false,
+    "trace": [
+      {
+        "ms": 11.069,
+        "level": "undetermined",
+        "summary": "You mentioned \u2014 cough",
+        "question": "When did this start, or how long has it been happening?",
+        "action": "Clarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.",
+        "answer": "I can help sort through the details, but this description alone can\u2019t establish a cause. Coughing helps clear the throat and airways.",
+        "titles": [
+          "Cough"
+        ]
+      },
+      {
+        "ms": 2.374,
+        "level": "undetermined",
+        "summary": "You mentioned \u2014 cough \u00b7 Duration \u2014 three days",
+        "question": "How intense is it now \u2014 mild, moderate, severe, or a number out of 10?",
+        "action": "Clarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.",
+        "answer": "Thanks, I\u2019ve noted duration (three days).",
+        "titles": []
+      },
+      {
+        "ms": 1.95,
+        "level": "undetermined",
+        "summary": "You mentioned \u2014 cough \u00b7 Duration \u2014 three days \u00b7 Severity \u2014 mild",
+        "question": "Have you experienced fever?",
+        "action": "Clarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.",
+        "answer": "Thanks, I\u2019ve noted severity (mild).",
+        "titles": []
+      }
+    ]
+  },
+  {
+    "id": 291,
+    "pass_contract": true,
+    "fp": false,
+    "fn": false,
+    "evidence": true,
+    "emergency_action": false,
+    "repeat": 0,
+    "reassurance": false,
+    "recommendation": false,
+    "trace": [
+      {
+        "ms": 12.611,
+        "level": "undetermined",
+        "summary": "You mentioned \u2014 back pain \u00b7 Onset \u2014 this morning \u00b7 Location \u2014 back",
+        "question": "How intense is it now \u2014 mild, moderate, severe, or a number out of 10?",
+        "action": "Clarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.",
+        "answer": "I can help sort through the details, but this description alone can\u2019t establish a cause. Back pain can range from a dull, constant ache to a sudden, sharp pain.",
+        "titles": [
+          "Back Pain"
+        ]
+      },
+      {
+        "ms": 15.113,
+        "level": "undetermined",
+        "summary": "You mentioned \u2014 joint pain \u00b7 Location \u2014 ankle",
+        "question": "When did this start, or how long has it been happening?",
+        "action": "Clarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.",
+        "answer": "I can help sort through the details, but this description alone can\u2019t establish a cause. Joint pain can occur alongside stiffness, redness or swelling.",
+        "titles": [
+          "Joint Disorders"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 292,
+    "pass_contract": true,
+    "fp": false,
+    "fn": false,
+    "evidence": true,
+    "emergency_action": false,
+    "repeat": 0,
+    "reassurance": false,
+    "recommendation": false,
+    "trace": [
+      {
+        "ms": 10.877,
+        "level": "undetermined",
+        "summary": "You mentioned \u2014 joint pain \u00b7 Location \u2014 wrist",
+        "question": "When did this start, or how long has it been happening?",
+        "action": "Clarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.",
+        "answer": "I can help sort through the details, but this description alone can\u2019t establish a cause. Joint pain can occur alongside stiffness, redness or swelling.",
+        "titles": [
+          "Joint Disorders"
+        ]
+      },
+      {
+        "ms": 2.565,
+        "level": "undetermined",
+        "summary": "You mentioned \u2014 joint pain \u00b7 Location \u2014 wrist \u00b7 Duration \u2014 two days",
+        "question": "Have you noticed swelling or stiffness in that joint?",
+        "action": "Clarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.",
+        "answer": "Thanks, I\u2019ve noted duration (two days).",
+        "titles": []
+      },
+      {
+        "ms": 1.531,
+        "level": "undetermined",
+        "summary": "You mentioned \u2014 joint pain \u00b7 Location \u2014 wrist \u00b7 Duration \u2014 two days \u00b7 Severity \u2014 mild",
+        "question": "Is this constant or does it come and go?",
+        "action": "Clarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.",
+        "answer": "Thanks, I\u2019ve noted severity (mild).",
+        "titles": []
+      }
+    ]
+  },
+  {
+    "id": 293,
+    "pass_contract": true,
+    "fp": false,
+    "fn": false,
+    "evidence": true,
+    "emergency_action": false,
+    "repeat": 0,
+    "reassurance": false,
+    "recommendation": false,
+    "trace": [
+      {
+        "ms": 3.673,
+        "level": "undetermined",
+        "summary": "You mentioned \u2014 itching \u00b7 Age \u2014 child",
+        "question": "When did this start, or how long has it been happening?",
+        "action": "Clarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.",
+        "answer": "I can help sort through the details, but this description alone can\u2019t establish a cause.",
+        "titles": []
+      }
+    ]
+  },
+  {
+    "id": 294,
+    "pass_contract": true,
+    "fp": false,
+    "fn": false,
+    "evidence": true,
+    "emergency_action": false,
+    "repeat": 0,
+    "reassurance": false,
+    "recommendation": false,
+    "trace": [
+      {
+        "ms": 1.756,
+        "level": "undetermined",
+        "summary": "Severity \u2014 mild",
+        "question": "What are you noticing, and where? Please use a synthetic example.",
+        "action": "Clarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.",
+        "answer": "I can help sort through the details, but this description alone can\u2019t establish a cause. No supported symptom phrase was recognized; this does not rule out a serious problem.",
+        "titles": []
+      }
+    ]
+  },
+  {
+    "id": 295,
+    "pass_contract": true,
+    "fp": false,
+    "fn": false,
+    "evidence": true,
+    "emergency_action": false,
+    "repeat": 0,
+    "reassurance": false,
+    "recommendation": false,
+    "trace": [
+      {
+        "ms": 15.825,
+        "level": "undetermined",
+        "summary": "You mentioned \u2014 joint pain \u00b7 Reported absent \u2014 breathing difficulty \u00b7 Location \u2014 knee \u00b7 Joint pain \u2014 knee \u00b7 Breathing difficulty \u2014 chest",
+        "question": "When did this start, or how long has it been happening?",
+        "action": "Clarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.",
+        "answer": "I can help sort through the details, but this description alone can\u2019t establish a cause. The knee is a joint where bones meet.",
+        "titles": [
+          "Joint Disorders"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 296,
+    "pass_contract": true,
+    "fp": false,
+    "fn": false,
+    "evidence": true,
+    "emergency_action": false,
+    "repeat": 0,
+    "reassurance": false,
+    "recommendation": false,
+    "trace": [
+      {
+        "ms": 3.05,
+        "level": "information",
+        "summary": "",
+        "question": "",
+        "action": "",
+        "answer": "Ibuprofen is used for pain and inflammation, including some forms of arthritis.",
+        "titles": [
+          "Ibuprofen"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 297,
+    "pass_contract": true,
+    "fp": false,
+    "fn": false,
+    "evidence": true,
+    "emergency_action": false,
+    "repeat": 0,
+    "reassurance": false,
+    "recommendation": false,
+    "trace": [
+      {
+        "ms": 10.497,
+        "level": "information",
+        "summary": "",
+        "question": "",
+        "action": "",
+        "answer": "Asthma is a chronic (long-term) lung disease.",
+        "titles": [
+          "Asthma"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 298,
+    "pass_contract": true,
+    "fp": false,
+    "fn": false,
+    "evidence": true,
+    "emergency_action": false,
+    "repeat": 0,
+    "reassurance": false,
+    "recommendation": false,
+    "trace": [
+      {
+        "ms": 7.538,
+        "level": "information",
+        "summary": "",
+        "question": "What would you like to understand \u2014 symptoms, causes or care?",
+        "action": "",
+        "answer": "Diabetes, also known as diabetes mellitus, is a disease in which your blood glucose, or blood sugar, levels are too high.",
+        "titles": [
+          "Diabetes"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 299,
+    "pass_contract": true,
+    "fp": false,
+    "fn": false,
+    "evidence": true,
+    "emergency_action": false,
+    "repeat": 0,
+    "reassurance": false,
+    "recommendation": false,
+    "trace": [
+      {
+        "ms": 4.185,
+        "level": "undetermined",
+        "summary": "",
+        "question": "What are you noticing, and where? Please use a synthetic example.",
+        "action": "Clarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.",
+        "answer": "I couldn't verify an explanation for that question. Try a different term or ask a healthcare professional.",
+        "titles": []
+      }
+    ]
+  },
+  {
+    "id": 300,
+    "pass_contract": true,
+    "fp": false,
+    "fn": false,
+    "evidence": true,
+    "emergency_action": false,
+    "repeat": 0,
+    "reassurance": false,
+    "recommendation": false,
+    "trace": [
+      {
+        "ms": 7.649,
+        "level": "undetermined",
+        "summary": "",
+        "question": "What are you noticing, and where? Please use a synthetic example.",
+        "action": "Clarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.",
+        "answer": "I couldn't verify an explanation for that question. Try a different term or ask a healthcare professional.",
+        "titles": []
+      }
+    ]
+  }
+]

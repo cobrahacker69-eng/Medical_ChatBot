@@ -1,0 +1,276 @@
+{
+  "dataset": "631420ce1fd1e69b830e81181ffa88151e067867fc15ef15ddd4c1b56c5db17e",
+  "summary": {
+    "top1": 0.9167,
+    "rr": 0.9167,
+    "p3": 0.3611,
+    "r3": 0.9167,
+    "abstain": 1.0,
+    "priority_ok": 1.0,
+    "valid": 1.0,
+    "irrelevant": 0.0,
+    "anchored": 1.0,
+    "retrieve_ms": [
+      4.525,
+      12.445
+    ],
+    "response_ms": [
+      5.34,
+      14.578
+    ]
+  },
+  "counts": {
+    "positive_n": 24,
+    "top1": 22,
+    "rr": 22.0,
+    "p3": 8.666666666666664,
+    "r3": 22.0,
+    "citations": 26,
+    "valid": 26,
+    "irrelevant": 0,
+    "passages": 26,
+    "anchored": 26,
+    "negative_n": 4,
+    "abstain": 4,
+    "priority_n": 4,
+    "priority_ok": 4
+  },
+  "rows": [
+    {
+      "input": "I feel dizzy",
+      "retrieve_ms": 10.804,
+      "response_ms": 14.2332,
+      "titles": [
+        "dizziness and vertigo"
+      ]
+    },
+    {
+      "input": "room is spinning",
+      "retrieve_ms": 9.0242,
+      "response_ms": 11.1194,
+      "titles": [
+        "dizziness and vertigo"
+      ]
+    },
+    {
+      "input": "dizziness since morning",
+      "retrieve_ms": 9.6063,
+      "response_ms": 11.5706,
+      "titles": [
+        "dizziness and vertigo"
+      ]
+    },
+    {
+      "input": "I have vertigo",
+      "retrieve_ms": 9.8346,
+      "response_ms": 11.7416,
+      "titles": [
+        "dizziness and vertigo"
+      ]
+    },
+    {
+      "input": "I have headache and dizziness",
+      "retrieve_ms": 12.9024,
+      "response_ms": 16.5688,
+      "titles": [
+        "headache",
+        "dizziness and vertigo"
+      ]
+    },
+    {
+      "input": "My head hurts and I feel dizzy",
+      "retrieve_ms": 13.2965,
+      "response_ms": 14.9997,
+      "titles": [
+        "headache",
+        "dizziness and vertigo"
+      ]
+    },
+    {
+      "input": "vertigo and headache",
+      "retrieve_ms": 11.5945,
+      "response_ms": 13.0994,
+      "titles": [
+        "headache",
+        "dizziness and vertigo"
+      ]
+    },
+    {
+      "input": "dizziness with a headache",
+      "retrieve_ms": 11.2926,
+      "response_ms": 12.8069,
+      "titles": [
+        "headache",
+        "dizziness and vertigo"
+      ]
+    },
+    {
+      "input": "toothache",
+      "retrieve_ms": 10.7918,
+      "response_ms": 12.2964,
+      "titles": [
+        "tooth disorders"
+      ]
+    },
+    {
+      "input": "my tooth hurts",
+      "retrieve_ms": 4.0313,
+      "response_ms": 5.0356,
+      "titles": [
+        "tooth disorders"
+      ]
+    },
+    {
+      "input": "aching teeth",
+      "retrieve_ms": 4.6367,
+      "response_ms": 5.5035,
+      "titles": [
+        "tooth disorders"
+      ]
+    },
+    {
+      "input": "my teeth are hurting",
+      "retrieve_ms": 6.7476,
+      "response_ms": 7.8901,
+      "titles": [
+        "tooth disorders"
+      ]
+    },
+    {
+      "input": "My skin is itchy",
+      "retrieve_ms": 0.0165,
+      "response_ms": 6.0798,
+      "titles": []
+    },
+    {
+      "input": "itching",
+      "retrieve_ms": 5.2823,
+      "response_ms": 7.4369,
+      "titles": [
+        "itching"
+      ]
+    },
+    {
+      "input": "I have itching",
+      "retrieve_ms": 3.8945,
+      "response_ms": 4.8948,
+      "titles": [
+        "itching"
+      ]
+    },
+    {
+      "input": "Explain itching",
+      "retrieve_ms": 4.2456,
+      "response_ms": 5.1714,
+      "titles": [
+        "itching"
+      ]
+    },
+    {
+      "input": "my back hurts",
+      "retrieve_ms": 4.4137,
+      "response_ms": 5.3368,
+      "titles": [
+        "back pain"
+      ]
+    },
+    {
+      "input": "pain in my back",
+      "retrieve_ms": 3.8005,
+      "response_ms": 4.8032,
+      "titles": [
+        "back pain"
+      ]
+    },
+    {
+      "input": "upper back aches",
+      "retrieve_ms": 4.3768,
+      "response_ms": 5.343,
+      "titles": [
+        "back pain"
+      ]
+    },
+    {
+      "input": "lower back pain",
+      "retrieve_ms": 5.2453,
+      "response_ms": 8.1764,
+      "titles": [
+        "back pain"
+      ]
+    },
+    {
+      "input": "I am constipated",
+      "retrieve_ms": 0.0061,
+      "response_ms": 2.7741,
+      "titles": []
+    },
+    {
+      "input": "constipation",
+      "retrieve_ms": 5.2484,
+      "response_ms": 6.1559,
+      "titles": [
+        "constipation"
+      ]
+    },
+    {
+      "input": "Explain constipation",
+      "retrieve_ms": 3.9941,
+      "response_ms": 5.3098,
+      "titles": [
+        "constipation"
+      ]
+    },
+    {
+      "input": "I have constipation for two days",
+      "retrieve_ms": 3.2895,
+      "response_ms": 4.6099,
+      "titles": [
+        "constipation"
+      ]
+    },
+    {
+      "input": "I had a headache last year",
+      "retrieve_ms": 0.0052,
+      "response_ms": 1.1513,
+      "titles": []
+    },
+    {
+      "input": "I had a rash years ago",
+      "retrieve_ms": 0.0046,
+      "response_ms": 0.9965,
+      "titles": []
+    },
+    {
+      "input": "I had fever last month",
+      "retrieve_ms": 0.0043,
+      "response_ms": 0.9734,
+      "titles": []
+    },
+    {
+      "input": "I previously had cough",
+      "retrieve_ms": 0.0038,
+      "response_ms": 0.8922,
+      "titles": []
+    },
+    {
+      "input": "I have chest pressure",
+      "response_ms": 0.4327,
+      "titles": []
+    },
+    {
+      "input": "severe stomach pain",
+      "response_ms": 1.3501,
+      "titles": []
+    },
+    {
+      "input": "I have ear pain and hearing loss",
+      "response_ms": 3.5319,
+      "titles": []
+    },
+    {
+      "input": "I am gasping",
+      "response_ms": 0.5841,
+      "titles": []
+    }
+  ]
+}

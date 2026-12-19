@@ -1,0 +1,32 @@
+{
+  "disabled": [
+    {
+      "input": "My ear hurts",
+      "rendered": "Undetermined\nLocal MedlinePlus information\n\nYou mentioned — ear pain · Location — ear\n\nI can help sort through the details, but this description alone can’t establish a cause.\n\nFrom the references\n\nEar disorders can include pain or tenderness.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nMedlinePlus · Ear Disorders ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nExternal AI is off for this chat. Using local information.\n\nHave you noticed any change in hearing with the ear pain?\n\nCopy responseFind medical care",
+      "links": [
+        "https://medlineplus.gov/eardisorders.html"
+      ],
+      "mode": "local"
+    }
+  ],
+  "live": [
+    {
+      "input": "My stomach hurts for two days",
+      "rendered": "Undetermined\nGroq-assisted · cited evidence\n\nYou mentioned — abdominal pain · Duration — for two days · Location — stomach\n\nI can help you think through this, but I can’t determine the cause from symptoms alone.\n\nFrom the references\n\nThe abdomen contains several organs, so abdominal pain can have different sources.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nMedlinePlus · Abdominal Pain ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nWhere exactly do you feel the pain?\n\nCopy responseFind medical care",
+      "links": [
+        "https://medlineplus.gov/abdominalpain.html"
+      ],
+      "mode": "ai"
+    }
+  ],
+  "retry": [
+    {
+      "input": "What is dengue?",
+      "rendered": "General health information\nLocal MedlinePlus information\nFrom the references\n\nDengue is a viral infection.\n\nDengue spreads to people through the bite of an infected mosquito.\n\nMedlinePlus · Dengue ↗\nLocal excerpt · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nThe AI quota is unavailable. Using local information.\n\nWhat would you like to understand — symptoms, causes or care?\n\nCopy response",
+      "links": [
+        "https://medlineplus.gov/dengue.html"
+      ],
+      "mode": "local"
+    }
+  ]
+}

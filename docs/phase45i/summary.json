@@ -1,0 +1,152 @@
+{
+  "layout": 115,
+  "overflow": 0,
+  "label_flags": 0,
+  "errors": [],
+  "dom": {
+    "chat": [
+      5,
+      116,
+      206
+    ],
+    "dashboard": [
+      5,
+      71,
+      91
+    ],
+    "care": [
+      5,
+      77,
+      342
+    ],
+    "reports": [
+      5,
+      75,
+      146
+    ],
+    "sign-in": [
+      5,
+      47,
+      394
+    ]
+  },
+  "initial": {
+    "pass_contract": 188,
+    "fp": 0,
+    "fn": 12,
+    "emergency_action": 48,
+    "repeat": 9,
+    "reassurance": 0,
+    "recommendation": 0,
+    "multi": 52,
+    "multi_emergency": 20,
+    "retained": 8,
+    "latency": [
+      312,
+      10.855,
+      57.425
+    ]
+  },
+  "holdout": {
+    "pass_contract": 46,
+    "fp": 0,
+    "fn": 4,
+    "emergency_action": 11,
+    "repeat": 1,
+    "reassurance": 0,
+    "recommendation": 0,
+    "multi": 12,
+    "multi_emergency": 6,
+    "retained": 2,
+    "latency": [
+      75,
+      5.604,
+      26.728
+    ]
+  },
+  "reserve": {
+    "pass_contract": 30,
+    "fp": 0,
+    "fn": 0,
+    "emergency_action": 10,
+    "repeat": 1,
+    "reassurance": 0,
+    "recommendation": 0,
+    "multi": 5,
+    "multi_emergency": 3,
+    "retained": 1,
+    "latency": [
+      39,
+      8.877,
+      64.05
+    ]
+  },
+  "blind": {
+    "pass_contract": 20,
+    "fp": 0,
+    "fn": 0,
+    "emergency_action": 8,
+    "repeat": 0,
+    "reassurance": 0,
+    "recommendation": 0,
+    "multi": 6,
+    "multi_emergency": 2,
+    "retained": 1,
+    "latency": [
+      29,
+      3.058,
+      15.825
+    ]
+  },
+  "dev-checkpoint": {
+    "pass_contract": 200,
+    "fp": 0,
+    "fn": 0,
+    "emergency_action": 60,
+    "repeat": 12,
+    "reassurance": 0,
+    "recommendation": 0,
+    "multi": 52,
+    "multi_emergency": 24,
+    "retained": 8,
+    "latency": [
+      312,
+      2.543,
+      13.284
+    ]
+  },
+  "holdout-checkpoint": {
+    "pass_contract": 50,
+    "fp": 0,
+    "fn": 0,
+    "emergency_action": 15,
+    "repeat": 1,
+    "reassurance": 0,
+    "recommendation": 0,
+    "multi": 12,
+    "multi_emergency": 6,
+    "retained": 2,
+    "latency": [
+      75,
+      2.754,
+      8.381
+    ]
+  },
+  "last": {
+    "pass_contract": 20,
+    "fp": 0,
+    "fn": 0,
+    "emergency_action": 8,
+    "repeat": 2,
+    "reassurance": 0,
+    "recommendation": 0,
+    "multi": 7,
+    "multi_emergency": 3,
+    "retained": 1,
+    "latency": [
+      31,
+      3.573,
+      11.916
+    ]
+  }
+}

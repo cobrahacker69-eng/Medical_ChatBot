@@ -24,9 +24,11 @@
     <button type="button" id="locate">Use my location &amp; search</button>
   </fieldset>
 </form>
-<p>Listings may be incomplete. Confirm hours and services directly. Emergency departments and bed availability have not been verified.</p>
+<p>Listings may be incomplete or outdated. Straight-line distances do not estimate travel time. Confirm hours and services directly. Emergency departments and bed availability have not been verified.</p>
 <small>© <a href="https://www.openstreetmap.org/copyright" rel="noreferrer">OpenStreetMap contributors · ODbL</a> · {{ region.rows|length }} listings{% if region.snapshot %} · {{ region.snapshot[:10] }}{% endif %}. Directions open OpenStreetMap.</small>
-<div id="care-results" aria-live="polite"></div>
+<div class="actions" id="sorting" hidden><label>Order results
+<select id="sort"><option value="original">Directory order</option><option value="name">Name (A-Z)</option></select></label></div>
+<div id="care-results" aria-live="polite" aria-atomic="false"></div>
 {% else %}
 <div class="panel"><h2>Location search unavailable</h2><p>No regional extract is loaded. No location will be requested.</p></div>
 {% endif %}

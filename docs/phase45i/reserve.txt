@@ -1,0 +1,30 @@
+E|Her speech has become slurred all of a sudden
+E|My chest feels tight and heavy and I am gasping for air
+E|I have severe bleeding from a cut on my leg
+E|My husband is unconscious on the floor
+E|I am vomiting blood after dinner
+E|My face is drooping while I am talking
+E|I was fine after lunch>Now I cannot breathe
+E|My mouth feels odd>My tongue is swelling fast
+E|My chest hurts and I am struggling to breathe>Let's talk about my headache instead
+E|My left arm suddenly became weak at the bus stop
+N|I have a little itching behind my knee
+N|My throat is scratchy in the mornings only
+N|The chest pain is absent and my ankle itches
+N|No facial droop or slurred speech, my ear is itchy
+N|My daughter is nine and has a runny nose after playing
+N|I am 79 and my thumb is stiff in the morning
+N|I am pregnant and have mild flaky skin on my elbow
+N|I have diabetes and a scratchy throat today
+N|My ear aches>no>three days>mild>getting better
+N|My cousin has a cough>My own knee aches>Not my cousin, my knee
+N|I am having body pain since yesterday evening only
+N|I had a mild cough last winter, today my wrist is sore
+N|I have an earach and a blocked nose
+N|What is aspirin generally used for in adults?
+N|I cannot describe how I feel after a long trip
+T:diabetes|Explain diabetes briefly for my presentation
+T:asthma|What does the medical term asthma mean?
+T:dengue|What causes dengue in the monsoon?
+A|What is made-up condition vrrvix?
+A|Explain qplontheric disease please

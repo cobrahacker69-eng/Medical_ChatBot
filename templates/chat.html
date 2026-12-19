@@ -30,14 +30,14 @@
   <footer>
     <div id="error" role="alert" hidden></div>
     <form id="composer">
-      <textarea rows="2" id="message" aria-label="Message MedInsight" maxlength="1000" placeholder="Ask MedInsight a health question…" required></textarea>
+      <textarea rows="2" id="message" aria-describedby="keys" aria-label="Message MedInsight" maxlength="1000" placeholder="Ask MedInsight a health question…" required></textarea>
       <div class="tools">
         <a href="/care" data-care>{{ icon("pin") }} Find care</a>
-        <span id="count">0 / 1,000</span>
+        <small id="keys">Shift + Enter for a new line</small><span id="count">0 / 1,000</span>
         <button id="send" aria-label="Send message" disabled>{{ icon("up") }}</button>
       </div>
     </form>
-    <p>Synthetic examples only. {% if ai %}Eligible messages go to Groq. {% endif %}MedInsight can miss emergencies and cannot diagnose.
+    <p>Synthetic examples only. {% if ai %}<label><input type="checkbox" id="skip-groq"> Keep Groq off in this tab</label> {% endif %}MedInsight can miss emergencies and cannot diagnose.
       <a href="/emergency">In danger? Call local emergency services.</a></p>
   </footer>
 {% endblock %}

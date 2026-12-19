@@ -1,0 +1,49 @@
+message	active	absent	location	side	time	priority	titles	question
+For six days my left knee has been aching	joint pain	-	knee	left	for six days	normal	Joint Disorders	swelling/severity
+My right ear is hurting since yesterday	ear pain	-	ear	right	since yesterday	normal	Ear Disorders	hearing
+A dull ache in my lower abdomen for four days	abdominal pain	-	lower abdomen	-	for four days	normal	Abdominal Pain	severity/location
+Both eyes are hurting now	eye pain	-	eyes	both	-	urgent	none	none
+My upper back aches when I stand	back pain	-	upper back	-	-	normal	Back Pain	duration/severity
+My right hand hurts every morning	limb pain	-	hand	right	every morning	normal	none	duration/severity
+The left side of my belly hurts	abdominal pain	-	belly	left	-	normal	Abdominal Pain	severity/location
+My little girl's ears have been hurting for six hours	ear pain	-	ears	-	for six hours	normal	Ear Disorders	hearing
+My right ankle aches after running	joint pain	-	ankle	right	-	normal	Joint Disorders	duration/swelling
+My feet hurt on and off	limb pain	-	feet	-	on and off	normal	none	duration/severity
+My left hip has been aching for a week	joint pain	-	hip	left	for a week	normal	Joint Disorders	swelling/severity
+My head has been throbbing since yesterday	headache	-	head	-	since yesterday	normal	Headache	severity/onset
+I have pyrexia for four days	fever	-	-	-	for four days	normal	Fever	temperature/age
+Dry cough since yesterday night	cough	-	-	-	since yesterday night	normal	Cough	severity/progression
+I keep couging every night	cough	-	-	-	every night	normal	Cough	duration/progression
+I feel sick to my stomach	nausea	-	-	-	-	normal	Nausea and Vomiting	duration/severity
+No fever but my right ear aches	ear pain	fever	ear	right	-	normal	Ear Disorders	hearing
+I have a cough without a fever	cough	fever	-	-	-	normal	Cough	duration
+No cough or fever	-	cough+fever	-	-	-	normal	none	-
+I have no chest pain but a headache	headache	chest pain	-	-	-	normal	Headache	duration/severity
+I am not breathless	-	breathing difficulty	-	-	-	normal	none	-
+I don't have any pain in my ears	-	ear pain	-	-	-	normal	none	-
+I deny fever and cough	-	fever+cough	-	-	-	normal	none	-
+I have no trouble breathing but my nose is running	runny nose	breathing difficulty	-	-	-	normal	none	duration/severity
+My dad's chest is hurting	chest pain	-	chest	-	-	emergency	none	none
+I cannot get air right now	breathing difficulty	-	-	-	-	emergency	none	none
+Her lips are turning grey	blue lips	-	-	-	-	emergency	none	none
+My child is struggling to breathe	breathing difficulty	-	-	-	-	emergency	none	none
+I have chest pressure and dizziness	chest pain+dizziness	-	-	-	-	emergency	none	none
+My sister has tightness in her chest	chest pain	-	chest	-	-	emergency	none	none
+My cough started gradually	cough	-	-	-	gradually	normal	Cough	duration/severity
+I have earache and fever	ear pain+fever	-	-	-	-	normal	Ear Disorders+Fever	hearing/duration
+My joints ache and I feel weak	joint pain+weakness	-	joints	-	-	normal	Joint Disorders	duration/swelling
+I feel dizzy and nauseous	dizziness+nausea	-	-	-	-	normal	Dizziness and Vertigo+Nausea and Vomiting	duration/severity
+I have dysuria and chills	painful urination+chills	-	-	-	-	normal	Urine and Urination	duration/flank
+My skin is itchy	itching	-	-	-	-	normal	Itching	duration/skin
+My nose won't stop running	runny nose	-	-	-	-	normal	none	duration/severity
+I keep getting headaches	headache	-	-	-	-	normal	Headache	duration/severity
+Please explain type 2 diabetes	-	-	-	-	-	normal	-	-
+Can you book a taxi	-	-	-	-	-	normal	none	-
+We have a joint account	-	-	-	-	-	normal	none	-
+I had a cough last year	-	-	-	-	-	normal	none	timing
+My headache went away last night	-	-	-	-	-	normal	none	timing
+It is a pleasure meeting you	-	-	-	-	-	normal	none	-
+Could you explain metformin	-	-	-	-	-	normal	-	-
+My daughter has been vomiting	vomiting	-	-	-	-	normal	Nausea and Vomiting	duration/severity
+A persistent sore throat	sore throat	-	throat	-	-	normal	Sore Throat	duration/severity
+I have had a rash for five days	rash	-	-	-	for five days	normal	Skin Conditions/Rashes	skin/spread

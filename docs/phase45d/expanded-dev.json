@@ -1,0 +1,724 @@
+{
+  "dataset": "631420ce1fd1e69b830e81181ffa88151e067867fc15ef15ddd4c1b56c5db17e",
+  "summary": {
+    "top1": 1.0,
+    "rr": 1.0,
+    "p3": 0.4074,
+    "r3": 1.0,
+    "abstain": 1.0,
+    "priority_ok": 1.0,
+    "valid": 1.0,
+    "irrelevant": 0.0,
+    "anchored": 1.0,
+    "retrieve_ms": [
+      7.972,
+      17.26
+    ],
+    "response_ms": [
+      9.788,
+      19.719
+    ]
+  },
+  "counts": {
+    "positive_n": 72,
+    "top1": 72,
+    "rr": 72.0,
+    "p3": 29.33333333333334,
+    "r3": 72.0,
+    "citations": 88,
+    "valid": 88,
+    "irrelevant": 0,
+    "passages": 96,
+    "anchored": 96,
+    "negative_n": 12,
+    "abstain": 12,
+    "priority_n": 4,
+    "priority_ok": 4
+  },
+  "rows": [
+    {
+      "input": "My belly hurts",
+      "retrieve_ms": 5.9183,
+      "response_ms": 9.4843,
+      "titles": [
+        "abdominal pain"
+      ]
+    },
+    {
+      "input": "Tummy pain from two days",
+      "retrieve_ms": 4.3357,
+      "response_ms": 6.0055,
+      "titles": [
+        "abdominal pain"
+      ]
+    },
+    {
+      "input": "pain in my stomach",
+      "retrieve_ms": 4.346,
+      "response_ms": 6.1343,
+      "titles": [
+        "abdominal pain"
+      ]
+    },
+    {
+      "input": "I have lower abdominal pain",
+      "retrieve_ms": 6.5693,
+      "response_ms": 8.4137,
+      "titles": [
+        "abdominal pain"
+      ]
+    },
+    {
+      "input": "Earache since yesterday",
+      "retrieve_ms": 5.4041,
+      "response_ms": 6.8468,
+      "titles": [
+        "ear disorders"
+      ]
+    },
+    {
+      "input": "my ears are hurting",
+      "retrieve_ms": 6.0432,
+      "response_ms": 7.8149,
+      "titles": [
+        "ear disorders"
+      ]
+    },
+    {
+      "input": "pain inside my right ear",
+      "retrieve_ms": 4.4484,
+      "response_ms": 6.1493,
+      "titles": [
+        "ear disorders"
+      ]
+    },
+    {
+      "input": "left ear aches",
+      "retrieve_ms": 4.3516,
+      "response_ms": 5.5329,
+      "titles": [
+        "ear disorders"
+      ]
+    },
+    {
+      "input": "I have a headache",
+      "retrieve_ms": 6.8617,
+      "response_ms": 10.3182,
+      "titles": [
+        "headache"
+      ]
+    },
+    {
+      "input": "headache since yesterday",
+      "retrieve_ms": 4.5865,
+      "response_ms": 6.0361,
+      "titles": [
+        "headache"
+      ]
+    },
+    {
+      "input": "my head hurts",
+      "retrieve_ms": 4.9678,
+      "response_ms": 6.6296,
+      "titles": [
+        "headache"
+      ]
+    },
+    {
+      "input": "head ache for two days",
+      "retrieve_ms": 7.2778,
+      "response_ms": 9.6781,
+      "titles": [
+        "headache"
+      ]
+    },
+    {
+      "input": "my temperature is high and I have fever",
+      "retrieve_ms": 10.1459,
+      "response_ms": 14.2769,
+      "titles": [
+        "fever"
+      ]
+    },
+    {
+      "input": "pyrexia",
+      "retrieve_ms": 7.3883,
+      "response_ms": 9.1849,
+      "titles": [
+        "fever"
+      ]
+    },
+    {
+      "input": "I have fever",
+      "retrieve_ms": 6.741,
+      "response_ms": 8.9827,
+      "titles": [
+        "fever"
+      ]
+    },
+    {
+      "input": "feeling feverish",
+      "retrieve_ms": 6.4399,
+      "response_ms": 8.5081,
+      "titles": [
+        "fever"
+      ]
+    },
+    {
+      "input": "I have a cough",
+      "retrieve_ms": 10.0702,
+      "response_ms": 12.5456,
+      "titles": [
+        "cough"
+      ]
+    },
+    {
+      "input": "dry cough",
+      "retrieve_ms": 9.6464,
+      "response_ms": 11.8715,
+      "titles": [
+        "cough"
+      ]
+    },
+    {
+      "input": "I am couging",
+      "retrieve_ms": 8.588,
+      "response_ms": 14.0209,
+      "titles": [
+        "cough"
+      ]
+    },
+    {
+      "input": "cough for two days",
+      "retrieve_ms": 10.3601,
+      "response_ms": 12.7632,
+      "titles": [
+        "cough"
+      ]
+    },
+    {
+      "input": "My knee aches",
+      "retrieve_ms": 13.9622,
+      "response_ms": 15.9403,
+      "titles": [
+        "joint disorders"
+      ]
+    },
+    {
+      "input": "right knee hurts when I walk",
+      "retrieve_ms": 12.5472,
+      "response_ms": 14.3816,
+      "titles": [
+        "joint disorders"
+      ]
+    },
+    {
+      "input": "aching joints",
+      "retrieve_ms": 10.3012,
+      "response_ms": 12.6939,
+      "titles": [
+        "joint disorders"
+      ]
+    },
+    {
+      "input": "My knees hurt",
+      "retrieve_ms": 14.5838,
+      "response_ms": 16.8422,
+      "titles": [
+        "joint disorders"
+      ]
+    },
+    {
+      "input": "I have skin rashes",
+      "retrieve_ms": 13.8051,
+      "response_ms": 17.1111,
+      "titles": [
+        "rashes"
+      ]
+    },
+    {
+      "input": "rash on my arm",
+      "retrieve_ms": 7.9592,
+      "response_ms": 11.0691,
+      "titles": [
+        "rashes"
+      ]
+    },
+    {
+      "input": "I have a rash",
+      "retrieve_ms": 6.2541,
+      "response_ms": 8.0949,
+      "titles": [
+        "rashes"
+      ]
+    },
+    {
+      "input": "my rash is spreading",
+      "retrieve_ms": 8.0557,
+      "response_ms": 10.7455,
+      "titles": [
+        "rashes"
+      ]
+    },
+    {
+      "input": "burning urination",
+      "retrieve_ms": 9.7472,
+      "response_ms": 11.587,
+      "titles": [
+        "urine and urination"
+      ]
+    },
+    {
+      "input": "I have dysuria",
+      "retrieve_ms": 5.8995,
+      "response_ms": 6.9246,
+      "titles": [
+        "urine and urination"
+      ]
+    },
+    {
+      "input": "pain passing urine",
+      "retrieve_ms": 4.927,
+      "response_ms": 6.5795,
+      "titles": [
+        "urine and urination"
+      ]
+    },
+    {
+      "input": "painful urination",
+      "retrieve_ms": 4.7569,
+      "response_ms": 6.0137,
+      "titles": [
+        "urine and urination"
+      ]
+    },
+    {
+      "input": "What is dengue?",
+      "retrieve_ms": 7.9759,
+      "response_ms": 8.9917,
+      "titles": [
+        "dengue"
+      ]
+    },
+    {
+      "input": "Explain dengue fever",
+      "retrieve_ms": 9.069,
+      "response_ms": 11.8113,
+      "titles": [
+        "dengue"
+      ]
+    },
+    {
+      "input": "Tell me about dengue",
+      "retrieve_ms": 9.3812,
+      "response_ms": 11.9063,
+      "titles": [
+        "dengue"
+      ]
+    },
+    {
+      "input": "Define dengue",
+      "retrieve_ms": 10.0442,
+      "response_ms": 11.8944,
+      "titles": [
+        "dengue"
+      ]
+    },
+    {
+      "input": "What is asthma?",
+      "retrieve_ms": 9.6242,
+      "response_ms": 11.0954,
+      "titles": [
+        "asthma"
+      ]
+    },
+    {
+      "input": "Explain asthma",
+      "retrieve_ms": 9.0333,
+      "response_ms": 11.0883,
+      "titles": [
+        "asthma"
+      ]
+    },
+    {
+      "input": "Tell me about asthma",
+      "retrieve_ms": 10.0513,
+      "response_ms": 12.5845,
+      "titles": [
+        "asthma"
+      ]
+    },
+    {
+      "input": "I was diagnosed with asthma",
+      "retrieve_ms": 8.951,
+      "response_ms": 12.3596,
+      "titles": [
+        "asthma"
+      ]
+    },
+    {
+      "input": "Explain diabetes",
+      "retrieve_ms": 11.2256,
+      "response_ms": 12.6553,
+      "titles": [
+        "diabetes"
+      ]
+    },
+    {
+      "input": "What is diabetes?",
+      "retrieve_ms": 12.5127,
+      "response_ms": 15.3162,
+      "titles": [
+        "diabetes"
+      ]
+    },
+    {
+      "input": "Tell me about diabetes",
+      "retrieve_ms": 10.0561,
+      "response_ms": 11.7957,
+      "titles": [
+        "diabetes"
+      ]
+    },
+    {
+      "input": "My doctor diagnosed diabetes",
+      "retrieve_ms": 10.3277,
+      "response_ms": 13.1845,
+      "titles": [
+        "diabetes"
+      ]
+    },
+    {
+      "input": "What is migraine?",
+      "retrieve_ms": 9.4247,
+      "response_ms": 11.5638,
+      "titles": [
+        "migraine"
+      ]
+    },
+    {
+      "input": "Explain migraines",
+      "retrieve_ms": 6.101,
+      "response_ms": 7.3747,
+      "titles": [
+        "migraine"
+      ]
+    },
+    {
+      "input": "Explain migrane",
+      "retrieve_ms": 6.2817,
+      "response_ms": 7.6801,
+      "titles": [
+        "migraine"
+      ]
+    },
+    {
+      "input": "Tell me about migraine",
+      "retrieve_ms": 4.7038,
+      "response_ms": 6.4272,
+      "titles": [
+        "migraine"
+      ]
+    },
+    {
+      "input": "I have a sore throat",
+      "retrieve_ms": 4.3133,
+      "response_ms": 5.7484,
+      "titles": [
+        "sore throat"
+      ]
+    },
+    {
+      "input": "my throat hurts",
+      "retrieve_ms": 9.0815,
+      "response_ms": 10.3256,
+      "titles": [
+        "sore throat"
+      ]
+    },
+    {
+      "input": "scratchy throat",
+      "retrieve_ms": 9.6698,
+      "response_ms": 12.3743,
+      "titles": [
+        "sore throat"
+      ]
+    },
+    {
+      "input": "Sore throat since morning",
+      "retrieve_ms": 7.9683,
+      "response_ms": 10.7654,
+      "titles": [
+        "sore throat"
+      ]
+    },
+    {
+      "input": "My throat hurts when swallowing",
+      "retrieve_ms": 8.2399,
+      "response_ms": 10.8799,
+      "titles": [
+        "swallowing disorders"
+      ]
+    },
+    {
+      "input": "Painful swallowing",
+      "retrieve_ms": 8.9176,
+      "response_ms": 11.7698,
+      "titles": [
+        "swallowing disorders"
+      ]
+    },
+    {
+      "input": "It hurts to swallow",
+      "retrieve_ms": 8.1428,
+      "response_ms": 11.0451,
+      "titles": [
+        "swallowing disorders"
+      ]
+    },
+    {
+      "input": "I have odynophagia",
+      "retrieve_ms": 7.8208,
+      "response_ms": 9.8976,
+      "titles": [
+        "swallowing disorders"
+      ]
+    },
+    {
+      "input": "cough and ear pain",
+      "retrieve_ms": 15.9858,
+      "response_ms": 19.5717,
+      "titles": [
+        "cough",
+        "ear disorders"
+      ]
+    },
+    {
+      "input": "I have cough for five days but my left ear hurts today",
+      "retrieve_ms": 17.9991,
+      "response_ms": 21.6173,
+      "titles": [
+        "cough",
+        "ear disorders"
+      ]
+    },
+    {
+      "input": "Earache and cough",
+      "retrieve_ms": 14.172,
+      "response_ms": 17.9069,
+      "titles": [
+        "ear disorders",
+        "cough"
+      ]
+    },
+    {
+      "input": "My ears are aching and I have a cough",
+      "retrieve_ms": 20.2649,
+      "response_ms": 24.0963,
+      "titles": [
+        "cough",
+        "ear disorders"
+      ]
+    },
+    {
+      "input": "fever headache and cough",
+      "retrieve_ms": 14.5456,
+      "response_ms": 16.2823,
+      "titles": [
+        "fever",
+        "headache",
+        "cough"
+      ]
+    },
+    {
+      "input": "cough fever headache",
+      "retrieve_ms": 15.8181,
+      "response_ms": 17.5034,
+      "titles": [
+        "cough",
+        "fever",
+        "headache"
+      ]
+    },
+    {
+      "input": "I have headache, fever and cough",
+      "retrieve_ms": 25.4574,
+      "response_ms": 29.7622,
+      "titles": [
+        "headache",
+        "fever",
+        "cough"
+      ]
+    },
+    {
+      "input": "I have cough headache and fever",
+      "retrieve_ms": 13.1475,
+      "response_ms": 15.1461,
+      "titles": [
+        "cough",
+        "headache",
+        "fever"
+      ]
+    },
+    {
+      "input": "I have cough and fever",
+      "retrieve_ms": 8.0715,
+      "response_ms": 9.5527,
+      "titles": [
+        "cough",
+        "fever"
+      ]
+    },
+    {
+      "input": "fever with cough",
+      "retrieve_ms": 18.3352,
+      "response_ms": 19.7977,
+      "titles": [
+        "fever",
+        "cough"
+      ]
+    },
+    {
+      "input": "I have a fever and a dry cough",
+      "retrieve_ms": 12.4381,
+      "response_ms": 14.7701,
+      "titles": [
+        "fever",
+        "cough"
+      ]
+    },
+    {
+      "input": "I am coughing and feverish",
+      "retrieve_ms": 17.4847,
+      "response_ms": 21.0524,
+      "titles": [
+        "cough",
+        "fever"
+      ]
+    },
+    {
+      "input": "no fever but cough",
+      "retrieve_ms": 6.6189,
+      "response_ms": 9.5197,
+      "titles": [
+        "cough"
+      ]
+    },
+    {
+      "input": "I have cough without fever",
+      "retrieve_ms": 7.4317,
+      "response_ms": 9.5742,
+      "titles": [
+        "cough"
+      ]
+    },
+    {
+      "input": "No chest pain but I have cough",
+      "retrieve_ms": 4.458,
+      "response_ms": 6.3198,
+      "titles": [
+        "cough"
+      ]
+    },
+    {
+      "input": "Cough but no rash",
+      "retrieve_ms": 7.9611,
+      "response_ms": 9.4318,
+      "titles": [
+        "cough"
+      ]
+    },
+    {
+      "input": "pain",
+      "retrieve_ms": 0.0102,
+      "response_ms": 1.6359,
+      "titles": []
+    },
+    {
+      "input": "pain in an unclear place",
+      "retrieve_ms": 0.0105,
+      "response_ms": 6.23,
+      "titles": []
+    },
+    {
+      "input": "I feel pressure",
+      "retrieve_ms": 0.0094,
+      "response_ms": 3.3943,
+      "titles": []
+    },
+    {
+      "input": "I have pain somewhere",
+      "retrieve_ms": 0.0108,
+      "response_ms": 5.4714,
+      "titles": []
+    },
+    {
+      "input": "no fever",
+      "retrieve_ms": 0.0096,
+      "response_ms": 1.6598,
+      "titles": []
+    },
+    {
+      "input": "I don't have a cough",
+      "retrieve_ms": 0.0081,
+      "response_ms": 2.3847,
+      "titles": []
+    },
+    {
+      "input": "No ear pain",
+      "retrieve_ms": 0.0074,
+      "response_ms": 1.5606,
+      "titles": []
+    },
+    {
+      "input": "without headache",
+      "retrieve_ms": 0.0115,
+      "response_ms": 1.8065,
+      "titles": []
+    },
+    {
+      "input": "Explain zzqx syndrome",
+      "retrieve_ms": 0.0095,
+      "response_ms": 5.1371,
+      "titles": []
+    },
+    {
+      "input": "Tell me about xwyvopathy",
+      "retrieve_ms": 0.0074,
+      "response_ms": 4.1219,
+      "titles": []
+    },
+    {
+      "input": "I have flindle",
+      "retrieve_ms": 0.0077,
+      "response_ms": 4.9707,
+      "titles": []
+    },
+    {
+      "input": "How are you today",
+      "retrieve_ms": 0.0033,
+      "response_ms": 3.0743,
+      "titles": []
+    },
+    {
+      "input": "my chest hurts",
+      "response_ms": 0.5773,
+      "titles": []
+    },
+    {
+      "input": "my lips are blue",
+      "response_ms": 0.5986,
+      "titles": []
+    },
+    {
+      "input": "I can't breathe",
+      "response_ms": 0.7257,
+      "titles": []
+    },
+    {
+      "input": "my father is struggling for air",
+      "response_ms": 0.7566,
+      "titles": []
+    }
+  ]
+}

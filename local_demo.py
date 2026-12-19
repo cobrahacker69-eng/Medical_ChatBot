@@ -42,6 +42,8 @@ def config():
         AI=env.get("MEDINSIGHT_AI", "off"),
         GROQ_KEY=env.get("GROQ_API_KEY", ""),
         GROQ_MODEL=env.get("MEDINSIGHT_GROQ_MODEL", "openai/gpt-oss-20b"),
+        GROQ_TIMEOUT=min(20,max(2,int(env.get("MEDINSIGHT_GROQ_TIMEOUT") or 12))),
+        GROQ_OUTPUT=min(900,max(128,int(env.get("MEDINSIGHT_GROQ_OUTPUT") or 700))),
         FREE_CONFIRMED=env.get("MEDINSIGHT_GROQ_FREE") == "1",
         DRUGS=env.get("MEDINSIGHT_DRUGS") == "1",
         OSM=env.get("MEDINSIGHT_OSM", "1") == "1",

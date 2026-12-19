@@ -1,12 +1,27 @@
 {% extends "base.html" %}
 {% block content %}
-<p class="eyebrow">{{ icon("paper") }} Reports</p>
-<h1>Your reports</h1>
-<section class="panel empty">
-  <span class="tile">{{ icon("paper") }}</span>
-  <h2>No saved reports</h2>
-  <p>Report uploads and analysis are planned for Phase 8. Personal history is still disabled.</p>
-  <p>This page shows no hardcoded demonstration data. Chat messages remain temporary.</p>
-  <a class="primary" href="/assessment">Open symptom checker</a>
-</section>
+<p class="eyebrow">{{ icon('paper') }} This session only</p>
+<h1>Temporary reports</h1>
+<p>Latest symptom or safety assessment with a recommended action from each available chat. These snapshots can be incomplete or outdated. They cannot diagnose or rule out emergencies. Always check the full conversation.</p>
+{% for entry in summaries %}
+{% set r = entry.reply %}
+<article class="panel report {{ r.level }}">
+  <small>{{ entry.date }}</small>
+  <h2>{{ entry.chat.title }}</h2>
+  <strong class="level">{{ r.label }}</strong>
+  <p><strong>{{ r.action }}</strong></p>
+  {% if r.level in ['emergency','urgent'] %}<a href="/emergency">Emergency Assistance</a>{% endif %}
+  <p>{{ r.summary or r.answer or r.reasons|join(' ') }}</p>
+  {% if r.warnings %}<ul>{% for warning in r.warnings %}<li>{{ warning }}</li>{% endfor %}</ul>{% endif %}
+  {% if r.sources %}<details><summary>Educational references</summary>
+  {% for source in r.sources %}<p><a rel="noreferrer" target="_blank" href="{{ source.url }}">{{ source.title }} ↗</a> {{ source.origin }}</p>{% endfor %}
+  </details>{% endif %}
+  <button class="resume" data-chat="{{ entry.chat.id }}">Open full chat {{ icon('arrow') }}</button>
+</article>
+{% else %}
+<section class="panel"><h2>No temporary summaries available</h2>
+<p>Only your own chat summaries appear here. The symptom checker’s hardcoded demonstration data is excluded.</p>
+<a class="primary" href="/">Open health chat</a></section>
+{% endfor %}
+<p>Reports disappear with their chats after 20 minutes of inactivity or when deleted. No permanent medical history is saved.</p>
 {% endblock %}

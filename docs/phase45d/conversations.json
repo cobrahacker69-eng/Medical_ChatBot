@@ -1,0 +1,107 @@
+{
+  "stomach": [
+    {
+      "input": "My stomach hurts for two days",
+      "rendered": "Undetermined\nLocal MedlinePlus information\n\nYou mentioned — abdominal pain · Duration — for two days · Location — stomach\n\nI can help sort through the details, but this description alone can’t establish a cause.\n\nFrom the references\n\nThe abdomen contains several organs, so abdominal pain can have different sources.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nMedlinePlus · Abdominal Pain ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nWhere exactly do you feel the pain?\n\nCopy responseFind medical care",
+      "links": [
+        "https://medlineplus.gov/abdominalpain.html"
+      ]
+    }
+  ],
+  "ear": [
+    {
+      "input": "My right ear hurts since morning",
+      "rendered": "Undetermined\nLocal MedlinePlus information\n\nYou mentioned — ear pain · Onset — since morning · Side — right · Location — ear\n\nI can help sort through the details, but this description alone can’t establish a cause.\n\nFrom the references\n\nEar disorders can include pain or tenderness.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nMedlinePlus · Ear Disorders ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nHave you noticed any change in hearing with the ear pain?\n\nCopy responseFind medical care",
+      "links": [
+        "https://medlineplus.gov/eardisorders.html"
+      ]
+    }
+  ],
+  "headache": [
+    {
+      "input": "I have a headache and dizziness",
+      "rendered": "Medical consultation\nLocal MedlinePlus information\n\nYou mentioned — dizziness, headache\n\nHeadache has many causes; a migraine or another diagnosis cannot be established here.\n\nFrom the references\n\nTension headaches are a common type of headache.\n\nDizziness can feel like lightheadedness or unsteadiness.\n\nHeadache requires context about onset and associated symptoms.\n\nNext step\nArrange a clinical review. Note when the symptoms began and whether they started together.\nWarning signs\nSudden severe headache, weakness or speech changes need emergency assessment.\nMedlinePlus · Headache ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\nMedlinePlus · Dizziness and Vertigo ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nWhen did this start, or how long has it been happening?\n\nCopy responseFind medical care",
+      "links": [
+        "https://medlineplus.gov/headache.html",
+        "https://medlineplus.gov/dizzinessandvertigo.html"
+      ]
+    }
+  ],
+  "cough": [
+    {
+      "input": "I have a cough, fever and body aches",
+      "rendered": "Medical consultation\nLocal MedlinePlus information\n\nYou mentioned — body aches, cough, fever\n\nFever and cough can have several causes, including respiratory infections; text cannot identify the cause.\n\nFrom the references\n\nCoughing helps clear the throat and airways.\n\nA fever is a body temperature that is higher than normal.\n\nFever with cough needs assessment in context.\n\nNext step\nArrange a clinical review. Note when the symptoms began and whether they started together.\nWarning signs\nNew breathing difficulty needs immediate assessment.\nMedlinePlus · Cough ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\nMedlinePlus · Fever ↗\nLocal excerpt · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nI found references for only part of your question.\n\nWhen did this start, or how long has it been happening?\n\nCopy responseFind medical care",
+      "links": [
+        "https://medlineplus.gov/cough.html",
+        "https://medlineplus.gov/fever.html"
+      ]
+    }
+  ],
+  "knee": [
+    {
+      "input": "My knee hurts when I walk",
+      "rendered": "Undetermined\nLocal MedlinePlus information\n\nYou mentioned — joint pain · Location — knee\n\nI can help sort through the details, but this description alone can’t establish a cause.\n\nFrom the references\n\nThe knee is a joint where bones meet.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nMedlinePlus · Joint Disorders ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nWhen did this start, or how long has it been happening?\n\nCopy responseFind medical care",
+      "links": [
+        "https://medlineplus.gov/jointdisorders.html"
+      ]
+    }
+  ],
+  "rash": [
+    {
+      "input": "I have a skin rash",
+      "rendered": "Undetermined\nLocal MedlinePlus information\n\nYou mentioned — rash\n\nI can help sort through the details, but this description alone can’t establish a cause.\n\nFrom the references\n\nMany rashes are itchy, red, painful, and irritated.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nMedlinePlus · Rashes ↗\nLocal excerpt · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nWhere is the skin change, and has it spread?\n\nCopy responseFind medical care",
+      "links": [
+        "https://medlineplus.gov/rashes.html"
+      ]
+    }
+  ],
+  "urinary": [
+    {
+      "input": "I have urinary discomfort",
+      "rendered": "Undetermined\nLocal MedlinePlus information\n\nYou mentioned — urinary discomfort\n\nI can help sort through the details, but this description alone can’t establish a cause.\n\nFrom the references\n\nMedlinePlus advises discussing urinary problems with a healthcare professional.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nMedlinePlus · Urine and Urination ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nDoes the discomfort happen when you pass urine, or at other times?\n\nCopy responseFind medical care",
+      "links": [
+        "https://medlineplus.gov/urineandurination.html"
+      ]
+    }
+  ],
+  "dengue": [
+    {
+      "input": "What is dengue?",
+      "rendered": "General health information\nLocal MedlinePlus information\nFrom the references\n\nDengue is a viral infection.\n\nDengue spreads to people through the bite of an infected mosquito.\n\nMedlinePlus · Dengue ↗\nLocal excerpt · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nWhat would you like to understand — symptoms, causes or care?\n\nCopy response",
+      "links": [
+        "https://medlineplus.gov/dengue.html"
+      ]
+    }
+  ],
+  "multiple": [
+    {
+      "input": "I have had a cough for five days, but my ear started hurting this morning.",
+      "rendered": "Undetermined\nLocal MedlinePlus information\n\nYou mentioned — cough, ear pain · Cough — for five days · Ear pain — ear, this morning\n\nI can help sort through the details, but this description alone can’t establish a cause.\n\nFrom the references\n\nCoughing helps clear the throat and airways.\n\nEar disorders can include pain or tenderness.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nMedlinePlus · Cough ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\nMedlinePlus · Ear Disorders ↗\nLocal paraphrase · Courtesy of MedlinePlus from the National Library of Medicine · 12/17/2026 02:30:05\n\nHave you noticed any change in hearing with the ear pain?\n\nCopy responseFind medical care",
+      "links": [
+        "https://medlineplus.gov/cough.html",
+        "https://medlineplus.gov/eardisorders.html"
+      ]
+    }
+  ],
+  "ambiguous": [
+    {
+      "input": "I feel pressure somewhere",
+      "rendered": "Undetermined\nLocal educational fallback\n\nCould you describe the sensation and where you notice it? No supported symptom phrase was recognized; this does not rule out a serious problem.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\nCopy responseFind medical care",
+      "links": []
+    }
+  ],
+  "emergency": [
+    {
+      "input": "My chest feels tight",
+      "rendered": "Emergency\nIndependent emergency response\nAct now\nContact local emergency services now. Do not wait for this chat.\n\nReported chest pain or pressure needs immediate assessment under this precautionary policy.\n\nImportant\nAsk someone nearby to help if possible. Follow emergency service instructions.\nCopy response",
+      "links": []
+    }
+  ],
+  "insufficient": [
+    {
+      "input": "My wrist joint aches",
+      "rendered": "Undetermined\nLocal educational fallback\n\nYou mentioned — joint pain · Location — wrist\n\nI can help sort through the details, but this description alone can’t establish a cause.\n\nThe available description does not establish an urgency level. Absence of a matched warning does not mean it is safe.\n\nNext step\nClarify the symptoms and contact a healthcare professional if concerned. Do not wait for this tool if symptoms are severe, new or worsening.\n\nI couldn't verify a matching reference for that description.\n\nWhen did this start, or how long has it been happening?\n\nCopy responseFind medical care",
+      "links": []
+    }
+  ]
+}

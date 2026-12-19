@@ -1,5 +1,6 @@
 """Local chat transport. Session data lives in server memory."""
 from threading import Lock
+from copy import deepcopy
 from time import monotonic
 import json
 import re
@@ -99,7 +100,7 @@ def validate_plan(plan, passages, options):
     if not isinstance(plan, dict) or set(plan) != {"passages", "question"}:
         raise ProviderFailure("structured_output")
     ids, question = plan["passages"], plan["question"]
-    if (not isinstance(ids, list) or len(ids) > 3 or (passages and not ids)
+    if (not isinstance(ids, list) or len(ids) > 3
             or any(type(i) is not int or not 0 <= i < len(passages) for i in ids)
             or len(set(ids)) != len(ids) or question not in (options or [""])):
         raise ProviderFailure("medical_evidence")
@@ -118,27 +119,56 @@ def response_status(reply):
         return "Live medical information"
     if any(o.startswith("Cached") for o in origins):
         return "Cached medical information"
+    if any(o.startswith("Local ") for o in origins):
+        return "Local MedlinePlus information"
     return "Local educational fallback"
+
+
+ANSWERS = {
+    **{key: ["Yes", "No"] for key in ("loss", "hearing", "fever", "spread", "swelling", "flank")},
+    "severity": ["Mild", "Moderate", "Severe"],
+    "duration": ["1 day", "2 days", "1 week"],
+    "side": ["Left", "Right", "Both"],
+    "progression": ["Improving", "Getting worse"],
+    "focus": ["Symptoms", "Causes", "Care"],
+}
 
 
 def respond(state, message):
     reply = compose_reply(state, message)
+    if state.assessments:
+        # Evidence abstention can turn a general information request into an incomplete assessment.
+        state.assessment.update(level=reply["level"],action=reply["action"])
     reply["status"] = response_status(reply)
+    if has_request_context():
+        if reply.get("question") and reply["level"] not in ("urgent", "emergency"):
+            reply["choices"] = ANSWERS.get(state.pending, [])
+        reply.pop("diagnostic",None)
+        reply.pop("evidence_state",None)
     return reply
 
 
 def compose_reply(state, message):
     reply, work = advance(state, message)
     if not work:
+        if reply["level"] in ("emergency","urgent"):
+            reply["evidence_state"] = "safety"
         return reply
     context, options = work
+    # These server-owned fields are context only. A plan cannot replace them.
+    context.update(urgency=reply["level"],change=state.turn_kind)
     services = current_app.extensions
-    if services["ai"] and has_request_context() and not allow_ai():
+    consent_blocked = bool(services["ai"] and has_request_context() and
+                           (request.headers.get("X-Disable-AI")=="1" or not allow_ai()))
+    if consent_blocked:
         services = dict(services, ai=None)
-    if (isinstance(services["ai"], Groq) and not context["topics"] and context["intent"] == "education"
+    # Only explicitly labelled abbreviations are eligible for interpretation.
+    # A short unknown name in "Explain ..." must not become a provider prompt.
+    term_request = re.fullmatch(r"(?:explain|define|what is) the term ([a-z]{2,4})\??",message,re.I|re.ASCII)
+    if (term_request and isinstance(services["ai"], Groq) and not context["topics"] and context["intent"] == "education"
             and not context["symptoms"] and not context["negated"] and not context["past"]):
         try:
-            term = services["ai"].interpret(message)
+            term = services["ai"].interpret(term_request[1])
             if term in TOPICS and term not in DRUGS.values():
                 context["topics"] = context["search_topics"] = state.topics = [term]
                 reply["answer"] = f"Groq interpreted your question as {term}. Please correct this if needed."
@@ -148,13 +178,14 @@ def compose_reply(state, message):
             reply["answer"] = "Groq terminology lookup unavailable."
     cards = reply["medications"] = []
     passages, notices = retrieve(context, services["references"], services.get("drugs"), cards)
+    observations = context.pop("observations",[])
     generated = ""
     educational = context["intent"] in ("education", "diagnosed")
     if not educational and context["focus"] == "overview":
         passages = [p for p in passages if p["text"] not in state.shared]
     elif educational:
         # Keep the focused result available, but prefer fresh evidence on "tell me more".
-        if context["focus"] == "overview" and len(state.turns) > 1:
+        if context["focus"] == "overview" and len(state.transcript) > 1:
             passages.sort(key=lambda p: p["text"] in state.shared)
         context["already_shown"] = [f"E{i}" for i, p in enumerate(passages) if p["text"] in state.shared]
     if not educational and not passages and context["focus"] != "overview":
@@ -163,41 +194,89 @@ def compose_reply(state, message):
         if reply["level"] == "information":
             reply.update(level="undetermined", label=LABELS["undetermined"])
         reply["answer"] = (reply["answer"] + " I couldn't verify an explanation for that question. Try a different term or ask a healthcare professional.").strip()
-        options = []
+        options = [key for key in options if key in ("location","detail")]
+        if not context["topics"] and not options:
+            reply["answer"] += " Could you check the spelling or describe the symptoms?"
     if set(context["topics"]) & {*DRUGS.values(), "medicines"}:
         notices.append("Check the exact product with a pharmacist or prescriber before changing treatment.")
     # Deterministic fallback uses the same evidence and only unanswered fields.
     ids = [0] if passages else []
     if len(passages) > 1 and context["focus"] == "overview" and educational:
         ids.append(1)
-    if len(context["topics"]) == 2 and passages:
-        other = next((i for i, p in enumerate(passages) if p["url"] != passages[0]["url"]), None)
-        if other is not None:
-            ids = [0, other]
+    if len(context["search_topics"]) >= 2 and passages:
+        first = {}
+        for i,p in enumerate(passages):
+            first.setdefault(p["url"],i)
+        ids = list(first.values())[:3]
     state.pending = options[0] if options else ""
-    if services["ai"] and (passages or options):
+    # No evidence to order on routine short answers. Keep the local clarification.
+    local_only = isinstance(services["ai"],Groq) and not passages and (
+        not context["search_topics"] or bool(set(context["topics"]) & set(DRUGS.values())))
+    if services["ai"] and (passages or options) and not local_only:
         try:
             texts = [p["text"] for p in passages]
             if isinstance(services["ai"], Groq):
+                context["evidence_topics"] = {f"E{i}":p["title"] for i,p in enumerate(passages)}
                 plan, generated = services["ai"].compose(context, texts, options, message)
             else:
                 plan = services["ai"].generate(context, texts, options)
-            ids, state.pending = validate_plan(plan, passages, options)
-            if ids or plan["question"]:
-                reply["mode"] = "ai"
+            # Explicit abstention can leave the question empty. The local
+            # controller retains the next safe field instead of forcing an ID.
+            choices = [*options,""] if context.get("abstained") else options
+            selected, question = validate_plan(plan,passages,choices)
+            if not selected and passages:
+                # Keep the internal legacy signal without revealing it in HTTP responses.
+                if not context.get("abstained") and (not isinstance(services["ai"],Groq) or not question):
+                    reply["diagnostic"] = "medical_evidence"
+                ids = []
+                state.pending = question or state.pending
+                if (not context.get("abstained") and not question and not educational and len(context["search_topics"])==1
+                        and passages[0]["origin"]=="Saved educational note"
+                        and passages[0]["title"].casefold() in context["symptoms"]):
+                    # Only an independently matched, current-symptom overview may survive
+                    # an empty legacy plan. No retrieved passage is forced into an answer.
+                    ids = [0]
+                    notices.append("Only a saved symptom overview is available.")
+                else:
+                    notices.append("I couldn't verify a relevant passage for this question.")
+            else:
+                ids, state.pending = selected,question
+                if ids or plan["question"]:
+                    reply["mode"] = "ai"
+                if ids and context.get("validated_lead") and not reply["answer"].startswith("Groq interpreted"):
+                    if (educational and not reply["answer"]) or reply["answer"].startswith("I can help sort through"):
+                        reply["answer"]=context["validated_lead"]
         except Exception as exc:
             # This boundary covers optional generation only. Never catch safety failures here.
             generated = ""
             reply["diagnostic"] = diagnostic(exc)
-            notices.append("AI unavailable (" + reply["diagnostic"] + "). Using local selection.")
+            if reply["diagnostic"] == "medical_evidence" and any(
+                    p["origin"] != "Saved educational note" for p in passages):
+                ids = []
+                notices.append("I couldn't verify a relevant passage for this question.")
+            else:
+                notices.append("The AI quota is unavailable. Using local information." if
+                               "quota" in reply["diagnostic"] else "AI is unavailable. Using local information.")
+    elif consent_blocked:
+        notices.append("External AI is off for this chat. Using local information.")
     elif current_app.config["AI"] != "off" and not services["ai"]:
         reply["diagnostic"] = configuration_issue(current_app.config)
-        notices.append("AI is not configured (" + reply["diagnostic"] + "). Using local selection.")
+        notices.append("AI is not configured or enabled for this chat. Using local information.")
+    if isinstance(services["ai"],Groq) and not local_only and (passages or options):
+        event = "accepted" if reply["mode"]=="ai" else reply.get("diagnostic","fallback")
+        services["ai"].outcome("abstained" if context.get("abstained") else event)
+    if ids:
+        state.evidence_refs = [passages[i]["ref"] for i in ids if "ref" in passages[i]]
+    reply["guidance"] = reply["answer"]
+    reply["education"] = []
     cited = set()
     for i in ids:
         passage = passages[i]
+        if passage.get("self_care"):
+            state.assessment["self_care"]="conditional education only"
         state.shared.add(passage["text"])
         reply["answer"] = (reply["answer"] + " " + passage["text"]).strip()
+        reply["education"].append(passage["text"])
         if passage["url"] not in cited:
             reply["sources"].append({k: passage[k] for k in ("url", "title", "origin", "provider") if k in passage})
             cited.add(passage["url"])
@@ -208,6 +287,22 @@ def compose_reply(state, message):
     if state.pending:
         state.asked.add(state.pending)
         reply["question"] = followup(state.pending, generated) if reply["mode"] == "ai" else QUESTIONS[state.pending]
+        if state.events[-1].get("question")==state.pending and not state.events[-1].get("changes"):
+            reply["question"] = "If you can, give an approximate answer or say skip. " + reply["question"]
+    requested = set(context["search_topics"]) - set(DRUGS.values())
+    current = {m["symptom"] for m in observations if m["status"]=="present"}
+    partial = bool(cited and (len(cited)<len(requested) or
+                   (not educational and len(current)>len(cited))))
+    if partial:
+        notices.append("I found references for only part of your question.")
+    if not cited and not cards and not notices and current and not state.evidence_refs:
+        notices.append("I couldn't verify a matching reference for that description.")
+    reply["evidence_state"] = ("partial" if partial else
+                               "found" if cited else "clarify" if state.pending else "insufficient")
+    if not cited and any("library is unavailable" in n for n in notices):
+        reply["evidence_state"] = "database_unavailable"
+    elif not cited and any("search quota" in n or "search is unavailable" in n for n in notices):
+        reply["evidence_state"] = "provider_unavailable"
     reply["notice"] = " ".join(notices)
     return reply
 
@@ -268,7 +363,7 @@ def restore():
         return failure("This temporary chat expired or is unavailable. Start a new chat and restate important details.", 410)
     try:
         state.touched = monotonic()
-        return {"id": cid, "messages": list(state.messages), "turn": len(state.turns)}
+        return {"id": cid, "messages": list(state.messages), "turn": len(state.transcript)}
     finally:
         state.lock.release()
 
@@ -314,18 +409,22 @@ def chat():
     if not state:
         return failure("Chat expired, busy or unavailable. Retry or start a new chat.", 409)
     try:
-        if data["id"] == state.last_id and data["turn"] == len(state.turns) - 1:
+        if data["id"] == state.last_id and data["turn"] == len(state.transcript) - 1:
             if state.last_input == message:
                 return state.last_reply
             return failure("This message ID was already used.", 409)
-        if data["turn"] != len(state.turns):
+        if data["turn"] != len(state.transcript):
             return failure("Chat out of sync. Please start a new chat.", 409)
-        if len(state.turns) >= MAX_TURNS or sum(map(len, state.turns)) + len(message) > 3800:
+        if len(state.transcript) >= MAX_TURNS or sum(map(len, state.transcript)) + len(message) > 3800:
             return failure("This demo chat is full. Start a new chat and restate important details.", 409)
-        reply = respond(state, message.strip())
+        # Commit a turn only after composition succeeds. A retry sees the last
+        # complete transcript even if a local adapter unexpectedly raised.
+        staged = deepcopy(state, {id(state.lock):state.lock})
+        reply = respond(staged, message.strip())
+        vars(state).update(vars(staged))
         if not state.messages and state.title == "New chat":
             state.title = "Conversation " + state.created.strftime("%H:%M:%S UTC")
-        state.messages.extend([dict(role="user", text=message), dict(role="assistant", reply=reply)])
+        state.messages.extend([dict(role="user", text=message), dict(role="assistant", reply=reply, date=datetime.now(timezone.utc).strftime("%d %b %Y, %H:%M UTC"))])
         chats.save(state)
         state.last_id, state.last_input, state.last_reply = data["id"], message, reply
         return reply

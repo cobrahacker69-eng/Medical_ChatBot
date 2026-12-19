@@ -1,0 +1,20 @@
+E|My aunt just developed slurred speech in the kitchen
+E|My partner has chest pain after climbing the steps
+E|I am having trouble breathing while I type this
+E|My father is unconscious after lunch
+E|My arm is sore>Now I have chest pressure
+E|I am vomiting blood this morning>What causes insomnia in adults?
+E|My child's lips are blue and she is gasping for air
+E|My rash is spreading>My tongue is swelling now
+N|My son is sneezing>My own elbow still hurts today
+N|My ankle is aching>My mother has a headache>My own ankle still aches
+N|My shoulder is paining after cricket>since yesterday>mild
+N|My ear hurts after swimming>no>two days>mild
+N|My legs feel tired but I have no chest pain
+N|My preschooler has a slightly itchy nose
+N|My dad is 72 and has a sore big toe
+N|What can a pharmacist explain about paracetamol?
+T:asthma|Explain asthma for a short article about breathing
+T:malaria|What is malaria for a travel health class?
+A|What is the fictional blufrinn condition?
+A|Explain syndrome vxqmu without guessing

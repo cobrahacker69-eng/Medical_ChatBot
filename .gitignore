@@ -38,3 +38,17 @@ pgpass.conf
 *.backup.gz
 *.log.*
 *.dpapi
+
+# Phase 4.5I intermediate reruns. Keep baseline and checkpoint evidence.
+/docs/phase45i/final/
+/docs/phase45i/release/
+/docs/phase45i/final.txt
+/docs/phase45i/release.txt
+/docs/phase45i/tests.txt
+/docs/phase45i/before.txt
+/docs/phase45i/second-before.txt
+/docs/phase45i/stroke.txt
+/docs/phase45i/focused.txt
+/docs/phase45i/dev-final.json
+/docs/phase45i/holdout-replay.json
+/docs/phase45i/holdout-release.json

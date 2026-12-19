@@ -9,9 +9,17 @@ from conversation import TOPICS
 from local_demo import Window
 from providers import MEDLINE, Quota, Unavailable, fetch
 from topics import DRUGS
+from knowledge import Library, CREDIT
+from retrieval import Concern, concerns, rank, UNTRUSTED
 
 # Short paraphrases of the linked pages. These are neither API results nor clinical rules.
 NOTES = {
+    "abdominal pain": ("abdominalpain", {
+        "overview": "The abdomen contains several organs, so abdominal pain can have different sources."}),
+    "joint disorders": ("jointdisorders", {
+        "overview": "Joint pain can occur alongside stiffness, redness or swelling."}),
+    "urine and urination": ("urineandurination", {
+        "overview": "MedlinePlus advises discussing urinary problems with a healthcare professional."}),
     "cough": ("cough", {
         "overview": "Coughing is a reflex that helps clear the airways.",
         "causes": "Colds and flu can trigger a new cough. Longer-lasting coughs can have different causes, including reflux.",
@@ -161,9 +169,46 @@ class Medline:
         return [dict(item, origin="Live MedlinePlus search") for item in results]
 
 
+class LocalReferences:
+    """Expose only filtered, exact-topic evidence to chat, never raw FTS hits."""
+    def __init__(self, remote=None, library=None):
+        self.library = library or Library()
+        self.remote = remote
+
+    strategy = "hybrid"
+
+    def search(self, topic):
+        return self.select(Concern(topic),[])
+
+    def select(self, concern, notices):
+        topic = concern.topic
+        if topic == "pain" or topic not in TOPICS:
+            return []
+        passages = rank(self.library,concern,UNSAFE,self.strategy)
+        if passages:
+            return passages
+        if passages is None or not self.library.available():
+            notices.append("The local medical library is unavailable.")
+        return remote_results(self.remote, topic) if self.remote else []
+
+
+def remote_results(service, topic):
+    """Only the local ranker can issue passage references and attribution."""
+    rows = service.search(topic)
+    if not isinstance(rows, list):
+        return []
+    return [row for row in rows[:6] if isinstance(row, dict)
+            and "ref" not in row and row.get("origin") in
+            ("Live MedlinePlus search", "Cached MedlinePlus search")]
+
+
 def retrieve(context, service, drugs=None, cards=None):
     passages, notices = [], []
-    for topic in context["search_topics"]:
+    for concern in concerns(context):
+        topic = concern.topic
+        if topic == "pain":
+            notices.append("Insufficient evidence. Please describe where the pain is.")
+            continue
         results = []
         if topic in DRUGS.values() and drugs:
             try:
@@ -181,29 +226,56 @@ def retrieve(context, service, drugs=None, cards=None):
                 notices.append("US medication lookup unavailable or quota reached.")
         elif service and topic not in DRUGS.values():
             try:
-                results = service.search(topic)
+                results = (service.select(concern,notices) if isinstance(service,LocalReferences)
+                           else remote_results(service, topic))
             except Quota:
                 notices.append("Medical search quota reached.")
             except (Unavailable, TimeoutError):
                 notices.append("Live medical search is unavailable.")
+        # Validate every adapter's results before offering them to either selector.
+        allowed = {topic,"b vitamins"} if topic=="vitamin b12 deficiency" else {topic}
+        if topic=="joint disorders" and concern.site in ("knee","knees"):
+            allowed.add("knee injuries and disorders")
+        if not isinstance(results,list):
+            results = []
+        results = [p for p in results[:6] if isinstance(p,dict) and
+                   isinstance(p.get("title"),str) and p["title"].casefold() in allowed
+                   and isinstance(p.get("url"),str) and URL.fullmatch(p["url"])
+                   and isinstance(p.get("text"),str) and 12 <= len(p["text"]) <= 260
+                   and not UNTRUSTED.search(p["text"]) and isinstance(p.get("origin"),str)
+                   and (p.get("ref") or (
+                       not UNSAFE.search(p["text"]) and
+                       p["title"].casefold() in p["text"].casefold() and
+                       p["url"] == "https://medlineplus.gov/"+re.sub("[^a-z0-9-]","",p["title"].casefold())+".html"))]
         focus = context["focus"]
+        if topic=="cough" and focus=="care" and context["intent"]=="education":
+            # Reviewed informational note only, never a personalized disposition.
+            results = [dict(title="Cough",origin="Saved educational note",
+                            url="https://medlineplus.gov/ency/article/003072.htm",
+                            text=NOTES["cough"][1]["care"],self_care=True)]
         if results:
-            results.sort(key=lambda p: topic not in p["text"].casefold())
-            if context["intent"] == "symptoms" and focus == "overview":
-                focus = "causes"
-            if focus in KEYWORDS:
-                results.sort(key=lambda p: not re.search(KEYWORDS[focus], p["text"], re.I))
+            if not results[0].get("ref"):
+                results.sort(key=lambda p: topic not in p["text"].casefold())
+                if focus in KEYWORDS:
+                    results.sort(key=lambda p: not re.search(KEYWORDS[focus], p["text"], re.I))
             passages.extend(results[:3])
-        elif topic in NOTES:
+        elif topic=="joint disorders" and concern.site not in ("","joint","joints"):
+            notices.append("I couldn't verify a reference for that specific joint.")
+        elif topic in NOTES or topic=="rashes":
+            if topic=="rashes":
+                topic="skin conditions"
             slug, notes = NOTES[topic]
             if focus == "overview" and context["intent"] == "symptoms":
-                order = dict.fromkeys(("causes", "overview", "symptoms"))
+                order = dict.fromkeys(("overview", "symptoms", "causes"))
             else:
                 order = dict.fromkeys((focus, "overview", *notes))
             texts = [notes[key] for key in order if key in notes]
             passages.extend(dict(text=text, title=topic.title() if topic != "medicines" else "Drug Reactions",
                                  url=f"https://medlineplus.gov/{slug}.html", origin="Saved educational note")
                             for text in texts[:3])
-        elif context["intent"] in ("education", "diagnosed") and topic not in DRUGS.values():
+        elif topic not in DRUGS.values():
             notices.append(f"No matching reference available for {topic}.")
-    return passages, list(dict.fromkeys(notices))
+    unique = {}
+    for item in passages:
+        unique.setdefault(" ".join(item["text"].casefold().split()),item)
+    return list(unique.values())[:9], list(dict.fromkeys(notices))

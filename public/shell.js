@@ -32,7 +32,13 @@ document.addEventListener("keydown", event => {
 function closeMobile() {
   if (mobile.matches) navigation(false);
 }
-document.querySelector("[aria-current]").onclick = closeMobile;
+document.querySelector("[aria-current]")?.addEventListener("click", closeMobile);
+document.querySelectorAll("[data-chat]").forEach(button => {
+  button.onclick = () => openChat(button.dataset.chat);
+});
+document.addEventListener("pointerdown", event => {
+  if (!byId("rail").hidden && !byId("rail").contains(event.target) && !byId("privacy").open) closeMobile();
+});
 byId("details").onclick = () => byId("privacy").showModal();
 if (byId("privacy-link")) byId("privacy-link").onclick = byId("details").onclick;
 async function post(path, body) {
@@ -40,7 +46,8 @@ async function post(path, body) {
   try {
     response = await fetch("/api/" + path, {
       method: "POST",
-      headers: {"Content-Type": "application/json", "X-Restore-Required":"1", "X-CSRF-Token": document.querySelector("[name=csrf-token]").content},
+      headers: {"Content-Type": "application/json", "X-Restore-Required":"1", "X-CSRF-Token": document.querySelector("[name=csrf-token]").content,
+        ...(path==="chat" && document.getElementById("skip-groq")?.checked ? {"X-Disable-AI":"1"} : {})},
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(35000)
     });
@@ -53,10 +60,15 @@ async function post(path, body) {
 }
 
 async function readChats(id) {
-  const response = await fetch(id ? "/api/restore" : "/api/conversations", {
+  let response, value;
+  try {
+    response = await fetch(id ? "/api/restore" : "/api/conversations", {
     headers: id ? {"X-Conversation":id} : {}, cache:"no-store"
   });
-  const value = await response.json();
+    value = await response.json();
+  } catch {
+    throw new Error("Could not restore chats. Check the local connection.");
+  }
   if (!response.ok) throw new Error(value.error || "Chat unavailable.");
   return value;
 }
@@ -98,6 +110,7 @@ async function listHistory() {
         if (!title) return;
         try {
           await post("rename", {conversation:item.id,title});
+          if (document.querySelector("[data-chat]")) return location.reload();
           await listHistory();
         } catch (error) {historyError(error);}
       };
@@ -109,7 +122,8 @@ async function listHistory() {
           if (conversation === item.id) {
             sessionStorage.removeItem("thread");
             location.reload();
-          } else await listHistory();
+          } else if (document.querySelector("[data-chat]")) location.reload();
+          else await listHistory();
         } catch (error) {historyError(error);}
       };
       row.append(button, edit, remove);

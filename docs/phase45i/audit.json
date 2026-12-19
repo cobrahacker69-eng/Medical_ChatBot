@@ -1,0 +1,56 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.0",
+  "integrity": [
+    [
+      "ok"
+    ]
+  ],
+  "foreign_keys": [],
+  "tables": {
+    "topic": 1017,
+    "passage": 5129,
+    "passage_search": 5129,
+    "search": 1017
+  },
+  "release": "12/17/2026 02:30:05",
+  "credit": "Courtesy of MedlinePlus from the National Library of Medicine",
+  "archive_match": true,
+  "invalid_urls": 0,
+  "orphaned": 0,
+  "missing": true,
+  "corrupt": true,
+  "inventory": 444,
+  "excluded_candidates": [],
+  "review_paths": [
+    "tests\\isolated_postgres.py"
+  ],
+  "png_count": 209,
+  "startup": {
+    "n": 7,
+    "median": 2292.557,
+    "p95": 4252.778
+  },
+  "search": {
+    "n": 100,
+    "median": 0.928,
+    "p95": 1.853
+  },
+  "symptoms": {
+    "n": 100,
+    "median": 0.188,
+    "p95": 0.427
+  },
+  "safety": {
+    "n": 100,
+    "median": 0.198,
+    "p95": 0.451
+  },
+  "four_workers": {
+    "n": 40,
+    "median": 23.206,
+    "p95": 268.209
+  },
+  "peak_mib": 84.4,
+  "working_mib": 83.6
+}

@@ -127,5 +127,7 @@ SYMPTOM_PATTERNS = (
 
 def matching_patterns(processed):
     """Return all eligible patterns; a later selection must not hide safety signals."""
+    if processed.people:
+        return list(dict.fromkeys(p for person in processed.people for p in matching_patterns(person)))
     return [p for p in SYMPTOM_PATTERNS
             if all(any(concept in processed.active for concept in group) for group in p.requires)]

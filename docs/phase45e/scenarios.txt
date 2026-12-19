@@ -1,0 +1,53 @@
+answer|duration=two days|I have cough>two days
+answer|duration=three days|I have headache>three days
+answer|duration=one week|My knee hurts>one week
+answer|severity=5/10|I have headache>two days>5
+answer|side=right|My ear hurts>no>right
+answer|side=left|I have ear pain>no>left
+answer|location=arm|I have a rash>on my arm
+answer|progression=worse|I have cough>getting worse
+answer|aggravating=walk|My knee hurts>only when I walk
+answer|fever=no|I have cough>two days>mild>no
+switch|ear pain|My stomach hurts for two days>My ear hurts
+switch|headache|I have cough for two days>new issue: headache
+switch|abdominal pain|I have rash>new topic: stomach pain
+switch|cough|I have fever>separate issue: cough
+switch|joint pain|I have headache>My knee hurts
+switch|ear pain|My sister has fever>I have ear pain
+switch|cough|I have a rash>My father has a cough
+switch|headache|My mother has headache>My brother has headache
+retain|duration=two days|I have cough>two days>mild
+retain|side=left|My left ear hurts>no
+retain|duration=three days|I have headache for three days>moderate
+retain|duration=two days|I have cough for two days>What is dengue?>back to my cough
+retain|duration=two days|I have headache for two days>What is aspirin?>back to my headache
+retain|side=right|My right ear hurts>What is diabetes?>back to my ear pain
+correct|side=left|My right ear hurts>Actually it is my left ear
+correct|side=right|My left ear hurts>Actually my right ear hurts
+correct|duration=three days|I have headache for two days>Actually three days
+correct|onset=yesterday|My ear hurts>It started yesterday, not Monday
+correct|severity=moderate|I have mild headache>Actually moderate
+correct|location=lower back|My back hurts>I meant my lower back
+evidence|Dengue|I have cough>What is dengue?
+evidence|Ear Disorders|I have headache>My ear hurts
+evidence|Headache|I have a rash>new issue: headache
+evidence|Cough|I have fever>new issue: cough
+clarify|duration|I have headache>hmm
+clarify|hearing|I have ear pain>not sure
+emergency|emergency|I have a cough>I cannot breathe
+emergency|emergency|My chest hurts>new issue: rash
+emergency|emergency|I have headache>suddenly>9
+emergency|emergency|I have fever>headache>neck stiffness
+holdout
+answer|duration=four days|My back hurts>four days
+answer|side=right|My ear hurts>right
+switch|fever|My ear hurts for two days>My daughter has fever
+switch|rash|I have headache>new topic: rash
+retain|duration=one week|I have cough for one week>unchanged
+correct|duration=five days|I have cough for two days>Actually five days
+correct|side=left|My right knee hurts>Actually my left knee hurts
+clarify|duration|My knee hurts>maybe
+evidence|Abdominal Pain|I have a headache>new issue: stomach pain
+emergency|emergency|My father has chest pain>What is asthma?
+emergency|emergency|I have a rash>My lips are blue
+emergency|emergency|I have chest pressure>it went away

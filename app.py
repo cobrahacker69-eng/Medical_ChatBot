@@ -9,7 +9,7 @@ from care import valid
 from providers import Unavailable
 from free_services import RegionalCare, Medicines
 from groq_ai import free_ai
-from evidence import Medline
+from evidence import LocalReferences, Medline
 from local_demo import protect, failure
 from accounts import install, page as access_page, member_only
 from prompts import DISCLAIMER, GENERAL_WARNING
@@ -28,7 +28,7 @@ app.config.update(
 
 protect(app)
 install(app)
-app.extensions["references"] = Medline() if app.config["MEDLINE"] else None
+app.extensions["references"] = LocalReferences(Medline() if app.config["MEDLINE"] else None)
 app.extensions["ai"] = free_ai(app.config)
 app.extensions["drugs"] = Medicines() if app.config["DRUGS"] else None
 app.extensions["places"] = RegionalCare.load() if app.config["OSM"] else None
@@ -36,20 +36,21 @@ app.extensions["chats"] = Chats()
 app.register_blueprint(api)
 
 MENU = [
+    ("/dashboard", "Dashboard", "panel"),
     ("/", "Health chat", "bubble"), ("/assessment", "Symptom checker", "pulse"),
     ("/care", "Find medical care", "pin"), ("/emergency", "Emergency centre", "alert"),
     ("/reports", "Reports", "paper"), ("/settings", "Settings", "settings")
 ]
 
 
-GUEST_MENU = [entry for entry in MENU if entry[0] not in ("/reports", "/settings")]
+GUEST_MENU = [entry for entry in MENU if entry[0] not in ("/dashboard", "/reports", "/settings")]
 GUEST_MENU.append(("/preferences", "Display preferences", "settings"))
 PUBLIC_MENU = [entry for entry in GUEST_MENU if entry[0] in ("/assessment", "/care", "/emergency")]
 
 
 @app.context_processor
 def shell_context():
-    active = {"/analyze": "/assessment", "/dashboard": "/"}.get(request.path, request.path)
+    active = {"/analyze": "/assessment"}.get(request.path, request.path)
     menu = MENU if session.get("identity") else GUEST_MENU if session.guest else PUBLIC_MENU
     page = next((label for path, label, _ in menu if path == active), "MedInsight")
     return dict(menu=menu, active=active, page=page, ai=bool(app.extensions.get("ai")),
@@ -88,13 +89,18 @@ def render_dashboard(error=None, status=200, symptoms=""):
 @app.route("/")
 def home():
     if session.get("identity"):
-        return dashboard()
+        return member_chat()
     return chat_page() if session.guest else access_page("sign-in")
 
 
 @app.get("/dashboard")
 @member_only
 def dashboard():
+    return render_template("dashboard.html", chats=app.extensions["chats"].list_owned(session["csrf"]))
+
+
+@member_only
+def member_chat():
     return chat_page()
 
 
@@ -205,7 +211,23 @@ def emergency():
 @app.route("/reports")
 @member_only
 def reports():
-    return render_template("reports.html")
+    store = app.extensions["chats"]
+    owner = session["csrf"]
+    summaries = []
+    for item in store.list_owned(owner):
+        state = store.acquire((owner, item["id"]), False)
+        if not state:
+            continue
+        try:
+            for entry in reversed(state.messages):
+                reply = entry.get("reply", {})
+                priority = reply.get("level") in ("urgent", "emergency")
+                if reply.get("action") and (priority or reply.get("summary")):
+                    summaries.append(dict(chat=item, reply=reply, date=entry["date"]))
+                    break
+        finally:
+            state.lock.release()
+    return render_template("reports.html", summaries=summaries)
 
 
 @app.get("/preferences")

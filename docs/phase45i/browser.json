@@ -1,0 +1,810 @@
+{
+  "stats": [
+    {
+      "width": 1280,
+      "name": "sign-in",
+      "overflow": [],
+      "dom": 394,
+      "labels": []
+    },
+    {
+      "width": 1280,
+      "name": "forgot",
+      "overflow": [],
+      "dom": 62,
+      "labels": []
+    },
+    {
+      "width": 1280,
+      "name": "register",
+      "overflow": [],
+      "dom": 59,
+      "labels": []
+    },
+    {
+      "width": 1280,
+      "name": "otp",
+      "overflow": [],
+      "dom": 59,
+      "labels": []
+    },
+    {
+      "width": 1280,
+      "name": "chat",
+      "overflow": [],
+      "dom": 206,
+      "labels": []
+    },
+    {
+      "width": 1280,
+      "name": "unavailable",
+      "overflow": [],
+      "dom": 206,
+      "labels": []
+    },
+    {
+      "width": 1280,
+      "name": "structured",
+      "overflow": [],
+      "dom": 206,
+      "labels": []
+    },
+    {
+      "width": 1280,
+      "name": "multi",
+      "overflow": [],
+      "dom": 206,
+      "labels": []
+    },
+    {
+      "width": 1280,
+      "name": "reports",
+      "overflow": [],
+      "dom": 102,
+      "labels": []
+    },
+    {
+      "width": 1280,
+      "name": "dashboard",
+      "overflow": [],
+      "dom": 79,
+      "labels": []
+    },
+    {
+      "width": 1280,
+      "name": "escalation",
+      "overflow": [],
+      "dom": 73,
+      "labels": []
+    },
+    {
+      "width": 1280,
+      "name": "emergency-report",
+      "overflow": [],
+      "dom": 187,
+      "labels": []
+    },
+    {
+      "width": 1280,
+      "name": "settings",
+      "overflow": [],
+      "dom": 84,
+      "labels": []
+    },
+    {
+      "width": 1280,
+      "name": "data-use",
+      "overflow": [],
+      "dom": 64,
+      "labels": []
+    },
+    {
+      "width": 1280,
+      "name": "change-password",
+      "overflow": [],
+      "dom": 49,
+      "labels": []
+    },
+    {
+      "width": 1280,
+      "name": "profile",
+      "overflow": [],
+      "dom": 48,
+      "labels": []
+    },
+    {
+      "width": 1280,
+      "name": "privacy",
+      "overflow": [],
+      "dom": 48,
+      "labels": []
+    },
+    {
+      "width": 1280,
+      "name": "emergency",
+      "overflow": [],
+      "dom": 67,
+      "labels": []
+    },
+    {
+      "width": 1280,
+      "name": "assessment",
+      "overflow": [],
+      "dom": 124,
+      "labels": []
+    },
+    {
+      "width": 1280,
+      "name": "result",
+      "overflow": [],
+      "dom": 92,
+      "labels": []
+    },
+    {
+      "width": 1280,
+      "name": "care",
+      "overflow": [],
+      "dom": 93,
+      "labels": []
+    },
+    {
+      "width": 1280,
+      "name": "results",
+      "overflow": [],
+      "dom": 93,
+      "labels": []
+    },
+    {
+      "width": 1280,
+      "name": "guest-entry",
+      "overflow": [],
+      "dom": 261,
+      "labels": []
+    },
+    {
+      "width": 1280,
+      "name": "references",
+      "overflow": [],
+      "dom": 62,
+      "labels": []
+    },
+    {
+      "width": 390,
+      "name": "sign-in",
+      "overflow": [],
+      "dom": 46,
+      "labels": []
+    },
+    {
+      "width": 390,
+      "name": "forgot",
+      "overflow": [],
+      "dom": 49,
+      "labels": []
+    },
+    {
+      "width": 390,
+      "name": "register",
+      "overflow": [],
+      "dom": 49,
+      "labels": []
+    },
+    {
+      "width": 390,
+      "name": "otp",
+      "overflow": [],
+      "dom": 83,
+      "labels": []
+    },
+    {
+      "width": 390,
+      "name": "chat",
+      "overflow": [],
+      "dom": 116,
+      "labels": []
+    },
+    {
+      "width": 390,
+      "name": "unavailable",
+      "overflow": [],
+      "dom": 116,
+      "labels": []
+    },
+    {
+      "width": 390,
+      "name": "structured",
+      "overflow": [],
+      "dom": 116,
+      "labels": []
+    },
+    {
+      "width": 390,
+      "name": "multi",
+      "overflow": [],
+      "dom": 116,
+      "labels": []
+    },
+    {
+      "width": 390,
+      "name": "reports",
+      "overflow": [],
+      "dom": 71,
+      "labels": []
+    },
+    {
+      "width": 390,
+      "name": "dashboard",
+      "overflow": [],
+      "dom": 54,
+      "labels": []
+    },
+    {
+      "width": 390,
+      "name": "escalation",
+      "overflow": [],
+      "dom": 72,
+      "labels": []
+    },
+    {
+      "width": 390,
+      "name": "emergency-report",
+      "overflow": [],
+      "dom": 150,
+      "labels": []
+    },
+    {
+      "width": 390,
+      "name": "settings",
+      "overflow": [],
+      "dom": 51,
+      "labels": []
+    },
+    {
+      "width": 390,
+      "name": "data-use",
+      "overflow": [],
+      "dom": 64,
+      "labels": []
+    },
+    {
+      "width": 390,
+      "name": "change-password",
+      "overflow": [],
+      "dom": 41,
+      "labels": []
+    },
+    {
+      "width": 390,
+      "name": "profile",
+      "overflow": [],
+      "dom": 51,
+      "labels": []
+    },
+    {
+      "width": 390,
+      "name": "privacy",
+      "overflow": [],
+      "dom": 51,
+      "labels": []
+    },
+    {
+      "width": 390,
+      "name": "emergency",
+      "overflow": [],
+      "dom": 67,
+      "labels": []
+    },
+    {
+      "width": 390,
+      "name": "navigation",
+      "overflow": [],
+      "dom": 67,
+      "labels": []
+    },
+    {
+      "width": 390,
+      "name": "assessment",
+      "overflow": [],
+      "dom": 72,
+      "labels": []
+    },
+    {
+      "width": 390,
+      "name": "result",
+      "overflow": [],
+      "dom": 59,
+      "labels": []
+    },
+    {
+      "width": 390,
+      "name": "care",
+      "overflow": [],
+      "dom": 73,
+      "labels": []
+    },
+    {
+      "width": 390,
+      "name": "results",
+      "overflow": [],
+      "dom": 73,
+      "labels": []
+    },
+    {
+      "width": 320,
+      "name": "sign-in",
+      "overflow": [],
+      "dom": 47,
+      "labels": []
+    },
+    {
+      "width": 320,
+      "name": "forgot",
+      "overflow": [],
+      "dom": 57,
+      "labels": []
+    },
+    {
+      "width": 320,
+      "name": "register",
+      "overflow": [],
+      "dom": 50,
+      "labels": []
+    },
+    {
+      "width": 320,
+      "name": "otp",
+      "overflow": [],
+      "dom": 89,
+      "labels": []
+    },
+    {
+      "width": 320,
+      "name": "chat",
+      "overflow": [],
+      "dom": 166,
+      "labels": []
+    },
+    {
+      "width": 320,
+      "name": "unavailable",
+      "overflow": [],
+      "dom": 166,
+      "labels": []
+    },
+    {
+      "width": 320,
+      "name": "structured",
+      "overflow": [],
+      "dom": 166,
+      "labels": []
+    },
+    {
+      "width": 320,
+      "name": "multi",
+      "overflow": [],
+      "dom": 166,
+      "labels": []
+    },
+    {
+      "width": 320,
+      "name": "reports",
+      "overflow": [],
+      "dom": 75,
+      "labels": []
+    },
+    {
+      "width": 320,
+      "name": "dashboard",
+      "overflow": [],
+      "dom": 55,
+      "labels": []
+    },
+    {
+      "width": 320,
+      "name": "escalation",
+      "overflow": [],
+      "dom": 77,
+      "labels": []
+    },
+    {
+      "width": 320,
+      "name": "emergency-report",
+      "overflow": [],
+      "dom": 68,
+      "labels": []
+    },
+    {
+      "width": 320,
+      "name": "settings",
+      "overflow": [],
+      "dom": 84,
+      "labels": []
+    },
+    {
+      "width": 320,
+      "name": "data-use",
+      "overflow": [],
+      "dom": 128,
+      "labels": []
+    },
+    {
+      "width": 320,
+      "name": "change-password",
+      "overflow": [],
+      "dom": 47,
+      "labels": []
+    },
+    {
+      "width": 320,
+      "name": "profile",
+      "overflow": [],
+      "dom": 53,
+      "labels": []
+    },
+    {
+      "width": 320,
+      "name": "privacy",
+      "overflow": [],
+      "dom": 53,
+      "labels": []
+    },
+    {
+      "width": 320,
+      "name": "emergency",
+      "overflow": [],
+      "dom": 58,
+      "labels": []
+    },
+    {
+      "width": 320,
+      "name": "navigation",
+      "overflow": [],
+      "dom": 58,
+      "labels": []
+    },
+    {
+      "width": 320,
+      "name": "assessment",
+      "overflow": [],
+      "dom": 62,
+      "labels": []
+    },
+    {
+      "width": 320,
+      "name": "result",
+      "overflow": [],
+      "dom": 60,
+      "labels": []
+    },
+    {
+      "width": 320,
+      "name": "care",
+      "overflow": [],
+      "dom": 77,
+      "labels": []
+    },
+    {
+      "width": 320,
+      "name": "results",
+      "overflow": [],
+      "dom": 77,
+      "labels": []
+    },
+    {
+      "width": 768,
+      "name": "sign-in",
+      "overflow": [],
+      "dom": 46,
+      "labels": []
+    },
+    {
+      "width": 768,
+      "name": "forgot",
+      "overflow": [],
+      "dom": 69,
+      "labels": []
+    },
+    {
+      "width": 768,
+      "name": "register",
+      "overflow": [],
+      "dom": 54,
+      "labels": []
+    },
+    {
+      "width": 768,
+      "name": "otp",
+      "overflow": [],
+      "dom": 59,
+      "labels": []
+    },
+    {
+      "width": 768,
+      "name": "chat",
+      "overflow": [],
+      "dom": 108,
+      "labels": []
+    },
+    {
+      "width": 768,
+      "name": "unavailable",
+      "overflow": [],
+      "dom": 108,
+      "labels": []
+    },
+    {
+      "width": 768,
+      "name": "structured",
+      "overflow": [],
+      "dom": 108,
+      "labels": []
+    },
+    {
+      "width": 768,
+      "name": "multi",
+      "overflow": [],
+      "dom": 108,
+      "labels": []
+    },
+    {
+      "width": 768,
+      "name": "reports",
+      "overflow": [],
+      "dom": 146,
+      "labels": []
+    },
+    {
+      "width": 768,
+      "name": "dashboard",
+      "overflow": [],
+      "dom": 91,
+      "labels": []
+    },
+    {
+      "width": 768,
+      "name": "escalation",
+      "overflow": [],
+      "dom": 58,
+      "labels": []
+    },
+    {
+      "width": 768,
+      "name": "emergency-report",
+      "overflow": [],
+      "dom": 50,
+      "labels": []
+    },
+    {
+      "width": 768,
+      "name": "settings",
+      "overflow": [],
+      "dom": 58,
+      "labels": []
+    },
+    {
+      "width": 768,
+      "name": "data-use",
+      "overflow": [],
+      "dom": 67,
+      "labels": []
+    },
+    {
+      "width": 768,
+      "name": "change-password",
+      "overflow": [],
+      "dom": 59,
+      "labels": []
+    },
+    {
+      "width": 768,
+      "name": "profile",
+      "overflow": [],
+      "dom": 42,
+      "labels": []
+    },
+    {
+      "width": 768,
+      "name": "privacy",
+      "overflow": [],
+      "dom": 42,
+      "labels": []
+    },
+    {
+      "width": 768,
+      "name": "emergency",
+      "overflow": [],
+      "dom": 61,
+      "labels": []
+    },
+    {
+      "width": 768,
+      "name": "navigation",
+      "overflow": [],
+      "dom": 61,
+      "labels": []
+    },
+    {
+      "width": 768,
+      "name": "assessment",
+      "overflow": [],
+      "dom": 84,
+      "labels": []
+    },
+    {
+      "width": 768,
+      "name": "result",
+      "overflow": [],
+      "dom": 79,
+      "labels": []
+    },
+    {
+      "width": 768,
+      "name": "care",
+      "overflow": [],
+      "dom": 76,
+      "labels": []
+    },
+    {
+      "width": 768,
+      "name": "results",
+      "overflow": [],
+      "dom": 76,
+      "labels": []
+    },
+    {
+      "width": 1600,
+      "name": "sign-in",
+      "overflow": [],
+      "dom": 158,
+      "labels": []
+    },
+    {
+      "width": 1600,
+      "name": "forgot",
+      "overflow": [],
+      "dom": 50,
+      "labels": []
+    },
+    {
+      "width": 1600,
+      "name": "register",
+      "overflow": [],
+      "dom": 56,
+      "labels": []
+    },
+    {
+      "width": 1600,
+      "name": "otp",
+      "overflow": [],
+      "dom": 56,
+      "labels": []
+    },
+    {
+      "width": 1600,
+      "name": "chat",
+      "overflow": [],
+      "dom": 107,
+      "labels": []
+    },
+    {
+      "width": 1600,
+      "name": "unavailable",
+      "overflow": [],
+      "dom": 107,
+      "labels": []
+    },
+    {
+      "width": 1600,
+      "name": "structured",
+      "overflow": [],
+      "dom": 107,
+      "labels": []
+    },
+    {
+      "width": 1600,
+      "name": "multi",
+      "overflow": [],
+      "dom": 107,
+      "labels": []
+    },
+    {
+      "width": 1600,
+      "name": "reports",
+      "overflow": [],
+      "dom": 56,
+      "labels": []
+    },
+    {
+      "width": 1600,
+      "name": "dashboard",
+      "overflow": [],
+      "dom": 71,
+      "labels": []
+    },
+    {
+      "width": 1600,
+      "name": "escalation",
+      "overflow": [],
+      "dom": 81,
+      "labels": []
+    },
+    {
+      "width": 1600,
+      "name": "emergency-report",
+      "overflow": [],
+      "dom": 74,
+      "labels": []
+    },
+    {
+      "width": 1600,
+      "name": "settings",
+      "overflow": [],
+      "dom": 77,
+      "labels": []
+    },
+    {
+      "width": 1600,
+      "name": "data-use",
+      "overflow": [],
+      "dom": 69,
+      "labels": []
+    },
+    {
+      "width": 1600,
+      "name": "change-password",
+      "overflow": [],
+      "dom": 173,
+      "labels": []
+    },
+    {
+      "width": 1600,
+      "name": "profile",
+      "overflow": [],
+      "dom": 70,
+      "labels": []
+    },
+    {
+      "width": 1600,
+      "name": "privacy",
+      "overflow": [],
+      "dom": 70,
+      "labels": []
+    },
+    {
+      "width": 1600,
+      "name": "emergency",
+      "overflow": [],
+      "dom": 89,
+      "labels": []
+    },
+    {
+      "width": 1600,
+      "name": "assessment",
+      "overflow": [],
+      "dom": 113,
+      "labels": []
+    },
+    {
+      "width": 1600,
+      "name": "result",
+      "overflow": [],
+      "dom": 135,
+      "labels": []
+    },
+    {
+      "width": 1600,
+      "name": "care",
+      "overflow": [],
+      "dom": 342,
+      "labels": []
+    },
+    {
+      "width": 1600,
+      "name": "results",
+      "overflow": [],
+      "dom": 342,
+      "labels": []
+    }
+  ],
+  "errors": []
+}
