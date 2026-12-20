@@ -4,7 +4,23 @@ const byId = id => document.getElementById(id);
 const message = byId("message");
 const thread = byId("thread");
 const mobile = matchMedia("(max-width: 980px)");
-let conversation = sessionStorage.getItem("thread");
+// A blocked storage API must not prevent navigation or temporary chat.
+const tabState = {
+  getItem(key) {
+    try { return sessionStorage.getItem(key); } catch { return null; }
+  },
+  setItem(key, value) {
+    try { sessionStorage.setItem(key, value); }
+    catch { throw new Error("Allow tab storage to reopen a selected chat."); }
+  },
+  removeItem(key) {
+    try { sessionStorage.removeItem(key); } catch { /* Already unavailable */ }
+  },
+  remember(id) {
+    try { this.setItem("thread", id); } catch { /* Server lists recent chats */ }
+  }
+};
+let conversation = tabState.getItem("thread");
 let turn = 0;
 let busy = false;
 
@@ -32,7 +48,15 @@ document.addEventListener("keydown", event => {
 function closeMobile() {
   if (mobile.matches) navigation(false);
 }
-document.querySelector("[aria-current]")?.addEventListener("click", closeMobile);
+document.querySelectorAll("#rail [aria-current=page]").forEach(link => {
+  link.addEventListener("click",event=>{
+    if (link.pathname === location.pathname && !location.hash && !location.search) {
+      event.preventDefault();
+      closeMobile();
+      if (message) message.focus();
+    }
+  });
+});
 document.querySelectorAll("[data-chat]").forEach(button => {
   button.onclick = () => openChat(button.dataset.chat);
 });
@@ -54,6 +78,9 @@ async function post(path, body) {
   } catch {
     throw new Error("No response from the local server. Check your connection.");
   }
+  if (response.status === 403 || response.status === 401) {
+    throw new Error("Your session may have expired. Refresh the page and sign in again or continue as a guest.");
+  }
   const result = await response.json().catch(() => null);
   if (!response.ok || !result) throw new Error(result?.error || "The request failed. Please retry.");
   return result;
@@ -74,8 +101,9 @@ async function readChats(id) {
 }
 
 function openChat(id) {
-  sessionStorage.removeItem("saved-thread");
-  sessionStorage.setItem("thread", id);
+  tabState.removeItem("saved-thread");
+  try { tabState.setItem("thread", id); }
+  catch (error) { alert(error.message); return false; }
   location.assign("/");
 }
 
@@ -89,7 +117,7 @@ byId("new").onclick = async () => {
   if (busy) return;
   byId("new").disabled = true;
   try {
-    openChat((await post("new", {})).id);
+    if (openChat((await post("new", {})).id) === false) byId("new").disabled = false;
   } catch (error) {
     historyError(error);
     byId("new").disabled = false;
@@ -104,6 +132,7 @@ async function listHistory() {
     for (const item of items) {
       const row = element("div", "", "history-row");
       const button = element("button", item.title);
+      if (conversation === item.id && !tabState.getItem("saved-thread")) button.setAttribute("aria-current","true");
       button.onclick = () => openChat(item.id);
       const edit = element("button", "Rename");
       edit.onclick = async () => {
@@ -121,7 +150,7 @@ async function listHistory() {
         try {
           await post("reset", {conversation:item.id});
           if (conversation === item.id) {
-            sessionStorage.removeItem("thread");
+            tabState.removeItem("thread");
             location.reload();
           } else if (document.querySelector("[data-chat]")) location.reload();
           else await listHistory();
@@ -133,16 +162,4 @@ async function listHistory() {
   } catch (error) {historyError(error);}
 }
 historyMenu.ontoggle = () => { if (historyMenu.open) listHistory(); };
-for (const pref of ["large", "contrast", "reduce"]) {
-  const active = localStorage.getItem("display-" + pref) === "on";
-  document.documentElement.classList.toggle(pref, active);
-  const control = byId(pref);
-  if (control) {
-    control.checked = active;
-    control.onchange = () => {
-      localStorage.setItem("display-" + pref, control.checked ? "on" : "off");
-      document.documentElement.classList.toggle(pref, control.checked);
-    };
-  }
-}
 window.addEventListener("pageshow", event => { if (event.persisted) location.reload(); });

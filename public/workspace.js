@@ -2,13 +2,15 @@
 document.querySelectorAll(".ask").forEach(b => b.onclick = () => b.nextElementSibling.showModal());
 document.querySelectorAll("[data-cancel]").forEach(b => b.onclick = () => b.closest("dialog").close());
 document.querySelectorAll("[data-temporary]").forEach(b => b.onclick = () => byId("new").click());
-const savedId = sessionStorage.getItem("saved-thread");
+const savedId = tabState.getItem("saved-thread");
 function openSaved(id) {
-  sessionStorage.setItem("saved-thread", id);
+  tabState.setItem("saved-thread", id);
   location.assign("/");
 }
 document.querySelectorAll("[data-saved]").forEach(b => {
-  b.onclick = () => openSaved(b.dataset.saved);
+  b.onclick = () => {
+    try { openSaved(b.dataset.saved); } catch (error) { alert(error.message); }
+  };
   if (b.dataset.saved === savedId) b.setAttribute("aria-current","true");
 });
 document.querySelectorAll("[data-new-saved]").forEach(b => b.onclick = async () => {
@@ -17,22 +19,6 @@ document.querySelectorAll("[data-new-saved]").forEach(b => b.onclick = async () 
   try { openSaved((await post("saved/new", {})).id); }
   catch (error) { b.disabled = false; alert(error.message); }
 });
-
-const systemTheme = matchMedia("(prefers-color-scheme: dark)");
-const themeControl = byId("theme");
-function applyTheme() {
-  const theme = localStorage.getItem("display-theme") || "system";
-  document.documentElement.classList.toggle("dark", theme === "dark" ||
-    (theme === "system" && systemTheme.matches));
-  if (themeControl) themeControl.value = theme;
-}
-if (themeControl) themeControl.onchange = () => {
-  localStorage.setItem("display-theme", themeControl.value);
-  applyTheme();
-};
-systemTheme.addEventListener("change", applyTheme);
-window.addEventListener("storage", applyTheme);
-applyTheme();
 
 function reviewControl(box) {
   const button = element("button","Compare my own concern with memory","ask");

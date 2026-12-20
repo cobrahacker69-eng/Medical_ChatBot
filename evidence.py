@@ -248,6 +248,12 @@ def retrieve(context, service, drugs=None, cards=None):
                        p["title"].casefold() in p["text"].casefold() and
                        p["url"] == "https://medlineplus.gov/"+re.sub("[^a-z0-9-]","",p["title"].casefold())+".html"))]
         focus = context["focus"]
+        # A topic match alone can return the same unrelated excerpt for multiple questions.
+        # Use the existing reviewed note when no local excerpt addresses this focus.
+        if (results and isinstance(service, LocalReferences) and context["intent"] == "education"
+                and topic in NOTES and focus in ("causes", "symptoms") and focus in NOTES[topic][1]
+                and not any(re.search(KEYWORDS[focus], item["text"], re.I) for item in results)):
+            results = []
         if topic=="cough" and focus=="care" and context["intent"]=="education":
             # Reviewed informational note only, never a personalized disposition.
             results = [dict(title="Cough",origin="Saved educational note",

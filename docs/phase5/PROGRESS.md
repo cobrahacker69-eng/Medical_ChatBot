@@ -42,3 +42,4 @@ Stopped after local QA on feature/medicare-upgrade, base 049580aae3f5ac02a4ccd59
 Final migration layout supersedes the earlier 5F note. Alembic 003_preference adds one nullable field with no runtime privilege changes. Only the synthetic runner applies the additional policy and grants in database/synthetic_health.py. Both disposable cluster suites passed with 003. No hosted operation.
 
 334 tests passed in 12.783 s. Both database suites and the browser exercise passed. All 30 sampled layouts had zero horizontal overflow. Reviewed the dark brand and urgency colors and reran after corrections. Home, emergency and workspace CSS/JS returned 200 on the loopback guest server. See README.md for scope and outstanding checks.
+Phase 5 remains a recovery checkpoint. See [Phase 5X progress](../phase5x/PROGRESS.md) for ongoing repairs, browser evidence and outstanding acceptance checks.

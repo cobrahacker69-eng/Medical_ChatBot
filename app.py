@@ -55,7 +55,8 @@ PUBLIC_MENU = [entry for entry in GUEST_MENU if entry[0] in ("/assessment", "/ca
 def shell_context():
     active = {"/analyze": "/assessment"}.get(request.path, request.path)
     menu = MENU if session.get("identity") else GUEST_MENU if session.guest else PUBLIC_MENU
-    page = next((label for path, label, _ in menu if path == active), "MedInsight")
+    secondary = {"/library":"Conversation history", "/timeline":"Timeline", "/health":"Health profile"}
+    page = next((label for path, label, _ in menu if path == active), secondary.get(active, "MedInsight"))
     return dict(menu=menu, active=active, page=page, ai=bool(app.extensions.get("ai")),
                 medline=app.config["MEDLINE"], places=bool(app.extensions.get("places")))
 

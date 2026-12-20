@@ -155,6 +155,7 @@ def page(view, error="", status=200, **extra):
         remaining = max(0, math.ceil(item["retry"] - time.monotonic()))
     return render_template("access.html", masked=masked, remaining=remaining, page=PAGES[view], view=view, error=error,
                            google=google_ready(),
+                           canonical_login=canonical_login(),
                            enabled=bool(current_app.extensions["auth"]), **extra), status
 
 
@@ -181,7 +182,15 @@ def access(view):
                 rotate()
                 return redirect("/sign-in")
             msg = MESSAGES[exc.status]
-            if view in ("reset", "verify") and exc.status == 400:
+            if exc.reason == "over_email_send_rate_limit":
+                msg = "Email sending limit reached. Wait before trying again. The one-minute countdown cannot reset the provider limit."
+            elif exc.reason == "email_address_not_authorized":
+                msg = "The email provider restricts recipients. Ask the project operator to check SMTP settings."
+            elif exc.reason == "email_provider_disabled":
+                msg = "Email authentication is disabled at the provider. Contact the project operator."
+            elif exc.status == 400 and (request.form.get("action") == "resend" or view == "forgot"):
+                msg = "The provider rejected the email request. Check the address and try again later."
+            elif view in ("reset", "verify") and exc.status == 400:
                 msg = "Code invalid or expired. Request a new code and try again."
             return page(view, msg, exc.status)
         except Exception:
@@ -267,11 +276,12 @@ def dispatch(view):
                 now = time.monotonic()
                 if now < item["retry"]:
                     return page(view, "Wait for the countdown before requesting another code.", 429)
-                item.update(requested=now, retry=now+60, expires=now+600)
+                item["retry"] = now + 60
                 if view == "verify":
                     auth.call("resend", dict(email=address, type="signup"))
                 else:
                     auth.call("recover", dict(email=address))
+                item.update(requested=now, expires=now+600)
                 return page(view, requested=True)
         else:
             address = email()
@@ -301,7 +311,7 @@ def dispatch(view):
                 end(auth, result, "local")
                 raise AuthError()
         except AuthError as exc:
-            if exc.status != 400 or (view == "register" and not exc.duplicate):
+            if view != "register" or exc.status != 400 or not exc.duplicate:
                 raise
         now = time.monotonic()
         session["pending"] = dict(email=address, view=target, requested=now, retry=now+60, expires=now+600)
@@ -416,8 +426,19 @@ def establish(user, view):
     rotate()
     signup_trace("session establishment")
     session.update(identity=user, label=account["name"])
+    current_app.logger.info("Provider identity verified and account profile ready")
     # Fetch follows redirects automatically. Let the callback navigate exactly once.
-    return {"authenticated": True} if view == "google" else redirect("/")
+    if view == "google":
+        return {"authenticated": True}
+    return redirect("/dashboard" if request.form.get("landing") == "dashboard" else "/")
+
+
+def canonical_login():
+    base = current_app.config["BASE_URL"]
+    if (current_app.config["GOOGLE_ENABLED"] and current_app.extensions["auth"]
+            and re.fullmatch(r"http://(?:127\.0\.0\.1|localhost):[0-9]{1,5}", base)
+            and request.host_url.rstrip("/") != base):
+        return base + "/sign-in"
 
 
 def google_ready():

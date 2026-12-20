@@ -1,14 +1,14 @@
 .person,.member-actions{display:flex;gap:14px;align-items:center}
 .person{overflow-wrap:anywhere}
-.person span{color:#086046;font-size:14px;background:#e5f4ec;border-radius:14px;padding:3px 10px}
-.avatar{display:grid;place-items:center;width:44px;height:44px;background:#0a5846;color:white;border-radius:50%;flex:none}
+.person span{color:var(--green);font-size:14px;background:var(--mint);border-radius:14px;padding:3px 10px}
+.avatar{display:grid;place-items:center;width:44px;height:44px;background:var(--solid);color:white;border-radius:50%;flex:none}
 .member-actions{flex-wrap:wrap}
-.member-actions a,.member-actions button{font-weight:600;color:#07533e;font-size:15px}
-.member-actions a:first-child{padding:10px 16px;background:#07533e;color:white;border-radius:10px;text-decoration:none;margin:0}
-.member-actions button{color:#963629}
+.member-actions a,.member-actions button{font-weight:600;color:var(--green);font-size:15px}
+.member-actions a:first-child{padding:10px 16px;background:var(--solid);color:white;border-radius:10px;text-decoration:none;margin:0}
+.member-actions button{color:var(--danger)}
 .member-actions form{margin:0}
 
-.rail-account {display:grid;gap:3px;padding:10px 12px;border-radius:12px;color:#174c3d;background:#e5f4ec;text-decoration:none;overflow-wrap:anywhere}
+.rail-account {display:grid;gap:3px;padding:10px 12px;border-radius:12px;color:var(--green);background:var(--mint);text-decoration:none;overflow-wrap:anywhere}
 .rail-account span {font-size:.875rem}
 .rail-account:hover,.rail-account:focus-visible {text-decoration:underline}
 

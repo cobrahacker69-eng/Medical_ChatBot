@@ -1,0 +1,17 @@
+{
+  "controls": {},
+  "issues": [],
+  "timings": [
+    [
+      "/sign-in",
+      402
+    ],
+    [
+      "/register",
+      58
+    ]
+  ],
+  "layouts": 0,
+  "disclosures": 9,
+  "navigation": true
+}

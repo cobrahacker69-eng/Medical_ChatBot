@@ -13,6 +13,8 @@
   <script defer src="/shell.js"></script>
   <script defer src="/workspace.js"></script>
   {% block scripts %}{% endblock %}
+  <link rel="stylesheet" href="/theme.css">
+  <script src="/theme.js"></script>
 </head>
 <body>
 {% macro icon(name) -%}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#{{ name }}"/></svg>{%- endmacro %}
@@ -40,8 +42,8 @@
     <button id="hide" class="plain" aria-label="Close navigation">{{ icon("panel") }}</button>
   </div>
   <button id="new" {% if not session.guest and not session.identity %}hidden{% endif %}>{{ icon("plus") }} New chat</button>
-  {% if synthetic() %}<a class="saved-nav" href="/library">Saved chats &amp; search</a>{% endif %}
-  {% if synthetic() %}<a href="/health">Health profile</a>
+  {% if synthetic() %}<a class="saved-nav" {% if active == "/library" %}aria-current="page"{% endif %} href="/library">Saved chats &amp; search</a>{% endif %}
+  {% if synthetic() %}<a {% if active == "/health" %}aria-current="page"{% endif %} href="/health">Health profile</a>
   {% if grants and grants.chat_retention %}
   <form class="rail-search" method="post" action="/library"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="search" name="query" aria-label="Search saved conversations" placeholder="Search saved titles" maxlength="60"></form>
   {% for r in recent %}<button class="resume" data-saved="{{ r.id }}">{{ r.title }}</button>{% endfor %}
@@ -53,6 +55,7 @@
     {% endfor %}
   </nav>
   {% if session.identity or session.guest %}
+  {% if session.guest %}<a class="saved-nav" href="/sign-in">Sign in or create account</a>{% endif %}
   <a class="rail-account" href="{{ '/settings#account' if session.identity else '/preferences' }}">
     {% if session.identity %}
     <strong>{{ session.label }}</strong>
@@ -78,6 +81,7 @@
     <button id="show" class="plain" aria-label="Open navigation" aria-controls="rail">{{ icon("panel") }}</button>
     {% if active == "/" and synthetic() %}<a href="/library" id="storage">Temporary</a>{% else %}<strong>{{ page }}</strong>{% endif %}
     {% if active == "/" %}<span class="status">{{ 'Groq subject to consent' if ai else 'External AI off' }}{{ ' · Search on' if medline else '' }}</span>{% endif %}
+    <button type="button" data-theme>Theme</button>
     <a href="/emergency">{{ icon("alert") }} Emergency<span>&nbsp;help</span></a>
   </header>
   {% block main %}

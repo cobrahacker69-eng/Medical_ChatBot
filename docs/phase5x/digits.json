@@ -1,0 +1,59 @@
+{
+  "controls": {
+    "verify-sample": [
+      "a./",
+      "button.Switch to dark mode",
+      "a./emergency",
+      "summary.Reply with “Twice this week”",
+      "a.https://medlineplus.gov/headache.html",
+      "form.One-time code\nReady to submit\nVerify and continue →",
+      "input.code",
+      "button.Verify and continue →",
+      "form.Send new verification code in 60s",
+      "button.resend",
+      "form.Change email",
+      "button.Change email",
+      "a./forgot",
+      "a./sign-in",
+      "form./guest",
+      "button.Continue as guest",
+      "a./notice",
+      "button.Switch to light mode"
+    ],
+    "reset-sample": [
+      "a./",
+      "button.Switch to dark mode",
+      "a./emergency",
+      "summary.Reply with “Twice this week”",
+      "a.https://medlineplus.gov/headache.html",
+      "form.One-time code\nReady to submit\nNew password\nUse 12 to 12",
+      "input.code",
+      "input.password",
+      "button.Show new password",
+      "input.confirm",
+      "button.Show confirm password",
+      "button.Reset password →",
+      "form.Send new recovery code in 60s",
+      "button.resend",
+      "form.Change email",
+      "button.Change email",
+      "a./sign-in",
+      "form./guest",
+      "button.Continue as guest",
+      "a./notice",
+      "button.Switch to light mode"
+    ]
+  },
+  "issues": [],
+  "timings": [
+    [
+      "/verify",
+      394
+    ],
+    [
+      "/reset",
+      134
+    ]
+  ],
+  "layouts": 20
+}

@@ -7,9 +7,14 @@ let searchId = 0;
 function beginSearch() {
   byId("sorting").hidden = true;
   careForm.querySelectorAll("button").forEach(button => button.disabled = true);
+  byId("area").disabled = byId("kind").disabled = byId("radius").disabled = true;
+  byId("sort").value = "original";
   return ++searchId;
 }
 function finishSearch() {
+  byId("area").disabled = byId("kind").disabled = byId("radius").disabled = false;
+  const target = byId("sorting").hidden ? careResults : byId("sorting");
+  target.scrollIntoView({block:"start"});
   careForm.querySelectorAll("button").forEach(button => button.disabled = false);
 }
 
@@ -30,7 +35,8 @@ async function findCare(location, id) {
     const showResults = () => {
       const rows = [...result.places];
       if (byId("sort").value === "name") rows.sort((a,b) => a.name.localeCompare(b.name));
-      careResults.replaceChildren(element("h2", category + " results (" + rows.length + ")"));
+      careResults.replaceChildren(element("h2", category + " results (" + rows.length + ")"
+        + (location.area ? " in " + location.area : " near your device")));
       for (const item of rows) {
         const card = element("article", "", "source");
         card.append(element("strong", item.name), element("p", item.address || "Street address unavailable"));
@@ -69,8 +75,9 @@ careForm.onsubmit = event => {
 byId("locate").onclick = () => {
   const id = beginSearch();
   const denied = () => {
+    if (id !== searchId) return;
+    careResults.textContent = "Location unavailable or denied. Enter a city or postal code instead.";
     finishSearch();
-    if (id === searchId) careResults.textContent = "Location unavailable or denied. Enter a city or postal code instead.";
   };
   if (!navigator.geolocation) return denied();
   careResults.textContent = "Waiting for location permission…";

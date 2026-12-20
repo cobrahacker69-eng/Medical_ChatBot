@@ -6,7 +6,7 @@ if (saving) {
 }
 const skipGroq = document.getElementById("skip-groq");
 if (skipGroq) {
-  skipGroq.checked = sessionStorage.getItem("skip-groq")==="1";
+  skipGroq.checked = tabState.getItem("skip-groq")==="1";
   const status = document.querySelector(".status");
   const configured = status.textContent;
   function refreshMode() {
@@ -14,7 +14,7 @@ if (skipGroq) {
   }
   refreshMode();
   skipGroq.onchange = () => {
-    sessionStorage.setItem("skip-groq", skipGroq.checked ? "1" : "0");
+    tabState.setItem("skip-groq", skipGroq.checked ? "1" : "0");
     refreshMode();
   };
 }
@@ -190,6 +190,10 @@ function render(reply, latest = true) {
 function update() {
   byId("send").disabled = busy || message.disabled || !message.value.trim();
   byId("new").disabled = busy;
+  // A suggestion submits immediately. Wait until the server has restored the turn.
+  for (const prompt of document.querySelectorAll("[data-prompt]")) {
+    prompt.disabled = busy || message.disabled;
+  }
   for (const option of thread.querySelectorAll(".choices button")) {
     option.disabled = busy || !!message.value.trim();
   }
@@ -208,7 +212,7 @@ async function send(data, bubble) {
   try {
     if (!data.conversation) {
       conversation = data.conversation = (await post("new", {})).id;
-      sessionStorage.setItem("thread", conversation);
+      tabState.remember(conversation);
     }
     const reply = await post(saving ? "saved/chat" : "chat", data);
     loading.remove();
@@ -263,7 +267,7 @@ async function restoreChat() {
     const {items} = saving ? {items:[{id:savedId}]} : await readChats();
     if (conversation && !items.some(item => item.id === conversation)) {
       thread.replaceChildren();
-      sessionStorage.removeItem("thread");
+      tabState.removeItem("thread");
       conversation = null;
       turn = 0;
       message.value = "";
@@ -273,7 +277,7 @@ async function restoreChat() {
     if (!conversation) {
       if (!items.length) return;
       conversation = items[0].id;
-      sessionStorage.setItem("thread", conversation);
+      tabState.remember(conversation);
     }
     let snapshot;
     if (saving) {

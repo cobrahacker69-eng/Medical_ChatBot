@@ -3,18 +3,27 @@
 <section class="hero">
   <p class="eyebrow">{{ icon('shield') }} Verified · {{ session.identity.provider }}</p>
   <h1>Welcome, {{ session.label }}</h1>
-  <p>Explore a health question using synthetic examples only.</p>
+  <p>Ask a health question, review your session or look for care nearby. Use synthetic examples only.</p>
+  <div class="actions">
   <a class="primary" href="/">Open health chat</a>
   <button data-temporary>Start new temporary chat</button>
   {% if grants and grants.chat_retention %}<button data-new-saved>New saved chat</button>{% endif %}
+  </div>
 </section>
+{% if not synthetic() %}
+<section class="panel"><h2>Privacy &amp; health profile</h2>
+<p>Your account is connected. Temporary chats expire after 20 minutes of inactivity. Saved history, health memory and the medical timeline are disabled.</p>
+<div class="actions"><a href="/reports">Session reports</a><a href="/account#choices">Review AI sharing</a><a href="/settings#account">Manage account</a></div></section>
+{% endif %}
 {% if offline %}<p role="alert">Database unavailable. Saving is unavailable.</p>{% endif %}
 {% if grants %}
 <section class="panel"><h2>Your privacy</h2>
   <p>History {{ "on" if grants.chat_retention else "off" }} &middot; Health memory {{ "on" if grants.health_memory else "off" }} &middot; External AI permission {{ "on" if sharing else "off" }}</p>
-  <a href="/settings#data">Manage permissions</a>
+  <div class="actions"><a href="/settings#data">Manage permissions</a>
+  {% if grants.chat_retention %}<a href="/timeline">View timeline</a>{% endif %}</div>
 </section>
 {% endif %}
+<h2>Explore your workspace</h2>
 <div class="pair">
 {% if synthetic() %}
 <a class="shortcut" href="/library">{{ icon("bubble") }} Conversation history</a>
@@ -34,7 +43,7 @@
   {% endif %}
   <p>Each chat expires after 20 minutes of inactivity.</p>
   {% for chat in chats %}
-    <button class="resume" data-chat="{{ chat.id }}">{{ chat.title }} {{ icon('arrow') }}</button>
+    <button class="resume" data-chat="{{ chat.id }}"><strong>{{ chat.title }}</strong><small>{{ chat.count // 2 }} exchanges &middot; <time datetime="{{ chat.updated }}">{{ chat.updated[:16]|replace("T"," ") }} UTC</time></small> {{ icon('arrow') }}</button>
   {% else %}<p>No chats in this session yet.</p>{% endfor %}
 </section>
 <div class="actions"><a href="/account#choices">Privacy &amp; consent</a><a href="/settings">Account settings</a></div>

@@ -1,11 +1,10 @@
-:root {--panel:white; --accent:#07533e}
 html.large {font-size:19px}
-html.contrast {--muted:#253e36; --line:#708678; --green:#003f2c; --ink:#0c211b}
 main {min-height:0; grid-template-rows:auto minmax(0,1fr) auto}
 .page-scroll {overflow:auto; min-height:0}
 .page-body {max-width:940px; margin:auto; padding:clamp(18px,5vw,58px) 5% 64px; overflow-wrap:anywhere}
-.page-body h1 {font-size:clamp(2.1rem,4vw,3rem); margin:10px 0 18px}
+.page-body h1 {line-height:1.16; font-size:clamp(2.1rem,4vw,3rem); margin:10px 0 18px}
 .page-body h2,.page-body h3,.page-body h4 {margin:0; font-weight:630; letter-spacing:-.02em; font-size:1.15rem}
+.page-body .result-banner h3 {font-size:1.55rem;line-height:1.25}
 .page-body p {color:var(--muted); line-height:1.6}
 .page-body li {margin-block:6px}
 .page-body ul {padding-left:21px; margin-block:6px}
@@ -17,38 +16,43 @@ main {min-height:0; grid-template-rows:auto minmax(0,1fr) auto}
 .pair,.detail-grid,.dashboard-grid {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-block:18px}
 .pair .panel,.dashboard-grid .panel {margin:0}
 .panel a {display:inline-block; margin-right:14px}
-.primary,.secondary-button,.triage-form button[type=submit],#care-search .primary {border-radius:11px; background:var(--green); padding:11px 18px; color:white; display:inline-block; font-weight:600; text-decoration:none}
-.primary:hover,.secondary-button:hover,.triage-form button[type=submit]:hover {background:#083e31; color:white}
-.urgent-banner,.emergency-action,.alert {background:#fff1eb; border-color:#e8bdad; color:#7f281d}
+.primary,.secondary-button,.triage-form button[type=submit],#care-search .primary {border-radius:11px; background:var(--solid); padding:11px 18px; color:white; display:inline-block; font-weight:600; text-decoration:none}
+.primary:hover,.secondary-button:hover,.triage-form button[type=submit]:hover {background:var(--solid); color:white}
+.urgent-banner,.emergency-action,.alert {background:var(--danger-bg); border-color:var(--line); color:var(--danger)}
 .urgent-banner .eyebrow,.urgent-banner p,.emergency-action p {color:inherit}
 .danger {background:#90291d}
 .alert,.safety-notice,.input-quote {padding:16px; border-radius:12px; margin:14px 0}
-.safety-notice:not(.emergency-action),.input-quote {background:#edf5ee}
+.safety-notice:not(.emergency-action),.input-quote {background:var(--mint)}
 .safety-notice p {font-size:.94rem}
 .empty {text-align:center; padding:54px 7%}
 .empty .tile {margin:auto; width:58px; height:58px}
 .empty p {max-width:500px; margin:14px auto}
 .page-body label,.triage-form {display:block; font-weight:600}
 .triage-form p {font-weight:400}
-#symptoms {height:132px; max-height:45vh; border:1px solid #93b1a4; border-radius:12px; padding:12px; font-weight:400; resize:vertical}
+#symptoms {height:132px; max-height:45vh; border:1px solid var(--line); border-radius:12px; padding:12px; font-weight:400; resize:vertical}
 #symptoms:focus {border:2px solid var(--green)}
 .chip-row,.sample-cases {display:flex; flex-wrap:wrap; gap:8px}
 .chip,.sample-case {background:var(--mint); padding:7px 11px; border-radius:10px; font-weight:500}
-.sample-case {background:#f4f7f4; border:1px solid var(--line)}
+.sample-case {background:var(--panel); border:1px solid var(--line)}
 .quick-case-card,.quick-case-card span,.activity-item {display:block; margin-top:10px; text-align:left}
 summary {cursor:pointer; color:var(--green); font-weight:600}
 .history {margin:0 6px 20px; font-size:.91rem}
-.history-row {margin-top:12px; padding:8px; border-radius:10px; background:white; overflow-wrap:anywhere}
+.history-row {margin-top:12px; padding:8px; border-radius:10px; background:var(--panel); overflow-wrap:anywhere}
 .history-row button:first-child {display:block; text-align:left; width:100%; font-weight:600}
 .history-row button+button {font-size:.85rem; margin-right:10px; text-decoration:underline}
-.history-row button:last-child {color:#8a301e}
+.history-row button:last-child {color:var(--danger)}
 #history-note {font-size:.84rem; color:var(--muted)}
 nav {padding-bottom:14px}
 .care-link,#privacy-link {font-size:.9rem; text-decoration:underline}
 #care-search fieldset {grid-template-columns:1fr 1fr}
 #care-search label:first-child,.wide {grid-column:1/-1}
-#care-results {display:grid; gap:12px; margin:20px 0}
-#care-results article {margin:0; padding:18px; background:white; font-size:1rem}
+#care-results {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:16px; margin:20px 0}
+#care-results h2 {grid-column:1/-1}
+#care-results article {min-width:0; overflow-wrap:anywhere}
+#care-results article a {min-height:44px; padding-block:10px}
+#care-results article:focus-within {border-color:var(--focus)}
+#care-results,#sorting {scroll-margin-top:16px}
+#care-results article {margin:0; padding:20px; background:var(--panel); font-size:1rem; border-radius:14px}
 #care-results p {margin:6px 0}
 #care-results strong {font-size:1.1rem}
 #care-results a {display:inline-block; margin-top:8px}
@@ -56,9 +60,6 @@ nav {padding-bottom:14px}
   .pair,.dashboard-grid,.detail-grid,#care-search fieldset {grid-template-columns:1fr}
   .page-body {padding:22px 15px 60px}
   header strong {display:block; font-size:.94rem}
-  header:has(.status) {display:grid; grid-template-columns:auto 1fr auto; gap:0 7px}
-  header:has(.status) .plain {grid-row:1/3}
-  header:has(.status) a {grid-column:3; grid-row:1/3}
   header .status {grid-column:2; background:transparent; padding:0; font-size:.75rem}
   header a {font-size:.83rem}
   .panel {border-radius:14px}
@@ -67,59 +68,62 @@ nav {padding-bottom:14px}
 
 
 /* Shared workspace */
-:root {--ink:#123439; --muted:#49636a; --green:#00695e; --mint:#d9f2ed; --line:#cfdfdf; background:#f4f8f9}
-header,aside {background:#fff}
+header {background:var(--panel)}
+aside {background:var(--sidebar)}
 header {min-height:64px; padding-block:10px; border-color:var(--line)}
-header a {background:#fff0ef; padding:10px 12px; border-radius:24px; color:#952e26}
+header a {background:var(--danger-bg); padding:10px 12px; border-radius:24px; color:var(--danger)}
 aside {padding:20px 14px; overscroll-behavior:contain}
 aside>* {flex-shrink:0}
-nav a[aria-current] {background:var(--mint); color:#064f49; box-shadow:inset 3px 0 var(--green); font-weight:650}
+nav a[aria-current] {background:var(--mint); color:var(--green); box-shadow:inset 3px 0 var(--green); font-weight:650}
 #new {margin:22px 0 16px}
-.status,.tile {background:#def3ef; color:#145750}
-.skip {position:fixed; top:8px; left:8px; padding:12px; background:white; z-index:4}
+.status,.tile {background:var(--mint); color:var(--green)}
+.skip {position:fixed; top:8px; left:8px; padding:12px; background:var(--panel); z-index:4}
 .skip:not(:focus) {transform:translateY(-150%)}
 .plain,#send,.copy,.care-link,#details,summary,.history-row button {min-height:42px}
 summary {cursor:pointer; padding-block:9px; color:var(--green); font-weight:600}
 .panel,.shortcut,.hero,.suggestions button {box-shadow:0 4px 14px #12343907}
-.hero {background:radial-gradient(circle at 95% 5%,#b4e6dd 0 12%,transparent 12.2%),
- linear-gradient(125deg,#e7faf6,#cef0ec); border:1px solid #b9dfda; border-radius:22px; padding:clamp(22px,4vw,40px)}
-.hero .primary {margin-top:18px}
+.hero {background:var(--mint); border:1px solid var(--line); border-radius:22px; padding:clamp(22px,4vw,40px)}
+.hero .actions {margin:18px 0 0}
+.hero .primary {margin:0}
+.hero h1 {overflow-wrap:anywhere}
+.hero .actions button {border:1px solid var(--field); background:var(--panel)}
+.resume small {color:var(--muted);font-weight:400}
+.resume {flex-wrap:wrap; gap:6px 14px}
+.resume strong {overflow-wrap:anywhere;min-width:0}
+@media(max-width:520px){.hero .actions>* {width:100%;text-align:center;justify-content:center}}
 .shortcut,.resume {display:flex; align-items:center; gap:12px; font-weight:600; text-align:left; min-height:48px}
-.shortcut {background:white; border:1px solid var(--line); padding:18px; border-radius:14px; text-decoration:none}
-.shortcut[href="/emergency"] {color:#902c24}
-.shortcut:hover,.resume:hover {background:#edf6f6}
-.shortcut svg:last-child,.resume svg {margin-left:auto; width:16px}
+.shortcut {background:var(--panel); border:1px solid var(--line); padding:18px; border-radius:14px; text-decoration:none}
+.shortcut[href="/emergency"] {color:var(--danger)}
+.shortcut:is(:hover,:focus-visible),.resume:hover {border-color:currentColor;background:var(--mint)}
+.shortcut svg:last-child:not(:first-child),.resume svg {margin-left:auto; width:16px}
 .resume {border-top:1px solid var(--line); width:100%; overflow-wrap:anywhere}
 .report .level {display:inline-block}
-.clinical_review .level {background:#e0ebff; color:#244a83}
+.clinical_review .level {background:var(--mint); color:var(--green)}
 footer label {display:inline-flex; align-items:center; margin-inline:4px; min-height:26px}
 #care-results article a:focus-visible {outline-offset:0}
 .urgent-banner .danger {padding:15px 26px; font-size:1.18rem}
 .urgent-banner .danger:hover {background:#711e19}
 .panel label {display:block; padding-block:7px}
 input[type=checkbox] {accent-color:var(--green); width:18px; height:18px; vertical-align:middle}
-#sorting select {padding:10px; background:white; border:1px solid #76928f; border-radius:10px}
-#care-results article {background:white; padding:20px; border-radius:14px; font-size:1rem}
-#care-results article a {display:inline-block; padding-block:10px}
-#care-results {margin-top:16px}
+#sorting select {padding:10px; background:var(--panel); border:1px solid var(--line); border-radius:10px}
 dialog {max-height:85dvh; overflow-wrap:anywhere}
-#composer:focus-within {outline:3px solid #19766f; outline-offset:2px}
+#composer:focus-within {outline:3px solid var(--focus); outline-offset:2px}
 #keys {margin-left:12px; font-size:.8rem}
 #thread {min-width:0}
 .reply {line-height:1.6; scroll-margin-block-start:6px}
-.reply.emergency,.report.emergency {border-top:5px solid #ad332b}
-.reply.urgent,.report.urgent {border-top:5px solid #ab570e}
+.reply.emergency,.report.emergency {border-top:5px solid var(--line)}
+.reply.urgent,.report.urgent {border-top:5px solid var(--line)}
 .reply .question {border-top:1px solid var(--line); padding-top:14px}
 .choices {display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px}
-.choices button {border:1px solid #78aba6; min-height:44px; border-radius:24px; padding:7px 17px; font-weight:600}
+.choices button {border:1px solid var(--line); min-height:44px; border-radius:24px; padding:7px 17px; font-weight:600}
 .choices button:hover {background:var(--mint)}
 .evidence {margin-block:12px; border-block:1px solid var(--line)}
-.evidence a {background:#f3f8fa}
+.evidence a {background:var(--panel)}
 .reply .meta:first-child {font-size:1rem; color:var(--ink); font-weight:550}
 @media(max-width:640px) {
  #keys {display:none}
- .hero {background:#def4f1}
- .page-body h1 {font-size:1.95rem}
+ .hero {background:var(--mint)}
+ .page-body h1 {line-height:1.16; font-size:1.95rem}
  header a {padding-inline:8px}
  .urgent-banner .danger {width:100%; text-align:center}
  .tools {gap:6px}
@@ -127,5 +131,5 @@ dialog {max-height:85dvh; overflow-wrap:anywhere}
  .shortcut {padding:14px}
 }
 @media(prefers-reduced-motion:reduce) {
- *,*::before,*::after {animation:none!important; transition:none!important; scroll-behavior:auto!important}
+ *,*::before,*::after {animation:none!important; transition:none; scroll-behavior:auto!important}
 }

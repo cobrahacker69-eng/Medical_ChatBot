@@ -146,6 +146,38 @@ class Accounts(TestCase):
             self.assertEqual(self.provider.calls[-1],path)
         self.assertEqual(self.provider.calls,["resend","recover"])
 
+    def test_recovery_and_resend_rejections_are_not_success(self):
+        with patch.object(self.provider, "call", side_effect=AuthError(400)):
+            response = self.post("/forgot", email=self.fields["email"])
+            self.assertEqual(response.status_code, 400)
+            self.assertIn("rejected the email request", response.text)
+        for view in ("/reset", "/verify"):
+            self.post(view, action="resume", email=self.fields["email"])
+            with self.client.session_transaction() as current:
+                current["pending"]["retry"] = 0
+                expires = current["pending"]["expires"]
+            with patch.object(self.provider, "call", side_effect=AuthError(429, reason="over_email_send_rate_limit")):
+                response = self.post(view, action="resend")
+                self.assertEqual(response.status_code, 429)
+                self.assertIn("Email sending limit", response.text)
+                self.assertNotIn("Request processed", response.text)
+                with self.client.session_transaction() as current:
+                    self.assertEqual(current["pending"]["expires"], expires)
+                    self.assertGreater(current["pending"]["retry"], 0)
+
+    def test_mail_codes_are_classified_without_provider_details(self):
+        provider = Supabase("https://demo.supabase.co", "sb_publishable_fixture")
+        with patch("auth_provider.HTTPSConnection") as conn:
+            response = conn.return_value.getresponse.return_value
+            for path in ("signup", "resend", "recover"):
+                for code, status in (("email_address_not_authorized",502), ("over_email_send_rate_limit",429)):
+                    response.status = 400
+                    response.read.return_value = ('{"error_code":"'+code+'","message":"private"}').encode()
+                    with self.assertRaises(AuthError) as error:
+                        provider.call(path, {})
+                    self.assertEqual((error.exception.status,error.exception.reason),(status,code))
+                    self.assertNotIn("private",str(error.exception))
+
     def test_mail_failures_are_not_retried(self):
         with patch("auth_provider.HTTPSConnection") as conn:
             provider = Supabase("https://demo.supabase.co","sb_publishable_fixture")

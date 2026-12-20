@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{{ page }} · MedInsight</title>
   <link rel="icon" href="/mark.svg">
-  <link rel="stylesheet" href="/access.css?v=account5">
-  <script defer src="/access.js?v=account4"></script>
+  <link rel="stylesheet" href="/access.css?v=5x2">
+  <script defer src="/access.js?v=5x2"></script>
+  <link rel="stylesheet" href="/theme.css">
+  <script src="/theme.js"></script>
 </head>
 <body>
 {% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
@@ -38,7 +40,8 @@
 <header>
 <a href="/" class="brand"><img src="/mark.svg" alt="" width="36" height="36">MedInsight AI</a>
 {% if view=='sign-in' %}<nav><a href="#about">About MedInsight</a><a href="#features">Features</a><a href="#steps">How it works</a></nav>{% endif %}
-<a href="/emergency" class="urgent">{{ glyph("alert") }} Emergency help</a>
+<button type="button" data-theme>Theme</button>
+<a href="/emergency" class="urgent">{{ glyph("alert") }} Emergency<span class="help-word"> help</span></a>
 </header>
 <main>
 <section class="intro">
@@ -116,8 +119,9 @@
 {% else %}
 {% if view in ('verify','reset') %}
 {% if masked %}
-<p>Enter the six-digit code for <strong>{{ masked }}</strong>. Use the latest email. Delivery is not guaranteed.</p>
-{% if requested %}<p role="status">Request submitted. Check your inbox and spam folder.</p>{% endif %}
+<p>Enter the latest six-digit code for <strong>{{ masked }}</strong>. This screen does not confirm delivery.</p>
+{% if not error %}<p class="setup">No code? Check spam and the address above. If you already use Google, sign in with Google. A confirmation link alone cannot be entered here.</p>{% endif %}
+{% if requested and not error %}<p role="status">Request processed. Delivery is unconfirmed. Check your inbox and spam folder.</p>{% endif %}
 <form method="post">{{ csrf() }}
 <label for="code">One-time code</label>
 <input id="code" name="code" aria-describedby="code-note" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required autofocus>
@@ -127,6 +131,7 @@
 <small>Use 12 to 128 characters, different from your previous password.</small>
 {{ field('confirm','Confirm password','password','new-password') }}
 {% endif %}
+<input type="hidden" name="landing" value="dashboard">
 {{ submit('Verify and continue' if view=='verify' else 'Reset password') }}</form>
 <form method="post">{{ csrf() }}<input type="hidden" name="action" value="resend">
 <button id="resend" class="guest" data-seconds="{{ remaining }}" {% if remaining %}disabled{% endif %}>Send new {{ 'verification' if view=='verify' else 'recovery' }} code</button></form>
@@ -139,7 +144,7 @@
 {% if view=='verify' %}<p>If you used Google before, choose Google on the sign-in page. For an existing password account, try <a href="/forgot">password recovery</a>.</p>{% endif %}
 <a href="/sign-in">Back to sign in</a>
 {% else %}
-<p>{{ {'sign-in':'Sign in to your account.', 'register':'Already used Google here? Sign in with Google instead. Registration may not send a code for an existing account.', 'verify':'If eligible, you’ll receive a confirmation code. Enter it with your email to verify and open your account.', 'forgot':'Enter your email to request a one-time password reset code.', 'reset':'If an account matches, a recovery code will arrive by email. Enter it below with a new password.', 'resend':'Request a fresh verification code for your email.'}.get(view,'') }}</p>
+<p>{{ {'sign-in':'Sign in to your account. You can also try a temporary chat as a guest.', 'register':'Already used Google here? Sign in with Google instead. Registration may not send a code for an existing account.', 'verify':'If eligible, you’ll receive a confirmation code. Enter it with your email to verify and open your account.', 'forgot':'Enter your email to request a one-time password reset code.', 'reset':'If an account matches, a recovery code will arrive by email. Enter it below with a new password.', 'resend':'Request a fresh verification code for your email.'}.get(view,'') }}</p>
 {% if view=='sign-in' %}
 <button type="button" id="google" {% if not google %}disabled aria-describedby="setup"{% endif %}>
 <svg viewBox="0 0 24 24" aria-hidden="true" class="google-mark">
@@ -149,10 +154,12 @@
 <path fill="#EA4335" d="M12 5.37c1.62 0 3.06.56 4.2 1.64l3.15-3.15A10.6 10.6 0 0 0 12 1a11 11 0 0 0-9.84 6.06L5.84 9.9C6.71 7.3 9.14 5.37 12 5.37"/>
 </svg>Continue with Google</button>
 <p id="google-error" role="status" hidden></p>
-{% if not google %}<p class="setup" id="setup">{{ 'Google sign-in is not configured for this site.' if enabled else 'Google and email sign-in need local account setup. Guest access is available.' }}</p>{% endif %}
+{% if canonical_login %}<p class="setup" id="setup"><a href="{{ canonical_login }}">Open the configured local address to use Google</a>. Stay on that address until sign-in completes.</p>
+{% elif not google %}<p class="setup" id="setup">{{ 'Google sign-in is not configured for this site.' if enabled else 'Google and email sign-in need local account setup. Guest access is available.' }}</p>{% endif %}
 <div class="divider">or sign in with email</div>
 {% elif not enabled %}<p class="setup">Account services are not configured. Use guest access for now.</p>{% endif %}
 <form method="post" action="/{{ view }}">
+<input type="hidden" name="landing" value="dashboard">
 {% if view=='register' %}<p id="signup-status" role="status" hidden></p>{% endif %}
 {{ csrf() }}
 {% if view=='register' %}{{ field('name','Display name','text','nickname') }}{% endif %}

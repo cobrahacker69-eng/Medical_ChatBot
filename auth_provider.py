@@ -70,18 +70,26 @@ class Supabase:
                             or (status in (401,403) and not token and not code)):
                         mapped = 503
                     raise AuthError(mapped, reason=reason, http=status)
-                error = json.loads(raw or b"{}").get("error_code")
-                if sending and error in ("email_address_not_authorized","unexpected_failure","email_provider_disabled"):
-                    signup_trace(error)
-                    raise AuthError(502)
-                if path == "signup":
-                    if error in ("email_exists", "user_already_exists"):
+                payload = json.loads(raw or b"{}")
+                error = payload.get("error_code") if isinstance(payload, dict) else None
+                if sending:
+                    known = {"email_address_not_authorized", "over_email_send_rate_limit",
+                             "over_request_rate_limit", "email_address_invalid", "weak_password",
+                             "signup_disabled", "email_provider_disabled", "unexpected_failure",
+                             "validation_failed", "provider_disabled", "email_exists",
+                             "user_already_exists", "user_not_found", "email_address_not_confirmed"}
+                    reason = error if isinstance(error, str) and error in known else "provider_rejected"
+                    signup_trace(reason)
+                    if reason in ("over_email_send_rate_limit", "over_request_rate_limit") or response.status == 429:
+                        raise AuthError(429, reason=reason, http=response.status)
+                    if reason in ("email_address_not_authorized", "unexpected_failure", "email_provider_disabled"):
+                        raise AuthError(502, reason=reason, http=response.status)
+                    if path == "signup" and reason in ("email_exists", "user_already_exists"):
                         signup_trace("privacy-preserving response")
-                        raise AuthError(400, duplicate=True)
-                    known = ("email_address_not_authorized", "over_email_send_rate_limit",
-                             "email_address_invalid", "weak_password", "signup_disabled",
-                             "email_provider_disabled", "unexpected_failure", "validation_failed")
-                    signup_trace(error if error in known else "provider rejection")
+                        raise AuthError(400, duplicate=True, reason=reason, http=response.status)
+                    if reason == "user_not_found" and path in ("recover", "resend"):
+                        # Keep account existence private. This is not a delivery receipt.
+                        return {}
                 if error in ("weak_password", "same_password"):
                     raise AuthError(422)
                 if (error in ("signup_disabled", "email_provider_disabled", "provider_disabled",
@@ -97,6 +105,8 @@ class Supabase:
                         raise AuthError()
                     signup_trace("confirmation timestamp present" if data.get("confirmation_sent_at")
                                  else "no confirmation timestamp; delivery unknown")
+                elif sending:
+                    signup_trace("request accepted; delivery unknown")
                 return data
         except AuthError:
             raise

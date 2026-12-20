@@ -46,7 +46,7 @@ class EntryTests(TestCase):
         self.assertEqual(self.post("/guest").location, "/")
         for path in ("/", "/care", "/assessment"):
             html = self.get(path).text
-            self.assertNotIn('href="/sign-in"', html)
+            self.assertIn('href="/sign-in"', html)
             self.assertNotIn('href="/register"', html)
         self.assertIn('id="composer"', self.get("/").text)
         html = self.get("/preferences").text
@@ -91,7 +91,7 @@ class EntryTests(TestCase):
 
     def test_callback_client_navigates_only_once(self):
         with self.get("/callback.js") as script:
-            self.assertEqual(script.text.count('location.replace("/")'),1)
+            self.assertEqual(script.text.count('location.replace("/dashboard")'),1)
             self.assertIn("authenticated !== true", script.text)
         self.assertNotIn("authenticated", self.post("/auth/callback", code="invalid").text)
 

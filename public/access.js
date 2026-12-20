@@ -8,10 +8,15 @@ if (google && !google.disabled) {
     status.textContent = "Opening Google…";
     try {
       const response = await fetch("/auth/google", {
+        signal: AbortSignal.timeout(12000),
         method: "POST", headers: {"X-CSRF-Token": document.querySelector("[name=csrf_token]").value}
       });
       const result = await response.json();
-      if (!response.ok || !result.url || !result.state) throw Error();
+      if (!response.ok || !result.url || !result.state) {
+        status.textContent = result.error || "Could not start Google sign-in. Reload this page and try again.";
+        google.disabled = false;
+        return;
+      }
       // Only the one-use tab nonce. PKCE verifier and credentials stay on the server.
       sessionStorage.setItem("medinsight-oauth", result.state);
       location.assign(result.url);
@@ -65,7 +70,7 @@ if (otp) {
   const hint = document.getElementById("code-note");
   otp.oninput = () => {
     otp.value = otp.value.replace(/[^0-9]/g, "").slice(0,6);
-    hint.textContent = otp.value.length === 6 ? "Ready to submit" : "Enter all six digits";
+    if (hint) hint.textContent = otp.value.length === 6 ? "Ready to submit" : "Enter all six digits";
   };
   otp.onpaste = event => {
     event.preventDefault();

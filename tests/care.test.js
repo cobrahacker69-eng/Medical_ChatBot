@@ -5,7 +5,8 @@ const vm = require("node:vm");
 const fs = require("node:fs");
 
 function fixture(getCurrentPosition) {
-  const nodes = {"care-search": {}, "care-results": {}, locate: {}, care: {addEventListener() {}}};
+  const nodes = {"care-search": {querySelectorAll:()=>[]}, "care-results": {scrollIntoView(){}},
+    sorting:{}, sort:{}, area:{}, kind:{selectedOptions:[{textContent:"Clinic"}]}, radius:{}, locate: {}, care: {addEventListener() {}}};
   const context = {
     byId: id => nodes[id],
     navigator: {geolocation: {getCurrentPosition}},

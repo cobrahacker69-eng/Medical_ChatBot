@@ -7,16 +7,6 @@
 .panel,.resume {overflow-wrap:anywhere}
 [data-saved][aria-current] {border-inline-start:4px solid var(--green)}
 #storage {margin:0; display:block; max-width:40%; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; color:var(--green)}
-.reduce * {transition:none!important; animation:none!important; scroll-behavior:auto!important}
-.dark {color-scheme:dark; --ink:#f1f5f9; --muted:#cbd5e1; --green:#6ee7b7; --line:#475569; --mint:#164339; background:#0b1220}
-.dark :is(main,.page-scroll,#scroll,footer,header,textarea,.page-body,.tools) {background:#0b1220; color:var(--ink)}
-.dark :is(aside,dialog,.panel,.hero,.shortcut,#composer,.suggestions button,.resume,.status,.mine,.reply,.choices button,details,.rail-account,.person,.record input,select,.tile) {background:#172338; color:var(--ink); border-color:var(--line)}
-.dark :is(h1,h2,h3,p,strong,span,small,label,summary,li,.eyebrow,.level,#keys,#count) {color:var(--ink)}
-.dark :is(a,button,em) {color:var(--green)}
-.dark :is(#send,#new,.primary,.brand span,nav [aria-current],nav a:hover,.plain:hover) {background:#047857;color:white}
-.dark :is(.urgent,.emergency,#error,header a) {background:#531d28;color:#fff1f2}
-.dark :focus-visible {outline-color:#6ee7b7}
-.dark #composer textarea::placeholder {color:#cbd5e1}
 @media(max-width:600px){
   .record>* {max-width:100%}
   .panel,.hero {min-width:0}
@@ -25,9 +15,41 @@
 
 .rail-search input {width:100%; color:var(--ink); background:transparent; padding:10px; border-radius:10px; border:1px solid var(--line)}
 #storage {background:var(--mint); flex:0 1 auto; min-width:60px}
-.dark .brand,.dark .warnings,.dark .reply .meta {color:var(--ink)}
-.dark .reply :is(.action,.medicine,.level,.choices button,.source,.question) {color:var(--ink); background:#233750}
-.dark .reply:is(.urgent,.emergency) :is(.level,.action) {background:#782638;color:white}
-.dark .mine {background:#155448}
-.dark .record select option {background:#172338}
 @media(max-width:540px){header:has(#storage) .status {display:none}}
+
+#rail {gap:4px}
+#rail>* {flex-shrink:0}
+#rail #new {margin:20px 0 12px}
+#rail nav {margin-block:6px}
+#rail .privacy {padding-top:15px}
+#workspace header [data-theme] {margin-left:auto}
+#workspace header a[href="/emergency"] {margin-left:0}
+#workspace header {flex-wrap:wrap}
+#workspace header #storage {max-width:32%;background:var(--mint);color:var(--green)}
+#workspace :is(input:not([type=checkbox]),select,#symptoms,#composer) {border-color:var(--field)}
+#workspace .danger {background:#992822;color:white}
+.reply.emergency,.report.emergency {border-top-color:var(--danger)}
+.reply.urgent,.report.urgent {border-top-color:var(--warning)}
+.reply:is(.urgent,.emergency) .action {border-color:currentColor}
+#workspace :is(.emergency,.urgent-banner,.emergency-action) :is(.level,.action,a:not(.primary)) {color:var(--danger)}
+#workspace .urgent :is(.level,.action) {color:var(--warning);background:var(--warning-bg)}
+aside .resume {text-align:left}
+@media(max-width:560px){
+  #workspace header {padding:8px 10px;gap:6px}
+  #workspace header strong {max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #workspace header .status {font-size:.825rem;order:4;flex-basis:100%}
+  #workspace header [data-theme] {padding:6px 9px;font-size:13px}
+  #workspace header a[href="/emergency"] {padding:8px;font-size:13px}
+  #workspace header #storage {max-width:27%}
+}
+@media(max-width:365px){#workspace header a[href="/emergency"] svg {display:none}}
+#rail > a[href="/health"] {padding:10px 12px;min-height:44px;border-radius:10px;font-weight:600;text-decoration:none}
+#rail > a[href="/health"]:is(:hover,[aria-current]) {background:var(--mint)}
+#rail .rail-search input {border-color:var(--field)}
+#workspace .page-body > .primary {margin-block:8px 16px}
+#workspace .record {align-items:end}
+#workspace .record button {margin-block:0}
+#workspace .record :is(input,select) {min-height:44px}
+#workspace .report .resume {margin-top:12px;border-top:1px solid var(--line);width:100%}
+#workspace .report .level {display:inline-block}
+#workspace .panel summary {min-height:44px}

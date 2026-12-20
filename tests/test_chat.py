@@ -30,6 +30,16 @@ class ChatTests(TestCase):
         self.turn += 1
         return response.json
 
+    def test_focused_question_uses_note_over_unrelated_local_excerpt(self):
+        from evidence import LocalReferences, NOTES
+        refs = app.extensions["references"] = Mock(spec=LocalReferences)
+        refs.select.return_value = [dict(title="Kidney Stones", origin="Local MedlinePlus",
+                                         url="https://medlineplus.gov/kidneystones.html",
+                                         text="Kidney stones are the topic of this document.")]
+        result = self.say("What causes kidney stones?")
+        self.assertIn(NOTES["kidney stones"][1]["causes"], result["education"])
+        self.assertEqual(result["sources"][0]["origin"], "Saved educational note")
+
     def test_pages_and_headers(self):
         page = self.client.get("/")
         self.assertIn("Health chat", page.text)

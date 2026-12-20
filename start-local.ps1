@@ -1,10 +1,14 @@
-param([switch]$Accounts,[switch]$Medical,[switch]$Groq,[switch]$Google,[switch]$Check,
+param([switch]$Diagnostics,[switch]$Accounts,[switch]$Medical,[switch]$Groq,[switch]$Google,[switch]$Check,
       [switch]$Full,[switch]$GuestOnly,[switch]$SaveProfile,[switch]$ForgetProfile,[switch]$Smoke,
       [switch]$RepairUri,[switch]$HostedTests,[switch]$InspectCleanup)
 $ErrorActionPreference = 'Stop'
 $python = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
 $vault = Join-Path $PSScriptRoot 'instance\runtime.dpapi'
 $keys = 'SUPABASE_URL','SUPABASE_PUBLISHABLE_KEY','DATABASE_URL','PGSSLROOTCERT','GROQ_API_KEY'
+# Explicit guest mode always wins. A normal launch reuses an existing account profile.
+if (($PSBoundParameters.Count -eq 0 -or $Diagnostics) -and (Test-Path -LiteralPath $vault)) {
+    $Accounts=$Google=$true
+}
 if ($ForgetProfile) {
     if (Test-Path -LiteralPath $vault) { Remove-Item -LiteralPath $vault }
     Write-Output 'Saved runtime profile removed. Close this shell to clear environment variables.'
@@ -79,6 +83,10 @@ if ($Accounts -or $Google -or $Check -or $SaveProfile) {
     $env:PGSSLMODE = 'verify-full'
     $env:MEDINSIGHT_DATABASE_ENABLED = '1'
     $env:MEDINSIGHT_AUTH_ENABLED = '1'
+}
+if ($Diagnostics) {
+    & $python -B "$PSScriptRoot\service_check.py"
+    exit $LASTEXITCODE
 }
 if ($Medical) { $env:MEDINSIGHT_MEDLINE=$env:MEDINSIGHT_DRUGS='1' }
 if ($Groq -and !$Check) {

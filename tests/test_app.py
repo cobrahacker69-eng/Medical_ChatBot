@@ -29,7 +29,7 @@ class FlaskTests(unittest.TestCase):
                 self.assertEqual(response.mimetype, "text/html")
 
     def test_static_assets(self):
-        for path, mime, marker in [("/style.css", "text/css", b":root"), ("/script.js", "text/javascript", b"DOMContentLoaded")]:
+        for path, mime, marker in [("/theme.css", "text/css", b":root"), ("/style.css", "text/css", b".page-scroll"), ("/script.js", "text/javascript", b"DOMContentLoaded")]:
             with self.subTest(path=path):
                 response = self.client.get(path)
                 try:
