@@ -1,0 +1,33 @@
+.record,.actions {display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin:12px 0}
+.record label {display:grid; gap:5px; min-width:0; flex:1 1 170px}
+.record input,.record select,#theme {max-width:100%; min-width:0; border:1px solid var(--muted); border-radius:9px; padding:9px; background:transparent}
+.ask,.record button,.actions button,[data-temporary],[data-new-saved],.saved-nav {display:inline-flex; align-items:center; padding:9px 12px; min-height:44px; border-radius:10px; font-weight:600}
+.ask,.record button,.saved-nav {background:var(--mint); margin:6px 0}
+.panel summary {cursor:pointer; padding:10px 0}
+.panel,.resume {overflow-wrap:anywhere}
+[data-saved][aria-current] {border-inline-start:4px solid var(--green)}
+#storage {margin:0; display:block; max-width:40%; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; color:var(--green)}
+.reduce * {transition:none!important; animation:none!important; scroll-behavior:auto!important}
+.dark {color-scheme:dark; --ink:#f1f5f9; --muted:#cbd5e1; --green:#6ee7b7; --line:#475569; --mint:#164339; background:#0b1220}
+.dark :is(main,.page-scroll,#scroll,footer,header,textarea,.page-body,.tools) {background:#0b1220; color:var(--ink)}
+.dark :is(aside,dialog,.panel,.hero,.shortcut,#composer,.suggestions button,.resume,.status,.mine,.reply,.choices button,details,.rail-account,.person,.record input,select,.tile) {background:#172338; color:var(--ink); border-color:var(--line)}
+.dark :is(h1,h2,h3,p,strong,span,small,label,summary,li,.eyebrow,.level,#keys,#count) {color:var(--ink)}
+.dark :is(a,button,em) {color:var(--green)}
+.dark :is(#send,#new,.primary,.brand span,nav [aria-current],nav a:hover,.plain:hover) {background:#047857;color:white}
+.dark :is(.urgent,.emergency,#error,header a) {background:#531d28;color:#fff1f2}
+.dark :focus-visible {outline-color:#6ee7b7}
+.dark #composer textarea::placeholder {color:#cbd5e1}
+@media(max-width:600px){
+  .record>* {max-width:100%}
+  .panel,.hero {min-width:0}
+  footer {padding-bottom:max(8px,env(safe-area-inset-bottom))}
+}
+
+.rail-search input {width:100%; color:var(--ink); background:transparent; padding:10px; border-radius:10px; border:1px solid var(--line)}
+#storage {background:var(--mint); flex:0 1 auto; min-width:60px}
+.dark .brand,.dark .warnings,.dark .reply .meta {color:var(--ink)}
+.dark .reply :is(.action,.medicine,.level,.choices button,.source,.question) {color:var(--ink); background:#233750}
+.dark .reply:is(.urgent,.emergency) :is(.level,.action) {background:#782638;color:white}
+.dark .mine {background:#155448}
+.dark .record select option {background:#172338}
+@media(max-width:540px){header:has(#storage) .status {display:none}}

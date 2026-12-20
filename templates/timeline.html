@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "controls.html" import token,confirm with context %}
+{% block content %}
+<h1>Educational timeline</h1>
+<p>Historical snapshots only. These can be outdated and do not establish a diagnosis or assess your current condition.</p>
+<a href="/library">Choose a conversation in history</a>
+{% if allowed %}
+<form method="post" class="record">{{ token() }}
+<label>Day (UTC)<input type="date" name="day" value="{{ day }}"></label>
+<input type="hidden" name="chat" value="{{ chat }}"><button>Filter</button><a href="/timeline">Show all</a>
+{% if offset %}<button name="offset" value="{{ offset-10 }}">Previous</button>{% endif %}
+{% if more %}<button name="offset" value="{{ offset+10 }}">Next</button>{% endif %}</form>
+{% for row,title in rows %}{% set r = row.structured_response %}
+<article class="panel"><small>{{ row.created_at.strftime('%d %b %Y %H:%M %Z') }}</small>
+<h2>{{ title }}</h2><strong>Previously recorded &middot; {{ r.label }}</strong>
+<details><summary>Review historical guidance</summary><p>{{ r.summary or r.answer }}</p><p>{{ r.action }}</p></details>
+<button class="resume" data-saved="{{ row.conversation_id }}">Open conversation</button>
+{{ confirm("Delete entire conversation","delete",row.conversation_id) }}</article>
+{% else %}<p>No saved exchanges for these filters.</p>{% endfor %}
+{% else %}<a href="/settings#data">History is off. Review permissions</a>{% endif %}
+{% endblock %}

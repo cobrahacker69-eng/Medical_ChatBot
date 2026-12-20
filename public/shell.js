@@ -47,7 +47,7 @@ async function post(path, body) {
     response = await fetch("/api/" + path, {
       method: "POST",
       headers: {"Content-Type": "application/json", "X-Restore-Required":"1", "X-CSRF-Token": document.querySelector("[name=csrf-token]").content,
-        ...(path==="chat" && document.getElementById("skip-groq")?.checked ? {"X-Disable-AI":"1"} : {})},
+        ...(path.endsWith("chat") && document.getElementById("skip-groq")?.checked ? {"X-Disable-AI":"1"} : {})},
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(35000)
     });
@@ -74,6 +74,7 @@ async function readChats(id) {
 }
 
 function openChat(id) {
+  sessionStorage.removeItem("saved-thread");
   sessionStorage.setItem("thread", id);
   location.assign("/");
 }
@@ -132,7 +133,7 @@ async function listHistory() {
   } catch (error) {historyError(error);}
 }
 historyMenu.ontoggle = () => { if (historyMenu.open) listHistory(); };
-for (const pref of ["large", "contrast"]) {
+for (const pref of ["large", "contrast", "reduce"]) {
   const active = localStorage.getItem("display-" + pref) === "on";
   document.documentElement.classList.toggle(pref, active);
   const control = byId(pref);

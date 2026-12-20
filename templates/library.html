@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "controls.html" import confirm, token with context %}
+{% block content %}
+<h1>Conversation history</h1>
+{% if problem %}<section class="panel" role="alert">{{ problem }} <a href="/library">Retry</a> or <button data-temporary>Start temporary chat</button></section>
+{% elif allowed %}
+<div class="actions"><button class="primary" data-new-saved>New saved chat</button><button data-temporary>New temporary chat</button></div>
+<form class="record" method="post">{{ token() }}<label>Search titles <input type="search" name="query" maxlength="60" value="{{ query }}"></label><button>Search</button></form>
+{% for group,row in groups %}
+{% if loop.changed(group) %}<h2>{{ group }} (grouped by UTC date)</h2>{% endif %}
+<section class="panel">
+<button class="resume" data-saved="{{ row.id }}">{{ row.title }} {{ icon('arrow') }}</button>
+<p>{{ row.updated_at.strftime('%d %b %Y %H:%M %Z') }} &middot; {{ row.revision }} exchanges</p>
+<form class="record" action="/manage" method="post">{{ token() }}<input type="hidden" name="id" value="{{ row.id }}">
+<label>Neutral title <input name="title" maxlength="60" value="{{ row.title }}" required></label>
+<button name="action" value="rename">Rename</button></form>
+<form method="post" action="/timeline">{{ token() }}<button name="chat" value="{{ row.id }}">View timeline</button></form>
+{{ confirm('Delete conversation','delete',row.id) }}
+{% else %}<p>No matching saved chats.</p>{% endfor %}
+<form class="actions" method="post">{{ token() }}<input type="hidden" name="query" value="{{ query }}">
+{% if offset %}<button name="offset" value="{{ offset-10 }}">Previous</button>{% endif %}
+{% if more %}<button name="offset" value="{{ offset+10 }}">Next</button>{% endif %}</form>
+{{ confirm('Delete all saved conversations','clear') }}
+{% else %}<p>Saving is off. Temporary chats stay separate.</p><a href="/settings">Review privacy choices</a>{% endif %}
+{% endblock %}

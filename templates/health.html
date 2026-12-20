@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "controls.html" import token, confirm with context %}
+{% block content %}
+<p class="eyebrow">Health profile / {{ session.label }}</p>
+<h1>Manage health memory</h1>
+<p>Synthetic entries only. Everything here is self-reported. Missing allergies are unknown. No diagnosis or prescription is verified.</p>
+<a href="/settings#data">Manage consent</a>
+{% if not allowed %}<p>Memory is off. No information is collected from chat.</p>
+{% else %}
+<section class="panel"><h2>Personal information</h2>
+<form class="record" method="post">{{ token() }}<input type="hidden" name="group" value="personal">
+<label>Age group<select name="age">{% for a in ages %}<option value="{{ a }}" {% if a==record.age_group %}selected{% endif %}>{{ a or "Unspecified" }}</option>{% endfor %}</select></label>
+<label>Care preference<input name="preference" maxlength="160" value="{{ record.preference or '' }}"></label>
+<button>Save personal details</button></form></section>
+{% for group in groups %}
+<section class="panel"><h2>{{ group|capitalize }}</h2>
+{% for item in (record[group] or []) + [{}] %}
+<details><summary>{{ item.name or 'Add entry' }} {% if item %}&middot; {{ item.status }} &middot; {{ item.updated[:10] }}{% endif %}</summary>
+<form class="record" method="post">{{ token() }}<input type="hidden" name="group" value="{{ group }}"><input type="hidden" name="id" value="{{ item.id }}">
+<label>Name<input name="name" maxlength="160" value="{{ item.name }}" required></label>
+<label>Certainty<select name="status">{% for v in statuses %}<option {% if item.status==v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+{% if group=='medications' %}{% for key in ['dose','frequency'] %}<label>Reported {{ key }}<input name="{{ key }}" maxlength="160" value="{{ item[key] }}"></label>{% endfor %}{% endif %}
+<label>Notes<input name="notes" value="{{ item.notes }}" maxlength="160"></label><button>Save entry</button></form>
+{% if item %}{{ confirm('Delete entry','remove',item.id,group) }}{% endif %}</details>
+{% endfor %}</section>
+{% endfor %}
+{{ confirm('Clear health profile','forget') }}
+{% endif %}
+{% endblock %}

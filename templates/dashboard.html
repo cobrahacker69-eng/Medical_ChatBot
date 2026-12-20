@@ -5,14 +5,33 @@
   <h1>Welcome, {{ session.label }}</h1>
   <p>Explore a health question using synthetic examples only.</p>
   <a class="primary" href="/">Open health chat</a>
+  <button data-temporary>Start new temporary chat</button>
+  {% if grants and grants.chat_retention %}<button data-new-saved>New saved chat</button>{% endif %}
 </section>
+{% if offline %}<p role="alert">Database unavailable. Saving is unavailable.</p>{% endif %}
+{% if grants %}
+<section class="panel"><h2>Your privacy</h2>
+  <p>History {{ "on" if grants.chat_retention else "off" }} &middot; Health memory {{ "on" if grants.health_memory else "off" }} &middot; External AI permission {{ "on" if sharing else "off" }}</p>
+  <a href="/settings#data">Manage permissions</a>
+</section>
+{% endif %}
 <div class="pair">
+{% if synthetic() %}
+<a class="shortcut" href="/library">{{ icon("bubble") }} Conversation history</a>
+<a class="shortcut" href="/health">{{ icon("pulse") }} Health profile &middot; {{ "Configured" if configured else "Unavailable" if offline else "Empty" }}</a>
+{% endif %}
 {% for path,title,symbol in menu if path in ['/assessment','/care','/reports','/emergency'] %}
   <a class="shortcut" href="{{ path }}">{{ icon(symbol) }} {{ title }} {{ icon('arrow') }}</a>
 {% endfor %}
 </div>
 <section class="panel">
   <h2>Continue a conversation</h2>
+  {% if grants %}
+  {% for row in recent %}
+  <button class="resume" data-saved="{{ row.id }}">{{ row.title }} &middot; {{ row.updated_at.strftime('%d %b %H:%M %Z') }} &middot; {{ row.revision }} exchanges</button>
+  {% else %}<p>{{ "No saved chats yet." if grants.chat_retention else "History is off. New chats stay temporary." }}</p>{% endfor %}
+  <h3>Temporary chats</h3>
+  {% endif %}
   <p>Each chat expires after 20 minutes of inactivity.</p>
   {% for chat in chats %}
     <button class="resume" data-chat="{{ chat.id }}">{{ chat.title }} {{ icon('arrow') }}</button>

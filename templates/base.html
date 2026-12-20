@@ -9,7 +9,9 @@
   <link rel="stylesheet" href="/chat.css">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/member.css?v=workspace2">
+  <link rel="stylesheet" href="/workspace.css">
   <script defer src="/shell.js"></script>
+  <script defer src="/workspace.js"></script>
   {% block scripts %}{% endblock %}
 </head>
 <body>
@@ -38,6 +40,13 @@
     <button id="hide" class="plain" aria-label="Close navigation">{{ icon("panel") }}</button>
   </div>
   <button id="new" {% if not session.guest and not session.identity %}hidden{% endif %}>{{ icon("plus") }} New chat</button>
+  {% if synthetic() %}<a class="saved-nav" href="/library">Saved chats &amp; search</a>{% endif %}
+  {% if synthetic() %}<a href="/health">Health profile</a>
+  {% if grants and grants.chat_retention %}
+  <form class="rail-search" method="post" action="/library"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="search" name="query" aria-label="Search saved conversations" placeholder="Search saved titles" maxlength="60"></form>
+  {% for r in recent %}<button class="resume" data-saved="{{ r.id }}">{{ r.title }}</button>{% endfor %}
+  {% endif %}
+  {% endif %}
   <nav aria-label="Main">
     {% for path,label,symbol in menu %}
     <a href="{{ path }}" {% if active == path %}aria-current="page"{% endif %}>{{ icon(symbol) }} {{ label }}</a>
@@ -60,14 +69,14 @@
   </details>
   <section class="privacy">
     <strong>{{ icon("shield") }} Research prototype</strong>
-    <p>Synthetic examples only. Chats are temporary and expire after 20 minutes of inactivity.</p>
+    <p>Synthetic examples only. {% if synthetic() %}Saved chats use local test storage. Temporary chats are separate{% else %}Chats are temporary{% endif %} and expire after 20 minutes of inactivity.</p>
     <button id="details">Privacy &amp; data use</button>
   </section>
 </aside>
 <main id="workspace" tabindex="-1">
   <header>
     <button id="show" class="plain" aria-label="Open navigation" aria-controls="rail">{{ icon("panel") }}</button>
-    <strong>{{ page }}</strong>
+    {% if active == "/" and synthetic() %}<a href="/library" id="storage">Temporary</a>{% else %}<strong>{{ page }}</strong>{% endif %}
     {% if active == "/" %}<span class="status">{{ 'Groq subject to consent' if ai else 'External AI off' }}{{ ' · Search on' if medline else '' }}</span>{% endif %}
     <a href="/emergency">{{ icon("alert") }} Emergency<span>&nbsp;help</span></a>
   </header>
@@ -81,7 +90,7 @@
   <form method="dialog"><button class="close">Close</button></form>
   <h2 id="privacy-title">About this demo</h2>
   <p>Educational only. No clinical validation or monitoring. Never enter real health or identifying details.</p>
-  <p>Up to 16 messages and about 3,800 characters per chat. Context is held in server memory. Inactive chats expire after 20 minutes and are removed on later chat requests. New chat starts a separate thread. Use Temporary chats to reopen or delete one. All threads disappear on server restart.</p>
+  <p>Up to 16 messages and about 3,800 characters per chat. Temporary context is held in server memory. Inactive chats expire after 20 minutes and are removed on later chat requests. New chat starts a separate thread. Use Temporary chats to reopen or delete one. Temporary threads disappear on server restart.</p>
   <p>{{ "Groq receives eligible synthetic messages, selected concepts and evidence. Signed-in use also requires your AI sharing choice." if ai else "AI requests are off." }}
   {{ "US medication services receive selected generic drug names." if config.DRUGS else "" }}
   {{ "MedlinePlus receives selected search terms." if medline else "Live medical search is off. A limited set of saved notes is available." }}</p>

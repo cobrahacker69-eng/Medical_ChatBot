@@ -130,6 +130,7 @@ class Symptom(Base):
 class HealthProfile(Base):
     __tablename__ = "health_profiles"
     user_id = owner(True)
+    preference = Column(String(160))
     age_group = Column(String(40))
     allergies = Column(JSONB)
     conditions = Column(JSONB)

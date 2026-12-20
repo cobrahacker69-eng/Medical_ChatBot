@@ -1,0 +1,152 @@
+[
+  {
+    "width": 320,
+    "path": "/dashboard",
+    "overflow": []
+  },
+  {
+    "width": 320,
+    "path": "/",
+    "overflow": []
+  },
+  {
+    "width": 320,
+    "path": "/library",
+    "overflow": []
+  },
+  {
+    "width": 320,
+    "path": "/health",
+    "overflow": []
+  },
+  {
+    "width": 320,
+    "path": "/timeline",
+    "overflow": []
+  },
+  {
+    "width": 320,
+    "path": "/settings",
+    "overflow": []
+  },
+  {
+    "width": 390,
+    "path": "/dashboard",
+    "overflow": []
+  },
+  {
+    "width": 390,
+    "path": "/",
+    "overflow": []
+  },
+  {
+    "width": 390,
+    "path": "/library",
+    "overflow": []
+  },
+  {
+    "width": 390,
+    "path": "/health",
+    "overflow": []
+  },
+  {
+    "width": 390,
+    "path": "/timeline",
+    "overflow": []
+  },
+  {
+    "width": 390,
+    "path": "/settings",
+    "overflow": []
+  },
+  {
+    "width": 768,
+    "path": "/dashboard",
+    "overflow": []
+  },
+  {
+    "width": 768,
+    "path": "/",
+    "overflow": []
+  },
+  {
+    "width": 768,
+    "path": "/library",
+    "overflow": []
+  },
+  {
+    "width": 768,
+    "path": "/health",
+    "overflow": []
+  },
+  {
+    "width": 768,
+    "path": "/timeline",
+    "overflow": []
+  },
+  {
+    "width": 768,
+    "path": "/settings",
+    "overflow": []
+  },
+  {
+    "width": 1280,
+    "path": "/dashboard",
+    "overflow": []
+  },
+  {
+    "width": 1280,
+    "path": "/",
+    "overflow": []
+  },
+  {
+    "width": 1280,
+    "path": "/library",
+    "overflow": []
+  },
+  {
+    "width": 1280,
+    "path": "/health",
+    "overflow": []
+  },
+  {
+    "width": 1280,
+    "path": "/timeline",
+    "overflow": []
+  },
+  {
+    "width": 1280,
+    "path": "/settings",
+    "overflow": []
+  },
+  {
+    "width": 1600,
+    "path": "/dashboard",
+    "overflow": []
+  },
+  {
+    "width": 1600,
+    "path": "/",
+    "overflow": []
+  },
+  {
+    "width": 1600,
+    "path": "/library",
+    "overflow": []
+  },
+  {
+    "width": 1600,
+    "path": "/health",
+    "overflow": []
+  },
+  {
+    "width": 1600,
+    "path": "/timeline",
+    "overflow": []
+  },
+  {
+    "width": 1600,
+    "path": "/settings",
+    "overflow": []
+  }
+]

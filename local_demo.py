@@ -87,7 +87,7 @@ def protect(app):
             signup_trace("origin rejected")
             abort(403)
         token = request.headers.get("X-CSRF-Token", "")
-        if (request.endpoint == "analyze" or request.blueprint == "accounts") and not token:
+        if (request.endpoint == "analyze" or request.blueprint in ("accounts", "workspace")) and not token:
             token = request.form.get("csrf_token", "")
         if not token or not token.isascii() or not secrets.compare_digest(token, session.get("csrf", "")):
             signup_trace("CSRF rejected")

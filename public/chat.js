@@ -1,4 +1,9 @@
 "use strict";
+const saving = Boolean(byId("storage") && savedId);
+if (saving) {
+  conversation = savedId;
+  byId("storage").textContent = "Restoring saved chat";
+}
 const skipGroq = document.getElementById("skip-groq");
 if (skipGroq) {
   skipGroq.checked = sessionStorage.getItem("skip-groq")==="1";
@@ -140,6 +145,12 @@ function render(reply, latest = true) {
     else box.querySelector(".reply-head").after(notice);
   }
   if (reply.question) box.append(questionCard(reply.question));
+  thread.querySelector(".review")?.remove();
+  if (saving && latest && !priority && thread.hasAttribute("data-review")) {
+    const review = element("div", "", "review");
+    reviewControl(review);
+    box.append(review);
+  }
   thread.append(box);
   const content = [box.innerText, ...links, "Unvalidated educational prototype. Cannot diagnose or rule out emergencies."].join("\n");
   const copy = element("button", "Copy response", "copy");
@@ -177,7 +188,7 @@ function render(reply, latest = true) {
 }
 
 function update() {
-  byId("send").disabled = busy || !message.value.trim();
+  byId("send").disabled = busy || message.disabled || !message.value.trim();
   byId("new").disabled = busy;
   for (const option of thread.querySelectorAll(".choices button")) {
     option.disabled = busy || !!message.value.trim();
@@ -199,11 +210,14 @@ async function send(data, bubble) {
       conversation = data.conversation = (await post("new", {})).id;
       sessionStorage.setItem("thread", conversation);
     }
-    const reply = await post("chat", data);
+    const reply = await post(saving ? "saved/chat" : "chat", data);
     loading.remove();
     thread.querySelector(".choices")?.remove();
     render(reply);
-    turn++;
+    if (reply.unconfirmed) {
+      message.disabled = true;
+      byId("storage").textContent = "Save unconfirmed. Reload.";
+    } else turn++;
   } catch (error) {
     loading.remove();
     bubble.remove();
@@ -221,7 +235,7 @@ async function send(data, bubble) {
 byId("composer").onsubmit = event => {
   event.preventDefault();
   const text = message.value.trim();
-  if (!text || busy) return;
+  if (!text || busy || message.disabled) return;
   message.value = "";
   message.focus();
   send({conversation, turn, message:text, id:crypto.randomUUID()}, element("p", text, "mine"));
@@ -246,7 +260,7 @@ async function restoreChat() {
   update();
   byId("error").hidden = true;
   try {
-    const {items} = await readChats();
+    const {items} = saving ? {items:[{id:savedId}]} : await readChats();
     if (conversation && !items.some(item => item.id === conversation)) {
       thread.replaceChildren();
       sessionStorage.removeItem("thread");
@@ -261,7 +275,14 @@ async function restoreChat() {
       conversation = items[0].id;
       sessionStorage.setItem("thread", conversation);
     }
-    const snapshot = await readChats(conversation);
+    let snapshot;
+    if (saving) {
+      const result = await fetch("/api/saved/restore", {headers:{"X-Conversation":savedId},cache:"no-store"});
+      snapshot = await result.json();
+      if (!result.ok) throw new Error(snapshot.error);
+      byId("storage").textContent = "Saved / " + snapshot.title;
+      message.disabled = false;
+    } else snapshot = await readChats(conversation);
     turn = snapshot.turn;
     thread.replaceChildren();
     byId("welcome").hidden = turn > 0;
@@ -271,6 +292,10 @@ async function restoreChat() {
     }
   } catch (error) {
     byId("welcome").hidden = true;
+    if (saving) {
+      thread.replaceChildren();
+      byId("storage").textContent = "Saved chat unavailable";
+    }
     message.disabled = true;
     showError(error, () => { message.disabled = false; restoreChat(); });
   } finally {

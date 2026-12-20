@@ -393,7 +393,7 @@ def reset():
 
 
 @api.post("/chat")
-def chat():
+def chat(save=None):
     data = payload({"conversation", "id", "turn", "message"})
     key = chat_key(data)
     if (not key or type(data["turn"]) is not int or data["turn"] < 0
@@ -404,6 +404,8 @@ def chat():
             or not any(c.isalnum() for c in message)
             or any(unicodedata.category(c).startswith("C") and c not in "\r\n\t" for c in message)):
         return failure("Enter 1–1,000 characters, including a letter or number. Remove hidden characters.", 400)
+    if save:
+        return save(data, message)
     chats = current_app.extensions["chats"]
     state = chats.acquire(key, data["turn"] == 0 and not request.headers.get("X-Restore-Required"))
     if not state:

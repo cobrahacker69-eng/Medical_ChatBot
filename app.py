@@ -11,6 +11,7 @@ from free_services import RegionalCare, Medicines
 from groq_ai import free_ai
 from evidence import LocalReferences, Medline
 from local_demo import protect, failure
+import workspace
 from accounts import install, page as access_page, member_only
 from prompts import DISCLAIMER, GENERAL_WARNING
 from symptom_processing import MAX_SYMPTOM_LENGTH, RULES_VERSION
@@ -34,6 +35,8 @@ app.extensions["drugs"] = Medicines() if app.config["DRUGS"] else None
 app.extensions["places"] = RegionalCare.load() if app.config["OSM"] else None
 app.extensions["chats"] = Chats()
 app.register_blueprint(api)
+app.register_blueprint(workspace.bp)
+app.jinja_env.globals["synthetic"] = workspace.enabled
 
 MENU = [
     ("/dashboard", "Dashboard", "panel"),
@@ -96,7 +99,7 @@ def home():
 @app.get("/dashboard")
 @member_only
 def dashboard():
-    return render_template("dashboard.html", chats=app.extensions["chats"].list_owned(session["csrf"]))
+    return render_template("dashboard.html", chats=app.extensions["chats"].list_owned(session["csrf"]), **workspace.overview())
 
 
 @member_only
@@ -105,7 +108,7 @@ def member_chat():
 
 
 def chat_page():
-    return render_template("chat.html", ai=bool(app.extensions.get("ai")),
+    return render_template("chat.html", **workspace.overview(), ai=bool(app.extensions.get("ai")),
                            medline=app.config["MEDLINE"], places=bool(app.extensions.get("places")))
 
 
@@ -243,7 +246,7 @@ def guest_preferences():
 @member_only
 def settings():
     return render_template("settings.html", rules_version=RULES_VERSION,
-                           profile_saved=session.pop("profile_saved", False))
+                           profile_saved=session.pop("profile_saved", False), **workspace.overview())
 
 
 if __name__ == "__main__":

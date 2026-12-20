@@ -25,7 +25,7 @@
         {% endfor %}
       </div>
     </div>
-    <div id="thread" role="log" aria-live="polite" aria-label="Messages"></div>
+    <div {% if grants and grants.health_memory %}data-review{% endif %} id="thread" role="log" aria-live="polite" aria-label="Messages"></div>
   </div>
   <footer>
     <div id="error" role="alert" hidden></div>

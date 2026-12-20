@@ -23,14 +23,37 @@
   {% endif %}
 </section>
 <section class="panel"><h2>Appearance &amp; accessibility</h2>
-  <p>These two display preferences stay in this browser.</p>
+  <p>Display preferences stay in this browser.</p>
+  <label>Theme <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  <label><input type="checkbox" id="reduce"> Reduce motion</label>
   <label><input type="checkbox" id="large"> Larger text</label>
   <label><input type="checkbox" id="contrast"> Stronger contrast</label>
 </section>
+{% if offline %}<section role="alert" class="panel">Database unavailable. Check permissions again later.</section>{% endif %}
+{% if grants %}
+{% from "controls.html" import confirm with context %}
+<section class="panel" id="data"><h2>Privacy &amp; retention</h2>
+<p>Synthetic testing only. Temporary chats expire after 20 minutes idle and never transfer. Saved chats include your messages, replies, sources and complaint context. Memory contains only entries you add yourself.</p>
+<p>Local PostgreSQL keeps records to resume chats or review your profile until deletion, withdrawal or test teardown. Withdrawal deletes the selected live records. Dated decisions remain. Backups and information already shared may persist.</p>
+{% for key,label,link in [('chat_retention','Saved conversations','/library'),('health_memory','Health memory','/health')] %}
+<h3>{{ label }} &middot; {{ "On" if grants[key] else "Off" }}</h3>
+<a href="{{ link }}">Manage {{ label|lower }}</a>
+{% if grants[key] %}{{ confirm('Withdraw and delete '+label|lower,'withdraw','',key) }}
+{% else %}{{ confirm('Allow '+label|lower,'grant','',key,'Allow local storage under the terms above? You can withdraw in settings. This does not authorize external AI.') }}{% endif %}
+{% endfor %}
+<h3>External AI permission &middot; {{ "On" if sharing else "Off" }}</h3>
+<p>When enabled, Groq may receive eligible chat text and selected context. Profile records stay local.</p><a href="/account#choices">Manage sharing</a>
+</section>
+<section class="panel"><h2>Export &amp; deletion</h2>
+<p>Download account name, decisions, saved messages and profile as private NDJSON. Protect the downloaded file. Excludes temporary chats and credentials.</p>
+{{ confirm('Export my data','export','','','Download a private copy to this device?') }}
+{{ confirm('Clear saved chats and health profile','purge') }}
+<p>Clearing leaves permissions intact. To request account deletion, contact the project operator through your verified account email. The operator must verify ownership, delete the Auth user and check linked records. No automated account deletion is available.</p></section>
+{% endif %}
 <div class="pair">
   <section class="panel"><h2>Privacy</h2>
   {% if session.identity %}<a href="/account#choices">Manage external AI sharing</a>{% endif %}<p>Temporary chat content stays in server memory. Enabled services can receive selected information.</p><button id="privacy-link">Review data use</button></section>
-  <section class="panel"><h2>Data management</h2><p>Open Temporary chats to rename or delete individual threads. Permanent history and exports are unavailable.</p></section>
+  <section class="panel"><h2>Data management</h2><p>Open Temporary chats to rename or delete individual threads. {% if not synthetic() %}Permanent history and exports are unavailable.{% endif %}</p></section>
   <section class="panel"><h2>Medical safeguards</h2><p>Independent safety checks cannot be disabled. They can miss emergencies and are not clinically validated.</p></section>
 </div>
 {% endblock %}

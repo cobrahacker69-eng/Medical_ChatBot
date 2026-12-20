@@ -74,9 +74,9 @@
 {{ field('name','Display name','text','nickname',account.name) }}{{ submit("Save changes") }}</form>
 <a href="/settings#account">Cancel</a>
 <h3 id="choices">Privacy choices</h3>
-<p>Chat retention and health memory are future features. Your choices are recorded now. Chats remain temporary.</p>
+<p>{% if synthetic() %}Only external AI permission applies here. Use <a href="/settings#data">workspace settings</a> for history and memory.{% else %}Chat retention and health memory are future features. Your choices are recorded now. Chats remain temporary.{% endif %}</p>
 <form method="post">{{ csrf() }}<input type="hidden" name="action" value="consent">
-{% for key,label in [('notice','I acknowledge the terms and privacy notice'),('external_ai','Allow selected chat text to go to Groq when enabled'),('chat_retention','Allow future conversation retention'),('health_memory','Allow future long-term health memory')] %}
+{% for key,label in [('notice','I acknowledge the terms and privacy notice'),('external_ai','Allow selected chat text to go to Groq when enabled'),('chat_retention','Allow future conversation retention'),('health_memory','Allow future long-term health memory')] if not synthetic() or key in ('external_ai','notice') %}
 <label class="check"><input type="checkbox" name="{{ key }}" value="yes" {% if key=='notice' %}required{% endif %} {% if account.choices.get('privacy_notice' if key=='notice' else key) %}checked{% endif %}>{{ label }}</label>
 {% endfor %}
 <p>Clear an optional choice and save to withdraw it. <a href="/notice">Review notice</a></p>

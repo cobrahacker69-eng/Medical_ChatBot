@@ -1,0 +1,10 @@
+{% macro token() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+{% macro confirm(label,action,id='',purpose='',note='This removes the selected live records and cannot be undone.') %}
+<button class="ask">{{ label }}</button>
+<dialog aria-label="{{ label }}"><h2>{{ label }}?</h2><p>{{ note }}</p>
+<form class="actions" method="post" action="/manage">{{ token() }}
+<input type="hidden" name="id" value="{{ id }}"><input type="hidden" name="purpose" value="{{ purpose }}">
+<input type="hidden" name="action" value="{{ action }}">
+<button type="button" autofocus data-cancel>Cancel</button><button class="primary" name="confirm" value="yes">Confirm</button>
+</form></dialog>
+{% endmacro %}

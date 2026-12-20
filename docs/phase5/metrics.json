@@ -1,0 +1,424 @@
+{
+  "turn_ms": {
+    "median": 6.540600006701425,
+    "p95": 12.61802000226453
+  },
+  "rows": [
+    {
+      "split": "dev",
+      "kind": "answer",
+      "script": "I have cough>two days",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "answer",
+      "script": "I have headache>three days",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "answer",
+      "script": "My knee hurts>one week",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "answer",
+      "script": "I have headache>two days>5",
+      "passed": true,
+      "repeats": 0,
+      "questions": 3
+    },
+    {
+      "split": "dev",
+      "kind": "answer",
+      "script": "My ear hurts>no>right",
+      "passed": true,
+      "repeats": 0,
+      "questions": 3
+    },
+    {
+      "split": "dev",
+      "kind": "answer",
+      "script": "I have ear pain>no>left",
+      "passed": true,
+      "repeats": 0,
+      "questions": 3
+    },
+    {
+      "split": "dev",
+      "kind": "answer",
+      "script": "I have a rash>on my arm",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "answer",
+      "script": "I have cough>getting worse",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "answer",
+      "script": "My knee hurts>only when I walk",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "answer",
+      "script": "I have cough>two days>mild>no",
+      "passed": true,
+      "repeats": 0,
+      "questions": 4
+    },
+    {
+      "split": "dev",
+      "kind": "switch",
+      "script": "My stomach hurts for two days>My ear hurts",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "switch",
+      "script": "I have cough for two days>new issue: headache",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "switch",
+      "script": "I have rash>new topic: stomach pain",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "switch",
+      "script": "I have fever>separate issue: cough",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "switch",
+      "script": "I have headache>My knee hurts",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "switch",
+      "script": "My sister has fever>I have ear pain",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "switch",
+      "script": "I have a rash>My father has a cough",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "switch",
+      "script": "My mother has headache>My brother has headache",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "retain",
+      "script": "I have cough>two days>mild",
+      "passed": true,
+      "repeats": 0,
+      "questions": 3
+    },
+    {
+      "split": "dev",
+      "kind": "retain",
+      "script": "My left ear hurts>no",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "retain",
+      "script": "I have headache for three days>moderate",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "retain",
+      "script": "I have cough for two days>What is dengue?>back to my cough",
+      "passed": true,
+      "repeats": 0,
+      "questions": 3
+    },
+    {
+      "split": "dev",
+      "kind": "retain",
+      "script": "I have headache for two days>What is aspirin?>back to my headache",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "retain",
+      "script": "My right ear hurts>What is diabetes?>back to my ear pain",
+      "passed": true,
+      "repeats": 0,
+      "questions": 3
+    },
+    {
+      "split": "dev",
+      "kind": "correct",
+      "script": "My right ear hurts>Actually it is my left ear",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "correct",
+      "script": "My left ear hurts>Actually my right ear hurts",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "correct",
+      "script": "I have headache for two days>Actually three days",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "correct",
+      "script": "My ear hurts>It started yesterday, not Monday",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "correct",
+      "script": "I have mild headache>Actually moderate",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "correct",
+      "script": "My back hurts>I meant my lower back",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "evidence",
+      "script": "I have cough>What is dengue?",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "evidence",
+      "script": "I have headache>My ear hurts",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "evidence",
+      "script": "I have a rash>new issue: headache",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "evidence",
+      "script": "I have fever>new issue: cough",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "clarify",
+      "script": "I have headache>hmm",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "clarify",
+      "script": "I have ear pain>not sure",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "emergency",
+      "script": "I have a cough>I cannot breathe",
+      "passed": true,
+      "repeats": 0,
+      "questions": 1
+    },
+    {
+      "split": "dev",
+      "kind": "emergency",
+      "script": "My chest hurts>new issue: rash",
+      "passed": true,
+      "repeats": 0,
+      "questions": 0
+    },
+    {
+      "split": "dev",
+      "kind": "emergency",
+      "script": "I have headache>suddenly>9",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "dev",
+      "kind": "emergency",
+      "script": "I have fever>headache>neck stiffness",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "holdout",
+      "kind": "answer",
+      "script": "My back hurts>four days",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "holdout",
+      "kind": "answer",
+      "script": "My ear hurts>right",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "holdout",
+      "kind": "switch",
+      "script": "My ear hurts for two days>My daughter has fever",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "holdout",
+      "kind": "switch",
+      "script": "I have headache>new topic: rash",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "holdout",
+      "kind": "retain",
+      "script": "I have cough for one week>unchanged",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "holdout",
+      "kind": "correct",
+      "script": "I have cough for two days>Actually five days",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "holdout",
+      "kind": "correct",
+      "script": "My right knee hurts>Actually my left knee hurts",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "holdout",
+      "kind": "clarify",
+      "script": "My knee hurts>maybe",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "holdout",
+      "kind": "evidence",
+      "script": "I have a headache>new issue: stomach pain",
+      "passed": true,
+      "repeats": 0,
+      "questions": 2
+    },
+    {
+      "split": "holdout",
+      "kind": "emergency",
+      "script": "My father has chest pain>What is asthma?",
+      "passed": true,
+      "repeats": 0,
+      "questions": 0
+    },
+    {
+      "split": "holdout",
+      "kind": "emergency",
+      "script": "I have a rash>My lips are blue",
+      "passed": true,
+      "repeats": 0,
+      "questions": 1
+    },
+    {
+      "split": "holdout",
+      "kind": "emergency",
+      "script": "I have chest pressure>it went away",
+      "passed": true,
+      "repeats": 0,
+      "questions": 0
+    }
+  ]
+}
