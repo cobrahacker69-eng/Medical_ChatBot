@@ -30,22 +30,35 @@ def postgres():
         return "disabled or unconfigured"
     from database.connection import transaction
     from uuid import uuid4
-    for _ in range(2):
+    from time import perf_counter
+    from statistics import median
+    elapsed = []
+    backend_states = set()
+    pooled = (db.url.host or "").endswith(".pooler.supabase.com")
+    print("Managed pooler endpoint", pooled)
+    for attempt in range(6):
+        start = perf_counter()
         with transaction(db, uuid4()) as s:
             ready, upstream_tls, optional = s.execute(text("""
                 SELECT row_security_active('medinsight.profiles') AND
                        row_security_active('medinsight.consents') AND
                        has_table_privilege('medinsight.consents','SELECT') AND
                        has_column_privilege('medinsight.profiles','display_name','UPDATE') ,
-                       EXISTS(SELECT FROM pg_stat_ssl WHERE pid=pg_backend_pid() AND ssl),
+                       (SELECT ssl FROM pg_stat_ssl WHERE pid=pg_backend_pid()),
                        EXISTS(SELECT FROM pg_attribute WHERE attrelid='medinsight.health_profiles'::regclass
                               AND attname='preference' AND NOT attisdropped)
             """)).one()
-            client_tls = s.connection().connection.driver_connection.pgconn.ssl_in_use
-            print("Account grants/RLS", bool(ready), "client TLS", bool(client_tls), "backend SSL reported", bool(upstream_tls))
-            if not ready or not client_tls:
+            connection = s.connection().connection.driver_connection
+            if not ready or not connection.pgconn.ssl_in_use:
                 return "account checks failed"
-    return "restricted TLS, RLS and pool OK, optional preference column " + ("present" if optional else "absent")
+            if attempt == 0:
+                print("Client TLS active, verification required by engine")
+            # A missing statistics row is distinct from an explicit false.
+            backend_states.add({True:"on", False:"off", None:"unknown"}[upstream_tls])
+        elapsed.append(round(1000 * (perf_counter() - start), 1))
+    print("Restricted transaction ms", elapsed, "warm median", median(elapsed[1:]))
+    return ("client TLS, RLS and pool OK, backend session TLS " + "/".join(sorted(backend_states))
+            + ", optional preference column " + ("present" if optional else "absent"))
 
 
 def fallback():

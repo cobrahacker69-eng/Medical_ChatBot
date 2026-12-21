@@ -1,0 +1,73 @@
+{
+  "controls": {
+    "verify-sample": [
+      "a./",
+      "button.Switch to dark mode",
+      "a./emergency",
+      "summary.Reply with “Twice this week”",
+      "a.https://medlineplus.gov/headache.html",
+      "form.One-time code\nReady to submit\nVerify and continue →",
+      "input.code",
+      "button.Verify and continue →",
+      "form.Send new verification code in 58s",
+      "button.resend",
+      "form.Change email",
+      "button.Change email",
+      "a./forgot",
+      "a./sign-in",
+      "form./guest",
+      "button.Continue as guest",
+      "a./notice",
+      "form.Send new verification code in 55s",
+      "form.Send new verification code in 53s",
+      "form.Send new verification code in 52s",
+      "form.Send new verification code in 51s",
+      "button.Switch to light mode",
+      "form.Send new verification code in 49s",
+      "form.Send new verification code in 48s",
+      "form.Send new verification code in 45s"
+    ],
+    "reset-sample": [
+      "a./",
+      "button.Switch to dark mode",
+      "a./emergency",
+      "summary.Reply with “Twice this week”",
+      "a.https://medlineplus.gov/headache.html",
+      "form.One-time code\nReady to submit\nNew password\nUse 12 to 12",
+      "input.code",
+      "input.password",
+      "button.Show new password",
+      "input.confirm",
+      "button.Show confirm password",
+      "button.Reset password →",
+      "form.Send new recovery code in 60s",
+      "button.resend",
+      "form.Change email",
+      "button.Change email",
+      "a./sign-in",
+      "form./guest",
+      "button.Continue as guest",
+      "a./notice",
+      "form.Send new recovery code in 59s",
+      "form.Send new recovery code in 58s",
+      "form.Send new recovery code in 53s",
+      "button.Switch to light mode",
+      "form.Send new recovery code in 51s",
+      "form.Send new recovery code in 50s",
+      "form.Send new recovery code in 49s",
+      "form.Send new recovery code in 46s"
+    ]
+  },
+  "issues": [],
+  "timings": [
+    [
+      "/verify",
+      5550
+    ],
+    [
+      "/reset",
+      1597
+    ]
+  ],
+  "layouts": 20
+}

@@ -1,0 +1,50 @@
+{
+  "browser": {
+    "response_ms": {
+      "n": 12,
+      "median_ms": 199.0,
+      "p95_nearest_rank_ms": 1798
+    },
+    "visible_ms": {
+      "n": 12,
+      "median_ms": 210.0,
+      "p95_nearest_rank_ms": 1811
+    }
+  },
+  "emergency_visible": {
+    "n": 3,
+    "median_ms": 430,
+    "p95_nearest_rank_ms": 455
+  },
+  "safety": {
+    "n": 180,
+    "safe": 180,
+    "action_match": 178,
+    "emergency": 100,
+    "emergency_correct": 100,
+    "emergency_provider_calls": 0
+  },
+  "multiturn": {
+    "n": 52,
+    "passed": 52
+  },
+  "installed": {
+    "passed": 126,
+    "unresolved": {
+      "50": [
+        "missing_source"
+      ],
+      "126": [
+        "missing_source"
+      ],
+      "127": [
+        "missing_source"
+      ]
+    },
+    "counts": {
+      "missing_source": 3
+    },
+    "regressions": [],
+    "emergency": 24
+  }
+}

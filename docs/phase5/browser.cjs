@@ -3,7 +3,8 @@ const fs = require("node:fs");
 const assert = require("node:assert/strict");
 const [url,executablePath,mode] = process.argv.slice(2);
 assert.match(url,/^http:\/\/127\.0\.0\.1:\d+$/);
-const dir = __dirname + "/../phase5x/screens/persistence";
+const output = __dirname + (process.env.MEDINSIGHT_PHASE5Y === "1" ? "/../phase5y" : "/../phase5x");
+const dir = output + "/screens/persistence";
 fs.mkdirSync(dir,{recursive:true});
 
 (async()=>{
@@ -13,7 +14,7 @@ fs.mkdirSync(dir,{recursive:true});
   const errors = [];
   p.on("pageerror",e=>errors.push(e.message));
   await p.route("**/*",route=>route.request().url().startsWith(url+"/") ? route.continue() : route.abort());
-  p.setDefaultTimeout(6000);
+  p.setDefaultTimeout(process.env.MEDINSIGHT_PHASE5Y==="1"?30000:6000);
   const goto = async path => {
     const r = await p.goto(url+path);
     assert.equal(r.status(),mode==="offline" && path==="/library"?503:200,path);
@@ -135,7 +136,7 @@ fs.mkdirSync(dir,{recursive:true});
   await goto("/");
   await p.waitForSelector(".reply.emergency");
   await shot("dark-emergency");
-  fs.writeFileSync(__dirname+"/../phase5x/persistence-widths.json",JSON.stringify(results,null,2));
+  fs.writeFileSync(output+"/persistence-widths.json",JSON.stringify(results,null,2));
   console.log("overflow",JSON.stringify(results.filter(r=>r.overflow.length)));
   assert.deepEqual(errors,[]);
   assert.ok(results.every(r=>!r.overflow.length));

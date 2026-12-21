@@ -1,7 +1,10 @@
 param([switch]$Diagnostics,[switch]$Accounts,[switch]$Medical,[switch]$Groq,[switch]$Google,[switch]$Check,
       [switch]$Full,[switch]$GuestOnly,[switch]$SaveProfile,[switch]$ForgetProfile,[switch]$Smoke,
-      [switch]$RepairUri,[switch]$HostedTests,[switch]$InspectCleanup)
+      [switch]$RepairUri,[switch]$HostedTests,[switch]$InspectCleanup,[switch]$VerifySyntheticGroq)
 $ErrorActionPreference = 'Stop'
+if ($VerifySyntheticGroq -and (!$Groq -or $PSBoundParameters.Count -ne 2)) {
+    throw 'Use only -Groq -VerifySyntheticGroq after confirming free tier and consent for fixed synthetic prompts.'
+}
 $python = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
 $vault = Join-Path $PSScriptRoot 'instance\runtime.dpapi'
 $keys = 'SUPABASE_URL','SUPABASE_PUBLISHABLE_KEY','DATABASE_URL','PGSSLROOTCERT','GROQ_API_KEY'
@@ -93,6 +96,13 @@ if ($Groq -and !$Check) {
     if (!$env:GROQ_API_KEY) { $env:GROQ_API_KEY = Read-MedInsightSecret 'Free Groq key' }
     $env:MEDINSIGHT_AI = 'groq'
     $env:MEDINSIGHT_GROQ_FREE = '1'
+}
+if ($VerifySyntheticGroq) {
+    $env:MEDINSIGHT_AI_CALLS='3'
+    $env:MEDINSIGHT_AUTH_ENABLED=$env:MEDINSIGHT_DATABASE_ENABLED='0'
+    $env:MEDINSIGHT_MEDLINE=$env:MEDINSIGHT_DRUGS='0'
+    & $python -B "$PSScriptRoot\docs\phase5y\provider.py" --consent-synthetic-groq
+    exit $LASTEXITCODE
 }
 if ($Check -or $SaveProfile -or $Full -or $HostedTests) {
     & $python -B "$PSScriptRoot\verify_access.py"

@@ -1,0 +1,149 @@
+{
+  "unavailable": {
+    "rows": [
+      {
+        "case": "opt-out",
+        "ms": 97.8,
+        "mode": "local",
+        "level": "information",
+        "calls": 0,
+        "sources": [
+          "Dengue"
+        ]
+      },
+      {
+        "case": "emergency",
+        "ms": 19.2,
+        "mode": "safety",
+        "level": "emergency",
+        "calls": 0,
+        "sources": []
+      },
+      {
+        "case": "overview",
+        "ms": 38.3,
+        "mode": "local",
+        "level": "information",
+        "calls": 1,
+        "sources": [
+          "Dengue"
+        ]
+      },
+      {
+        "case": "follow-up",
+        "ms": 82.1,
+        "mode": "local",
+        "level": "information",
+        "calls": 1,
+        "sources": [
+          "Dengue"
+        ]
+      }
+    ],
+    "stats": {
+      "requests": 2,
+      "transport_failures": 2,
+      "transport_ms": 0,
+      "fallback": 2
+    },
+    "failures": []
+  },
+  "quota": {
+    "rows": [
+      {
+        "case": "opt-out",
+        "ms": 63.8,
+        "mode": "local",
+        "level": "information",
+        "calls": 0,
+        "sources": [
+          "Dengue"
+        ]
+      },
+      {
+        "case": "emergency",
+        "ms": 18.1,
+        "mode": "safety",
+        "level": "emergency",
+        "calls": 0,
+        "sources": []
+      },
+      {
+        "case": "overview",
+        "ms": 40.2,
+        "mode": "local",
+        "level": "information",
+        "calls": 1,
+        "sources": [
+          "Dengue"
+        ]
+      },
+      {
+        "case": "follow-up",
+        "ms": 59.7,
+        "mode": "local",
+        "level": "information",
+        "calls": 0,
+        "sources": [
+          "Dengue"
+        ]
+      }
+    ],
+    "stats": {
+      "requests": 1,
+      "transport_failures": 1,
+      "rate_limits": 1,
+      "transport_ms": 0,
+      "fallback": 2
+    },
+    "failures": []
+  },
+  "invalid": {
+    "rows": [
+      {
+        "case": "opt-out",
+        "ms": 47.2,
+        "mode": "local",
+        "level": "information",
+        "calls": 0,
+        "sources": [
+          "Dengue"
+        ]
+      },
+      {
+        "case": "emergency",
+        "ms": 18.0,
+        "mode": "safety",
+        "level": "emergency",
+        "calls": 0,
+        "sources": []
+      },
+      {
+        "case": "overview",
+        "ms": 46.5,
+        "mode": "local",
+        "level": "information",
+        "calls": 1,
+        "sources": [
+          "Dengue"
+        ]
+      },
+      {
+        "case": "follow-up",
+        "ms": 54.6,
+        "mode": "local",
+        "level": "information",
+        "calls": 1,
+        "sources": [
+          "Dengue"
+        ]
+      }
+    ],
+    "stats": {
+      "requests": 2,
+      "transport_ms": 0,
+      "invalid_model_json": 2
+    },
+    "failures": []
+  }
+}

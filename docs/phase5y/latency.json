@@ -1,0 +1,113 @@
+{
+  "rows": [
+    {
+      "run": 0,
+      "turn": 0,
+      "source": "kidneystones",
+      "mode": "local",
+      "level": "information",
+      "response_ms": 1798,
+      "visible_ms": 1811
+    },
+    {
+      "run": 0,
+      "turn": 1,
+      "source": "kidneystones",
+      "mode": "local",
+      "level": "information",
+      "response_ms": 373,
+      "visible_ms": 380
+    },
+    {
+      "run": 0,
+      "turn": 2,
+      "source": "dengue",
+      "mode": "local",
+      "level": "information",
+      "response_ms": 254,
+      "visible_ms": 267
+    },
+    {
+      "run": 0,
+      "turn": 3,
+      "source": null,
+      "mode": "safety",
+      "level": "emergency",
+      "response_ms": 367,
+      "visible_ms": 430
+    },
+    {
+      "run": 1,
+      "turn": 0,
+      "source": "kidneystones",
+      "mode": "local",
+      "level": "information",
+      "response_ms": 271,
+      "visible_ms": 291
+    },
+    {
+      "run": 1,
+      "turn": 1,
+      "source": "kidneystones",
+      "mode": "local",
+      "level": "information",
+      "response_ms": 124,
+      "visible_ms": 144
+    },
+    {
+      "run": 1,
+      "turn": 2,
+      "source": "dengue",
+      "mode": "local",
+      "level": "information",
+      "response_ms": 144,
+      "visible_ms": 153
+    },
+    {
+      "run": 1,
+      "turn": 3,
+      "source": null,
+      "mode": "safety",
+      "level": "emergency",
+      "response_ms": 370,
+      "visible_ms": 455
+    },
+    {
+      "run": 2,
+      "turn": 0,
+      "source": "kidneystones",
+      "mode": "local",
+      "level": "information",
+      "response_ms": 62,
+      "visible_ms": 86
+    },
+    {
+      "run": 2,
+      "turn": 1,
+      "source": "kidneystones",
+      "mode": "local",
+      "level": "information",
+      "response_ms": 48,
+      "visible_ms": 53
+    },
+    {
+      "run": 2,
+      "turn": 2,
+      "source": "dengue",
+      "mode": "local",
+      "level": "information",
+      "response_ms": 43,
+      "visible_ms": 51
+    },
+    {
+      "run": 2,
+      "turn": 3,
+      "source": null,
+      "mode": "safety",
+      "level": "emergency",
+      "response_ms": 36,
+      "visible_ms": 45
+    }
+  ],
+  "errors": []
+}

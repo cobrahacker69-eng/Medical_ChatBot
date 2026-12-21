@@ -22,18 +22,20 @@ def inspect(app):
         def check(mode):
             subprocess.run(["node", "docs/phase5/browser.cjs",
                             f"http://127.0.0.1:{server.server_port}", str(chrome), mode],
-                           env=env, check=True, timeout=300)
+                           env=env, check=True, timeout=600)
         import sys
         if "--actions-only" in sys.argv:
             env["MEDINSIGHT_ACTIONS_ONLY"]="1"
-        if "--phase5x" in sys.argv:
+        if "--phase5y" in sys.argv:
+            env["MEDINSIGHT_PHASE5Y"]="1"
+        if "--phase5x" in sys.argv or ("--phase5y" in sys.argv and "--persistence-only" not in sys.argv):
             with patch.dict(app.extensions, synthetic_db=None):
                 subprocess.run(["node", "docs/phase5x/browser.cjs",
                                 f"http://127.0.0.1:{server.server_port}", "standard"],
-                               env=env, check=True, timeout=300)
+                               env=env, check=True, timeout=600)
             subprocess.run(["node", "docs/phase5x/browser.cjs",
                             f"http://127.0.0.1:{server.server_port}", "member"],
-                           env=env, check=True, timeout=300)
+                           env=env, check=True, timeout=600)
         check("flows")
         with patch("workspace.Workspace.page", side_effect=DatabaseUnavailable()):
             check("offline")

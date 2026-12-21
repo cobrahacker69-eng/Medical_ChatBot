@@ -5,7 +5,8 @@ const assert=require("node:assert/strict");
 const base=process.argv[2]||"http://127.0.0.1:5000";
 assert.match(base,/^http:\/\/127\.0\.0\.1:\d+$/);
 const mode=process.argv[3]||"guest";
-const out=__dirname+"/screens";
+const output=process.env.MEDINSIGHT_PHASE5Y==="1"?__dirname+"/../phase5y":__dirname;
+const out=output+"/screens";
 fs.mkdirSync(out,{recursive:true});
 const report={controls:{},issues:[],timings:[],layouts:0};
 function inspectLayout(){
@@ -280,10 +281,14 @@ function inspectLayout(){
     await p.click("#privacy-link");
     await p.click("#privacy .close");
     if(width<=980)await p.click("#show");
-    await p.click("#new");
-    await p.waitForSelector("#welcome");
+    await Promise.all([p.waitForURL(base+"/"),p.click("#new")]);
+    await p.waitForSelector("#welcome [data-prompt]:enabled");
     assert.equal(await p.evaluate(()=>document.documentElement.classList.contains("dark")),dark);
-    await p.click("[data-prompt]:nth-child(3)");
+    const [reply] = await Promise.all([
+      p.waitForResponse(r=>r.url()===base+"/api/chat",{timeout:35000}),
+      p.click("[data-prompt]:nth-child(3)")
+    ]);
+    assert.equal(reply.status(),200);
     await p.waitForSelector(".reply");
     assert.match(await p.innerText(".reply"),/insomnia/i);
     await p.click(".reply summary");
@@ -528,7 +533,7 @@ function inspectLayout(){
   }
   throw error;
  }finally{
-  if(process.env.MEDINSIGHT_ACTIONS_ONLY!=="1")fs.writeFileSync(__dirname+"/"+mode+".json",JSON.stringify(report,null,2));
+  if(process.env.MEDINSIGHT_ACTIONS_ONLY!=="1")fs.writeFileSync(output+"/"+mode+".json",JSON.stringify(report,null,2));
   console.log(report.layouts,"layouts",report.issues.length,"issues",JSON.stringify(report.issues.slice(0,3)));
   await b.close();
  }

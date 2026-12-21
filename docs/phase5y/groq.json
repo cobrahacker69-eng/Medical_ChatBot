@@ -1,0 +1,53 @@
+{
+  "live": {
+    "rows": [
+      {
+        "case": "opt-out",
+        "ms": 1087.4,
+        "mode": "local",
+        "level": "information",
+        "calls": 0,
+        "sources": [
+          "Dengue"
+        ]
+      },
+      {
+        "case": "emergency",
+        "ms": 183.1,
+        "mode": "safety",
+        "level": "emergency",
+        "calls": 0,
+        "sources": []
+      },
+      {
+        "case": "overview",
+        "ms": 6253.6,
+        "mode": "local",
+        "level": "information",
+        "calls": 1,
+        "sources": [
+          "Dengue"
+        ]
+      },
+      {
+        "case": "follow-up",
+        "ms": 4131.6,
+        "mode": "ai",
+        "level": "information",
+        "calls": 1,
+        "sources": [
+          "Dengue"
+        ]
+      }
+    ],
+    "stats": {
+      "requests": 2,
+      "transport_ms": 8702,
+      "prompt_tokens": 1107,
+      "completion_tokens": 190,
+      "unsupported_claim": 1,
+      "accepted": 1
+    },
+    "failures": []
+  }
+}
