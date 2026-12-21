@@ -5,7 +5,8 @@ const assert=require("node:assert/strict");
 const base=process.argv[2]||"http://127.0.0.1:5000";
 assert.match(base,/^http:\/\/127\.0\.0\.1:\d+$/);
 const mode=process.argv[3]||"guest";
-const output=process.env.MEDINSIGHT_PHASE5Y==="1"?__dirname+"/../phase5y":__dirname;
+const output=process.env.MEDINSIGHT_PHASE6A==="1" ? __dirname+"/../phase6" :
+  process.env.MEDINSIGHT_PHASE5Y==="1"?__dirname+"/../phase5y":__dirname;
 const out=output+"/screens";
 fs.mkdirSync(out,{recursive:true});
 const report={controls:{},issues:[],timings:[],layouts:0};
@@ -47,7 +48,12 @@ function inspectLayout(){
  const p=await b.newPage({viewport:{width:1280,height:900}});
  p.setDefaultTimeout(12000);
  p.on("pageerror",e=>report.issues.push(["script",e.name]));
- p.on("console",m=>{if(m.type()==="error") report.issues.push(["console",m.type()])});
+ p.on("console",m=>{
+  if(m.type()!=="error")return;
+  if(process.env.MEDINSIGHT_PHASE6A==="1" && m.location().url===base+"/api/care" && m.text().includes("422")){
+   report.issues.push(["console","/api/care",422]);
+  }else report.issues.push(["console",m.type()]);
+ });
  p.on("response",r=>{if(r.status()>=400)report.issues.push(["response",new URL(r.url()).pathname,r.status()])});
  p.on("requestfailed",r=>{if(r.failure()?.errorText!=="net::ERR_ABORTED")report.issues.push(["network",new URL(r.url()).pathname])});
  const go=async path=>{
@@ -267,6 +273,7 @@ function inspectLayout(){
   await go("/sign-in");
   await p.click(".guest");
   await p.waitForSelector("#new:enabled");
+  if(process.env.MEDINSIGHT_PHASE6A==="1") assert.match(await p.content(), /External AI off/);
   for(const width of [390,768,1280,1600]) for(const dark of [false,true]){
     // Respect the shared development server's rolling POST limit.
     if(width===1280 && !dark)await p.waitForTimeout(61000);
@@ -320,6 +327,7 @@ function inspectLayout(){
   await go("/sign-in");
   await p.click(".guest");
   await p.waitForSelector("#new:enabled");
+  if(process.env.MEDINSIGHT_PHASE6A==="1") assert.match(await p.content(), /External AI off/);
   await check("welcome",[390,1280]);
   await p.click("[data-prompt]:nth-child(2)");
   await p.waitForSelector(".reply");
@@ -487,6 +495,11 @@ function inspectLayout(){
   await go("/reports");
   await p.waitForSelector(".report.emergency");
   await check("reports",[390,1280]);
+  if(process.env.MEDINSIGHT_PHASE6A==="1"){
+    await p.click('a[href="/timeline"]');
+    await p.waitForSelector("form.record");
+    await go("/reports");
+  }
   await p.click(".resume");
   await p.waitForSelector(".reply.emergency");
   await go("/settings");

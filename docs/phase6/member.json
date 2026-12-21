@@ -1,0 +1,305 @@
+{
+  "controls": {
+    "dashboard": [
+      "a.#workspace",
+      "button.hide",
+      "button.new",
+      "a./library",
+      "a./health",
+      "form./library",
+      "input.query",
+      "a./dashboard",
+      "a./",
+      "a./assessment",
+      "a./care",
+      "a./emergency",
+      "a./reports",
+      "a./settings",
+      "a./settings#account",
+      "summary.Temporary chats",
+      "button.details",
+      "button.Switch to dark mode",
+      "button.Start new temporary chat",
+      "button.New saved chat",
+      "a./settings#data",
+      "a./timeline",
+      "a./account#choices",
+      "button.show",
+      "button.Switch to light mode"
+    ],
+    "health": [
+      "a.#workspace",
+      "button.hide",
+      "button.new",
+      "a./library",
+      "a./health",
+      "a./dashboard",
+      "a./",
+      "a./assessment",
+      "a./care",
+      "a./emergency",
+      "a./reports",
+      "a./settings",
+      "a./settings#account",
+      "summary.Temporary chats",
+      "button.details",
+      "button.Switch to dark mode",
+      "a./settings#data",
+      "form.Age group\nUnspecified\nUnder 18\n18-39\n40-64\n65+\nCare pre",
+      "select.age",
+      "input.preference",
+      "button.Save personal details",
+      "summary.Add entry",
+      "form.FORM",
+      "input.name",
+      "select.status",
+      "input.notes",
+      "button.BUTTON",
+      "input.dose",
+      "input.frequency",
+      "button.Clear health profile",
+      "button.show",
+      "button.Switch to light mode"
+    ],
+    "library": [
+      "a.#workspace",
+      "button.hide",
+      "button.new",
+      "a./library",
+      "a./health",
+      "a./dashboard",
+      "a./",
+      "a./assessment",
+      "a./care",
+      "a./emergency",
+      "a./reports",
+      "a./settings",
+      "a./settings#account",
+      "summary.Temporary chats",
+      "button.details",
+      "button.Switch to dark mode",
+      "button.New saved chat",
+      "button.New temporary chat",
+      "form.Search titles\nSearch",
+      "input.query",
+      "button.Search",
+      "form.FORM",
+      "button.Delete all saved conversations",
+      "button.show",
+      "button.Switch to light mode"
+    ],
+    "timeline": [
+      "a.#workspace",
+      "button.hide",
+      "button.new",
+      "a./library",
+      "a./health",
+      "a./dashboard",
+      "a./",
+      "a./assessment",
+      "a./care",
+      "a./emergency",
+      "a./reports",
+      "a./settings",
+      "a./settings#account",
+      "summary.Temporary chats",
+      "button.details",
+      "button.Switch to dark mode",
+      "form.Day (UTC)\nFilter\nShow all",
+      "input.day",
+      "button.Filter",
+      "a./timeline",
+      "button.show",
+      "button.Switch to light mode"
+    ],
+    "settings": [
+      "a.#workspace",
+      "button.hide",
+      "button.new",
+      "a./library",
+      "a./health",
+      "form./library",
+      "input.query",
+      "a./dashboard",
+      "a./",
+      "a./assessment",
+      "a./care",
+      "a./emergency",
+      "a./reports",
+      "a./settings",
+      "a./settings#account",
+      "summary.Temporary chats",
+      "button.details",
+      "button.Switch to dark mode",
+      "a./account",
+      "a./change-password",
+      "a./account#choices",
+      "form./logout",
+      "button.Sign out",
+      "select.theme",
+      "input.reduce",
+      "input.large",
+      "input.contrast",
+      "button.Withdraw and delete saved conversations",
+      "button.Withdraw and delete health memory",
+      "button.Export my data",
+      "button.Clear saved chats and health profile",
+      "button.privacy-link",
+      "button.show",
+      "button.Switch to light mode"
+    ],
+    "account": [
+      "a./",
+      "button.Switch to dark mode",
+      "a./emergency",
+      "summary.Reply with “Twice this week”",
+      "a.https://medlineplus.gov/headache.html",
+      "form.Display name\nSave changes →",
+      "input.name",
+      "button.Save changes →",
+      "a./settings#account",
+      "a./settings#data",
+      "form.I acknowledge the terms and privacy notice\nAllow select",
+      "input.notice",
+      "input.external_ai",
+      "a./notice",
+      "button.Save privacy choices →",
+      "a./change-password",
+      "form./logout",
+      "button.Sign out",
+      "button.Switch to light mode"
+    ],
+    "change-password": [
+      "a./",
+      "button.Switch to dark mode",
+      "a./emergency",
+      "summary.Reply with “Twice this week”",
+      "a.https://medlineplus.gov/headache.html",
+      "form.Email me a code →",
+      "button.Email me a code →",
+      "form.Cancel and return to Settings",
+      "button.Cancel and return to Settings",
+      "a./notice",
+      "button.Switch to light mode"
+    ],
+    "reports": [
+      "a.#workspace",
+      "button.hide",
+      "button.new",
+      "a./library",
+      "a./health",
+      "a./dashboard",
+      "a./",
+      "a./assessment",
+      "a./care",
+      "a./emergency",
+      "a./reports",
+      "a./settings",
+      "a./settings#account",
+      "summary.Temporary chats",
+      "button.details",
+      "button.Switch to dark mode",
+      "a./timeline",
+      "button.Open full chat",
+      "button.show",
+      "button.Switch to light mode"
+    ]
+  },
+  "issues": [],
+  "timings": [
+    [
+      "/sign-in",
+      359
+    ],
+    [
+      "/health",
+      265
+    ],
+    [
+      "/library",
+      144
+    ],
+    [
+      "/timeline",
+      136
+    ],
+    [
+      "/settings",
+      134
+    ],
+    [
+      "/account",
+      82
+    ],
+    [
+      "/change-password",
+      64
+    ],
+    [
+      "/dashboard",
+      112
+    ],
+    [
+      "/dashboard",
+      165
+    ],
+    [
+      "/dashboard",
+      127
+    ],
+    [
+      "/dashboard",
+      140
+    ],
+    [
+      "/dashboard",
+      210
+    ],
+    [
+      "/dashboard",
+      147
+    ],
+    [
+      "/dashboard",
+      118
+    ],
+    [
+      "/dashboard",
+      116
+    ],
+    [
+      "/library",
+      116
+    ],
+    [
+      "/dashboard",
+      120
+    ],
+    [
+      "/dashboard",
+      159
+    ],
+    [
+      "/reports",
+      140
+    ],
+    [
+      "/reports",
+      96
+    ],
+    [
+      "/settings",
+      121
+    ],
+    [
+      "/health",
+      113
+    ],
+    [
+      "/settings",
+      126
+    ]
+  ],
+  "layouts": 80,
+  "fixtureLogout": true
+}

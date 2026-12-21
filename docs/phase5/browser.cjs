@@ -3,7 +3,8 @@ const fs = require("node:fs");
 const assert = require("node:assert/strict");
 const [url,executablePath,mode] = process.argv.slice(2);
 assert.match(url,/^http:\/\/127\.0\.0\.1:\d+$/);
-const output = __dirname + (process.env.MEDINSIGHT_PHASE5Y === "1" ? "/../phase5y" : "/../phase5x");
+const output = process.env.MEDINSIGHT_PHASE6A === "1" ? __dirname + "/../phase6" :
+  __dirname + (process.env.MEDINSIGHT_PHASE5Y === "1" ? "/../phase5y" : "/../phase5x");
 const dir = output + "/screens/persistence";
 fs.mkdirSync(dir,{recursive:true});
 
@@ -14,7 +15,7 @@ fs.mkdirSync(dir,{recursive:true});
   const errors = [];
   p.on("pageerror",e=>errors.push(e.message));
   await p.route("**/*",route=>route.request().url().startsWith(url+"/") ? route.continue() : route.abort());
-  p.setDefaultTimeout(process.env.MEDINSIGHT_PHASE5Y==="1"?30000:6000);
+  p.setDefaultTimeout(process.env.MEDINSIGHT_PHASE5Y==="1" || process.env.MEDINSIGHT_PHASE6A==="1" ? 30000 : 6000);
   const goto = async path => {
     const r = await p.goto(url+path);
     assert.equal(r.status(),mode==="offline" && path==="/library"?503:200,path);
