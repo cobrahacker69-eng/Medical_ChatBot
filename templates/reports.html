@@ -1,8 +1,14 @@
 {% extends "base.html" %}
+{% block scripts %}
+<link rel="stylesheet" href="/documents.css">
+<script defer src="/documents.js"></script>
+{% endblock %}
 {% block content %}
 <p class="eyebrow">{{ icon('paper') }} This session only</p>
 <h1>Temporary reports</h1>
 {% if synthetic() %}<a class="primary" href="/timeline">Saved timeline</a>{% endif %}
+{% include "documents.html" %}
+<h2>Chat assessments</h2>
 <p>Latest symptom or safety assessment with a recommended action from each available chat. These snapshots can be incomplete or outdated. They cannot diagnose or rule out emergencies. Always check the full conversation.</p>
 {% for entry in summaries %}
 {% set r = entry.reply %}

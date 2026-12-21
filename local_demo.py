@@ -6,6 +6,7 @@ from threading import Lock
 from time import monotonic
 
 from flask import abort, jsonify, request, session, g, has_request_context
+from medical_reports.config import LIMITS
 
 
 def signup_trace(event):
@@ -80,7 +81,9 @@ def protect(app):
             abort(403)
         if request.method != "POST":
             return
-        if request.content_length and request.content_length > app.config["MAX_CONTENT_LENGTH"]:
+        if request.endpoint == "documents.content":
+            request.max_content_length = LIMITS.max_bytes
+        if request.content_length and request.content_length > request.max_content_length:
             abort(413)
         origin = request.headers.get("Origin")
         if origin and origin != request.host_url.rstrip("/"):

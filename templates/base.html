@@ -72,6 +72,7 @@
   </details>
   <section class="privacy">
     <strong>{{ icon("shield") }} Research prototype</strong>
+    {% if session.guest %}<p>Sign in to upload temporary documents in Reports.</p>{% endif %}
     <p>Synthetic examples only. {% if synthetic() %}Saved chats use local test storage. Temporary chats are separate{% else %}Chats are temporary{% endif %} and expire after 20 minutes of inactivity.</p>
     <button id="details">Privacy &amp; data use</button>
   </section>

@@ -1,4 +1,16 @@
-# Phase 6A review checkpoint
+# Phase 6B local review
+
+Baseline f765e73cc969311368963df60443c5562393a7a9, feature/medicare-upgrade. Phase 6B technical verification accepted for a local checkpoint. No Phase 6C work started.
+
+**Completed.** Temporary PDF, PNG and JPEG intake in Reports with privacy acknowledgement, account and session isolation, bounded process-memory storage, validation worker, real transfer progress, cancellation, metadata, expiry and deletion. Existing assessment summaries and synthetic Saved Timeline retained. Account-enabled server at http://127.0.0.1:5000/reports with local chat.
+
+**Verification.** 370 Python and one Node care test passed. Safety 180/180, emergency 100/100, multi-turn 52/52, retrieval 126/129, eight responsive workflows, ten document layouts, disposable account isolation and Saved Timeline passed. See [implementation and files](phase6b/README.md), [security](phase6b/SECURITY.md), [API](phase6b/API.md), [test evidence](phase6b/TEST_RESULTS.md) and [measurements](phase6b/PERFORMANCE.md).
+
+**Open.** Manual review pending. No current intake blocker in the single-process fictional-data environment. No fresh live identity-provider transaction. Structural validation has limits. Host isolation, physical erasure and production readiness are unverified. The upstream PostgreSQL concern and three historical retrieval exceptions remain. No hosted or permanent storage.
+
+**Next step.** Review temporary uploads using fictional files only. Await separate instructions before Phase 6C.
+
+## Historical Phase 6A review checkpoint
 
 2026-12-21 · feature/medicare-upgrade · baseline 7fcc31847fd2f7fddccdaf937e28d0fa6c1a474f
 

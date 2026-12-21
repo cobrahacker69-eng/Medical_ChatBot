@@ -12,6 +12,7 @@ from groq_ai import free_ai
 from evidence import LocalReferences, Medline
 from local_demo import protect, failure
 import workspace
+from medical_reports import api as documents
 from accounts import install, page as access_page, member_only
 from prompts import DISCLAIMER, GENERAL_WARNING
 from symptom_processing import MAX_SYMPTOM_LENGTH, RULES_VERSION
@@ -29,6 +30,7 @@ app.config.update(
 
 protect(app)
 install(app)
+documents.install(app)
 app.extensions["references"] = LocalReferences(Medline() if app.config["MEDLINE"] else None)
 app.extensions["ai"] = free_ai(app.config)
 app.extensions["drugs"] = Medicines() if app.config["DRUGS"] else None

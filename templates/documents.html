@@ -1,0 +1,23 @@
+<section class="panel documents" aria-labelledby="doc-title">
+  <div class="doc-heading"><h2 id="doc-title">Temporary documents</h2>
+    <span>{{ icon("shield") }} Private to this session</span>
+  </div>
+  <p id="doc-notice">Use fictional files only. Files stay in local server memory for up to 20 minutes or until sign-out. Delete them anytime. No permanent storage, external AI, text extraction or medical interpretation.</p>
+  <div class="doc-drop" id="doc-drop">
+    <div>{{ icon('paper') }} <strong>Drop one file here</strong>
+      <p id="doc-limits">PDF up to 10 pages, PNG or JPEG · 5 MiB max<br>Images up to 4,096 px per side and 12 megapixels</p>
+    </div>
+    <input hidden type="file" id="doc-file" accept=".pdf,.png,.jpeg,.jpg" aria-label="Choose a synthetic document">
+    <button type="button" id="doc-browse" aria-describedby="doc-limits">Browse files</button>
+  </div>
+  <p id="doc-choice" hidden></p>
+  <label for="doc-ack"><input type="checkbox" id="doc-ack" aria-describedby="doc-notice">I understand temporary use and will upload only synthetic files.</label>
+  <div class="actions">
+    <button class="primary" id="doc-upload" disabled>Upload</button>
+    <button id="doc-cancel" hidden>Cancel</button>
+    <span id="doc-status" role="status">Waiting for selection</span>
+  </div>
+  <progress id="doc-progress" hidden max="100" aria-label="Upload progress"></progress>
+  <div class="doc-heading"><h3>Files in this session</h3><button id="doc-refresh">Refresh</button></div>
+  <div id="doc-list" aria-live="polite">Checking temporary documents…</div>
+</section>

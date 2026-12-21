@@ -5,7 +5,8 @@ const assert=require("node:assert/strict");
 const base=process.argv[2]||"http://127.0.0.1:5000";
 assert.match(base,/^http:\/\/127\.0\.0\.1:\d+$/);
 const mode=process.argv[3]||"guest";
-const output=process.env.MEDINSIGHT_PHASE6A==="1" ? __dirname+"/../phase6" :
+const output=process.env.MEDINSIGHT_PHASE6B==="1" ? __dirname+"/../phase6/phase6b" :
+  process.env.MEDINSIGHT_PHASE6A==="1" ? __dirname+"/../phase6" :
   process.env.MEDINSIGHT_PHASE5Y==="1"?__dirname+"/../phase5y":__dirname;
 const out=output+"/screens";
 fs.mkdirSync(out,{recursive:true});

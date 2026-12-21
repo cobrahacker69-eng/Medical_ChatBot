@@ -2,6 +2,7 @@
 from secrets import token_urlsafe
 from threading import Lock
 from time import monotonic
+from flask import current_app
 from flask.sessions import SessionInterface, SessionMixin
 
 
@@ -16,6 +17,12 @@ class LocalSession(dict, SessionMixin):
 
 
 class MemorySessions(SessionInterface):
+    def discard(self, app, sid):
+        self.entries.pop(sid, None)
+        documents = app.extensions.get("documents")
+        if documents is not None:
+            documents.revoke(sid)
+
     def __init__(self):
         self.lock = Lock()
         self.entries = {}
@@ -26,7 +33,7 @@ class MemorySessions(SessionInterface):
         with self.lock:
             for key, item in list(self.entries.items()):
                 if now-item.last > 1200 or now-item.born > 28800:
-                    self.entries.pop(key)
+                    self.discard(app, key)
             item = self.entries.get(sid)
             if item is None:
                 return LocalSession()
@@ -39,7 +46,7 @@ class MemorySessions(SessionInterface):
             return
         with self.lock:
             if len(self.entries) >= 256:
-                self.entries.pop(min(self.entries, key=lambda k: self.entries[k].last))
+                self.discard(app, min(self.entries, key=lambda k: self.entries[k].last))
             self.entries[session.sid] = session
             session.new = False
         response.set_cookie(self.get_cookie_name(app), session.sid, httponly=True,
@@ -47,7 +54,7 @@ class MemorySessions(SessionInterface):
 
     def rotate(self, session):
         with self.lock:
-            self.entries.pop(session.sid, None)
+            self.discard(current_app, session.sid)
             session.clear()
             session.guest = False
             session.sid = token_urlsafe(32)
@@ -59,5 +66,5 @@ class MemorySessions(SessionInterface):
         with self.lock:
             for key, item in list(self.entries.items()):
                 if any(item.get(k, {}).get("uid") == uid for k in ("identity", "recovery")):
-                    self.entries.pop(key)
+                    self.discard(current_app, key)
                     item.clear()

@@ -3,7 +3,8 @@ const fs = require("node:fs");
 const assert = require("node:assert/strict");
 const [url,executablePath,mode] = process.argv.slice(2);
 assert.match(url,/^http:\/\/127\.0\.0\.1:\d+$/);
-const output = process.env.MEDINSIGHT_PHASE6A === "1" ? __dirname + "/../phase6" :
+const output = process.env.MEDINSIGHT_PHASE6B === "1" ? __dirname + "/../phase6/phase6b" :
+  process.env.MEDINSIGHT_PHASE6A === "1" ? __dirname + "/../phase6" :
   __dirname + (process.env.MEDINSIGHT_PHASE5Y === "1" ? "/../phase5y" : "/../phase5x");
 const dir = output + "/screens/persistence";
 fs.mkdirSync(dir,{recursive:true});
@@ -24,7 +25,15 @@ fs.mkdirSync(dir,{recursive:true});
     console.log("capture",name);
     await p.screenshot({path:dir+"/"+name+".png",animations:"disabled"});
   }
-  const click = name=>p.getByRole("button",{name,exact:true}).first().click();
+  const click = async name=>{
+    const button=p.getByRole("button",{name,exact:true}).first();
+    if(process.env.MEDINSIGHT_PHASE6B==="1"){
+      await button.waitFor();
+      if(await button.evaluate(el=>el.classList.contains("ask")))
+        await p.waitForFunction(()=>[...document.querySelectorAll(".ask")].every(el=>typeof el.onclick==="function"));
+    }
+    await button.click();
+  };
   const send = async (text,n) => {
     await p.fill("#message",text);
     await p.press("#message","Enter");
