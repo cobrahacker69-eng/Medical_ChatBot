@@ -1,0 +1,129 @@
+{
+  "metrics": {
+    "tesseract": {},
+    "rapid": {}
+  },
+  "corrected": {
+    "tesseract": {
+      "character": {
+        "errors": 56,
+        "total": 194,
+        "rate": 0.28866
+      },
+      "word": {
+        "errors": 4,
+        "total": 25,
+        "rate": 0.16
+      },
+      "pages": [
+        1,
+        1
+      ],
+      "numbers": [
+        14,
+        14
+      ],
+      "decimals": [
+        11,
+        11
+      ],
+      "inequalities": [
+        3,
+        3
+      ],
+      "units": [
+        2,
+        4
+      ],
+      "ranges": [
+        4,
+        4
+      ],
+      "negative": [
+        1,
+        1
+      ]
+    },
+    "rapid": {
+      "character": {
+        "errors": 55,
+        "total": 194,
+        "rate": 0.28351
+      },
+      "word": {
+        "errors": 3,
+        "total": 25,
+        "rate": 0.12
+      },
+      "pages": [
+        1,
+        1
+      ],
+      "numbers": [
+        14,
+        14
+      ],
+      "decimals": [
+        11,
+        11
+      ],
+      "inequalities": [
+        3,
+        3
+      ],
+      "units": [
+        2,
+        4
+      ],
+      "ranges": [
+        4,
+        4
+      ],
+      "negative": [
+        1,
+        1
+      ]
+    }
+  },
+  "disagreements": {},
+  "performance": {
+    "tesseract": [
+      {
+        "status": "completed",
+        "exit": 0,
+        "ms": 480.43,
+        "peak_job_bytes": 57126912,
+        "peak_process_bytes": 57126912,
+        "cleanup_wait_ms": 0.02,
+        "processes": 1,
+        "active_after": 0,
+        "cpu_percent_one_core": 84.56,
+        "socket_blocked": true,
+        "stage": "recognized",
+        "init_ms": 194.62,
+        "pages": 1,
+        "ocr_ms": 152.74
+      }
+    ],
+    "rapid": [
+      {
+        "status": "completed",
+        "exit": 0,
+        "ms": 3898.01,
+        "peak_job_bytes": 169320448,
+        "peak_process_bytes": 169320448,
+        "cleanup_wait_ms": 0.03,
+        "processes": 1,
+        "active_after": 0,
+        "cpu_percent_one_core": 86.58,
+        "socket_blocked": true,
+        "stage": "recognized",
+        "sessions": 3,
+        "model_ms": 221.62,
+        "init_ms": 2830.27,
+        "pages": 1,
+        "ocr_ms": 783.02
+      }
+    ]
+  }
+}

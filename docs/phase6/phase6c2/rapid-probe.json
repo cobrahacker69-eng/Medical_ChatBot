@@ -1,0 +1,68 @@
+{
+  "single": {
+    "status": "completed",
+    "exit": 0,
+    "ms": 4240.84,
+    "peak_job_bytes": 132374528,
+    "peak_process_bytes": 132374528,
+    "cleanup_wait_ms": 0.03,
+    "processes": 1,
+    "active_after": 0,
+    "cpu_percent_one_core": 84.74,
+    "socket_blocked": true,
+    "stage": "recognized",
+    "sessions": 3,
+    "model_ms": 307.63,
+    "init_ms": 3025.67,
+    "pages": 1,
+    "recognition_ms": [
+      921.93
+    ],
+    "nonempty": 1
+  },
+  "warm": {
+    "status": "completed",
+    "exit": 0,
+    "ms": 6025.39,
+    "peak_job_bytes": 134529024,
+    "peak_process_bytes": 134529024,
+    "cleanup_wait_ms": 0.03,
+    "processes": 1,
+    "active_after": 0,
+    "cpu_percent_one_core": 90.5,
+    "socket_blocked": true,
+    "stage": "recognized",
+    "sessions": 3,
+    "model_ms": 229.56,
+    "init_ms": 3078.86,
+    "pages": 3,
+    "recognition_ms": [
+      887.19,
+      866.6,
+      897.42
+    ],
+    "nonempty": 3
+  },
+  "scan": {
+    "status": "completed",
+    "exit": 0,
+    "ms": 3869.67,
+    "peak_job_bytes": 169160704,
+    "peak_process_bytes": 169160704,
+    "cleanup_wait_ms": 0.02,
+    "processes": 1,
+    "active_after": 0,
+    "cpu_percent_one_core": 90.04,
+    "socket_blocked": true,
+    "stage": "recognized",
+    "sessions": 3,
+    "model_ms": 209.72,
+    "init_ms": 2834.12,
+    "pages": 1,
+    "recognition_ms": [
+      737.56
+    ],
+    "nonempty": 1
+  },
+  "cancel_ms": 3.63
+}

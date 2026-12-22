@@ -1,0 +1,17 @@
+{
+  "single": {
+    "status": "failed",
+    "exit": 5,
+    "ms": 15821.72,
+    "peak_job_bytes": 72495104,
+    "peak_process_bytes": 72495104,
+    "cleanup_wait_ms": 0.03,
+    "processes": 1,
+    "active_after": 0,
+    "cpu_percent_one_core": 15.9,
+    "socket_blocked": true,
+    "stage": "loading",
+    "recognition_ms": [],
+    "nonempty": 0
+  }
+}

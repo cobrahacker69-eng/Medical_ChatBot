@@ -1,4 +1,8 @@
-# Phase 6C.1 local review
+# Phase 6C.2 isolated evaluation
+
+Checkpoint 4f8f1d4e0ff5ec50865eb7a2bceeb812e62f84e5 contains Phase 6C.1. [Evaluation evidence](phase6c2/README.md) and [decision](phase6c2/ENGINE_SELECTION.md) remain local. RapidOCR CPU improved numeric recognition but lost scan units and row accuracy. Keep it outside Flask. No clinical use or Phase 6D. Synthetic input and individual source review remain required.
+
+## Historical Phase 6C.1 local review
 
 Phase 6C was committed at d543d22e166047bf7475b232e49f32da4c5d50c8 after all 389 tests passed. Phase 6C.1 remains uncommitted. See [review and verification](phase6c1/README.md) and [expanded benchmark](phase6c1/EVALUATION.md). Current suite passes 394 tests. Raw OCR unit and numeric targets missed. One secondary region recovered the original small decimal and the viewer records the conflict. No automatic clinical use. Maintain synthetic-only restrictions. Phase 6D deferred.
 
