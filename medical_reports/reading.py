@@ -1,0 +1,59 @@
+"""Select a text source per page. Never silently merge PDF text and OCR."""
+from .image_processing import prepare
+from .ocr import English
+from .pdf_text import read_pdf
+from .quality import PAGE_CHARS, DOCUMENT_CHARS, suspicious
+from .rendering import render
+
+
+def read(body, kind, count):
+    rows = read_pdf(body, count) if kind == "pdf" else [["", ["image"]]]
+    remaining = DOCUMENT_CHARS - sum(len(text) for text, _ in rows)
+    engine = None
+    result = []
+    try:
+        for index, (direct, flags) in enumerate(rows):
+            recognized, confidence = "", None
+            row = [direct, flags, recognized, confidence]
+            result.append(row)
+            needs_ocr = ("empty" not in flags and "truncated" not in flags and
+                         (not direct.strip() or "image" in flags or "hidden" in flags or suspicious(direct)))
+            if not needs_ocr:
+                continue
+            if remaining <= 0:
+                flags.append("truncated")
+                continue
+            if engine is None:
+                try:
+                    engine = English()
+                except (OSError, AttributeError):
+                    engine = False
+            if not engine:
+                flags.append("unavailable")
+                continue
+            try:
+                image = render(body, index) if kind == "pdf" else prepare(body, kind)
+            except MemoryError:
+                raise
+            except Exception:
+                flags.append("render" if kind == "pdf" else "preprocess")
+                continue
+            try:
+                with image:
+                    text, score = engine.recognize(image)
+                limit = min(remaining, PAGE_CHARS-len(direct))
+                if len(text) > limit:
+                    flags.append("truncated")
+                row[2] = text[:limit]
+                row[3] = score
+                remaining -= len(row[2])
+                if not row[2].strip():
+                    flags.append("unreadable")
+            except MemoryError:
+                raise
+            except Exception:
+                flags.append("ocr_failed")
+        return result
+    finally:
+        if engine:
+            engine.close()

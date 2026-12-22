@@ -18,6 +18,7 @@ from auth_provider import AuthError
 from chat import payload
 from local_demo import failure
 from .config import LIMITS
+from . import extraction
 from .lifecycle import State
 from .store import IntakeError, Store, now
 
@@ -124,14 +125,43 @@ def key():
 def listing():
     with registry() as store:
         store.prune()
-        return {"items": [r.meta.public(now()) for r in store.records.values()
+        return {"items": [extraction.snapshot(r) for r in store.records.values()
                           if r.owner == request.document_owner and r.body is not None]}
 
 
 @bp.get("/metadata")
 def metadata():
     with registry() as store:
-        return store.owned(request.document_owner, key()).meta.public(now())
+        return extraction.snapshot(store.owned(request.document_owner, key()))
+
+
+@bp.post("/extract")
+def extract():
+    return extraction.start(current_app.extensions["documents"], request.document_owner, key())
+
+
+@bp.post("/cancel")
+def cancel():
+    with registry() as store:
+        row = store.owned(request.document_owner, key())
+        if not row.acknowledged or not row.job or row.outcome != "extracting":
+            raise IntakeError(409, "No active extraction.")
+        row.job.set()
+        return {"cancelling": True}, 202
+
+
+@bp.get("/page")
+def page():
+    with registry() as store:
+        row = store.owned(request.document_owner, key())
+        if not row.acknowledged or row.meta.state is not State.REVIEW:
+            raise IntakeError(409, "Extracted pages unavailable.")
+        index = request.headers.get("X-Page", "")
+        if not re.fullmatch("[1-9][0-9]?", index) or int(index) > len(row.results):
+            raise IntakeError(400, "Invalid page number.")
+        result = row.results[int(index)-1]
+        return {**result.public(), "text": result.content.text if result.content else "",
+                "alternate_ocr": result.alternate.text if result.alternate else None}
 
 
 @bp.post("")
@@ -139,7 +169,8 @@ def reserve():
     data = payload({"name", "mime", "size", "acknowledged"})
     kind = format_for(data)
     with registry() as store:
-        return {"id": store.reserve(request.document_owner, data["size"], kind)}, 201
+        return {"id": store.reserve(request.document_owner, data["size"], kind,
+                                    acknowledged=data["acknowledged"])}, 201
 
 
 @bp.post("/delete")

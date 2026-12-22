@@ -3,7 +3,8 @@ const fs = require("node:fs");
 const assert = require("node:assert/strict");
 const [url,executablePath,mode] = process.argv.slice(2);
 assert.match(url,/^http:\/\/127\.0\.0\.1:\d+$/);
-const output = process.env.MEDINSIGHT_PHASE6B === "1" ? __dirname + "/../phase6/phase6b" :
+const output = process.env.MEDINSIGHT_PHASE6C === "1" ? __dirname + "/../phase6/phase6c" :
+  process.env.MEDINSIGHT_PHASE6B === "1" ? __dirname + "/../phase6/phase6b" :
   process.env.MEDINSIGHT_PHASE6A === "1" ? __dirname + "/../phase6" :
   __dirname + (process.env.MEDINSIGHT_PHASE5Y === "1" ? "/../phase5y" : "/../phase5x");
 const dir = output + "/screens/persistence";

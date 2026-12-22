@@ -1,7 +1,7 @@
 """Private process memory. All registry operations share the session registry lock."""
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
-from threading import BoundedSemaphore, Thread
+from threading import BoundedSemaphore, Thread, Event
 from time import monotonic, sleep
 from uuid import uuid4
 
@@ -24,6 +24,11 @@ class Record:
     deadline: float
     body: bytes | None = None
     claimed: bool = False
+    acknowledged: bool = False
+    job: Event | None = None
+    attempts: int = 0
+    outcome: str = "waiting"
+    results: tuple = ()
 
 
 def now():
@@ -83,6 +88,9 @@ class Store:
             return
         # Detach first. Even a failed transition cannot restore access.
         row.body = None
+        row.results = ()
+        if row.job:
+            row.job.set()
         stamp = now()
         if target is not State.DELETED:
             if stamp >= row.meta.expires:
@@ -92,7 +100,9 @@ class Store:
         row.meta = row.meta.transition(target, max(stamp, row.meta.created),
                                        failure=Failure.CORRUPT if target is State.FAILED else None)
 
-    def reserve(self, owner, size, kind):
+    def reserve(self, owner, size, kind, *, acknowledged):
+        if acknowledged is not True:
+            raise IntakeError(400, "Temporary use must be acknowledged.")
         self.prune()
         mine = [r for r in self.records.values() if r.owner == owner]
         if (len(mine) >= self.count or sum(r.meta.size for r in mine)+size > self.per_session
@@ -105,7 +115,8 @@ class Store:
         stamp = now()
         meta = Metadata(uuid4(), owner[2], size, stamp, stamp+timedelta(seconds=self.ttl))
         key = str(meta.document_id)
-        self.records[key] = Record(owner, meta, kind, monotonic()+min(90, self.ttl))
+        self.records[key] = Record(owner, meta, kind, monotonic()+min(90, self.ttl),
+                                   acknowledged=True)
         return key
 
     def owned(self, owner, key):

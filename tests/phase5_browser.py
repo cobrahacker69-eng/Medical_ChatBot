@@ -28,9 +28,11 @@ def inspect(app):
             env["MEDINSIGHT_ACTIONS_ONLY"]="1"
         if "--phase5y" in sys.argv:
             env["MEDINSIGHT_PHASE5Y"]="1"
-        if "--phase6b" in sys.argv:
+        if "--phase6c" in sys.argv:
+            env["MEDINSIGHT_PHASE6C"]="1"
+        if "--phase6b" in sys.argv or "--phase6c" in sys.argv:
             env["MEDINSIGHT_PHASE6B"]="1"
-        if "--phase6a" in sys.argv or "--phase6b" in sys.argv:
+        if "--phase6a" in sys.argv or "MEDINSIGHT_PHASE6B" in env:
             env["MEDINSIGHT_PHASE6A"]="1"
         if "--phase5x" in sys.argv or "MEDINSIGHT_PHASE6A" in env or ("--phase5y" in sys.argv and "--persistence-only" not in sys.argv):
             with patch.dict(app.extensions, synthetic_db=None):

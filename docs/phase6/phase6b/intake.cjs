@@ -7,7 +7,8 @@ const base="http://127.0.0.1:"+port;
 const api=base+"/api/documents";
 const [png,pdf,jpeg]=JSON.parse(fs.readFileSync(0,"utf8")).map(s=>Buffer.from(s,"base64"));
 const report={layouts:[],ms:{},errors:[]};
-const directory=__dirname+"/screens";
+const output=process.env.MEDINSIGHT_PHASE6C==="1"?__dirname+"/../phase6c":__dirname;
+const directory=output+"/screens";
 fs.mkdirSync(directory,{recursive:true});
 
 (async()=>{
@@ -62,7 +63,7 @@ fs.mkdirSync(directory,{recursive:true});
   const remove=async()=>{
     p.once("dialog",d=>d.accept());
     const start=performance.now();
-    await p.click(".doc-item button");
+    await p.click(".doc-item button[aria-label^='Delete']");
     await empty();
     report.ms.delete=Math.round(performance.now()-start);
   };
@@ -143,7 +144,7 @@ fs.mkdirSync(directory,{recursive:true});
     report.logout=true;
   }
   assert.deepEqual(report.errors,[]);
-  fs.writeFileSync(__dirname+"/"+mode+"-intake.json",JSON.stringify(report,null,2)+"\n");
+  fs.writeFileSync(output+"/"+mode+"-intake.json",JSON.stringify(report,null,2)+"\n");
   console.log("PASS",mode,report.ms);
  }finally{await browser.close();}
 })().catch(e=>{console.error(e.name,e.stack.split("\n").filter(line=>line.includes("intake.cjs")).slice(-3));process.exitCode=1;});

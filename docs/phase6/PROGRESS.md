@@ -1,4 +1,10 @@
-# Phase 6B local review
+# Phase 6C local technical review
+
+Started from 55310817b037294c8888fffe3e0d80872ff5f998. Implemented local selectable PDF reading, approved PDFium rendering and English Tesseract OCR, bounded processing, page review, cancellation and retry. [Manual review and file map](phase6c/README.md) · [Results](phase6c/EVALUATION.md) · [Performance](phase6c/PERFORMANCE.md) · [Isolation](phase6c/SECURITY.md).
+
+All 389 Python tests passed. Synthetic browser verification passed. Review unit loss and missed negative decimal before considering any downstream use. Single-process storage and partial worker isolation remain development limitations. The previous upstream PostgreSQL SSL concern remains unresolved. No permanent storage or hosted changes. Await manual review and separate authorization before Phase 6D.
+
+## Historical Phase 6B local review
 
 Baseline f765e73cc969311368963df60443c5562393a7a9, feature/medicare-upgrade. Phase 6B technical verification accepted for a local checkpoint. No Phase 6C work started.
 

@@ -2,7 +2,7 @@
   <div class="doc-heading"><h2 id="doc-title">Temporary documents</h2>
     <span>{{ icon("shield") }} Private to this session</span>
   </div>
-  <p id="doc-notice">Use fictional files only. Files stay in local server memory for up to 20 minutes or until sign-out. Delete them anytime. No permanent storage, external AI, text extraction or medical interpretation.</p>
+  <p id="doc-notice">Fictional files only. Files and any text you choose to extract stay in local server memory for up to 20 minutes or until sign-out. Delete them anytime. No permanent storage, external AI or medical interpretation.</p>
   <div class="doc-drop" id="doc-drop">
     <div>{{ icon('paper') }} <strong>Drop one file here</strong>
       <p id="doc-limits">PDF up to 10 pages, PNG or JPEG · 5 MiB max<br>Images up to 4,096 px per side and 12 megapixels</p>
@@ -20,4 +20,24 @@
   <progress id="doc-progress" hidden max="100" aria-label="Upload progress"></progress>
   <div class="doc-heading"><h3>Files in this session</h3><button id="doc-refresh">Refresh</button></div>
   <div id="doc-list" aria-live="polite">Checking temporary documents…</div>
+  <dialog id="doc-viewer" aria-labelledby="doc-heading">
+    <div class="doc-heading"><h2 id="doc-heading">Extracted text</h2><button id="doc-close" autofocus>Close</button></div>
+    <p id="doc-overview"></p>
+    <p class="reader-warning">Extracted text may contain recognition errors. Review the original report before relying on these results.</p>
+    <div class="reader-nav">
+      <button id="doc-prev">Previous</button><strong aria-live="polite" id="doc-number"></strong><button id="doc-next">Next</button>
+    </div>
+    <p id="doc-method"></p>
+    <ul id="doc-warnings"></ul>
+    <pre id="doc-raw" tabindex="0" aria-label="Original extracted text" dir="auto"></pre>
+    <section id="doc-alt" hidden>
+      <h3>Separate OCR reading</h3>
+      <pre id="doc-ocr" tabindex="0" aria-label="Separate OCR text" dir="auto"></pre>
+    </section>
+    <div class="actions">
+      <button class="primary" id="doc-copy">Copy page text</button>
+      <button id="doc-delete">Delete document</button>
+    </div>
+    <p id="doc-feedback" role="status"></p>
+  </dialog>
 </section>

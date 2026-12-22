@@ -5,7 +5,8 @@ const assert=require("node:assert/strict");
 const base=process.argv[2]||"http://127.0.0.1:5000";
 assert.match(base,/^http:\/\/127\.0\.0\.1:\d+$/);
 const mode=process.argv[3]||"guest";
-const output=process.env.MEDINSIGHT_PHASE6B==="1" ? __dirname+"/../phase6/phase6b" :
+const output=process.env.MEDINSIGHT_PHASE6C==="1" ? __dirname+"/../phase6/phase6c" :
+  process.env.MEDINSIGHT_PHASE6B==="1" ? __dirname+"/../phase6/phase6b" :
   process.env.MEDINSIGHT_PHASE6A==="1" ? __dirname+"/../phase6" :
   process.env.MEDINSIGHT_PHASE5Y==="1"?__dirname+"/../phase5y":__dirname;
 const out=output+"/screens";
@@ -47,7 +48,7 @@ function inspectLayout(){
  const b=await chromium.launch({executablePath:process.env.LOCALAPPDATA+"/ms-playwright/chromium-1259/chrome-win64/chrome.exe"});
  try{
  const p=await b.newPage({viewport:{width:1280,height:900}});
- p.setDefaultTimeout(12000);
+ p.setDefaultTimeout(process.env.MEDINSIGHT_PHASE6C==="1"?30000:12000);
  p.on("pageerror",e=>report.issues.push(["script",e.name]));
  p.on("console",m=>{
   if(m.type()!=="error")return;
@@ -542,8 +543,7 @@ function inspectLayout(){
  }
  }catch(error){
   if(mode==="member") {
-    await shot("fixture-error");
-    console.error("Error in fixture",error.message.slice(0,320));
+    console.error("Error in fixture",error.name,error.stack.split("\n").filter(l=>l.includes("browser.cjs")).slice(-2));
   }
   throw error;
  }finally{

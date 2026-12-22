@@ -20,6 +20,16 @@
 .documents .doc-item {padding:14px;background:var(--paper);border-radius:12px;margin-top:8px}
 .documents .doc-item strong {color:var(--ink)}
 .documents .doc-item span {color:var(--green);font-weight:600}
+.documents .doc-item .read-action,.documents .reader-nav button,.documents #doc-close {color:var(--green);background:var(--mint);border-radius:10px;padding:8px 12px}
+.documents .doc-item .actions {gap:16px}
+#doc-viewer {width:min(720px,96vw);max-width:96vw;max-height:94dvh;padding:clamp(12px,3vw,24px);border:1px solid var(--line);border-radius:18px;overflow:auto;overflow-wrap:anywhere}
+#doc-viewer::backdrop {background:rgb(3 12 26 / 60%)}
+#doc-viewer p,#doc-warnings {font-size:.93rem;margin:8px 0}
+#doc-viewer .reader-warning {color:var(--warning);background:var(--warning-bg);border-radius:10px;padding:10px 12px}
+#doc-viewer .reader-nav {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#doc-viewer button:disabled {color:var(--muted);background:var(--paper)}
+#doc-viewer #doc-delete {color:var(--danger)}
+#doc-viewer pre {margin:14px 0;background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:36dvh;font:1rem/1.65 Consolas,monospace;unicode-bidi:plaintext}
 @media(max-width:520px){
   .documents .doc-drop {padding:14px}
   .documents #doc-status,.documents #doc-browse {width:100%}

@@ -36,19 +36,123 @@
     }
     controls();
   }
-  async function request(path="", id, data) {
-    const options = {method:path || data ? "POST":"GET", headers:headers(id), cache:"no-store",
-      signal:AbortSignal.timeout(30000)};
+  async function request(path="", id, data, page) {
+    const options = {method:page ? "GET" : path || data ? "POST":"GET", headers:headers(id), cache:"no-store",
+      signal:AbortSignal.timeout(45000)};
+    if (page) options.headers["X-Page"] = String(page);
     if (data) {
       options.headers["Content-Type"] = "application/json";
       options.body = JSON.stringify(data);
     }
     const response = await fetch(api+path,options);
     const result = await response.json();
+    if (response.status===401) closeViewer();
     if (!response.ok) throw new Error(result.error || "Refresh and try again.");
     return result;
   }
   const remove = id => request("/delete",id);
+  const viewer = get("viewer");
+  const labels = {waiting:"Waiting for extraction", extracting:"Extracting…", cancelled:"Extraction cancelled",
+    failed:"Extraction failed", partial:"Partially extracted · Review required", review_required:"Review required",
+    ocr_required:"OCR required · Unavailable", blank:"Blank page", unreadable:"Unreadable",
+    text_extracted:"Text extracted"};
+  let viewing, version=0, expiry;
+  function clearPage() {
+    version++;
+    get("raw").textContent = "";
+    get("alt").hidden = true;
+    get("ocr").textContent = "";
+    get("copy").disabled = true;
+    get("warnings").replaceChildren();
+    get("method").textContent = "";
+    get("feedback").textContent = "";
+  }
+  function closeViewer() {
+    viewing = null;
+    clearTimeout(expiry);
+    clearPage();
+    viewer.close();
+  }
+  async function showPage(n) {
+    const item = viewing;
+    if (!item || n<1 || n>item.pages) return;
+    clearPage();
+    const ticket = version;
+    get("number").textContent = "Page " + n + " of " + item.pages;
+    get("prev").disabled = n===1;
+    get("next").disabled = n===item.pages;
+    get("prev").onclick = () => showPage(n-1);
+    get("next").onclick = () => showPage(n+1);
+    get("feedback").textContent = "Loading page…";
+    try {
+      const page = await request("/page",item.id,null,n);
+      if (ticket !== version || !viewer.open) return;
+      const methods={pdf_text:"Direct PDF text",mixed:"Direct PDF text with separate OCR",ocr:"Printed English OCR"};
+      get("method").textContent = (methods[page.method] || "No readable text") +
+        " · " + labels[page.quality] + " · " + page.characters + " characters" +
+        (page.ocr_confidence == null ? "" : " · OCR confidence " + page.ocr_confidence + "/100");
+      get("alt").hidden = !page.alternate_ocr;
+      get("ocr").textContent = page.alternate_ocr || "";
+      get("copy").textContent = page.alternate_ocr ? "Copy direct text" : "Copy page text";
+      for (const warning of page.warnings) {
+        const li = document.createElement("li");
+        li.textContent = warning;
+        get("warnings").append(li);
+      }
+      get("raw").textContent = page.text || "No text available on this page.";
+      get("raw").scrollTop = 0;
+      get("copy").disabled = !page.text;
+      get("feedback").textContent = "";
+    } catch {
+      if (ticket===version) {
+        closeViewer();
+        status("Page unavailable. Check sign-in or expiry.",true);
+        refresh();
+      }
+    }
+  }
+  get("close").onclick = closeViewer;
+  viewer.oncancel = closeViewer;
+  get("copy").onclick = async () => {
+    if (!viewing || !confirm("Copy this page to the system clipboard? It may remain there after deletion.")) return;
+    try {
+      await navigator.clipboard.writeText(get("raw").textContent);
+      get("feedback").textContent = "Page copied.";
+    } catch { get("feedback").textContent = "Clipboard unavailable. Select text manually."; }
+  };
+  get("delete").onclick = async () => {
+    if (!viewing || !confirm("Delete the file and all extracted pages?")) return;
+    const id = viewing.id;
+    closeViewer();
+    try { await remove(id); status("Document deleted."); }
+    catch (err) { status(err.message,true); }
+    await refresh();
+    get("refresh").focus();
+  };
+  document.addEventListener("visibilitychange",()=>{
+    if (document.hidden && viewer.open) closeViewer();
+  });
+  function open(item) {
+    viewing = item;
+    get("heading").textContent = item.filename + " · Review text";
+    get("overview").textContent = item.pages + (item.pages===1?" page · ":" pages · ") + item.read_pages +
+      " with text · " + item.review_pages + " to review";
+    viewer.showModal();
+    expiry = setTimeout(()=>{closeViewer(); status("Document expired."); refresh();},
+      Math.max(0,Date.parse(item.expires)-Date.now()));
+    showPage(1);
+  }
+  async function extract(item, button) {
+    button.disabled = true;
+    status("Starting extraction…");
+    const work = request("/extract",item.id);
+    const update = setTimeout(refresh,250);
+    try {
+      const info = await work;
+      status(labels[info.extraction]);
+    } catch (err) { status(err.message,true); }
+    finally {clearTimeout(update); await refresh();}
+  }
   function card(item) {
     const row = document.createElement("div");
     row.className = "doc-item";
@@ -61,7 +165,9 @@
     times.textContent = "Uploaded " + new Date(item.created).toLocaleTimeString() +
       " · Expires " + new Date(item.expires).toLocaleTimeString();
     const details = document.createElement("p");
-    details.append(badge," · Text extraction unavailable");
+    details.append(badge," · " + (item.kind!=="pdf" && item.extraction==="extracting" ? "Processing OCR…" : labels[item.extraction]));
+    if (!item.can_extract && ["cancelled","failed"].includes(item.extraction))
+      details.append(" · Retry limit reached. Delete and upload again.");
     info.append(title,times,details);
     const button = document.createElement("button");
     button.textContent = "Delete";
@@ -76,7 +182,30 @@
       await refresh();
       get("refresh").focus();
     };
-    row.append(info,button);
+    const actions = document.createElement("div");
+    actions.className = "actions";
+    function action(label,handler) {
+      const b=document.createElement("button");
+      b.className="read-action";
+      b.textContent=label;
+      b.onclick=()=>handler(b);
+      actions.append(b);
+    }
+    if (item.can_extract) action(item.extraction==="waiting"?"Extract Text":"Retry extraction",b=>extract(item,b));
+    if (item.extraction==="extracting") {
+      const busy=document.createElement("progress");
+      busy.setAttribute("aria-label","Extracting text");
+      info.append(busy);
+      action("Cancel extraction",async b=>{
+        b.disabled=true;
+        try {await request("/cancel",item.id); status("Stopping extraction…");}
+        catch(err){status(err.message,true);}
+        await refresh();
+      });
+    }
+    if (item.extraction_available) action("View Extracted Text",()=>open(item));
+    actions.append(button);
+    row.append(info,actions);
     return row;
   }
   async function refresh() {
@@ -85,11 +214,16 @@
     try {
       const {items} = await request();
       if (current !== revision) return;
+      if (viewing && !items.some(i=>i.id===viewing.id)) closeViewer();
       list.replaceChildren(...items.map(card));
       if (!items.length) list.textContent = "No temporary documents. Browse files above to add one.";
-      else timer = setTimeout(refresh, Math.max(1500, Math.min(...items.map(i=>Date.parse(i.expires)))-Date.now()+250));
+      else timer = setTimeout(refresh, items.some(i=>i.extraction==="extracting") ? 1800 :
+        Math.max(1500, Math.min(...items.map(i=>Date.parse(i.expires)))-Date.now()+250));
     } catch {
-      if (current === revision) list.textContent = "Could not load files. Check sign-in and refresh.";
+      if (current === revision) {
+        closeViewer();
+        list.textContent = "Could not load files. Check sign-in and refresh.";
+      }
     }
   }
   function transfer(job) {
@@ -163,6 +297,7 @@
   drop.ondrop = e => {e.preventDefault(); drop.classList.remove("over"); choose(e.dataTransfer.files);};
   get("refresh").onclick = refresh;
   window.addEventListener("pagehide", () => {
+    closeViewer();
     clearTimeout(timer);
     revision++;
     list.replaceChildren();
