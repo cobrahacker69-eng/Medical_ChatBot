@@ -29,6 +29,15 @@
     </div>
     <p id="doc-method"></p>
     <ul id="doc-warnings"></ul>
+    <section id="doc-review" hidden>
+      <h3>Review required</h3>
+      <canvas id="doc-crop" aria-label="Prepared source region for comparison"></canvas>
+      <p id="doc-compare" dir="auto"></p>
+      <label for="doc-note">Your correction for this region (cleared when leaving this page)</label>
+      <input id="doc-note" autocomplete="off" spellcheck="false" maxlength="120">
+      <button type="button" id="doc-record">Record for this view</button>
+      <p id="doc-correction" role="status"></p>
+    </section>
     <pre id="doc-raw" tabindex="0" aria-label="Original extracted text" dir="auto"></pre>
     <section id="doc-alt" hidden>
       <h3>Separate OCR reading</h3>

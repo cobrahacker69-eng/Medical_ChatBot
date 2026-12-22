@@ -35,6 +35,8 @@ class English:
         self.set_image = bind("BaseAPISetImage", None, ptr, s, n, n, n, n)
         self.resolution = bind("BaseAPISetSourceResolution", None, ptr, n)
         self.read = bind("BaseAPIGetUTF8Text", ptr, ptr)
+        self.tsv = bind("BaseAPIGetTsvText", ptr, ptr, n)
+        self.psm = bind("BaseAPISetPageSegMode", None, ptr, n)
         self.free = bind("DeleteText", None, ptr)
         self.confidence = bind("BaseAPIMeanTextConf", n, ptr)
         init = bind("BaseAPIInit3", n, ptr, s, s)
@@ -45,7 +47,9 @@ class English:
             self.close()
             raise OSError()
 
-    def recognize(self, image):
+    def recognize(self, image, mode=6):
+        self.words = []
+        self.psm(self.api, mode)
         if image.mode != "L" or image.width*image.height > 6_760_000:
             raise ValueError("invalid_raster")
         pixels = image.tobytes()
@@ -57,6 +61,19 @@ class English:
                 raise ValueError("recognition_failed")
             text = c.string_at(raw).decode("utf8")
             score = self.confidence(self.api)
+            if mode == 6 and text.strip():
+                table = self.tsv(self.api, 0)
+                try:
+                    if table:
+                        for row in c.string_at(table).decode("utf8").splitlines():
+                            fields = row.split("\t", 11)
+                            if len(fields)==12 and fields[0]=="5" and fields[-1]:
+                                self.words.append([*map(int,fields[2:10]), float(fields[10]), fields[11][:80]])
+                                if len(self.words)==100:
+                                    break
+                finally:
+                    if table:
+                        self.free(table)
             return text, score if text.strip() and 0 <= score <= 100 else None
         finally:
             if raw:

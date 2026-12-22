@@ -1,4 +1,8 @@
-# Phase 6C local technical review
+# Phase 6C.1 local review
+
+Phase 6C was committed at d543d22e166047bf7475b232e49f32da4c5d50c8 after all 389 tests passed. Phase 6C.1 remains uncommitted. See [review and verification](phase6c1/README.md) and [expanded benchmark](phase6c1/EVALUATION.md). Current suite passes 394 tests. Raw OCR unit and numeric targets missed. One secondary region recovered the original small decimal and the viewer records the conflict. No automatic clinical use. Maintain synthetic-only restrictions. Phase 6D deferred.
+
+## Historical Phase 6C local technical review
 
 Started from 55310817b037294c8888fffe3e0d80872ff5f998. Implemented local selectable PDF reading, approved PDFium rendering and English Tesseract OCR, bounded processing, page review, cancellation and retry. [Manual review and file map](phase6c/README.md) · [Results](phase6c/EVALUATION.md) · [Performance](phase6c/PERFORMANCE.md) · [Isolation](phase6c/SECURITY.md).
 

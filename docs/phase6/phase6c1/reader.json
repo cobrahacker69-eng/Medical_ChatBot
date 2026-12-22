@@ -1,0 +1,61 @@
+{
+  "ms": {
+    "mixed": 5669,
+    "remove": 130,
+    "png": 2463,
+    "jpg": 2486,
+    "small": 2434,
+    "unreadable": 1413,
+    "blankImage": 1923,
+    "long": 1426,
+    "chat": 339,
+    "cancel": 1115
+  },
+  "layouts": [
+    [
+      320,
+      "light"
+    ],
+    [
+      320,
+      "dark"
+    ],
+    [
+      390,
+      "light"
+    ],
+    [
+      390,
+      "dark"
+    ],
+    [
+      768,
+      "light"
+    ],
+    [
+      768,
+      "dark"
+    ],
+    [
+      1280,
+      "light"
+    ],
+    [
+      1280,
+      "dark"
+    ],
+    [
+      1600,
+      "light"
+    ],
+    [
+      1600,
+      "dark"
+    ]
+  ],
+  "errors": [],
+  "external": 0,
+  "isolated": true,
+  "review": true,
+  "logout": true
+}

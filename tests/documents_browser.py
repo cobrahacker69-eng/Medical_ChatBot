@@ -36,12 +36,12 @@ def run():
     out = Path("docs/phase6/phase6b")
     env = {k:v for k,v in os.environ.items() if k.upper() in
            {"PATH","SYSTEMROOT","COMSPEC","TEMP","TMP","USERPROFILE","LOCALAPPDATA","WINDIR"}}
-    env["MEDINSIGHT_PHASE6C"] = "1"
+    env["MEDINSIGHT_PHASE6C1"] = "1"
     def encode(*bodies):
         return json.dumps([base64.b64encode(b).decode() for b in bodies])
     bodies = encode(image(), pdf(), image("JPEG"))
     samples = encode(report(PAGES,(4,5),(4,)), photo(), photo("JPEG", rotate=True),
-                     report(("",)*6,range(1,7)), report(("Long fictional text "*500,)))
+                     report(("",)*6,range(1,7)), report(("Long fictional text "*500,)), photo("JPEG",small=True), report(("??? Missing",)), image(size=(320,160)))
     with patch("accounts.profile", side_effect=fake_profile), patch.dict(
             app.extensions, auth=Accounts(), requests=Window(500), auth_limit=Window(100), ai=None):
         server = make_server("127.0.0.1", 0, app, threaded=True)
@@ -53,7 +53,7 @@ def run():
             for mode,ttl in modes + [("reader",1200),("expire-reader",18)]:
                 app.extensions["documents"].ttl = ttl
                 reader = "reader" in mode
-                path = out.parent/"phase6c"/"reader.cjs" if reader else out/"intake.cjs"
+                path = out.parent/"phase6c1"/"reader.cjs" if reader else out/"intake.cjs"
                 subprocess.run(["node", str(path), str(server.server_port), mode],
                                env=env, input=samples if reader else bodies, text=True, check=True, timeout=300)
                 assert not app.extensions["documents"].records

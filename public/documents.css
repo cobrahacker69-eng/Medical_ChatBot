@@ -22,6 +22,10 @@
 .documents .doc-item span {color:var(--green);font-weight:600}
 .documents .doc-item .read-action,.documents .reader-nav button,.documents #doc-close {color:var(--green);background:var(--mint);border-radius:10px;padding:8px 12px}
 .documents .doc-item .actions {gap:16px}
+#doc-review { overflow-wrap:anywhere; margin:1rem 0; }
+#doc-review input { display:block; width:95%; margin:.5rem 0; }
+#doc-crop { max-width:100%; background:white; }
+#doc-viewer mark { background:#ffe6a3; color:#362308; }
 #doc-viewer {width:min(720px,96vw);max-width:96vw;max-height:94dvh;padding:clamp(12px,3vw,24px);border:1px solid var(--line);border-radius:18px;overflow:auto;overflow-wrap:anywhere}
 #doc-viewer::backdrop {background:rgb(3 12 26 / 60%)}
 #doc-viewer p,#doc-warnings {font-size:.93rem;margin:8px 0}

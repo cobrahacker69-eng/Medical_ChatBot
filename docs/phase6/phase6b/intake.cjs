@@ -7,7 +7,7 @@ const base="http://127.0.0.1:"+port;
 const api=base+"/api/documents";
 const [png,pdf,jpeg]=JSON.parse(fs.readFileSync(0,"utf8")).map(s=>Buffer.from(s,"base64"));
 const report={layouts:[],ms:{},errors:[]};
-const output=process.env.MEDINSIGHT_PHASE6C==="1"?__dirname+"/../phase6c":__dirname;
+const output=process.env.MEDINSIGHT_PHASE6C1==="1"?__dirname+"/../phase6c1":process.env.MEDINSIGHT_PHASE6C==="1"?__dirname+"/../phase6c":__dirname;
 const directory=output+"/screens";
 fs.mkdirSync(directory,{recursive:true});
 

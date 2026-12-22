@@ -1,5 +1,6 @@
 """Select a text source per page. Never silently merge PDF text and OCR."""
 from .image_processing import prepare
+from .reliability import inspect
 from .ocr import English
 from .pdf_text import read_pdf
 from .quality import PAGE_CHARS, DOCUMENT_CHARS, suspicious
@@ -11,6 +12,7 @@ def read(body, kind, count):
     remaining = DOCUMENT_CHARS - sum(len(text) for text, _ in rows)
     engine = None
     result = []
+    detail_budget = 155000
     try:
         for index, (direct, flags) in enumerate(rows):
             recognized, confidence = "", None
@@ -41,6 +43,16 @@ def read(body, kind, count):
             try:
                 with image:
                     text, score = engine.recognize(image)
+                    if detail_budget > 0 and text.strip():
+                        import json
+                        try:
+                            detail = inspect(engine, image, engine.words)
+                            cost = len(json.dumps(detail).encode())
+                            if detail and cost <= detail_budget:
+                                row.append(detail)
+                                detail_budget -= cost
+                        except (ValueError, OSError, AttributeError):
+                            pass
                 limit = min(remaining, PAGE_CHARS-len(direct))
                 if len(text) > limit:
                     flags.append("truncated")

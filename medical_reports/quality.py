@@ -20,6 +20,8 @@ class Page:
     alternate: ExtractedText | None = None
     confidence: int | None = None
 
+    detail: tuple | None = None
+
     def public(self):
         return dict(document_id=str(self.source.document_id), page=self.source.page_number,
                     method="mixed" if self.alternate else self.source.method.value if self.content else None,
@@ -34,7 +36,7 @@ def suspicious(text):
 
 
 def assess(meta, index, item):
-    direct, flags, recognized, score = item
+    direct, flags, recognized, score = item[:4]
     text = direct if direct.strip() else recognized
     has_ocr = bool(recognized.strip())
     source = Source(meta.document_id, index, meta.pages,
@@ -82,7 +84,7 @@ def assess(meta, index, item):
     if has_ocr and direct.strip():
         other = Source(meta.document_id, index, meta.pages, Method.OCR)
         alternate = ExtractedText(other, recognized, warnings)
-    return Page(source, status, warnings, ExtractedText(source, text, warnings), alternate, score)
+    return Page(source, status, warnings, ExtractedText(source, text, warnings), alternate, score, tuple(item[4]) if len(item)==5 else None)
 
 
 def decode(meta, rows):
@@ -91,9 +93,12 @@ def decode(meta, rows):
     pages = []
     total = 0
     for i, item in enumerate(rows, 1):
-        if type(item) is not list or len(item) != 4:
+        if type(item) is not list or len(item) not in (4, 5):
             raise ValueError("invalid_page")
-        text, flags, recognized, score = item
+        text, flags, recognized, score = item[:4]
+        if len(item)==5:
+            from .reliability import validate
+            validate(item[4])
         if (type(text) is not str or type(recognized) is not str or len(text)+len(recognized) > PAGE_CHARS
                 or type(flags) is not list or len(flags) > 10
                 or (score is not None and (type(score) is not int or not 0 <= score <= 100))

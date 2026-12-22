@@ -160,7 +160,9 @@ def page():
         if not re.fullmatch("[1-9][0-9]?", index) or int(index) > len(row.results):
             raise IntakeError(400, "Invalid page number.")
         result = row.results[int(index)-1]
-        return {**result.public(), "text": result.content.text if result.content else "",
+        from .reliability import review
+        reading = result.alternate or result.content
+        return {"review": review(reading.text if reading else "", result.detail), **result.public(), "text": result.content.text if result.content else "",
                 "alternate_ocr": result.alternate.text if result.alternate else None}
 
 

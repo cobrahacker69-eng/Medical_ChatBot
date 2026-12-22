@@ -28,6 +28,9 @@ def inspect(app):
             env["MEDINSIGHT_ACTIONS_ONLY"]="1"
         if "--phase5y" in sys.argv:
             env["MEDINSIGHT_PHASE5Y"]="1"
+        if "--phase6c1" in sys.argv:
+            env["MEDINSIGHT_PHASE6C1"]="1"
+            sys.argv.append("--phase6c")
         if "--phase6c" in sys.argv:
             env["MEDINSIGHT_PHASE6C"]="1"
         if "--phase6b" in sys.argv or "--phase6c" in sys.argv:

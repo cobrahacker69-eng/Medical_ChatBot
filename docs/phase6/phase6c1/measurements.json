@@ -1,0 +1,542 @@
+{
+  "samples": {
+    "startup": [
+      {
+        "input_bytes": 0,
+        "peak_bytes": 26738688,
+        "ms": 3167.6,
+        "wire_bytes": 2
+      },
+      {
+        "input_bytes": 0,
+        "peak_bytes": 26718208,
+        "ms": 755.3,
+        "wire_bytes": 2
+      },
+      {
+        "input_bytes": 0,
+        "peak_bytes": 26734592,
+        "ms": 970.8,
+        "wire_bytes": 2
+      }
+    ],
+    "one": [
+      {
+        "input_bytes": 1120,
+        "peak_bytes": 33619968,
+        "ms": 6981.4,
+        "wire_bytes": 221
+      },
+      {
+        "input_bytes": 1120,
+        "peak_bytes": 33558528,
+        "ms": 1345.2,
+        "wire_bytes": 221
+      },
+      {
+        "input_bytes": 1120,
+        "peak_bytes": 33488896,
+        "ms": 2507.0,
+        "wire_bytes": 221
+      }
+    ],
+    "preparation": [
+      {
+        "input_bytes": 22331,
+        "peak_bytes": 29384704,
+        "ms": 4521.6,
+        "wire_bytes": 10
+      },
+      {
+        "input_bytes": 22331,
+        "peak_bytes": 29241344,
+        "ms": 1321.7,
+        "wire_bytes": 10
+      },
+      {
+        "input_bytes": 22331,
+        "peak_bytes": 28930048,
+        "ms": 1502.3,
+        "wire_bytes": 10
+      }
+    ],
+    "render": [
+      {
+        "input_bytes": 384888,
+        "peak_bytes": 43659264,
+        "ms": 4132.5,
+        "wire_bytes": 12
+      },
+      {
+        "input_bytes": 384888,
+        "peak_bytes": 43380736,
+        "ms": 1803.3,
+        "wire_bytes": 12
+      },
+      {
+        "input_bytes": 384888,
+        "peak_bytes": 43671552,
+        "ms": 2155.2,
+        "wire_bytes": 12
+      }
+    ],
+    "png": [
+      {
+        "input_bytes": 22331,
+        "peak_bytes": 55152640,
+        "ms": 10853.8,
+        "wire_bytes": 11507
+      },
+      {
+        "input_bytes": 22331,
+        "peak_bytes": 54710272,
+        "ms": 3123.8,
+        "wire_bytes": 11507
+      },
+      {
+        "input_bytes": 22331,
+        "peak_bytes": 54857728,
+        "ms": 2068.7,
+        "wire_bytes": 11507
+      }
+    ],
+    "scan": [
+      {
+        "input_bytes": 384888,
+        "peak_bytes": 86347776,
+        "ms": 10462.6,
+        "wire_bytes": 19254
+      },
+      {
+        "input_bytes": 384888,
+        "peak_bytes": 85929984,
+        "ms": 3758.1,
+        "wire_bytes": 19254
+      },
+      {
+        "input_bytes": 384888,
+        "peak_bytes": 86298624,
+        "ms": 3868.0,
+        "wire_bytes": 19254
+      }
+    ],
+    "three": [
+      {
+        "input_bytes": 1992,
+        "peak_bytes": 33681408,
+        "ms": 2196.6,
+        "wire_bytes": 418
+      }
+    ],
+    "mixed": [
+      {
+        "input_bytes": 770838,
+        "peak_bytes": 87371776,
+        "ms": 3228.7,
+        "wire_bytes": 38945
+      }
+    ],
+    "jpeg": [
+      {
+        "input_bytes": 21386,
+        "peak_bytes": 55382016,
+        "ms": 2417.8,
+        "wire_bytes": 11506
+      }
+    ],
+    "rotated": [
+      {
+        "input_bytes": 21498,
+        "peak_bytes": 55287808,
+        "ms": 1770.9,
+        "wire_bytes": 11505
+      }
+    ],
+    "faint": [
+      {
+        "input_bytes": 11687,
+        "peak_bytes": 55631872,
+        "ms": 1948.5,
+        "wire_bytes": 11506
+      }
+    ],
+    "blurred": [
+      {
+        "input_bytes": 16961,
+        "peak_bytes": 55558144,
+        "ms": 1635.3,
+        "wire_bytes": 12390
+      }
+    ],
+    "small": [
+      {
+        "input_bytes": 12007,
+        "peak_bytes": 63066112,
+        "ms": 1836.7,
+        "wire_bytes": 4469
+      }
+    ]
+  },
+  "accuracy": {
+    "direct": {
+      "character": {
+        "errors": 0,
+        "total": 348,
+        "rate": 0.0
+      },
+      "word": {
+        "errors": 0,
+        "total": 41,
+        "rate": 0.0
+      },
+      "pages": [
+        3,
+        3
+      ],
+      "numbers": [
+        21,
+        21
+      ],
+      "decimals": [
+        12,
+        12
+      ],
+      "inequalities": [
+        7,
+        7
+      ],
+      "units": [
+        4,
+        4
+      ],
+      "ranges": [
+        4,
+        4
+      ],
+      "negative": [
+        2,
+        2
+      ]
+    },
+    "scan": {
+      "character": {
+        "errors": 56,
+        "total": 194,
+        "rate": 0.28866
+      },
+      "word": {
+        "errors": 4,
+        "total": 25,
+        "rate": 0.16
+      },
+      "pages": [
+        1,
+        1
+      ],
+      "numbers": [
+        14,
+        14
+      ],
+      "decimals": [
+        11,
+        11
+      ],
+      "inequalities": [
+        3,
+        3
+      ],
+      "units": [
+        2,
+        4
+      ],
+      "ranges": [
+        4,
+        4
+      ],
+      "negative": [
+        1,
+        1
+      ]
+    },
+    "jpeg": {
+      "character": {
+        "errors": 56,
+        "total": 194,
+        "rate": 0.28866
+      },
+      "word": {
+        "errors": 4,
+        "total": 25,
+        "rate": 0.16
+      },
+      "pages": [
+        1,
+        1
+      ],
+      "numbers": [
+        14,
+        14
+      ],
+      "decimals": [
+        11,
+        11
+      ],
+      "inequalities": [
+        3,
+        3
+      ],
+      "units": [
+        2,
+        4
+      ],
+      "ranges": [
+        4,
+        4
+      ],
+      "negative": [
+        1,
+        1
+      ]
+    },
+    "rotated": {
+      "character": {
+        "errors": 56,
+        "total": 194,
+        "rate": 0.28866
+      },
+      "word": {
+        "errors": 4,
+        "total": 25,
+        "rate": 0.16
+      },
+      "pages": [
+        1,
+        1
+      ],
+      "numbers": [
+        14,
+        14
+      ],
+      "decimals": [
+        11,
+        11
+      ],
+      "inequalities": [
+        3,
+        3
+      ],
+      "units": [
+        2,
+        4
+      ],
+      "ranges": [
+        4,
+        4
+      ],
+      "negative": [
+        1,
+        1
+      ]
+    },
+    "faint": {
+      "character": {
+        "errors": 56,
+        "total": 194,
+        "rate": 0.28866
+      },
+      "word": {
+        "errors": 4,
+        "total": 25,
+        "rate": 0.16
+      },
+      "pages": [
+        1,
+        1
+      ],
+      "numbers": [
+        14,
+        14
+      ],
+      "decimals": [
+        11,
+        11
+      ],
+      "inequalities": [
+        3,
+        3
+      ],
+      "units": [
+        2,
+        4
+      ],
+      "ranges": [
+        4,
+        4
+      ],
+      "negative": [
+        1,
+        1
+      ]
+    },
+    "blurred": {
+      "character": {
+        "errors": 56,
+        "total": 194,
+        "rate": 0.28866
+      },
+      "word": {
+        "errors": 4,
+        "total": 25,
+        "rate": 0.16
+      },
+      "pages": [
+        1,
+        1
+      ],
+      "numbers": [
+        14,
+        14
+      ],
+      "decimals": [
+        11,
+        11
+      ],
+      "inequalities": [
+        3,
+        3
+      ],
+      "units": [
+        2,
+        4
+      ],
+      "ranges": [
+        4,
+        4
+      ],
+      "negative": [
+        1,
+        1
+      ]
+    },
+    "small": {
+      "character": {
+        "errors": 57,
+        "total": 194,
+        "rate": 0.29381
+      },
+      "word": {
+        "errors": 5,
+        "total": 25,
+        "rate": 0.2
+      },
+      "pages": [
+        1,
+        1
+      ],
+      "numbers": [
+        13,
+        14
+      ],
+      "decimals": [
+        10,
+        11
+      ],
+      "inequalities": [
+        3,
+        3
+      ],
+      "units": [
+        2,
+        4
+      ],
+      "ranges": [
+        4,
+        4
+      ],
+      "negative": [
+        0,
+        1
+      ]
+    },
+    "png": {
+      "character": {
+        "errors": 56,
+        "total": 194,
+        "rate": 0.28866
+      },
+      "word": {
+        "errors": 4,
+        "total": 25,
+        "rate": 0.16
+      },
+      "pages": [
+        1,
+        1
+      ],
+      "numbers": [
+        14,
+        14
+      ],
+      "decimals": [
+        11,
+        11
+      ],
+      "inequalities": [
+        3,
+        3
+      ],
+      "units": [
+        2,
+        4
+      ],
+      "ranges": [
+        4,
+        4
+      ],
+      "negative": [
+        1,
+        1
+      ]
+    },
+    "images": {
+      "character": {
+        "errors": 337,
+        "total": 1164,
+        "rate": 0.28952
+      },
+      "word": {
+        "errors": 25,
+        "total": 150,
+        "rate": 0.16667
+      },
+      "pages": [
+        6,
+        6
+      ],
+      "numbers": [
+        83,
+        84
+      ],
+      "decimals": [
+        65,
+        66
+      ],
+      "inequalities": [
+        18,
+        18
+      ],
+      "units": [
+        12,
+        24
+      ],
+      "ranges": [
+        24,
+        24
+      ],
+      "negative": [
+        5,
+        6
+      ]
+    }
+  }
+}

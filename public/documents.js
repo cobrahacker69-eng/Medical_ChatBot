@@ -57,7 +57,52 @@
     ocr_required:"OCR required · Unavailable", blank:"Blank page", unreadable:"Unreadable",
     text_extracted:"Text extracted"};
   let viewing, version=0, expiry;
+  function showReview(page) {
+    const info = page.review;
+    if (!info?.preview) return;
+    const [width,height,encoded] = info.preview;
+    const canvas = get("crop");
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    const image = ctx.createImageData(width,height);
+    const pixels = atob(encoded);
+    for (let i=0;i<pixels.length;i++) {
+      image.data.fill(pixels.charCodeAt(i),4*i,4*i+3);
+      image.data[4*i+3]=255;
+    }
+    ctx.putImageData(image,0,0);
+    get("review").hidden=false;
+    get("compare").textContent="OCR region · "+info.primary_line+
+      (info.second_reading ? "  /  Second reading · "+info.second_reading : "");
+    const target=get(page.alternate_ocr?"ocr":"raw");
+    const raw=target.textContent;
+    const low=new Set(info.words.filter(w=>w[8]<80).map(w=>w[9]));
+    const fragment=document.createDocumentFragment();
+    let count=0;
+    for(const part of raw.split(/(\s+)/)) {
+      if(count<150 && (low.has(part)||/[0-9%/µμ<>]/.test(part))) {
+        const tag=document.createElement("mark");
+        tag.textContent=part;
+        fragment.append(tag);
+        count++;
+      } else fragment.append(part);
+    }
+    target.replaceChildren(fragment);
+  }
+  get("record").onclick=()=>{
+    const note=get("note").value.trim();
+    get("correction").textContent=note ?
+      "User correction recorded for page "+get("number").textContent+
+      " · "+note+" · Unverified. Original unchanged." : "Enter a correction first.";
+    get("note").value="";
+  };
   function clearPage() {
+    get("review").hidden=true;
+    get("crop").width=0;
+    get("note").value="";
+    get("correction").textContent="";
+    get("compare").textContent="";
     version++;
     get("raw").textContent = "";
     get("alt").hidden = true;
@@ -94,12 +139,13 @@
       get("alt").hidden = !page.alternate_ocr;
       get("ocr").textContent = page.alternate_ocr || "";
       get("copy").textContent = page.alternate_ocr ? "Copy direct text" : "Copy page text";
-      for (const warning of page.warnings) {
+      for (const warning of [...page.warnings,...(page.review?.issues || [])]) {
         const li = document.createElement("li");
         li.textContent = warning;
         get("warnings").append(li);
       }
       get("raw").textContent = page.text || "No text available on this page.";
+      showReview(page);
       get("raw").scrollTop = 0;
       get("copy").disabled = !page.text;
       get("feedback").textContent = "";
