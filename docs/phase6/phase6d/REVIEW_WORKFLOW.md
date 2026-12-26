@@ -1,0 +1,5 @@
+# Source review
+
+Generate once per active result set. Each row starts review required or unresolved. Inspect the reported text and any correction separately. Inspect source page returns to raw text and the existing page-level preview where available. The preview is a selected region of the page and may cover a different row. Always compare with the original file separately. OCR and direct readings on a mixed page can yield duplicate candidates.
+
+Clear an input and save to mark a missing field. Saving a correction preserves original content and invalidates earlier confirmation. Only the latest correction is retained. Save before switching views. Confirm source review is individual and asks for explicit acknowledgement. Rejected rows stay locked. For ambiguous associations reject and create a separate user entry with source note or valid page. Manual rows require explicit fields and start unconfirmed. No generic approval. Clear results removes the whole structured set, including manual entries and edits. The original reading remains until document deletion or expiry. Refresh restores saved rows within the same session.

@@ -140,6 +140,27 @@ def extract():
     return extraction.start(current_app.extensions["documents"], request.document_owner, key())
 
 
+@bp.route("/labs", methods=["GET","POST"])
+def laboratory():
+    from .lab_review import apply, snapshot
+    data=None
+    if request.method=="POST":
+        if request.headers.get("X-Result") is not None:
+            raise IntakeError(400,"Select one result in the request body.")
+        if not request.content_length or request.content_length>4096:
+            raise IntakeError(400,"Invalid review size.")
+        data=payload({"action","revision","id","fields"})
+        if not data:
+            raise IntakeError(400,"Invalid review request.")
+    with registry() as store:
+        row=store.owned(request.document_owner,key())
+        if not row.acknowledged or row.meta.state is not State.REVIEW:
+            raise IntakeError(409,"Extract the document first.")
+        if data:
+            apply(row,data)
+        return snapshot(row,request.headers.get("X-Result"))
+
+
 @bp.post("/cancel")
 def cancel():
     with registry() as store:

@@ -37,7 +37,7 @@
     controls();
   }
   async function request(path="", id, data, page) {
-    const options = {method:page ? "GET" : path || data ? "POST":"GET", headers:headers(id), cache:"no-store",
+    const options = {method:page || (path==="/labs" && !data) ? "GET" : path || data ? "POST":"GET", headers:headers(id), cache:"no-store",
       signal:AbortSignal.timeout(45000)};
     if (page) options.headers["X-Page"] = String(page);
     if (data) {
@@ -97,7 +97,130 @@
       " · "+note+" · Unverified. Original unchanged." : "Enter a correction first.";
     get("note").value="";
   };
+  const labs=get("labs");
+  let currentPage=1;
+  function switchView(active) {
+    labs.hidden=!active;
+    get("reading").hidden=active;
+    get("copy").hidden=active;
+    get("text").setAttribute("aria-pressed",String(!active));
+    get("results").setAttribute("aria-pressed",String(active));
+    labs.replaceChildren();
+  }
+  get("text").onclick=()=>showPage(currentPage);
+  get("results").onclick=()=>labRequest();
+  async function labRequest(action="",id="",fields={},revision=0) {
+    if (!viewing) return;
+    const ticket=++version;
+    switchView(true);
+    labs.textContent="Loading results…";
+    try {
+      const response=await request("/labs",viewing.id,action?{action,id,fields,revision}:null);
+      if(ticket!==version || !viewer.open) return;
+      renderLabs(response);
+    } catch(error) {
+      if(ticket!==version) return;
+      labs.textContent=error.message+" Select Lab results to reload.";
+    }
+  }
+  function renderLabs(data) {
+    labs.replaceChildren();
+    const add=(parent,tag,text="")=>{
+      const node=document.createElement(tag);
+      node.textContent=text;
+      parent.append(node);
+      return node;
+    };
+    const button=(parent,label,fn)=>{
+      const b=add(parent,"button",label);
+      b.type="button";
+      b.onclick=fn;
+      return b;
+    };
+    const send=(action,id="",fields={})=>labRequest(action,id,fields,data.revision);
+    const rows=data.items;
+    add(labs,"h3","Temporary lab results");
+    add(labs,"p","Compare each row with its source. Confirmation records your review only. No clinical interpretation.");
+    if(!data.generated){
+      button(labs,"Generate candidates",()=>send("generate"));
+      return;
+    }
+    const count=state=>rows.filter(r=>r.state===state).length;
+    add(labs,"p",rows.length+" candidates · "+count("user_confirmed")+" reviewed · "+
+      count("unresolved")+" unresolved · "+count("rejected")+" rejected").id="lab-count";
+    if(data.partial) add(labs,"p","Partial extraction. Some rows exceeded the reading limits.");
+    if(!rows.length) add(labs,"p","No supported rows detected. Check raw text or add an entry.");
+    const actions=add(labs,"div");
+    actions.className="actions";
+    const panel=add(labs,"section");
+    panel.id="lab-panel";
+    panel.tabIndex=-1;
+    const names=["name","value","unit","interval","flag"];
+    const labels=["Test","Result","Unit","Reference","Reported flag"];
+    function inspect(row) {
+      panel.replaceChildren();
+      add(panel,"h3",row?"Review one measurement":"Manual entry · user provided");
+      if(row) {
+        add(panel,"p",row.engine+" · "+(row.page?"Page "+row.page:"Manual")+
+          (row.date?" · Report date "+row.date:"")+" · "+row.state.replaceAll("_"," "));
+        add(panel,"pre",row.source||row.note||"Manual entry");
+        add(panel,"p","Original · "+names.map(k=>row.original[k]||"—").join(" / "));
+        if(row.corrected) add(panel,"p","User correction · "+names.map(k=>row.current[k]||"—").join(" / "));
+        if(row.page) button(panel,"Inspect source page",()=>showPage(row.page));
+        if(row.method==="ocr") add(panel,"p","Provisional OCR. Inspect the source page for warnings and available region comparisons.");
+        for(const issue of row.current.issues) add(panel,"p",issue).className="reader-warning";
+        if(row.state==="rejected"){panel.focus();return;}
+      }
+      const inputs={};
+      function field(key,label){
+        const wrap=add(grid,"label",label);
+        const el=add(wrap,"input");
+        el.maxLength=96;
+        el.autocomplete="off";
+        el.spellcheck=false;
+        el.id="lab-"+key;
+        el.value=row?.current[key]||"";
+        inputs[key]=el;
+      }
+      add(panel,"p","Clear a field to mark it missing. Save edits before confirming.");
+      const grid=add(panel,"div");
+      grid.className="lab-grid";
+      names.forEach((k,i)=>field(k,labels[i]));
+      if(!row){field("page","Source page");field("note","Source note (required without a page)");}
+      const bar=add(panel,"div");
+      bar.className="actions";
+      button(bar,row?"Save correction":"Save manual entry",()=>send(row?"correct":"manual",row?.id||"",
+        Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value]))));
+      if(row) {
+        const confirmRow=button(bar,"Confirm source review",()=>{
+          if(confirm("Have you compared this specific measurement with its source?")) send("confirm",row.id);
+        });
+        confirmRow.disabled=row.current.issues.length>0 || row.state==="user_confirmed";
+        grid.oninput=()=>{confirmRow.disabled=true;};
+        button(bar,"Reject row",()=>send("reject",row.id));
+      }
+      panel.focus();
+      panel.scrollIntoView({block:"nearest"});
+    }
+    button(actions,"Add manual result",()=>inspect(null));
+    button(actions,"Clear results",()=>{if(confirm("Remove all temporary results and corrections?"))send("clear");});
+    const table=add(labs,"table");
+    const head=add(add(table,"thead"),"tr");
+    const cols=[...labels,"Review"];
+    cols.forEach(label=>add(head,"th",label));
+    const body=add(table,"tbody");
+    rows.forEach(row=>{
+      const line=add(body,"tr");
+      names.forEach((key,i)=>{add(line,"td",row.current[key]||"—").dataset.label=cols[i];});
+      const review=add(line,"td");
+      review.dataset.label="Review";
+      add(review,"span",row.engine+" · "+row.state.replaceAll("_"," "));
+      button(review,"Inspect",()=>inspect(row));
+    });
+    get("results").focus();
+  }
   function clearPage() {
+    switchView(false);
     get("review").hidden=true;
     get("crop").width=0;
     get("note").value="";
@@ -122,6 +245,7 @@
     const item = viewing;
     if (!item || n<1 || n>item.pages) return;
     clearPage();
+    currentPage=n;
     const ticket = version;
     get("number").textContent = "Page " + n + " of " + item.pages;
     get("prev").disabled = n===1;

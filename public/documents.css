@@ -22,6 +22,25 @@
 .documents .doc-item span {color:var(--green);font-weight:600}
 .documents .doc-item .read-action,.documents .reader-nav button,.documents #doc-close {color:var(--green);background:var(--mint);border-radius:10px;padding:8px 12px}
 .documents .doc-item .actions {gap:16px}
+#doc-viewer [aria-pressed=true]{border:2px solid currentColor;font-weight:700}
+#doc-labs{overflow-wrap:anywhere}
+#doc-labs table{width:100%;table-layout:fixed;border-collapse:collapse;margin-block:1rem}
+#doc-labs th,#doc-labs td{text-align:left;vertical-align:top;padding:9px 4px;border-bottom:1px solid var(--line);font-size:.9rem}
+#doc-labs button{max-width:100%;white-space:normal;min-height:42px;padding:8px}
+#doc-labs td span{display:block;margin-bottom:6px}
+#doc-labs :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#lab-panel:not(:empty){border:1px solid var(--line);border-radius:12px;margin:14px 3px;padding:12px}
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px;margin-bottom:14px}
+#doc-labs label{display:block;min-width:0}
+#doc-labs input{display:block;box-sizing:border-box;width:100%;padding:9px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+@media(max-width:740px){
+#doc-labs thead{display:none}
+#doc-labs table,#doc-labs tbody,#doc-labs tr{display:block}
+#doc-labs tr{padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+#doc-labs td{display:grid;grid-template-columns:40% minmax(0,1fr);gap:5px}
+#doc-labs td:before{content:attr(data-label);font-weight:bold}
+#doc-labs td button{grid-column:2}
+}
 #doc-review { overflow-wrap:anywhere; margin:1rem 0; }
 #doc-review input { display:block; width:95%; margin:.5rem 0; }
 #doc-crop { max-width:100%; background:white; }

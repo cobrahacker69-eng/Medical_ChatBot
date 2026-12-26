@@ -24,6 +24,9 @@
     <div class="doc-heading"><h2 id="doc-heading">Extracted text</h2><button id="doc-close" autofocus>Close</button></div>
     <p id="doc-overview"></p>
     <p class="reader-warning">Extracted text may contain recognition errors. Review the original report before relying on these results.</p>
+    <div class="actions"><button id="doc-text" aria-pressed="true">Raw text</button><button id="doc-results" aria-pressed="false">Lab results</button></div>
+    <section id="doc-labs" hidden aria-label="Temporary lab results"></section>
+    <div id="doc-reading">
     <div class="reader-nav">
       <button id="doc-prev">Previous</button><strong aria-live="polite" id="doc-number"></strong><button id="doc-next">Next</button>
     </div>
@@ -43,6 +46,7 @@
       <h3>Separate OCR reading</h3>
       <pre id="doc-ocr" tabindex="0" aria-label="Separate OCR text" dir="auto"></pre>
     </section>
+    </div>
     <div class="actions">
       <button class="primary" id="doc-copy">Copy page text</button>
       <button id="doc-delete">Delete document</button>

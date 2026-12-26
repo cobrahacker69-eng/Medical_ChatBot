@@ -1,0 +1,5 @@
+# Result contract
+
+Fields stores literal name, value, unit, interval and flag. Parsing supplies canonical alias where known, exact Decimal number, comparison operator, qualitative string, normalized unit, lower and upper boundaries and issue list. Decimal values serialize as strings. Empty fields remain empty and absent decimal boundaries are null. The reported value preserves formatting. No magnitude or unit conversion.
+
+The response envelope identifies the parent document and revision. Each result carries an opaque random identifier, one-based source page when available, literal line, date label when available, method, engine, source note, association uncertainty, original and current fields, correction marker, state and interpretation_allowed=false. A unique exact OCR line match supplies word rectangles in prepared raster coordinates (left, top, width, height) in OCR order. No fabricated direct PDF boxes. Obtain raster dimensions and existing comparison preview through the page API. No PDF geometry reconstruction.

@@ -1,4 +1,10 @@
-# Phase 6C.2 isolated evaluation
+# Phase 6D temporary laboratory transcription
+
+Baseline 3ea2b659a020768ef1834869fa4a7b83fd495371. [Implementation and evidence](phase6d/README.md) · [Evaluation](phase6d/EVALUATION.md) · [Security](phase6d/SECURITY.md) · [Performance](phase6d/PERFORMANCE.md).
+
+410 Python tests passed. Direct PDF complete rows 18/18 and OCR 10/18 on synthetic reports. Require individual source review. Keep interpretation disabled. Account launcher restored with verified CA. Upstream pooler TLS remains unresolved. No Phase 6E or commit.
+
+## Historical Phase 6C.2 isolated evaluation
 
 Checkpoint 4f8f1d4e0ff5ec50865eb7a2bceeb812e62f84e5 contains Phase 6C.1. [Evaluation evidence](phase6c2/README.md) and [decision](phase6c2/ENGINE_SELECTION.md) remain local. RapidOCR CPU improved numeric recognition but lost scan units and row accuracy. Keep it outside Flask. No clinical use or Phase 6D. Synthetic input and individual source review remain required.
 

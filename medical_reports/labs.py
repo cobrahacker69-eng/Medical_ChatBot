@@ -1,0 +1,226 @@
+"""Literal transcription only. Never derive ranges or infer test meaning."""
+from dataclasses import dataclass, asdict
+from decimal import Decimal
+import re
+from uuid import uuid4
+from .reliability import UNITS
+
+LIMIT = 80
+FIELDS = ("name","value","unit","interval","flag")
+ALIASES = {}
+for group in (
+    "Hemoglobin|Hb|HGB","Red blood cell count|RBC","White blood cell count|WBC",
+    "Platelet count|PLT","Hematocrit|HCT","Fasting blood glucose|Fasting glucose|FBG",
+    "Random blood glucose|Random glucose|RBG","Postprandial glucose|PP glucose",
+    "Total cholesterol","HDL cholesterol|HDL","LDL cholesterol|LDL","VLDL cholesterol|VLDL",
+    "ALT|SGPT","AST|SGOT","Blood urea nitrogen|BUN","Free T3|FT3","Free T4|FT4",
+    "Total T3","Total T4","Total bilirubin","Direct bilirubin","Total protein",
+    "Vitamin D","Vitamin B12","Specific gravity","Leukocyte esterase",
+    *"MCV MCH MCHC RDW HbA1c Triglycerides ALP GGT Albumin Creatinine Urea eGFR Sodium Potassium Chloride TSH T3 T4 Calcium Iron Ferritin pH Glucose Protein Ketones Blood Nitrite".split(),
+):
+    for alias in group.split("|"):
+        ALIASES[alias.casefold()] = group.split("|")[0]
+for cell in "Neutrophils Lymphocytes Eosinophils Basophils Monocytes".split():
+    for label in (cell+" %","Absolute "+cell,cell+" percentage"):
+        ALIASES[label.casefold()] = label
+
+QUAL = r"(?:positive|negative|reactive|non[- ]reactive|not detected|detected|present|absent|trace|indeterminate|inconclusive)"
+NUM = r"[+−-]?(?:[0-9]{1,24}(?:\.[0-9]{1,16})?|\.[0-9]{1,16})(?:[Ee][+-]?[0-9]{1,3})?"
+OP = r"(?:<=|>=|[<>≤≥])"
+NUMBER = re.compile(rf"({OP})?\s*({NUM})(?:\s*×\s*10([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]{{1,3}})(?!/))?(%)?")
+RANGE = re.compile(rf"({NUM})\s*(?:–|-|to)\s*({NUM})|({OP})\s*({NUM})",re.I)
+FLAG = re.compile(r"H|L|High|Low|Abnormal|Critical|\*{1,3}",re.I)
+HEAD = {"test":"name","test name":"name","analyte":"name","result":"value","value":"value",
+        "units":"unit","unit":"unit","range":"interval","reference":"interval",
+        "reference range":"interval","reference interval":"interval","flag":"flag"}
+
+
+def decimal(s):
+    return Decimal(s.replace("−","-"))
+
+
+@dataclass(frozen=True,slots=True)
+class Fields:
+    name: str
+    value: str = ""
+    unit: str = ""
+    interval: str = ""
+    flag: str = ""
+
+    def parse(self):
+        issues=[]
+        if not self.name or not any(c.isalpha() for c in self.name):
+            issues.append("Missing test name")
+        n=NUMBER.fullmatch(self.value)
+        q=self.value if re.fullmatch(QUAL,self.value,re.I) else None
+        number=lower=upper=operator=None
+        unit=self.unit.replace("μ","µ")
+        if n:
+            operator=n[1]
+            number=decimal(n[2])
+            if n[3]:
+                power=int(n[3].translate(str.maketrans("⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹","-+0123456789")))
+                sign,digits,exp=number.as_tuple()
+                number=Decimal((sign,digits,exp+power))
+            if n[4]:
+                if unit and unit!="%":
+                    issues.append("Conflicting percentage unit")
+                unit="%"
+        elif not q:
+            issues.append("Missing or ambiguous value")
+        if unit and unit not in UNITS:
+            issues.append("Unknown unit")
+        if not unit and not q and self.name.casefold() not in ("ph","specific gravity"):
+            issues.append("Missing unit")
+        ref=RANGE.fullmatch(self.interval)
+        if ref:
+            if ref[1]:
+                lower,upper=decimal(ref[1]),decimal(ref[2])
+                if lower>upper:
+                    issues.append("Ambiguous interval order")
+            elif ref[3][0] in "<≤":
+                upper=decimal(ref[4])
+            else:
+                lower=decimal(ref[4])
+        elif self.interval and not re.fullmatch(QUAL,self.interval,re.I):
+            issues.append("Unrecognized interval")
+        if self.flag and not FLAG.fullmatch(self.flag):
+            issues.append("Ambiguous flag")
+        return dict(**asdict(self),canonical=ALIASES.get(self.name.casefold()),number=number,
+                    operator=operator,qualitative=q,normalized_unit=unit if unit in UNITS else None,
+                    lower=lower,upper=upper,issues=issues)
+
+
+def split_row(line,header):
+    cells=[v.strip() for v in re.split(r"[|\t]",line)]
+    if len(cells)==1 and re.search(r" {2,}",line):
+        columns=re.split(r" {2,}",line)
+        keys=[HEAD.get(v.casefold()) for v in columns]
+        if "name" in keys and "value" in keys:
+            return None,keys,False
+        if header and header!=list(FIELDS[:4]) and len(columns)==len(header):
+            return split_row("|".join(columns),header)
+    if len(cells)>1:
+        keys=[HEAD.get(v.casefold()) for v in cells]
+        if "name" in keys and "value" in keys:
+            return None,keys,False
+        if not header and len(cells)==2 and re.fullmatch(r"\d{4}-\d\d-\d\d",cells[1]):
+            return None,header,False
+        layout=header or FIELDS
+        uncertain=(len(cells)!=len(layout) if header else not 2<=len(cells)<=5)
+        uncertain |= None in layout or len(set(layout))!=len(layout)
+        values={}
+        for key,cell in zip(layout,cells):
+            if key and key not in values:
+                values[key]=cell
+        return Fields(**{"name":"",**values}),header,uncertain
+    if re.fullmatch(r"(?i)test(?: name)?\s+(?:value|result).*",line):
+        return None,[None],False
+    match=re.search(rf"(?i)(?<=\s)(?:{QUAL}(?=\s|$)|{OP}?\s*[+−-]?[0-9.]|[-?]{{1,3}}(?=\s|$))",line)
+    if not match:
+        return None,header,False
+    name=line[:match.start()].strip(" :")
+    if not name or not name[0].isalpha():
+        return None,header,False
+    rest=line[match.start():].strip()
+    val=re.match(rf"(?i)(?:{QUAL}|{NUMBER.pattern})(?=\s|$)",rest)
+    value=val[0] if val else rest.split()[0]
+    tail=rest[len(value):].strip()
+    flag=tail.split()[-1] if tail and FLAG.fullmatch(tail.split()[-1]) else ""
+    if flag:
+        tail=tail[:-len(flag)].strip()
+    unit=""
+    if tail and not RANGE.fullmatch(tail) and not re.fullmatch(QUAL,tail,re.I):
+        unit,*other=tail.split(maxsplit=1)
+        tail=other[0] if other else ""
+    ambiguous=bool((header and header!=list(FIELDS[:4])) or not val or re.search(r"\d",unit) and unit not in UNITS
+                   or tail and not RANGE.fullmatch(tail) and not re.fullmatch(QUAL,tail,re.I))
+    return Fields(name,value,unit,tail,flag),header,ambiguous
+
+
+@dataclass(slots=True,repr=False)
+class Result:
+    original: Fields
+    page: int | None
+    source: str
+    method: str
+    date: str
+    ambiguous: bool
+    boxes: tuple = ()
+    correction: Fields | None = None
+    state: str = "review_required"
+    note: str = ""
+
+    def public(self):
+        parsed=(self.correction or self.original).parse()
+        issues=parsed["issues"]
+        if self.ambiguous:
+            issues.append("Ambiguous row association. Reject and enter separately.")
+        state=self.state
+        if issues and state!="rejected":
+            state="unresolved"
+        return dict(original=self.original.parse(),current=parsed,corrected=self.correction is not None,
+                    source=self.source,page=self.page,method=self.method,date=self.date,
+                    engine={"ocr":"Tesseract","manual":"User","pdf_text":"pypdf"}[self.method],
+                    boxes=self.boxes,association_uncertain=self.ambiguous,note=self.note,
+                    state=state,interpretation_allowed=False)
+
+
+def generate(pages):
+    items={}
+    partial=False
+    for page in pages:
+        for content in (page.content,page.alternate):
+            if not content:
+                continue
+            method=content.source.method.value
+            header=None
+            date=""
+            pending=""
+            words={}
+            if method=="ocr" and page.detail:
+                for word in page.detail[1]:
+                    words.setdefault(tuple(word[:3]),[]).append(word)
+            history=False
+            for raw in content.text.splitlines():
+                wrapped=False
+                if len(raw)>320:
+                    pending=""
+                    partial=True
+                    continue
+                line=raw.strip()
+                if not line:
+                    header=None
+                    pending=""
+                    continue
+                stamp=re.fullmatch(r"(?i)(?:report\s+)?date\s*:?\s*([0-9./-]{6,12})",line)
+                if stamp:
+                    pending=""
+                    date=stamp[1]
+                    continue
+                if pending:
+                    joined=pending+" "+line
+                    # Never silently attach a wrapped fragment to a different assay.
+                    if any(joined.casefold().startswith(k+" ") or joined.casefold().startswith(k+"|")
+                           for k in ALIASES if k.startswith(pending.casefold()+" ")):
+                        raw=pending+"\n"+raw
+                        line=joined
+                        wrapped=True
+                    pending=""
+                if len(line)<=40 and any(k.startswith(line.casefold()+" ") for k in ALIASES):
+                    pending=line
+                    partial=True
+                    continue
+                if re.search(r"(?i)\b(test|analyte)\b.*\b(result|value|previous|prior)\b",line):
+                    history=bool(re.search(r"(?i)\b(previous|prior|historical|history)\b",line))
+                fields,header,ambiguous=split_row(line,header)
+                ambiguous |= wrapped or history
+                if fields is None:
+                    continue
+                if len(items)>=LIMIT:
+                    return items,True
+                matches=[group for group in words.values() if [w[-1] for w in group]==line.split()]
+                boxes=tuple(w[4:8] for w in matches[0]) if len(matches)==1 else ()
+                ambiguous |= len(matches)>1 or any(len(v)>96 for v in asdict(fields).values())
+                items[uuid4().hex]=Result(fields,content.source.page_number,raw,method,date,ambiguous,boxes)
+    return items,partial

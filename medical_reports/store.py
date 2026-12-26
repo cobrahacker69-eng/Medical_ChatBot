@@ -29,6 +29,9 @@ class Record:
     attempts: int = 0
     outcome: str = "waiting"
     results: tuple = ()
+    labs: dict | None = None
+    lab_revision: int = 0
+    lab_partial: bool = False
 
 
 def now():
@@ -89,6 +92,7 @@ class Store:
         # Detach first. Even a failed transition cannot restore access.
         row.body = None
         row.results = ()
+        row.labs = None
         if row.job:
             row.job.set()
         stamp = now()

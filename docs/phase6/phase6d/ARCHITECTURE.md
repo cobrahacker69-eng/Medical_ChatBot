@@ -1,0 +1,5 @@
+# Architecture
+
+The existing isolated extraction worker supplies immutable page readings. Structured generation uses only their text and limited OCR metadata. It performs no second decode. The parser produces typed records under the document registry lock after identity, owner, expiry and acknowledgement checks. The same lock serializes generation, updates, expiry and deletion. No independent laboratory queue or callbacks can recreate a dropped record. Extraction already checks active identity and lifetime before publishing pages.
+
+At most 80 records per document, 320 characters per input line before wrap handling, 96 per edited field, 4096 bytes per mutation. Input remains subject to 20000 characters per page, 60000 per document. Oversize lines and truncated result sets trigger partial reporting. The single-process registry retains existing 5 MiB upload, 10 pages, image limits, one worker, 30 seconds, 256 MiB worker and 20 minute document lifetime. No database writes. The parser runs in Flask on bounded text and shares the session lock. Larger workloads may delay simultaneous operations.

@@ -69,6 +69,21 @@ if ($Accounts -or $Google -or $Check -or $SaveProfile) {
     }
     & $python -B "$PSScriptRoot\verify_access.py" --uri-only
     if ($LASTEXITCODE) { throw 'Run with -RepairUri -SaveProfile to replace the URI.' }
+    # A saved path may point to a CA that the operator has moved into instance.
+    $localCA = Join-Path $PSScriptRoot 'instance\prod-ca-2021.crt'
+    if ((!$env:PGSSLROOTCERT -or !(Test-Path -LiteralPath $env:PGSSLROOTCERT -PathType Leaf)) -and
+        (Test-Path -LiteralPath $localCA -PathType Leaf)) {
+        $pemText = [IO.File]::ReadAllText($localCA).Trim()
+        if ($pemText -cnotmatch '\A-----BEGIN CERTIFICATE-----\s+([a-zA-Z0-9+/=\s]+)-----END CERTIFICATE-----\z') {
+            throw 'Invalid local CA format.'
+        }
+        $der = [Convert]::FromBase64String($Matches[1])
+        $hash = [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($der)).Replace('-', '')
+        if ($hash -ne '807025AD50D4ED219D2C9C7D299C004F824EB00CF7F65AFEF607D07B72E6CAFA') {
+            throw 'Local CA fingerprint mismatch.'
+        }
+        $env:PGSSLROOTCERT = $localCA
+    }
     if (!$env:PGSSLROOTCERT -or !(Test-Path -LiteralPath $env:PGSSLROOTCERT -PathType Leaf)) {
         $candidates = @(Get-ChildItem -LiteralPath "$PSScriptRoot\instance","$HOME\Downloads","$env:APPDATA\postgresql" -File -ErrorAction SilentlyContinue |
             Where-Object { $_.Name -match '^prod-ca-\d{4}(-\d{2})?\.crt$|^root\.crt$' })
