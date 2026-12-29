@@ -60,8 +60,11 @@
   function showReview(page) {
     const info = page.review;
     if (!info?.preview) return;
-    const [width,height,encoded] = info.preview;
-    const canvas = get("crop");
+    paintPreview(get("crop"),info.preview);
+    get("review").hidden=false;
+    showTokens(page, info);
+  }
+  function paintPreview(canvas,[width,height,encoded]) {
     canvas.width = width;
     canvas.height = height;
     const ctx = canvas.getContext("2d");
@@ -72,7 +75,8 @@
       image.data[4*i+3]=255;
     }
     ctx.putImageData(image,0,0);
-    get("review").hidden=false;
+  }
+  function showTokens(page,info) {
     get("compare").textContent="OCR region · "+info.primary_line+
       (info.second_reading ? "  /  Second reading · "+info.second_reading : "");
     const target=get(page.alternate_ocr?"ocr":"raw");
@@ -113,7 +117,7 @@
     if (!viewing) return;
     const ticket=++version;
     switchView(true);
-    labs.textContent="Loading results…";
+    labs.textContent=action==="generate"?"Matching measurements to source rows…":"Loading results…";
     try {
       const response=await request("/labs",viewing.id,action?{action,id,fields,revision}:null);
       if(ticket!==version || !viewer.open) return;
@@ -150,6 +154,11 @@
       count("unresolved")+" unresolved · "+count("rejected")+" rejected").id="lab-count";
     if(data.partial) add(labs,"p","Partial extraction. Some rows exceeded the reading limits.");
     if(!rows.length) add(labs,"p","No supported rows detected. Check raw text or add an entry.");
+    const done=count("user_confirmed")+count("rejected");
+    const meter=add(labs,"progress");
+    meter.max=rows.length||1;
+    meter.value=done;
+    meter.setAttribute("aria-label",done+" of "+rows.length+" decisions recorded");
     const actions=add(labs,"div");
     actions.className="actions";
     const panel=add(labs,"section");
@@ -167,13 +176,27 @@
         add(panel,"p","Original · "+names.map(k=>row.original[k]||"—").join(" / "));
         if(row.corrected) add(panel,"p","User correction · "+names.map(k=>row.current[k]||"—").join(" / "));
         if(row.page) button(panel,"Inspect source page",()=>showPage(row.page));
-        if(row.method==="ocr") add(panel,"p","Provisional OCR. Inspect the source page for warnings and available region comparisons.");
+        if(row.method==="ocr"){
+          const evidence=row.evidence;
+          if(evidence?.preview){
+            add(panel,"strong","Source band · prepared grayscale image");
+            const canvas=add(panel,"canvas");
+            canvas.setAttribute("aria-label","Source row from page "+row.page);
+            paintPreview(canvas,evidence.preview);
+          } else add(panel,"p","Exact region unavailable. Inspect the page and check your original file.");
+          add(panel,"p","OCR scores describe text recognition only. Check every field against your original before saving.");
+          for(const alt of evidence?.disagreements||[])
+            add(panel,"p","Different OCR reading · "+alt).className="reader-warning";
+        }
         for(const issue of row.current.issues) add(panel,"p",issue).className="reader-warning";
         if(row.state==="rejected"){panel.focus();return;}
       }
       const inputs={};
       function field(key,label){
-        const wrap=add(grid,"label",label);
+        const score=row?.evidence?.confidence?.[key];
+        const hint=row?.method==="ocr" ? (score==null?" · check source":" · OCR "+score+"/100"):"";
+        const wrap=add(grid,"label",label+hint);
+        if(score!=null && score<80) wrap.classList.add("reader-warning");
         const el=add(wrap,"input");
         el.maxLength=96;
         el.autocomplete="off";
@@ -204,6 +227,15 @@
     }
     button(actions,"Add manual result",()=>inspect(null));
     button(actions,"Clear results",()=>{if(confirm("Remove all temporary results and corrections?"))send("clear");});
+    let filtered=false;
+    const toggle=button(actions,"Show unresolved",()=>{
+      filtered=!filtered;
+      [...body.rows].forEach((tr,i)=>tr.hidden=filtered && rows[i].state!=="unresolved");
+      toggle.textContent=filtered?"Show all results":"Show unresolved";
+      toggle.setAttribute("aria-pressed",String(filtered));
+      panel.replaceChildren();
+    });
+    toggle.disabled=!count("unresolved");
     const table=add(labs,"table");
     const head=add(add(table,"thead"),"tr");
     const cols=[...labels,"Review"];

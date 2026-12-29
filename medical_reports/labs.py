@@ -9,8 +9,8 @@ LIMIT = 80
 FIELDS = ("name","value","unit","interval","flag")
 ALIASES = {}
 for group in (
-    "Hemoglobin|Hb|HGB","Red blood cell count|RBC","White blood cell count|WBC",
-    "Platelet count|PLT","Hematocrit|HCT","Fasting blood glucose|Fasting glucose|FBG",
+    "Hemoglobin|Haemoglobin|Hb|HGB","Red blood cell count|RBC","White blood cell count|WBC",
+    "Platelet count|PLT","Hematocrit|Haematocrit|HCT","Cholesterol","Fasting blood glucose|Fasting glucose|FBG",
     "Random blood glucose|Random glucose|RBG","Postprandial glucose|PP glucose",
     "Total cholesterol","HDL cholesterol|HDL","LDL cholesterol|LDL","VLDL cholesterol|VLDL",
     "ALT|SGPT","AST|SGOT","Blood urea nitrogen|BUN","Free T3|FT3","Free T4|FT4",
@@ -150,10 +150,13 @@ class Result:
     correction: Fields | None = None
     state: str = "review_required"
     note: str = ""
+    evidence: dict | None = None
 
     def public(self):
         parsed=(self.correction or self.original).parse()
         issues=parsed["issues"]
+        if self.method=="ocr" and not self.correction:
+            issues.append("Compare all fields with the source and save a checked transcription.")
         if self.ambiguous:
             issues.append("Ambiguous row association. Reject and enter separately.")
         state=self.state
@@ -162,8 +165,35 @@ class Result:
         return dict(original=self.original.parse(),current=parsed,corrected=self.correction is not None,
                     source=self.source,page=self.page,method=self.method,date=self.date,
                     engine={"ocr":"Tesseract","manual":"User","pdf_text":"pypdf"}[self.method],
-                    boxes=self.boxes,association_uncertain=self.ambiguous,note=self.note,
+                    boxes=self.boxes,evidence=self.evidence,association_uncertain=self.ambiguous,note=self.note,
                     state=state,interpretation_allowed=False)
+
+
+def attach(item,detail,cells):
+    group=[w for tokens in cells.values() for w in tokens]
+    confidence={key:min((round(w[8],1) for w in tokens),default=None)
+                for key,tokens in cells.items()}
+    crop=None
+    alternatives=[]
+    if detail:
+        if len(detail)>5:
+            second,crops=detail[5]
+            hits=[v[4:] for v in crops if group and all(
+                v[0]<=w[4] and v[1]<=w[5] and w[4]+w[6]<=v[2] and w[5]+w[7]<=v[3]
+                for w in group)]
+            if len(hits)==1:
+                crop=hits[0]
+            name=item.original.name.casefold()
+            alternatives=[s[:320] for s in second.splitlines()
+                          if name and s.casefold().startswith(name+" ")][:2]
+        x,y,r,b=detail[2]
+        if detail[4] and any(x<=w[4]<r and y<=w[5]<b for w in group):
+            alternatives.append(detail[4].strip())
+    literal=" ".join(w[-1] for w in group)
+    differences=[s for s in alternatives if s.split()!=literal.split()]
+    item.evidence=dict(confidence=confidence,preview=crop,disagreements=differences,
+                       columns={k:[w[4:8] for w in v] for k,v in cells.items()})
+    return item
 
 
 def generate(pages):
@@ -179,6 +209,21 @@ def generate(pages):
             pending=""
             words={}
             if method=="ocr" and page.detail:
+                from .spatial import tables
+                spatial=tables(page.detail[1],HEAD)
+                if spatial:
+                    partial |= len(page.detail[1])==100
+                    for values,cells,uncertain in spatial:
+                        if len(items)>=LIMIT:
+                            return items,True
+                        fields=Fields(**values)
+                        group=[w for tokens in cells.values() for w in tokens]
+                        raw=" ".join(w[-1] for w in sorted(group,key=lambda w:w[4]))
+                        uncertain |= any(len(v)>96 for v in values.values())
+                        item=Result(fields,content.source.page_number,raw,method,date,uncertain,
+                                    tuple(w[4:8] for w in group))
+                        items[uuid4().hex]=attach(item,page.detail,cells)
+                    continue
                 for word in page.detail[1]:
                     words.setdefault(tuple(word[:3]),[]).append(word)
             history=False
@@ -222,5 +267,8 @@ def generate(pages):
                 matches=[group for group in words.values() if [w[-1] for w in group]==line.split()]
                 boxes=tuple(w[4:8] for w in matches[0]) if len(matches)==1 else ()
                 ambiguous |= len(matches)>1 or any(len(v)>96 for v in asdict(fields).values())
-                items[uuid4().hex]=Result(fields,content.source.page_number,raw,method,date,ambiguous,boxes)
+                item=Result(fields,content.source.page_number,raw,method,date,ambiguous,boxes)
+                if method=="ocr":
+                    attach(item,page.detail,{"line":matches[0] if len(matches)==1 else []})
+                items[uuid4().hex]=item
     return items,partial

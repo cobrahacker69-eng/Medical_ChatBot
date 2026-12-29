@@ -7,6 +7,10 @@ from .quality import PAGE_CHARS, DOCUMENT_CHARS, suspicious
 from .rendering import render
 
 
+def cost_available(budget,image):
+    return budget>18000 and image.width*image.height<=2400000
+
+
 def read(body, kind, count):
     rows = read_pdf(body, count) if kind == "pdf" else [["", ["image"]]]
     remaining = DOCUMENT_CHARS - sum(len(text) for text, _ in rows)
@@ -41,12 +45,18 @@ def read(body, kind, count):
                 flags.append("render" if kind == "pdf" else "preprocess")
                 continue
             try:
-                with image:
+                from .geometry import align
+                with image, align(image) as image:
                     text, score = engine.recognize(image)
                     if detail_budget > 0 and text.strip():
                         import json
                         try:
                             detail = inspect(engine, image, engine.words)
+                            if detail and cost_available(detail_budget, image):
+                                from .geometry import evidence
+                                extra=evidence(engine,image,detail[1])
+                                if len(json.dumps(detail+[extra]))<=detail_budget:
+                                    detail.append(extra)
                             cost = len(json.dumps(detail).encode())
                             if detail and cost <= detail_budget:
                                 row.append(detail)

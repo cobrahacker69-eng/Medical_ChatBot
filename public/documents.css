@@ -51,6 +51,10 @@
 #doc-viewer .reader-warning {color:var(--warning);background:var(--warning-bg);border-radius:10px;padding:10px 12px}
 #doc-viewer .reader-nav {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 #doc-viewer button:disabled {color:var(--muted);background:var(--paper)}
+#doc-labs progress {width:100%;height:8px;accent-color:var(--ink);margin-bottom:12px}
+#doc-labs canvas {display:block;background:white;width:100%;max-width:860px;height:auto;margin:10px 0}
+#doc-labs tr[hidden] {display:none}
+#doc-labs .reader-warning {overflow-wrap:anywhere}
 #doc-viewer #doc-delete {color:var(--danger)}
 #doc-viewer pre {margin:14px 0;background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:36dvh;font:1rem/1.65 Consolas,monospace;unicode-bidi:plaintext}
 @media(max-width:520px){

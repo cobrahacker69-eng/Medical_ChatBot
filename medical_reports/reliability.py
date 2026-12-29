@@ -2,7 +2,7 @@
 import re
 from base64 import b64decode, b64encode
 
-UNITS = frozenset(("mg/dL g/dL mg/L g/L mmol/L µmol/L µg/dL µg/L ng/mL pg/mL IU/L "
+UNITS = frozenset(("mEq/L µIU/mL ×10⁶/µL mg/dL g/dL mg/L g/L mmol/L µmol/L µg/dL µg/L ng/mL pg/mL IU/L "
                    "U/L mIU/L mIU/mL fL pg cells/µL ×10³/µL ×10⁹/L ×10¹²/L % µg/mL mm²").split())
 NUMBER = re.compile(r"[<>≤≥]?[+\-−]?(?:\d+(?:[.,]\d+)*|[.,]\d+)(?:[eE][+-]?\d+)?%?")
 
@@ -69,7 +69,12 @@ def inspect(engine, image, words):
 
 
 def validate(detail):
-    size, words, box, preview, secondary = detail
+    if len(detail)==6:
+        from .geometry import validate_extra
+        validate_extra(detail[5],detail[0])
+    elif len(detail)!=5:
+        raise ValueError("invalid_review")
+    size, words, box, preview, secondary = detail[:5]
     width, height = size
     x, y, r, b = box
     pw, ph, data = preview
@@ -93,7 +98,7 @@ def review(text, detail):
     notes = signals(text)
     result = dict(interpretation_allowed=False, review_status="unresolved", issues=notes)
     if detail:
-        size, words, box, preview, secondary = detail
+        size, words, box, preview, secondary = detail[:5]
         x,y,r,b = box
         line = " ".join(w[-1] for w in words if x <= w[4] and w[4]+w[6]<=r
                         and y <= w[5] and w[5]+w[7]<=b)

@@ -1,0 +1,1681 @@
+[
+  {
+    "id": 30,
+    "kind": "pdf",
+    "scores": {
+      "name_total": 6,
+      "name": 6,
+      "value_total": 5,
+      "value": 5,
+      "unit_total": 5,
+      "unit": 5,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 6,
+      "complete": 6,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 583,
+    "peak": 33210368,
+    "failures": []
+  },
+  {
+    "id": 31,
+    "kind": "scan",
+    "scores": {
+      "name_total": 6,
+      "name": 6,
+      "value_total": 5,
+      "value": 5,
+      "unit_total": 5,
+      "unit": 1,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 6,
+      "complete": 2,
+      "errors": 4,
+      "caught": 4,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 862,
+    "peak": 89468928,
+    "failures": [
+      [
+        0,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "Urea",
+          "-108.66",
+          "*107/UL",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        2,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "T3",
+          "64.64",
+          "yg/dL",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        3,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "WBC",
+          ">67.95",
+          "ylU/mL",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        4,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "Vitamin D",
+          "<69.12",
+          "*1097/uL",
+          "2-90",
+          "H"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 32,
+    "kind": "png",
+    "scores": {
+      "name_total": 6,
+      "name": 6,
+      "value_total": 5,
+      "value": 5,
+      "unit_total": 5,
+      "unit": 5,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 6,
+      "complete": 6,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 588,
+    "peak": 57458688,
+    "failures": []
+  },
+  {
+    "id": 33,
+    "kind": "jpeg",
+    "scores": {
+      "name_total": 6,
+      "name": 6,
+      "value_total": 5,
+      "value": 5,
+      "unit_total": 5,
+      "unit": 4,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 6,
+      "complete": 5,
+      "errors": 1,
+      "caught": 1,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 672,
+    "peak": 57217024,
+    "failures": [
+      [
+        1,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "Triglycerides",
+          "149.31",
+          "*108/UL",
+          "2-90",
+          ""
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 34,
+    "kind": "low",
+    "scores": {
+      "name_total": 6,
+      "name": 5,
+      "value_total": 5,
+      "value": 5,
+      "unit_total": 5,
+      "unit": 0,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 5,
+      "complete": 1,
+      "errors": 5,
+      "caught": 5,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 524,
+    "peak": 54050816,
+    "failures": [
+      [
+        0,
+        [
+          "name",
+          "unit"
+        ],
+        true,
+        [
+          "14",
+          "117.24",
+          "g/d.",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        1,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "Vitamin D",
+          "95.81",
+          "g/d.",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        2,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "HDL",
+          "29.76",
+          "palm",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        3,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "Hemoglobin",
+          "24.66",
+          "ut",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        4,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "Platelet count",
+          "88.62",
+          "uit",
+          "2-90",
+          "H"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 35,
+    "kind": "sideways",
+    "scores": {
+      "name_total": 6,
+      "name": 6,
+      "value_total": 5,
+      "value": 5,
+      "unit_total": 5,
+      "unit": 5,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 6,
+      "complete": 6,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 609,
+    "peak": 57495552,
+    "failures": []
+  },
+  {
+    "id": 36,
+    "kind": "skew",
+    "scores": {
+      "name_total": 6,
+      "name": 6,
+      "value_total": 5,
+      "value": 5,
+      "unit_total": 5,
+      "unit": 3,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 6,
+      "complete": 4,
+      "errors": 2,
+      "caught": 2,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 674,
+    "peak": 58494976,
+    "failures": [
+      [
+        0,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "Triglycerides",
+          "-22.12",
+          "IU/mL",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        3,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "Haematocrit",
+          ">23.55",
+          "10% pL",
+          "2-90",
+          ""
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 37,
+    "kind": "columns",
+    "scores": {
+      "name_total": 6,
+      "name": 6,
+      "value_total": 5,
+      "value": 5,
+      "unit_total": 5,
+      "unit": 5,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 6,
+      "complete": 6,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 670,
+    "peak": 61849600,
+    "failures": []
+  },
+  {
+    "id": 38,
+    "kind": "grid",
+    "scores": {
+      "name_total": 6,
+      "name": 6,
+      "value_total": 5,
+      "value": 5,
+      "unit_total": 5,
+      "unit": 3,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 6,
+      "complete": 4,
+      "errors": 2,
+      "caught": 2,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 614,
+    "peak": 57417728,
+    "failures": [
+      [
+        0,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "Urea",
+          "54.22",
+          "yg/dL",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        2,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "MCV",
+          "-120.28",
+          "*108/yL",
+          "2-90",
+          ""
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 39,
+    "kind": "missing",
+    "scores": {
+      "name_total": 6,
+      "name": 6,
+      "value_total": 4,
+      "value": 4,
+      "unit_total": 4,
+      "unit": 3,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 6,
+      "complete": 5,
+      "errors": 1,
+      "caught": 1,
+      "unsafe": 2,
+      "withheld": 2,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 642,
+    "peak": 57196544,
+    "failures": [
+      [
+        1,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "Triglycerides",
+          "",
+          "cells/uL",
+          "2-90",
+          ""
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 40,
+    "kind": "ambiguous",
+    "scores": {
+      "name_total": 6,
+      "name": 6,
+      "value_total": 4,
+      "value": 4,
+      "unit_total": 5,
+      "unit": 2,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 5,
+      "complete": 2,
+      "errors": 4,
+      "caught": 4,
+      "unsafe": 1,
+      "withheld": 1,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 675,
+    "peak": 57413632,
+    "failures": [
+      [
+        0,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "Potassium",
+          "37.37",
+          "*107%/UL",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        2,
+        [
+          "value"
+        ],
+        true,
+        [
+          "Cholesterol",
+          "10.5",
+          "pg/mL",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        3,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "MCHC",
+          "107.58",
+          "ylU/mL",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        4,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "Vitamin B12",
+          ">123.26",
+          "cells/uL",
+          "2-90",
+          "H"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 41,
+    "kind": "wrapped",
+    "scores": {
+      "name_total": 6,
+      "name": 4,
+      "value_total": 5,
+      "value": 5,
+      "unit_total": 5,
+      "unit": 3,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 4,
+      "complete": 3,
+      "errors": 3,
+      "caught": 3,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 545,
+    "peak": 57491456,
+    "failures": [
+      [
+        0,
+        [
+          "name"
+        ],
+        true,
+        [
+          "Fasting",
+          "65.91",
+          "IU/L",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        1,
+        [
+          "name",
+          "unit"
+        ],
+        true,
+        [
+          "glucose T3",
+          "43.77",
+          "ylU/mL",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        3,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "MCHC",
+          ">160.73",
+          "yg/dL",
+          "2-90",
+          ""
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 42,
+    "kind": "repeat",
+    "scores": {
+      "name_total": 6,
+      "name": 6,
+      "value_total": 5,
+      "value": 5,
+      "unit_total": 5,
+      "unit": 4,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 6,
+      "complete": 5,
+      "flag_total": 1,
+      "flag": 1,
+      "errors": 1,
+      "caught": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 1111,
+    "peak": 90624000,
+    "failures": [
+      [
+        4,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "Random glucose",
+          "124.39",
+          "cells/uL",
+          "2-90",
+          "H"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 43,
+    "kind": "shadow",
+    "scores": {
+      "name_total": 6,
+      "name": 6,
+      "value_total": 5,
+      "value": 5,
+      "unit_total": 5,
+      "unit": 3,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 6,
+      "complete": 4,
+      "errors": 2,
+      "caught": 2,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 893,
+    "peak": 57167872,
+    "failures": [
+      [
+        2,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "MCH",
+          "99.16",
+          "*108/UL",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        3,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "Sodium",
+          "142.38",
+          "x108/UL",
+          "2-90",
+          ""
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 44,
+    "kind": "mixed",
+    "scores": {
+      "name_total": 6,
+      "name": 6,
+      "value_total": 5,
+      "value": 5,
+      "unit_total": 5,
+      "unit": 5,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 6,
+      "complete": 6,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 766,
+    "peak": 89677824,
+    "failures": []
+  },
+  {
+    "id": 45,
+    "kind": "pdf",
+    "scores": {
+      "name_total": 6,
+      "name": 6,
+      "value_total": 5,
+      "value": 5,
+      "unit_total": 5,
+      "unit": 5,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 6,
+      "complete": 6,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 505,
+    "peak": 33714176,
+    "failures": []
+  },
+  {
+    "id": 46,
+    "kind": "scan",
+    "scores": {
+      "name_total": 6,
+      "name": 6,
+      "value_total": 5,
+      "value": 5,
+      "unit_total": 5,
+      "unit": 3,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 6,
+      "complete": 4,
+      "errors": 2,
+      "caught": 2,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 890,
+    "peak": 89513984,
+    "failures": [
+      [
+        0,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "AST",
+          "81.95",
+          "cells/yL",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        2,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "Creatinine",
+          "68.37",
+          "x109/uL",
+          "2-90",
+          ""
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 47,
+    "kind": "png",
+    "scores": {
+      "name_total": 6,
+      "name": 6,
+      "value_total": 5,
+      "value": 5,
+      "unit_total": 5,
+      "unit": 4,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 6,
+      "complete": 5,
+      "errors": 1,
+      "caught": 1,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 635,
+    "peak": 57430016,
+    "failures": [
+      [
+        1,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "HDL",
+          "-25.34",
+          "cells/uL",
+          "2-90",
+          ""
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 48,
+    "kind": "jpeg",
+    "scores": {
+      "name_total": 6,
+      "name": 6,
+      "value_total": 5,
+      "value": 5,
+      "unit_total": 5,
+      "unit": 2,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 6,
+      "complete": 3,
+      "errors": 3,
+      "caught": 3,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 611,
+    "peak": 57417728,
+    "failures": [
+      [
+        0,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "Triglycerides",
+          "117.33",
+          "ylU/mL",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        3,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "Creatinine",
+          ">80.41",
+          "yIU/mL",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        4,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "RBC",
+          "136.98",
+          "yIU/mL",
+          "2-90",
+          "H"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 49,
+    "kind": "low",
+    "scores": {
+      "name_total": 6,
+      "name": 6,
+      "value_total": 5,
+      "value": 4,
+      "unit_total": 5,
+      "unit": 0,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 5,
+      "complete": 1,
+      "errors": 5,
+      "caught": 5,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 545,
+    "peak": 53596160,
+    "failures": [
+      [
+        0,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "Platelet count",
+          "6.55",
+          "ngimL",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        1,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "Triglycerides",
+          "156.43",
+          "ui",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        2,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "Haematocrit",
+          "159.25",
+          "\u00bb10% HL",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        3,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "TSH",
+          ">60.33",
+          "ut",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        4,
+        [
+          "value",
+          "unit"
+        ],
+        true,
+        [
+          "Haemoglobin",
+          "28.88",
+          "x10",
+          "2-90",
+          "H"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 50,
+    "kind": "sideways",
+    "scores": {
+      "name_total": 6,
+      "name": 0,
+      "value_total": 5,
+      "value": 0,
+      "unit_total": 5,
+      "unit": 0,
+      "interval_total": 6,
+      "interval": 0,
+      "rows": 6,
+      "page": 6,
+      "association": 0,
+      "complete": 0,
+      "errors": 6,
+      "caught": 6,
+      "flag_total": 1,
+      "flag": 0,
+      "qual_total": 1,
+      "qual": 0,
+      "extra": 2,
+      "accepted": 0
+    },
+    "ms": 545,
+    "peak": 58245120,
+    "failures": [
+      [
+        0,
+        [
+          "name",
+          "value",
+          "unit",
+          "interval"
+        ],
+        true,
+        [
+          "oo",
+          "8",
+          "8",
+          "oe",
+          ""
+        ]
+      ],
+      [
+        1,
+        [
+          "name",
+          "value",
+          "unit",
+          "interval"
+        ],
+        true,
+        [
+          "rn NN NN",
+          "2",
+          "",
+          "",
+          ""
+        ]
+      ],
+      [
+        2,
+        [
+          "name",
+          "value",
+          "unit",
+          "interval"
+        ],
+        true,
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      [
+        3,
+        [
+          "name",
+          "value",
+          "unit",
+          "interval"
+        ],
+        true,
+        [
+          "a a",
+          "4",
+          "",
+          "",
+          ""
+        ]
+      ],
+      [
+        4,
+        [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        true,
+        [
+          "fc o>",
+          "5",
+          "2",
+          "3 D",
+          ""
+        ]
+      ],
+      [
+        5,
+        [
+          "name",
+          "value",
+          "unit",
+          "interval"
+        ],
+        true,
+        [
+          "Da c\u00a9 D DB",
+          "86",
+          "42",
+          "",
+          ""
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 51,
+    "kind": "skew",
+    "scores": {
+      "name_total": 6,
+      "name": 5,
+      "value_total": 5,
+      "value": 5,
+      "unit_total": 5,
+      "unit": 4,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 5,
+      "complete": 4,
+      "errors": 2,
+      "caught": 2,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 646,
+    "peak": 58331136,
+    "failures": [
+      [
+        0,
+        [
+          "name"
+        ],
+        true,
+        [
+          "HbAic",
+          ">125.20",
+          "%",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        2,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "T4",
+          ">148.78",
+          "yg/dL",
+          "2-90",
+          ""
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 52,
+    "kind": "columns",
+    "scores": {
+      "name_total": 6,
+      "name": 6,
+      "value_total": 5,
+      "value": 5,
+      "unit_total": 5,
+      "unit": 3,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 6,
+      "complete": 4,
+      "errors": 2,
+      "caught": 2,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 633,
+    "peak": 62353408,
+    "failures": [
+      [
+        0,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "RBC",
+          "<131.52",
+          "cells/uL",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        1,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "Potassium",
+          ">97.18",
+          "*107%/UL",
+          "2-90",
+          ""
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 53,
+    "kind": "grid",
+    "scores": {
+      "name_total": 6,
+      "name": 6,
+      "value_total": 5,
+      "value": 5,
+      "unit_total": 5,
+      "unit": 3,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 6,
+      "complete": 4,
+      "errors": 2,
+      "caught": 2,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 536,
+    "peak": 56897536,
+    "failures": [
+      [
+        0,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "Urea",
+          "<99.94",
+          "*108/yL",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        3,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "LDL",
+          ">39.98",
+          "*109/yL",
+          "2-90",
+          ""
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 54,
+    "kind": "missing",
+    "scores": {
+      "name_total": 6,
+      "name": 6,
+      "value_total": 4,
+      "value": 4,
+      "unit_total": 4,
+      "unit": 3,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 6,
+      "complete": 5,
+      "errors": 1,
+      "caught": 1,
+      "unsafe": 2,
+      "withheld": 2,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 545,
+    "peak": 57044992,
+    "failures": [
+      [
+        1,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "MCH",
+          "",
+          "*109/yL",
+          "2-90",
+          ""
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 55,
+    "kind": "ambiguous",
+    "scores": {
+      "name_total": 6,
+      "name": 6,
+      "value_total": 4,
+      "value": 4,
+      "unit_total": 5,
+      "unit": 5,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 5,
+      "complete": 5,
+      "errors": 1,
+      "caught": 1,
+      "unsafe": 1,
+      "withheld": 1,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 648,
+    "peak": 57692160,
+    "failures": [
+      [
+        2,
+        [
+          "value"
+        ],
+        true,
+        [
+          "Haemoglobin",
+          "10.5",
+          "IU/L",
+          "2-90",
+          ""
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 56,
+    "kind": "wrapped",
+    "scores": {
+      "name_total": 6,
+      "name": 4,
+      "value_total": 5,
+      "value": 5,
+      "unit_total": 5,
+      "unit": 5,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 4,
+      "complete": 4,
+      "errors": 2,
+      "caught": 2,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 1209,
+    "peak": 57307136,
+    "failures": [
+      [
+        0,
+        [
+          "name"
+        ],
+        true,
+        [
+          "Fasting",
+          "39.17",
+          "%",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        1,
+        [
+          "name"
+        ],
+        true,
+        [
+          "glucose HbA1c",
+          "<16.43",
+          "mmol/L",
+          "2-90",
+          ""
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 57,
+    "kind": "repeat",
+    "scores": {
+      "name_total": 6,
+      "name": 6,
+      "value_total": 5,
+      "value": 5,
+      "unit_total": 5,
+      "unit": 5,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 6,
+      "complete": 6,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 2261,
+    "peak": 89923584,
+    "failures": []
+  },
+  {
+    "id": 58,
+    "kind": "shadow",
+    "scores": {
+      "name_total": 6,
+      "name": 6,
+      "value_total": 5,
+      "value": 5,
+      "unit_total": 5,
+      "unit": 4,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 6,
+      "complete": 5,
+      "errors": 1,
+      "caught": 1,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 912,
+    "peak": 57753600,
+    "failures": [
+      [
+        2,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "LDL",
+          "135.80",
+          "ulU/mL",
+          "2-90",
+          ""
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 59,
+    "kind": "mixed",
+    "scores": {
+      "name_total": 6,
+      "name": 6,
+      "value_total": 5,
+      "value": 5,
+      "unit_total": 5,
+      "unit": 3,
+      "interval_total": 6,
+      "interval": 6,
+      "rows": 6,
+      "page": 6,
+      "association": 6,
+      "complete": 4,
+      "errors": 2,
+      "caught": 2,
+      "flag_total": 1,
+      "flag": 1,
+      "qual_total": 1,
+      "qual": 1,
+      "extra": 0,
+      "accepted": 0
+    },
+    "ms": 894,
+    "peak": 90116096,
+    "failures": [
+      [
+        0,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "HDL",
+          "-52.15",
+          "*10\u00b0/UL",
+          "2-90",
+          ""
+        ]
+      ],
+      [
+        2,
+        [
+          "unit"
+        ],
+        true,
+        [
+          "Cholesterol",
+          "<157.46",
+          "x109/uL",
+          "2-90",
+          ""
+        ]
+      ]
+    ]
+  }
+]
