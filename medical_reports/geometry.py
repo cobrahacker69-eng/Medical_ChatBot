@@ -1,9 +1,9 @@
 """Raster operations run only in the restricted extraction process."""
 
 
-def align(gray):
+def align(gray, capture=None):
     from PIL import Image, ImageChops, ImageDraw, ImageFilter
-    im=gray.copy()
+    im=gray.rotate(capture['rotation'],expand=True) if capture else gray.copy()
     probe=im.copy()
     probe.thumbnail((540,540))
     # Estimate background on tiles. Compensate for broad illumination gradients.
@@ -21,12 +21,14 @@ def align(gray):
         return sum((255-p)**2 for p in projection(frame))/frame.height
     base=score(probe)
     sideways=probe.transpose(Image.Transpose.ROTATE_270)
-    if probe.height>probe.width*1.25 and score(sideways)>base*1.12:
+    if not capture and probe.height>probe.width*1.25 and score(sideways)>base*1.12:
         im=im.transpose(Image.Transpose.ROTATE_270)
         probe=sideways
         base=score(probe)
-    best,angle=max((score(probe.rotate(a,fillcolor=255)),a) for a in (-4,-3,-2,-1,1,2,3,4))
+    best,angle=max((score(probe.rotate(a,fillcolor=255)),a) for a in (-5,-4,-3,-2,-1,-.5,.5,1,2,3,4,5))
     if best>base*1.10 and max(im.size)<2350:
+        if capture is not None:
+            capture['skew']=angle
         im=im.rotate(angle,expand=True,resample=Image.Resampling.BICUBIC,fillcolor=255)
     # Suppress grid rules only when both axes contain repeated long strokes.
     ys=[y for y,p in enumerate(projection(im)) if p<65]

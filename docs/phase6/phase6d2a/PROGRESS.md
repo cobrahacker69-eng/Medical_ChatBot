@@ -1,0 +1,13 @@
+# Phase 6D.2A local verification · 29 December 2026
+
+Base 13098afc387120665a212092809d7f4de8c8fc69 on feature/medicare-upgrade. No commit, deployment, hosted schema change, external document service or later phase. [Accuracy limitations](LIMITATIONS.md) remain release blockers. Port 5000 restarted with accounts enabled.
+
+Python discovery passed 420/420 in 79.337 seconds. The original 414 cases remain, with the successful confirmation path in tests/test_phase6d.py updated to require acknowledgement. Six new tests cover OCR unchanged-save and post-confirm edits, identity/page binding, stale and replay attempts, expiry, serialization, preview deletion and coordinate mapping. 36 analytical point checks across 12 rotation/skew combinations passed. They verify the transform algebra, not OCR localization. Care JavaScript test passed.
+
+[Legacy replay](measurements.json) direct PDF 18/18, manual 12/12, headerless OCR 0/18 versus 10/18 previously. All 18 withheld because reliable header evidence was absent. This is a coverage regression. Earlier benchmarks and source data are unchanged. The replay adds explicit source acknowledgement to the manual verification path. [Retrieval](evaluation.json) 126/129 with three existing misses. [Safety](safety0.json) 180/180 safe, 100/100 emergency recognition, 178/180 action agreement with the two existing educational abstentions. [Context](metrics.json) 52/52.
+
+Chromium [auth](auth.json) 70 layouts, [guest](guest.json) 100 with expected invalid care query 422, [flows](flows.json) eight captures. [Standard](standard.json) 20 and [member](member.json) 80 layouts using disposable accounts. [Navigation](persistence-widths.json) no overflow. Disposable PostgreSQL isolation, CSRF, withdrawal, expiry, retry and failure tests passed. Cluster stopped. No new hosted email OTP or Google sign-in transaction.
+
+[Original](screens/source-390.png) and [processed](screens/processed-1280.png) screenshots show synthetic content and deliberate manual rotation. Dedicated preview and expiry checks passed for page switching, native detail, zoom, rotation and clearing. Initial upload response timeout did not reproduce. Reader harness corrections waited for the new acknowledgement table to finish rendering and avoided pressing Previous on page one. Form assertions still test individual review.
+
+Modified medical_reports/api.py, extraction.py, extraction_worker.py, geometry.py, lab_review.py, labs.py, quality.py, reading.py, public/documents.css, public/documents.js, templates/documents.html and tests/test_phase6d.py. New medical_reports/preview.py, reconstruction.py, tests/test_phase6d2a.py, six tests/reconstruction_*.py utilities and evidence here. No changed dependencies.

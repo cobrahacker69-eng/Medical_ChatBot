@@ -151,12 +151,13 @@ class Result:
     state: str = "review_required"
     note: str = ""
     evidence: dict | None = None
+    acknowledged_revision: int | None = None
 
     def public(self):
         parsed=(self.correction or self.original).parse()
         issues=parsed["issues"]
-        if self.method=="ocr" and not self.correction:
-            issues.append("Compare all fields with the source and save a checked transcription.")
+        if self.method=="ocr" and self.acknowledged_revision is None:
+            issues.append("Compare every field with the original and explicitly acknowledge this row.")
         if self.ambiguous:
             issues.append("Ambiguous row association. Reject and enter separately.")
         state=self.state
@@ -166,7 +167,9 @@ class Result:
                     source=self.source,page=self.page,method=self.method,date=self.date,
                     engine={"ocr":"Tesseract","manual":"User","pdf_text":"pypdf"}[self.method],
                     boxes=self.boxes,evidence=self.evidence,association_uncertain=self.ambiguous,note=self.note,
-                    state=state,interpretation_allowed=False)
+                    state=state,acknowledged_revision=self.acknowledged_revision,
+                    can_acknowledge=not self.ambiguous and not (self.correction or self.original).parse()["issues"]
+                    and self.acknowledged_revision is None and state!="rejected",interpretation_allowed=False)
 
 
 def attach(item,detail,cells):
@@ -204,6 +207,9 @@ def generate(pages):
             if not content:
                 continue
             method=content.source.method.value
+            if method=="ocr" and (not page.capture or not page.capture["certain"] or page.capture["clipped"]):
+                partial=True
+                continue
             header=None
             date=""
             pending=""
@@ -213,6 +219,7 @@ def generate(pages):
                 spatial=tables(page.detail[1],HEAD)
                 if spatial:
                     partial |= len(page.detail[1])==100
+                    from .reconstruction import source_point
                     for values,cells,uncertain in spatial:
                         if len(items)>=LIMIT:
                             return items,True
@@ -222,7 +229,12 @@ def generate(pages):
                         uncertain |= any(len(v)>96 for v in values.values())
                         item=Result(fields,content.source.page_number,raw,method,date,uncertain,
                                     tuple(w[4:8] for w in group))
-                        items[uuid4().hex]=attach(item,page.detail,cells)
+                        attach(item,page.detail,cells)
+                        if not uncertain:
+                            item.evidence["source_polygons"]=[
+                                [source_point(page.capture,x+dx,y+dy) for dx,dy in ((0,0),(w,0),(w,h),(0,h))]
+                                for x,y,w,h in item.boxes]
+                        items[uuid4().hex]=item
                     continue
                 for word in page.detail[1]:
                     words.setdefault(tuple(word[:3]),[]).append(word)

@@ -171,6 +171,43 @@ def cancel():
         return {"cancelling": True}, 202
 
 
+@bp.get("/preview")
+def preview():
+    from threading import Event
+    from flask import Response
+    point=request.headers.get("X-Point","")
+    if point and not re.fullmatch(r"[0-9]{1,4}-[0-9]{1,4}",point):
+        raise IntakeError(400,"Invalid position.")
+    mode=request.headers.get("X-View")
+    index=request.headers.get("X-Page","")
+    if mode not in ("source","processed") or not re.fullmatch("[1-9][0-9]?",index):
+        raise IntakeError(400,"Select a page and view.")
+    owner=request.document_owner
+    document=key()
+    with registry() as store:
+        row=store.owned(owner,document)
+        if (not row.acknowledged or row.meta.state is not State.REVIEW
+                or not row.body or int(index)>len(row.results)):
+            raise IntakeError(409,"Page unavailable.")
+        pos=int(index)-1
+        info=row.results[pos].capture
+        if mode=="processed" and not info:
+            raise IntakeError(409,"No processed image for this page.")
+        angle=info["rotation"] if info else 0
+        data=row.body
+        if not store.slot.acquire(False):
+            raise IntakeError(409,"Document worker busy. Retry shortly.")
+    try:
+        pixels=extraction.run(data,f"preview-{row.kind}-{mode}-{angle}"+("-"+point if point else ""),pos,Event())
+        with registry() as store:
+            if store.owned(owner,document) is not row:
+                raise IntakeError(404,"Page unavailable.")
+            return Response(pixels,mimetype="image/png",headers={"Cache-Control":"no-store",
+                "X-Content-Type-Options":"nosniff"})
+    finally:
+        store.slot.release()
+
+
 @bp.get("/page")
 def page():
     with registry() as store:

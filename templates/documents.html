@@ -31,6 +31,20 @@
       <button id="doc-prev">Previous</button><strong aria-live="polite" id="doc-number"></strong><button id="doc-next">Next</button>
     </div>
     <p id="doc-method"></p>
+    <p id="doc-capture"></p>
+    <div class="actions">
+      <button id="doc-source">Original page</button><button id="doc-processed">Processed page</button>
+    </div>
+    <p id="doc-image-status" role="status"></p>
+    <section id="doc-inspector" hidden aria-label="Source inspection">
+      <div class="actions">
+        <button id="doc-minus" aria-label="Zoom out">−</button><button id="doc-plus" aria-label="Zoom in">+</button>
+        <button id="doc-fit">Fit page</button><button id="doc-native">Actual pixels</button>
+        <button id="doc-detail">Native detail at center</button>
+        <button id="doc-turn">Rotate view 90°</button>
+      </div>
+      <div id="doc-pan" tabindex="0" aria-label="Scroll to inspect image"><canvas id="doc-sheet"></canvas></div>
+    </section>
     <ul id="doc-warnings"></ul>
     <section id="doc-review" hidden>
       <h3>Review required</h3>

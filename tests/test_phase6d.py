@@ -60,6 +60,8 @@ class LabAPI(TestCase):
         self.assertEqual(item["original"]["value"],"12.00")
         self.assertEqual(item["current"]["number"],"13.00")
         self.assertEqual(item["state"],"user_corrected")
+        self.assertEqual(self.post("confirm",key).status_code,409)
+        self.assertEqual(self.post("acknowledge",key,dict(page="1",compared=True)).status_code,200)
         reviewed=self.post("confirm",key).json["items"]
         self.assertFalse(reviewed[0]["interpretation_allowed"])
         self.assertEqual(reviewed[1]["state"],"unresolved")

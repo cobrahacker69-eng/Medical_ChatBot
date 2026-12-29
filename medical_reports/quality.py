@@ -21,9 +21,10 @@ class Page:
     confidence: int | None = None
 
     detail: tuple | None = None
+    capture: dict | None = None
 
     def public(self):
-        return dict(document_id=str(self.source.document_id), page=self.source.page_number,
+        return dict(capture=self.capture,document_id=str(self.source.document_id), page=self.source.page_number,
                     method="mixed" if self.alternate else self.source.method.value if self.content else None,
                     ocr_confidence=self.confidence,
                     characters=len(self.content.text) if self.content else 0,
@@ -37,6 +38,7 @@ def suspicious(text):
 
 def assess(meta, index, item):
     direct, flags, recognized, score = item[:4]
+    capture=item[5] if len(item)==6 else None
     text = direct if direct.strip() else recognized
     has_ocr = bool(recognized.strip())
     source = Source(meta.document_id, index, meta.pages,
@@ -70,7 +72,7 @@ def assess(meta, index, item):
         else:
             status = "unreadable"
             notes.append("No readable text. Try a clearer source.")
-        return Page(source, status, tuple(notes), None)
+        return Page(source, status, tuple(notes), None,capture=capture)
     if len(text.strip()) < 20:
         notes.append("Very little text detected.")
     if suspicious(text) or suspicious(recognized):
@@ -84,7 +86,7 @@ def assess(meta, index, item):
     if has_ocr and direct.strip():
         other = Source(meta.document_id, index, meta.pages, Method.OCR)
         alternate = ExtractedText(other, recognized, warnings)
-    return Page(source, status, warnings, ExtractedText(source, text, warnings), alternate, score, tuple(item[4]) if len(item)==5 else None)
+    return Page(source, status, warnings, ExtractedText(source, text, warnings), alternate, score, tuple(item[4]) if len(item)>=5 and item[4] else None,capture)
 
 
 def decode(meta, rows):
@@ -93,10 +95,17 @@ def decode(meta, rows):
     pages = []
     total = 0
     for i, item in enumerate(rows, 1):
-        if type(item) is not list or len(item) not in (4, 5):
+        if type(item) is not list or len(item) not in (4, 5, 6):
             raise ValueError("invalid_page")
         text, flags, recognized, score = item[:4]
-        if len(item)==5:
+        if len(item)==6:
+            info=item[5]
+            if (not isinstance(info,dict) or info.get("rotation") not in (0,90,180,270)
+                    or type(info.get("certain")) is not bool or type(info.get("skew")) not in (float,int)
+                    or not -5<=info["skew"]<=5 or not isinstance(info.get("warnings"),list)
+                    or any(type(s)!=str for s in info["warnings"]) or len(str(info))>1800):
+                raise ValueError("invalid_capture")
+        if len(item)==5 or len(item)==6 and item[4] is not None:
             from .reliability import validate
             validate(item[4])
         if (type(text) is not str or type(recognized) is not str or len(text)+len(recognized) > PAGE_CHARS

@@ -17,6 +17,10 @@ if __name__ == "__main__":
         if len(body) > LIMITS.max_bytes:
             sys.exit(3)
         kind = sys.argv[2]
+        if kind.startswith("preview-"):
+            from medical_reports.preview import png
+            sys.stdout.buffer.write(png(body,kind,int(sys.argv[3]),WIRE_BYTES))
+            sys.exit(0)
         if kind in ("pdf", "png", "jpeg"):
             result = read(body, kind, int(sys.argv[3]))
         elif kind == "preprocess":

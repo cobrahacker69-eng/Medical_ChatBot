@@ -1,0 +1,2281 @@
+[
+  {
+    "id": 24,
+    "ms": 5050,
+    "peak": 58667008,
+    "info": {
+      "clipped": false,
+      "perspective": "Unverified \u00b7 keep camera parallel to paper",
+      "rotation": 180,
+      "certain": true,
+      "skew": 0,
+      "probe_ms": 2783,
+      "warnings": [],
+      "scores": [
+        [
+          0,
+          0,
+          51
+        ],
+        [
+          90,
+          0,
+          49
+        ],
+        [
+          180,
+          5,
+          90
+        ],
+        [
+          270,
+          0,
+          48
+        ]
+      ],
+      "input_size": [
+        1100,
+        500
+      ],
+      "width": 1100,
+      "height": 500,
+      "quality": "Suitable for transcription review"
+    },
+    "count": 6,
+    "matches": [
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    ]
+  },
+  {
+    "id": 25,
+    "ms": 4576,
+    "peak": 59420672,
+    "info": {
+      "clipped": false,
+      "perspective": "Unverified \u00b7 keep camera parallel to paper",
+      "rotation": 90,
+      "certain": true,
+      "skew": 0,
+      "probe_ms": 2206,
+      "warnings": [],
+      "scores": [
+        [
+          0,
+          0,
+          46
+        ],
+        [
+          90,
+          5,
+          87
+        ],
+        [
+          180,
+          0,
+          46
+        ],
+        [
+          270,
+          0,
+          39
+        ]
+      ],
+      "input_size": [
+        500,
+        1100
+      ],
+      "width": 1100,
+      "height": 500,
+      "quality": "Suitable for transcription review"
+    },
+    "count": 6,
+    "matches": [
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    ]
+  },
+  {
+    "id": 26,
+    "ms": 4270,
+    "peak": 59187200,
+    "info": {
+      "clipped": false,
+      "perspective": "Unverified \u00b7 keep camera parallel to paper",
+      "rotation": 0,
+      "certain": true,
+      "skew": 0,
+      "probe_ms": 1132,
+      "warnings": [],
+      "scores": [
+        [
+          0,
+          5,
+          86
+        ],
+        [
+          90,
+          0,
+          48
+        ],
+        [
+          180,
+          0,
+          42
+        ],
+        [
+          270,
+          0,
+          47
+        ]
+      ],
+      "input_size": [
+        1100,
+        500
+      ],
+      "width": 1100,
+      "height": 500,
+      "quality": "Suitable for transcription review"
+    },
+    "count": 6,
+    "matches": [
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ]
+    ]
+  },
+  {
+    "id": 27,
+    "ms": 6376,
+    "peak": 59920384,
+    "info": {
+      "clipped": false,
+      "perspective": "Unverified \u00b7 keep camera parallel to paper",
+      "rotation": 270,
+      "certain": true,
+      "skew": 0,
+      "probe_ms": 2371,
+      "warnings": [],
+      "scores": [
+        [
+          0,
+          0,
+          46
+        ],
+        [
+          90,
+          0,
+          41
+        ],
+        [
+          180,
+          0,
+          49
+        ],
+        [
+          270,
+          5,
+          92
+        ]
+      ],
+      "input_size": [
+        500,
+        1100
+      ],
+      "width": 1100,
+      "height": 500,
+      "quality": "Suitable for transcription review"
+    },
+    "count": 6,
+    "matches": [
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    ]
+  },
+  {
+    "id": 28,
+    "ms": 6650,
+    "peak": 60014592,
+    "info": {
+      "clipped": false,
+      "perspective": "Unverified \u00b7 keep camera parallel to paper",
+      "rotation": 180,
+      "certain": true,
+      "skew": 3,
+      "probe_ms": 2836,
+      "warnings": [],
+      "scores": [
+        [
+          0,
+          0,
+          40
+        ],
+        [
+          90,
+          0,
+          50
+        ],
+        [
+          180,
+          5,
+          76
+        ],
+        [
+          270,
+          0,
+          46
+        ]
+      ],
+      "input_size": [
+        1126,
+        558
+      ],
+      "width": 1154,
+      "height": 618,
+      "quality": "Suitable for transcription review"
+    },
+    "count": 6,
+    "matches": [
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        false,
+        false,
+        true,
+        true,
+        false
+      ]
+    ]
+  },
+  {
+    "id": 29,
+    "ms": 5733,
+    "peak": 59625472,
+    "info": {
+      "clipped": false,
+      "perspective": "Unverified \u00b7 keep camera parallel to paper",
+      "rotation": 90,
+      "certain": true,
+      "skew": 0,
+      "probe_ms": 2508,
+      "warnings": [],
+      "scores": [
+        [
+          0,
+          0,
+          50
+        ],
+        [
+          90,
+          5,
+          89
+        ],
+        [
+          180,
+          0,
+          52
+        ],
+        [
+          270,
+          0,
+          32
+        ]
+      ],
+      "input_size": [
+        500,
+        1100
+      ],
+      "width": 1100,
+      "height": 500,
+      "quality": "Suitable for transcription review"
+    },
+    "count": 6,
+    "matches": [
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        false,
+        true,
+        true,
+        true,
+        false
+      ]
+    ]
+  },
+  {
+    "id": 30,
+    "ms": 2691,
+    "peak": 59052032,
+    "info": {
+      "clipped": false,
+      "perspective": "Unverified \u00b7 keep camera parallel to paper",
+      "rotation": 0,
+      "certain": true,
+      "skew": 0,
+      "probe_ms": 763,
+      "warnings": [
+        "Uneven lighting. Avoid shadows."
+      ],
+      "scores": [
+        [
+          0,
+          3,
+          80
+        ],
+        [
+          90,
+          0,
+          46
+        ],
+        [
+          180,
+          0,
+          33
+        ],
+        [
+          270,
+          0,
+          48
+        ]
+      ],
+      "input_size": [
+        1100,
+        500
+      ],
+      "width": 1100,
+      "height": 500,
+      "quality": "Extra review required"
+    },
+    "count": 6,
+    "matches": [
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    ]
+  },
+  {
+    "id": 31,
+    "ms": 3893,
+    "peak": 61063168,
+    "info": {
+      "clipped": false,
+      "perspective": "Unverified \u00b7 keep camera parallel to paper",
+      "rotation": 270,
+      "certain": true,
+      "skew": 0,
+      "probe_ms": 1680,
+      "warnings": [],
+      "scores": [
+        [
+          0,
+          0,
+          47
+        ],
+        [
+          90,
+          0,
+          32
+        ],
+        [
+          180,
+          0,
+          50
+        ],
+        [
+          270,
+          5,
+          89
+        ]
+      ],
+      "input_size": [
+        602,
+        1325
+      ],
+      "width": 1325,
+      "height": 602,
+      "quality": "Suitable for transcription review"
+    },
+    "count": 6,
+    "matches": [
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    ]
+  },
+  {
+    "id": 32,
+    "ms": 2776,
+    "peak": 58609664,
+    "info": {
+      "clipped": true,
+      "perspective": "Unverified \u00b7 keep camera parallel to paper",
+      "rotation": 180,
+      "certain": true,
+      "skew": 0,
+      "probe_ms": 1026,
+      "warnings": [
+        "Possible clipping. Include every page edge."
+      ],
+      "scores": [
+        [
+          0,
+          0,
+          40
+        ],
+        [
+          90,
+          0,
+          49
+        ],
+        [
+          180,
+          4,
+          81
+        ],
+        [
+          270,
+          0,
+          52
+        ]
+      ],
+      "input_size": [
+        1005,
+        500
+      ],
+      "width": 1005,
+      "height": 500,
+      "quality": "Poor \u2014 transcribe manually"
+    },
+    "count": 0,
+    "matches": [
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    ]
+  },
+  {
+    "id": 33,
+    "ms": 4585,
+    "peak": 62050304,
+    "info": {
+      "clipped": false,
+      "perspective": "Unverified \u00b7 keep camera parallel to paper",
+      "rotation": 90,
+      "certain": true,
+      "skew": 0,
+      "probe_ms": 600,
+      "warnings": [],
+      "scores": [
+        [
+          0,
+          0,
+          33
+        ],
+        [
+          90,
+          5,
+          66
+        ],
+        [
+          180,
+          0,
+          42
+        ],
+        [
+          270,
+          0,
+          26
+        ]
+      ],
+      "input_size": [
+        500,
+        2200
+      ],
+      "width": 2200,
+      "height": 500,
+      "quality": "Suitable for transcription review"
+    },
+    "count": 6,
+    "matches": [
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ]
+    ]
+  },
+  {
+    "id": 34,
+    "ms": 3295,
+    "peak": 58220544,
+    "info": {
+      "clipped": false,
+      "perspective": "Unverified \u00b7 keep camera parallel to paper",
+      "rotation": 0,
+      "certain": false,
+      "skew": 0,
+      "probe_ms": 1314,
+      "warnings": [
+        "Orientation or table unclear. Rotate the original and re-upload or transcribe manually.",
+        "Low text recognition. Check signs and units."
+      ],
+      "scores": [
+        [
+          0,
+          5,
+          62
+        ],
+        [
+          90,
+          0,
+          53
+        ],
+        [
+          180,
+          5,
+          62
+        ],
+        [
+          270,
+          0,
+          53
+        ]
+      ],
+      "input_size": [
+        1100,
+        500
+      ],
+      "width": 1100,
+      "height": 500,
+      "quality": "Poor \u2014 transcribe manually"
+    },
+    "count": 0,
+    "matches": [
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    ]
+  },
+  {
+    "id": 35,
+    "ms": 3799,
+    "peak": 59109376,
+    "info": {
+      "clipped": false,
+      "perspective": "Unverified \u00b7 keep camera parallel to paper",
+      "rotation": 0,
+      "certain": false,
+      "skew": 0,
+      "probe_ms": 1198,
+      "warnings": [
+        "Orientation or table unclear. Rotate the original and re-upload or transcribe manually.",
+        "Low text recognition. Check signs and units."
+      ],
+      "scores": [
+        [
+          0,
+          0,
+          37
+        ],
+        [
+          90,
+          0,
+          31
+        ],
+        [
+          180,
+          0,
+          43
+        ],
+        [
+          270,
+          0,
+          65
+        ]
+      ],
+      "input_size": [
+        500,
+        1100
+      ],
+      "width": 500,
+      "height": 1100,
+      "quality": "Poor \u2014 transcribe manually"
+    },
+    "count": 0,
+    "matches": [
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    ]
+  },
+  {
+    "id": 36,
+    "ms": 3056,
+    "peak": 59338752,
+    "info": {
+      "clipped": false,
+      "perspective": "Unverified \u00b7 keep camera parallel to paper",
+      "rotation": 90,
+      "certain": true,
+      "skew": 0,
+      "probe_ms": 1240,
+      "warnings": [],
+      "scores": [
+        [
+          0,
+          0,
+          48
+        ],
+        [
+          90,
+          5,
+          84
+        ],
+        [
+          180,
+          0,
+          50
+        ],
+        [
+          270,
+          0,
+          38
+        ]
+      ],
+      "input_size": [
+        500,
+        1100
+      ],
+      "width": 1100,
+      "height": 500,
+      "quality": "Suitable for transcription review"
+    },
+    "count": 6,
+    "matches": [
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    ]
+  },
+  {
+    "id": 37,
+    "ms": 3750,
+    "peak": 59424768,
+    "info": {
+      "clipped": false,
+      "perspective": "Unverified \u00b7 keep camera parallel to paper",
+      "rotation": 0,
+      "certain": true,
+      "skew": 0,
+      "probe_ms": 1443,
+      "warnings": [],
+      "scores": [
+        [
+          0,
+          5,
+          90
+        ],
+        [
+          90,
+          0,
+          47
+        ],
+        [
+          180,
+          0,
+          39
+        ],
+        [
+          270,
+          0,
+          48
+        ]
+      ],
+      "input_size": [
+        1100,
+        500
+      ],
+      "width": 1100,
+      "height": 500,
+      "quality": "Suitable for transcription review"
+    },
+    "count": 6,
+    "matches": [
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    ]
+  },
+  {
+    "id": 38,
+    "ms": 4225,
+    "peak": 59375616,
+    "info": {
+      "clipped": false,
+      "perspective": "Unverified \u00b7 keep camera parallel to paper",
+      "rotation": 270,
+      "certain": true,
+      "skew": 0,
+      "probe_ms": 1200,
+      "warnings": [],
+      "scores": [
+        [
+          0,
+          0,
+          48
+        ],
+        [
+          90,
+          0,
+          50
+        ],
+        [
+          180,
+          0,
+          52
+        ],
+        [
+          270,
+          5,
+          91
+        ]
+      ],
+      "input_size": [
+        500,
+        1100
+      ],
+      "width": 1100,
+      "height": 500,
+      "quality": "Suitable for transcription review"
+    },
+    "count": 6,
+    "matches": [
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    ]
+  },
+  {
+    "id": 39,
+    "ms": 4312,
+    "peak": 59408384,
+    "info": {
+      "clipped": false,
+      "perspective": "Unverified \u00b7 keep camera parallel to paper",
+      "rotation": 180,
+      "certain": true,
+      "skew": 0,
+      "probe_ms": 1795,
+      "warnings": [],
+      "scores": [
+        [
+          0,
+          0,
+          43
+        ],
+        [
+          90,
+          0,
+          50
+        ],
+        [
+          180,
+          5,
+          89
+        ],
+        [
+          270,
+          0,
+          46
+        ]
+      ],
+      "input_size": [
+        1100,
+        500
+      ],
+      "width": 1100,
+      "height": 500,
+      "quality": "Suitable for transcription review"
+    },
+    "count": 6,
+    "matches": [
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    ]
+  },
+  {
+    "id": 40,
+    "ms": 3977,
+    "peak": 59658240,
+    "info": {
+      "clipped": false,
+      "perspective": "Unverified \u00b7 keep camera parallel to paper",
+      "rotation": 90,
+      "certain": true,
+      "skew": 3,
+      "probe_ms": 1254,
+      "warnings": [],
+      "scores": [
+        [
+          0,
+          0,
+          53
+        ],
+        [
+          90,
+          5,
+          84
+        ],
+        [
+          180,
+          0,
+          50
+        ],
+        [
+          270,
+          0,
+          30
+        ]
+      ],
+      "input_size": [
+        558,
+        1126
+      ],
+      "width": 1154,
+      "height": 618,
+      "quality": "Suitable for transcription review"
+    },
+    "count": 6,
+    "matches": [
+      [
+        false,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        false,
+        false,
+        true,
+        true,
+        false
+      ]
+    ]
+  },
+  {
+    "id": 41,
+    "ms": 15872,
+    "peak": 58875904,
+    "info": {
+      "clipped": false,
+      "perspective": "Unverified \u00b7 keep camera parallel to paper",
+      "rotation": 0,
+      "certain": true,
+      "skew": 0,
+      "probe_ms": 6756,
+      "warnings": [],
+      "scores": [
+        [
+          0,
+          5,
+          91
+        ],
+        [
+          90,
+          0,
+          55
+        ],
+        [
+          180,
+          0,
+          29
+        ],
+        [
+          270,
+          0,
+          45
+        ]
+      ],
+      "input_size": [
+        1100,
+        500
+      ],
+      "width": 1100,
+      "height": 500,
+      "quality": "Suitable for transcription review"
+    },
+    "count": 6,
+    "matches": [
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ]
+    ]
+  },
+  {
+    "id": 42,
+    "ms": 4035,
+    "peak": 58679296,
+    "info": {
+      "clipped": false,
+      "perspective": "Unverified \u00b7 keep camera parallel to paper",
+      "rotation": 270,
+      "certain": true,
+      "skew": 0,
+      "probe_ms": 842,
+      "warnings": [
+        "Uneven lighting. Avoid shadows."
+      ],
+      "scores": [
+        [
+          0,
+          0,
+          49
+        ],
+        [
+          90,
+          0,
+          27
+        ],
+        [
+          180,
+          0,
+          39
+        ],
+        [
+          270,
+          3,
+          81
+        ]
+      ],
+      "input_size": [
+        500,
+        1100
+      ],
+      "width": 1100,
+      "height": 500,
+      "quality": "Extra review required"
+    },
+    "count": 6,
+    "matches": [
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ]
+    ]
+  },
+  {
+    "id": 43,
+    "ms": 4321,
+    "peak": 57241600,
+    "info": {
+      "clipped": false,
+      "perspective": "Unverified \u00b7 keep camera parallel to paper",
+      "rotation": 180,
+      "certain": true,
+      "skew": 0,
+      "probe_ms": 1864,
+      "warnings": [
+        "Low resolution. Use a larger image.",
+        "Small print. Upload the original PDF."
+      ],
+      "scores": [
+        [
+          0,
+          0,
+          40
+        ],
+        [
+          90,
+          0,
+          45
+        ],
+        [
+          180,
+          5,
+          93
+        ],
+        [
+          270,
+          0,
+          51
+        ]
+      ],
+      "input_size": [
+        530,
+        241
+      ],
+      "width": 530,
+      "height": 241,
+      "quality": "Extra review required"
+    },
+    "count": 6,
+    "matches": [
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ]
+    ]
+  },
+  {
+    "id": 44,
+    "ms": 7494,
+    "peak": 58560512,
+    "info": {
+      "clipped": true,
+      "perspective": "Unverified \u00b7 keep camera parallel to paper",
+      "rotation": 90,
+      "certain": true,
+      "skew": 0,
+      "probe_ms": 2178,
+      "warnings": [
+        "Possible clipping. Include every page edge."
+      ],
+      "scores": [
+        [
+          0,
+          0,
+          50
+        ],
+        [
+          90,
+          4,
+          85
+        ],
+        [
+          180,
+          0,
+          55
+        ],
+        [
+          270,
+          0,
+          41
+        ]
+      ],
+      "input_size": [
+        500,
+        1005
+      ],
+      "width": 1005,
+      "height": 500,
+      "quality": "Poor \u2014 transcribe manually"
+    },
+    "count": 0,
+    "matches": [
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    ]
+  },
+  {
+    "id": 45,
+    "ms": 6351,
+    "peak": 61800448,
+    "info": {
+      "clipped": false,
+      "perspective": "Unverified \u00b7 keep camera parallel to paper",
+      "rotation": 0,
+      "certain": true,
+      "skew": 0,
+      "probe_ms": 1585,
+      "warnings": [],
+      "scores": [
+        [
+          0,
+          5,
+          61
+        ],
+        [
+          90,
+          0,
+          28
+        ],
+        [
+          180,
+          0,
+          31
+        ],
+        [
+          270,
+          0,
+          33
+        ]
+      ],
+      "input_size": [
+        2200,
+        500
+      ],
+      "width": 2200,
+      "height": 500,
+      "quality": "Suitable for transcription review"
+    },
+    "count": 6,
+    "matches": [
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    ]
+  },
+  {
+    "id": 46,
+    "ms": 8465,
+    "peak": 58335232,
+    "info": {
+      "clipped": false,
+      "perspective": "Unverified \u00b7 keep camera parallel to paper",
+      "rotation": 0,
+      "certain": false,
+      "skew": 0,
+      "probe_ms": 2811,
+      "warnings": [
+        "Orientation or table unclear. Rotate the original and re-upload or transcribe manually.",
+        "Low text recognition. Check signs and units."
+      ],
+      "scores": [
+        [
+          0,
+          0,
+          47
+        ],
+        [
+          90,
+          5,
+          63
+        ],
+        [
+          180,
+          0,
+          47
+        ],
+        [
+          270,
+          5,
+          63
+        ]
+      ],
+      "input_size": [
+        500,
+        1100
+      ],
+      "width": 500,
+      "height": 1100,
+      "quality": "Poor \u2014 transcribe manually"
+    },
+    "count": 0,
+    "matches": [
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    ]
+  },
+  {
+    "id": 47,
+    "ms": 3641,
+    "peak": 59138048,
+    "info": {
+      "clipped": false,
+      "perspective": "Unverified \u00b7 keep camera parallel to paper",
+      "rotation": 0,
+      "certain": false,
+      "skew": 0,
+      "probe_ms": 1443,
+      "warnings": [
+        "Orientation or table unclear. Rotate the original and re-upload or transcribe manually.",
+        "Low text recognition. Check signs and units."
+      ],
+      "scores": [
+        [
+          0,
+          0,
+          29
+        ],
+        [
+          90,
+          0,
+          47
+        ],
+        [
+          180,
+          0,
+          74
+        ],
+        [
+          270,
+          0,
+          38
+        ]
+      ],
+      "input_size": [
+        1100,
+        500
+      ],
+      "width": 1100,
+      "height": 500,
+      "quality": "Poor \u2014 transcribe manually"
+    },
+    "count": 0,
+    "matches": [
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    ]
+  }
+]

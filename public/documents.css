@@ -51,6 +51,10 @@
 #doc-viewer .reader-warning {color:var(--warning);background:var(--warning-bg);border-radius:10px;padding:10px 12px}
 #doc-viewer .reader-nav {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 #doc-viewer button:disabled {color:var(--muted);background:var(--paper)}
+#doc-pan {overflow:auto;max-height:52dvh;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+#doc-pan #doc-sheet {display:block;max-width:none;margin:auto;height:auto}
+#doc-inspector button {min-height:42px}
+#doc-image-status,#doc-capture {overflow-wrap:anywhere;line-height:1.55}
 #doc-labs progress {width:100%;height:8px;accent-color:var(--ink);margin-bottom:12px}
 #doc-labs canvas {display:block;background:white;width:100%;max-width:860px;height:auto;margin:10px 0}
 #doc-labs tr[hidden] {display:none}

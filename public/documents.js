@@ -103,7 +103,84 @@
   };
   const labs=get("labs");
   let currentPage=1;
+  let bitmap, generation=0, quarter=0, scale=1, selected, processed=false, capture, tile=false;
+  const sheet=get("sheet");
+  function releaseImage(){
+    generation++;
+    bitmap?.close();
+    bitmap=null;
+    sheet.width=sheet.height=0;
+    get("inspector").hidden=true;
+    get("image-status").textContent="";
+  }
+  function drawPage(fit=false){
+    if(!bitmap)return;
+    sheet.width=quarter%2?bitmap.height:bitmap.width;
+    sheet.height=quarter%2?bitmap.width:bitmap.height;
+    const ctx=sheet.getContext("2d");
+    ctx.translate(sheet.width/2,sheet.height/2);
+    ctx.rotate(quarter*Math.PI/2);
+    ctx.translate(-bitmap.width/2,-bitmap.height/2);
+    ctx.drawImage(bitmap,0,0);
+    const boxes=selected?.boxes||[];
+    const polygons=selected?.evidence?.source_polygons;
+    const pinpoint=!tile && boxes.length && !selected.association_uncertain && capture?.width && (processed || polygons?.length);
+    if(pinpoint && !processed){
+      ctx.strokeStyle="#ba4800";ctx.lineWidth=2;
+      for(const polygon of polygons){
+        ctx.beginPath();
+        polygon.forEach(([x,y],i)=>ctx[i?"lineTo":"moveTo"](x*bitmap.width,y*bitmap.height));
+        ctx.closePath();ctx.stroke();
+      }
+    }else if(pinpoint){
+      ctx.scale(bitmap.width/capture.width,bitmap.height/capture.height);
+      ctx.strokeStyle="#ba4800";ctx.lineWidth=2;
+      for(const [x,y,w,h] of boxes)ctx.strokeRect(x-2,y-2,w+4,h+4);
+    }
+    if(fit) scale=Math.min(get("pan").clientWidth/sheet.width,innerHeight*.5/sheet.height);
+    sheet.style.width=Math.round(sheet.width*scale)+"px";
+    get("image-status").textContent=(processed?"Processed image":"Original page · grayscale rendering")+
+      (tile?" · Native detail. Select a page view to return.":" · Overview. Pan and choose native detail for small print.")+" · "+bitmap.width+" × "+bitmap.height+" px · "+quarter*90+"° view. "+
+      (pinpoint?"Orange outlines show estimated OCR positions.":"Exact highlighting unavailable.")+
+      " Check your original file for fine detail.";
+  }
+  async function inspectPage(useProcessed,point=""){
+    releaseImage();
+    const ticket=generation;
+    get("image-status").textContent="Rendering page locally…";
+    try{
+      const response=await fetch(api+"/preview",{headers:{...headers(viewing.id),"X-Page":String(currentPage),
+        "X-Point":point,"X-View":useProcessed?"processed":"source"},cache:"no-store",signal:AbortSignal.timeout(35000)});
+      if(!response.ok)throw new Error();
+      const img=await createImageBitmap(await response.blob());
+      if(ticket!==generation || !viewer.open){img.close();return;}
+      bitmap=img;quarter=0;processed=useProcessed;tile=!!point;
+      get("detail").disabled=tile;
+      get("inspector").hidden=false;
+      drawPage(true);
+    }catch{
+      if(ticket===generation)get("image-status").textContent="Preview unavailable. Retry or check the original file.";
+    }
+  }
+  get("detail").onclick=()=>{
+    if(!bitmap || tile)return;
+    const area=get("pan").getBoundingClientRect(), rect=sheet.getBoundingClientRect();
+    let u=(area.left+area.width/2-rect.left)/rect.width;
+    let v=(area.top+area.height/2-rect.top)/rect.height;
+    for(let i=0;i<quarter;i++) [u,v]=[v,1-u];
+    const coord=n=>Math.min(9999,Math.max(0,Math.round(n*10000)));
+    inspectPage(processed,coord(u)+"-"+coord(v));
+  };
+  get("source").onclick=()=>inspectPage(false);
+  get("processed").onclick=()=>inspectPage(true);
+  get("plus").onclick=()=>{scale=Math.min(5,scale*1.4);drawPage();};
+  get("minus").onclick=()=>{scale=Math.max(.04,scale/1.4);drawPage();};
+  get("native").onclick=()=>{scale=1;drawPage();};
+  get("fit").onclick=()=>drawPage(true);
+  get("turn").onclick=()=>{quarter=(quarter+1)%4;drawPage(true);};
   function switchView(active) {
+    releaseImage();
+    selected=null;
     labs.hidden=!active;
     get("reading").hidden=active;
     get("copy").hidden=active;
@@ -152,7 +229,7 @@
     const count=state=>rows.filter(r=>r.state===state).length;
     add(labs,"p",rows.length+" candidates · "+count("user_confirmed")+" reviewed · "+
       count("unresolved")+" unresolved · "+count("rejected")+" rejected").id="lab-count";
-    if(data.partial) add(labs,"p","Partial extraction. Some rows exceeded the reading limits.");
+    if(data.partial) add(labs,"p","Partial extraction. Check orientation and page limits. Use manual entry for omitted rows.");
     if(!rows.length) add(labs,"p","No supported rows detected. Check raw text or add an entry.");
     const done=count("user_confirmed")+count("rejected");
     const meter=add(labs,"progress");
@@ -171,11 +248,11 @@
       add(panel,"h3",row?"Review one measurement":"Manual entry · user provided");
       if(row) {
         add(panel,"p",row.engine+" · "+(row.page?"Page "+row.page:"Manual")+
-          (row.date?" · Report date "+row.date:"")+" · "+row.state.replaceAll("_"," "));
+          (row.date?" · Report date "+row.date:"")+" · "+(row.state==="user_confirmed"?"user-reviewed transcription":row.state.replaceAll("_"," ")));
         add(panel,"pre",row.source||row.note||"Manual entry");
         add(panel,"p","Original · "+names.map(k=>row.original[k]||"—").join(" / "));
         if(row.corrected) add(panel,"p","User correction · "+names.map(k=>row.current[k]||"—").join(" / "));
-        if(row.page) button(panel,"Inspect source page",()=>showPage(row.page));
+        if(row.page) button(panel,"Inspect source page",()=>showPage(row.page,row));
         if(row.method==="ocr"){
           const evidence=row.evidence;
           if(evidence?.preview){
@@ -215,11 +292,17 @@
       button(bar,row?"Save correction":"Save manual entry",()=>send(row?"correct":"manual",row?.id||"",
         Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value]))));
       if(row) {
+        const acknowledge=button(bar,"I compared this row with the original",()=>{
+          if(confirm("I compared every field in this transcription against the original source.")){
+            send("acknowledge",row.id,{page:String(row.page||""),compared:true});
+          }
+        });
+        acknowledge.disabled=!row.can_acknowledge;
         const confirmRow=button(bar,"Confirm source review",()=>{
           if(confirm("Have you compared this specific measurement with its source?")) send("confirm",row.id);
         });
-        confirmRow.disabled=row.current.issues.length>0 || row.state==="user_confirmed";
-        grid.oninput=()=>{confirmRow.disabled=true;};
+        confirmRow.disabled=row.acknowledged_revision==null || row.current.issues.length>0 || row.state==="user_confirmed";
+        grid.oninput=()=>{acknowledge.disabled=true;confirmRow.disabled=true;};
         button(bar,"Reject row",()=>send("reject",row.id));
       }
       panel.focus();
@@ -273,11 +356,14 @@
     clearPage();
     viewer.close();
   }
-  async function showPage(n) {
+  async function showPage(n,row=null) {
     const item = viewing;
     if (!item || n<1 || n>item.pages) return;
     clearPage();
     currentPage=n;
+    selected=row;
+    get("capture").textContent="";
+    get("processed").disabled=true;
     const ticket = version;
     get("number").textContent = "Page " + n + " of " + item.pages;
     get("prev").disabled = n===1;
@@ -301,6 +387,10 @@
         get("warnings").append(li);
       }
       get("raw").textContent = page.text || "No text available on this page.";
+      capture=page.capture;
+      get("processed").disabled=!capture;
+      get("capture").textContent=capture?[capture.quality,
+        "Rotation "+capture.rotation+"° · deskew "+capture.skew+"°",capture.perspective,...capture.warnings].join(" · "):"";
       showReview(page);
       get("raw").scrollTop = 0;
       get("copy").disabled = !page.text;

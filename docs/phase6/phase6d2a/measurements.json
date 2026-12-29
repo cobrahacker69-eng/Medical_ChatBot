@@ -1,0 +1,170 @@
+{
+  "metrics": {
+    "direct": {
+      "candidates": 18,
+      "rows": 18,
+      "associated": 18,
+      "page": 18,
+      "complete": 18,
+      "name_total": 18,
+      "name_exact": 18,
+      "value_total": 15,
+      "value_exact": 15,
+      "unit_total": 14,
+      "unit_exact": 14,
+      "interval_total": 14,
+      "interval_exact": 14,
+      "flag_total": 4,
+      "flag_exact": 4,
+      "incorrect_acceptance": 0,
+      "absent_fields": 8,
+      "absent_detected": 8,
+      "qualitative_total": 3,
+      "qualitative_exact": 3,
+      "blocked": 1
+    },
+    "manual": {
+      "candidates": 12,
+      "rows": 12,
+      "associated": 12,
+      "page": 12,
+      "complete": 12,
+      "name_total": 12,
+      "name_exact": 12,
+      "value_total": 12,
+      "value_exact": 12,
+      "unit_total": 12,
+      "unit_exact": 12,
+      "interval_total": 12,
+      "interval_exact": 12,
+      "incorrect_acceptance": 0
+    },
+    "ocr": {
+      "candidates": 0,
+      "rows": 18,
+      "associated": 0,
+      "page": 0,
+      "complete": 0,
+      "name_total": 18,
+      "name_exact": 0,
+      "value_total": 15,
+      "value_exact": 0,
+      "unit_total": 14,
+      "unit_exact": 0,
+      "interval_total": 14,
+      "interval_exact": 0,
+      "flag_total": 4,
+      "flag_exact": 0,
+      "absent_fields": 8,
+      "absent_detected": 0,
+      "qualitative_total": 3,
+      "qualitative_exact": 0
+    }
+  },
+  "samples": {
+    "worker_peak_bytes": [
+      33492992,
+      33517568,
+      33660928,
+      33366016,
+      33808384,
+      33628160,
+      56467456,
+      57831424,
+      57262080,
+      57249792,
+      56602624,
+      57892864
+    ],
+    "direct_extraction": [
+      770.959,
+      768.262,
+      730.177,
+      1036.941,
+      933.294,
+      937.522
+    ],
+    "direct_parser": [
+      1.246,
+      0.241,
+      0.239,
+      0.37,
+      0.253,
+      0.387
+    ],
+    "direct_generation": [
+      5.724,
+      1.511,
+      1.563,
+      2.03,
+      1.615,
+      27.984
+    ],
+    "get": [
+      1.23,
+      0.907,
+      0.895,
+      1.269,
+      2.024,
+      1.533,
+      0.7,
+      0.671,
+      0.743,
+      0.769,
+      0.781,
+      0.626
+    ],
+    "correct": [
+      1.215,
+      1.242,
+      6.279,
+      1.37,
+      1.405,
+      1.231,
+      0.891,
+      0.878,
+      1.061,
+      0.96,
+      1.265,
+      1.045
+    ],
+    "delete": [
+      0.699,
+      0.658,
+      0.658,
+      0.86,
+      0.654,
+      1.091,
+      1.39,
+      0.605,
+      0.796,
+      0.661,
+      0.826,
+      0.798
+    ],
+    "ocr_extraction": [
+      1154.831,
+      1425.024,
+      1226.914,
+      1159.8,
+      3103.761,
+      2178.13
+    ],
+    "ocr_parser": [
+      0.009,
+      0.006,
+      0.008,
+      0.009,
+      0.009,
+      0.01
+    ],
+    "ocr_generation": [
+      1.09,
+      1.056,
+      1.204,
+      1.238,
+      7.648,
+      1.265
+    ]
+  }
+}

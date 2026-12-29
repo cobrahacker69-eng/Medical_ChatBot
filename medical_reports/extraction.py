@@ -18,6 +18,7 @@ ATTEMPTS = 2
 
 
 def run(data, kind, count, stop, timeout=LIMITS.timeout_seconds):
+    preview=kind.startswith("preview-")
     args = [getattr(sys, "_base_executable", sys.executable), "-I", "-S", "-B",
             str(Path(__file__).with_name("extraction_worker.py")),
             sysconfig.get_path("platlib"), kind, str(count)]
@@ -58,6 +59,10 @@ def run(data, kind, count, stop, timeout=LIMITS.timeout_seconds):
         raise IntakeError(422, "Extraction resource limit reached.")
     if child.returncode:
         raise IntakeError(503, "Extraction failed. Check the document and retry.")
+    if preview:
+        if not output.startswith(b"\x89PNG\r\n\x1a\n"):
+            raise IntakeError(422,"Source preview unavailable.")
+        return bytes(output)
     return json.loads(output)
 
 

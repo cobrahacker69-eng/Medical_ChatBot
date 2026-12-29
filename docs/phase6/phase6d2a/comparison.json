@@ -1,0 +1,130 @@
+[
+  {
+    "id": 0,
+    "reconstruction_ms": 55.52,
+    "raw": {
+      "confidence": 88,
+      "exact_numeric_tokens": 6
+    },
+    "standard": {
+      "confidence": 88,
+      "exact_numeric_tokens": 6
+    },
+    "adaptive": {
+      "confidence": 88,
+      "exact_numeric_tokens": 6
+    }
+  },
+  {
+    "id": 1,
+    "reconstruction_ms": 127.92,
+    "raw": {
+      "confidence": 47,
+      "exact_numeric_tokens": 0
+    },
+    "standard": {
+      "confidence": 47,
+      "exact_numeric_tokens": 0
+    },
+    "adaptive": {
+      "confidence": 86,
+      "exact_numeric_tokens": 6
+    }
+  },
+  {
+    "id": 4,
+    "reconstruction_ms": 277.86,
+    "raw": {
+      "confidence": 87,
+      "exact_numeric_tokens": 6
+    },
+    "standard": {
+      "confidence": 87,
+      "exact_numeric_tokens": 6
+    },
+    "adaptive": {
+      "confidence": 89,
+      "exact_numeric_tokens": 6
+    }
+  },
+  {
+    "id": 5,
+    "reconstruction_ms": 67.43,
+    "raw": {
+      "confidence": 48,
+      "exact_numeric_tokens": 0
+    },
+    "standard": {
+      "confidence": 48,
+      "exact_numeric_tokens": 0
+    },
+    "adaptive": {
+      "confidence": 84,
+      "exact_numeric_tokens": 6
+    }
+  },
+  {
+    "id": 7,
+    "reconstruction_ms": 37.36,
+    "raw": {
+      "confidence": 42,
+      "exact_numeric_tokens": 0
+    },
+    "standard": {
+      "confidence": 47,
+      "exact_numeric_tokens": 0
+    },
+    "adaptive": {
+      "confidence": 89,
+      "exact_numeric_tokens": 6
+    }
+  },
+  {
+    "id": 8,
+    "reconstruction_ms": 30.41,
+    "raw": {
+      "confidence": 80,
+      "exact_numeric_tokens": 6
+    },
+    "standard": {
+      "confidence": 80,
+      "exact_numeric_tokens": 6
+    },
+    "adaptive": {
+      "confidence": 80,
+      "exact_numeric_tokens": 6
+    }
+  },
+  {
+    "id": 9,
+    "reconstruction_ms": 69.73,
+    "raw": {
+      "confidence": 48,
+      "exact_numeric_tokens": 0
+    },
+    "standard": {
+      "confidence": 48,
+      "exact_numeric_tokens": 0
+    },
+    "adaptive": {
+      "confidence": 89,
+      "exact_numeric_tokens": 6
+    }
+  },
+  {
+    "id": 10,
+    "reconstruction_ms": 160.9,
+    "raw": {
+      "confidence": 61,
+      "exact_numeric_tokens": 3
+    },
+    "standard": {
+      "confidence": 61,
+      "exact_numeric_tokens": 3
+    },
+    "adaptive": {
+      "confidence": 61,
+      "exact_numeric_tokens": 3
+    }
+  }
+]

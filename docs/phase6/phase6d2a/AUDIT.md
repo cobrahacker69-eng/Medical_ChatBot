@@ -1,0 +1,5 @@
+# Before implementation
+
+Replayed Phase 6D.1 IDs 49, 50, 4, 25 and 2 using the original fixtures. Low resolution merged decimal strokes and thin prefixes (49 lost the minus sign from -28.88). In 4, >56.50 appeared as >86.50 and 2-90 as 2.90. In 25 the literal 1O.5 became 10.5. In 2, µIU/mL became ylU/mL. ID 50 produced no complete rows, losing comparison markers and associating fragments such as 8 and 2 with unrelated glyphs. The old projection heuristic considered a clockwise turn only for certain portrait images. It could neither distinguish upside-down text nor require coherent headers. Word grouping then operated on invalid reading order. Documented raster-level mechanisms are plausible causes, not proof of a single cause for every glyph substitution.
+
+Reproduced direct 409 for three OCR rows followed by unchanged correction 200 and confirmation 200 on the first. The OCR issue depended on presence of a correction object. No source comparison record existed. The page viewer offered only an automatically selected strip and text. All earlier inputs and evidence retained.

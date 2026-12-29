@@ -46,8 +46,13 @@ def read(body, kind, count):
                 continue
             try:
                 from .geometry import align
-                with image, align(image) as image:
+                from .reconstruction import orientation,classify
+                capture=orientation(image,engine)
+                capture["input_size"]=list(image.size)
+                with image, align(image,capture) as image:
+                    capture["width"],capture["height"]=image.size
                     text, score = engine.recognize(image)
+                    classify(capture,engine.words,score,text)
                     if detail_budget > 0 and text.strip():
                         import json
                         try:
@@ -63,6 +68,9 @@ def read(body, kind, count):
                                 detail_budget -= cost
                         except (ValueError, OSError, AttributeError):
                             pass
+                if len(row)==4:
+                    row.append(None)
+                row.append(capture)
                 limit = min(remaining, PAGE_CHARS-len(direct))
                 if len(text) > limit:
                     flags.append("truncated")

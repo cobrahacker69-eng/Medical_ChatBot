@@ -22,7 +22,7 @@ def apply(row,data):
         raise IntakeError(400,"Invalid action.")
     if action in ("generate","manual","clear") and key:
         raise IntakeError(400,"Unexpected selection.")
-    if action not in ("correct","manual") and fields:
+    if action not in ("correct","manual","acknowledge") and fields:
         raise IntakeError(400,"Unexpected fields.")
     if action=="generate" and row.labs is None:
         row.labs,row.lab_partial=generate(row.results)
@@ -57,13 +57,23 @@ def apply(row,data):
                     raise IntakeError(409,"Result limit reached.")
                 row.labs[uuid4().hex]=Result(values,int(page) if page else None,"","manual","",False,note=note)
             else:
+                item.acknowledged_revision=None
                 item.correction=values
                 item.state="user_corrected"
+        elif action=="acknowledge":
+            if (set(fields)!={"compared","page"} or fields["compared"] is not True
+                    or fields["page"]!=str(item.page or "") or not item.public()["can_acknowledge"]):
+                raise IntakeError(409,"Check the source page and resolve every field first.")
+            item.acknowledged_revision=rev+1
+            item.state="source_acknowledged"
         elif action=="confirm":
+            if item.acknowledged_revision is None:
+                raise IntakeError(409,"Compare this row with the original and acknowledge it first.")
             if item.state=="user_confirmed" or item.public()["current"]["issues"]:
                 raise IntakeError(409,"Resolve missing fields or reject this row.")
             item.state="user_confirmed"
         elif action=="reject":
+            item.acknowledged_revision=None
             item.state="rejected"
         else:
             raise IntakeError(400,"Unknown review action.")

@@ -1,0 +1,7 @@
+# Verification boundaries
+
+No new dependencies, external AI, document network transfer, hosted schema changes or permanent storage. The account preflight found Auth, Google, email and mandatory confirmation enabled. Six restricted transactions passed with client TLS and RLS, warm median 290.8 ms. The existing verify-full configuration remains intact. The Supabase CA is present under ignored instance/. The database session behind the managed pooler still reports SSL off. No end-to-end encryption claim. Provider confirmation remains necessary before considering sensitive use.
+
+The single-process registry remains volatile. Preview does not grant broader access. Login, document binding, expiry, owner checks and no-store responses apply. Preview requests are read-only. Review writes retain origin and CSRF checks. Source images are rendered in the restricted process. PNG re-encoding strips original metadata, with no executable PDF or HTML supplied to the browser. Native detail dimensions never exceed 510 pixels per side. Document controls retain 5 MiB input, ten pages, 4096-pixel side, 12 million input pixels, one active worker, 256 MiB worker and 30-second timeout. No long-term retention. Cancellation of an extraction and expiry cleanup do not guarantee physical zeroization.
+
+No complete OS container isolation. The [Pillow ImageMath advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) remains a dependency concern for 13.0.0. These paths do not use the affected integer division or modulo primitive. Reassess before deployment. Synthetic data only.
