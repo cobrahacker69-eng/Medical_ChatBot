@@ -82,7 +82,10 @@ class EntryTests(TestCase):
         welcome = self.get("/")
         for anchor in ("about","features","steps","demo"):
             self.assertIn(f'id="{anchor}"', welcome.text)
-        self.assertEqual(welcome.text.count("<summary>"), 9)
+        self.assertEqual(welcome.text.count("<summary>"), 10)
+        self.assertIn("Compare a sample reading", welcome.text)
+        self.assertIn("Fictional example", welcome.text)
+        self.assertIn("Review does not establish clinical accuracy", welcome.text)
         self.assertFalse(self.provider.calls)
         self.assertEqual(welcome.headers["Cache-Control"], "no-store")
         with self.get("/access.css") as css:

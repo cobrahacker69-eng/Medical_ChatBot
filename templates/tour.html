@@ -22,6 +22,16 @@
 <article>{{ glyph(icon) }}<h3>{{ title }}</h3><p>{{ copy }}</p></article>
 {% endfor %}
 </div></section>
+<section class="tour-reader">
+  <div><div class="tag">Temporary report reader</div><h2>Check the source, one field at a time</h2>
+  <p>Sign in to review a fictional PDF or image. Compare every digit and unit with the original. Files expire within 20 minutes.</p></div>
+  <article><strong>Fictional example · page 1</strong>
+    <p>Printed glucose &nbsp; <b>90 mg/dL</b></p>
+    <details><summary>Compare a sample reading</summary>
+      <p>Candidate &nbsp; <s>9.0 mg/dL</s></p><p>The decimal differs. Correct it against the original or reject the row. Review does not establish clinical accuracy.</p>
+    </details>
+  </article>
+</section>
 <section id="steps"><div class="tag">How it works</div>
 <div class="grid steps">
 {% for title,body in [('Describe a concern','Try a fictional example or ask about a health term.'),('Explore the details','Answer a follow-up and review the educational sources.'),('Plan your next step','Bring your questions to a qualified clinician for medical decisions.')] %}

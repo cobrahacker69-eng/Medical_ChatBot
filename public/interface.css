@@ -1,0 +1,137 @@
+/* Shared interaction layer, loaded after the route styles. */
+:root {
+  --radius:14px; --lift:0 8px 26px #103d3110; --fast:125ms;
+  --gutter:clamp(16px,2.4vw,32px);
+}
+:root.dark {--lift:0 8px 24px #0002}
+body {font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+h1,h2,h3 {text-wrap:balance}
+h2,h3 {letter-spacing:-.025em}
+button,a,summary {touch-action:manipulation}
+button:not(:disabled),summary {cursor:pointer}
+:where(button,a,summary):focus-visible {outline-offset:3px}
+button:disabled {cursor:not-allowed}
+[data-theme] {min-width:60px;min-height:42px;border-radius:12px}
+[data-theme]::before {content:"◐";margin-right:6px}
+@media(max-width:560px){[data-theme]::before{display:none}[data-theme]{min-width:0}}
+:is(.primary,#new,#send,.shortcut,.suggestions button,#find-pages,.plain,.guest,#google) {
+  transition:transform var(--fast) ease,box-shadow var(--fast) ease;
+}
+@media(hover:hover) {
+  :is(.shortcut,.suggestions button,#new,.primary,.guest,#google):not(:disabled):hover {
+    box-shadow:var(--lift);transform:translateY(-1px)
+  }
+}
+:is(.primary,#send,#new,.plain,.shortcut,.suggestions button):not(:disabled):active {transform:translateY(1px)}
+:is(button,#doc-labs)[aria-busy=true]::before,.pending::before {
+  content:"";display:inline-block;vertical-align:middle;width:.85em;height:.85em;margin-right:8px;
+  border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:wait .75s linear infinite
+}
+@keyframes wait {to{transform:rotate(360deg)}}
+@keyframes arrive {from{opacity:.6;transform:translateY(5px)}}
+dialog[open]:is(.study,#page-search),#rail:not([hidden]) nav {animation:arrive var(--fast) ease-out}
+.reduce *::before,.reduce *::after {animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*::before,*::after{animation:none!important;transition:none!important}}
+/* Account entrance */
+.access-page .intro {background:#06473e}
+.dark .access-page .intro {background:#0a322f}
+.contours {position:absolute;width:min(72%,440px);height:auto;right:-22%;top:-8%;opacity:.16;
+  stroke:#aff7da;stroke-width:.9;pointer-events:none;z-index:-1}
+.access-page .story {width:100%}
+.access-page .intro h1 em {font-family:Georgia,serif;font-weight:400;letter-spacing:-.048em;color:#b7f1d6}
+.access-page .form-side {background:var(--paper)}
+.access-page .input input {border-color:var(--field);background:var(--panel);color:var(--ink)}
+.access-page .input button {color:var(--green)}
+.access-page .check {align-items:flex-start;padding:12px;min-height:46px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.access-page .check:has(:checked) {background:var(--mint);border-color:var(--green)}
+.access-page .check input {flex:none;margin-top:3px}
+.access-page form small[role=status]:not(:empty) {display:block;margin-block:10px;color:var(--green)}
+.access-page .example {border:1px solid #ffffff35;border-radius:18px;padding:18px;background:#ffffff08}
+.access-page .story .reply span {color:#15342e;background:#fff}
+.access-page .story .ask {color:#15342e;background:#d8f6eb}
+.access-page .story .reply a {color:#06593f}
+.access-page .card [role=alert] {color:var(--danger);background:var(--danger-bg);padding:14px;border-radius:12px}
+@media(min-width:1024px){
+ .access-page .form-side {padding:28px 3.5vw}
+ .access-page .card {background:var(--panel);border:1px solid var(--line);box-shadow:var(--lift);padding:clamp(24px,3vw,44px);border-radius:22px;width:min(100%,506px)}
+}
+.tour-reader {display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter);align-items:center}
+.tour-reader article {background:var(--panel);border:1px solid var(--line);padding:var(--gutter);border-radius:var(--radius)}
+.tour-reader article p {margin:14px 0}
+@media(max-width:700px){.tour-reader{grid-template-columns:1fr}}
+/* Navigation and local filters */
+#rail {padding:20px 14px;scroll-padding:14px}
+#rail #new {margin:22px 0 10px}
+#rail nav {padding:8px 0 14px}
+#rail nav a {min-height:44px;margin-bottom:2px}
+#rail nav a[aria-current] {box-shadow:inset 3px 0 var(--green);font-weight:650}
+#rail .rail-account {background:var(--panel);border:1px solid var(--line);margin:4px 0}
+#find-pages,.lookup,#doc-labs input[type=search] {
+  display:block;width:100%;min-width:0;font:inherit;font-size:.93rem;color:var(--ink);
+  background:var(--panel);border:1px solid var(--field);border-radius:11px;padding:10px 12px;min-height:44px;
+}
+#find-pages {display:flex;align-items:center;gap:8px;color:var(--muted);border-color:var(--line);margin-top:5px}
+#find-pages kbd {margin-left:auto;font:inherit;font-size:.75rem;border:1px solid var(--line);padding:1px 4px;border-radius:5px}
+#find-pages:hover,#destinations a:hover,#destinations a:focus {background:var(--mint);color:var(--green)}
+#page-search {margin:auto;width:min(92vw,490px);padding:22px;border-radius:18px;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:var(--lift)}
+#page-search::backdrop {background:#061a1ba6}
+#page-search #close-search {float:right;min-height:40px;color:var(--green)}
+#page-search h2 {margin:0 0 15px}
+#destinations {display:grid;gap:4px;margin:12px 0}
+#destinations a {text-decoration:none;padding:10px 12px;border-radius:10px;min-height:44px;font-weight:600}
+#find-status,#doc-matches {color:var(--muted)}
+#find-history,#doc-filter {margin-block:12px}
+.lookup:focus-visible,.appearance select:focus-visible {outline:2px solid var(--focus);outline-offset:2px}
+#sorting label {flex:1 1 220px;min-width:0}
+#sorting small {color:var(--muted);flex-basis:100%;order:3}
+#sorting select {display:block;width:100%}
+#care-results .source {border:1px solid var(--line)}
+/* Workspace */
+.page-body .hero {
+  position:relative;isolation:isolate;overflow:hidden;color:white;background:#074a40;
+  border:0;box-shadow:var(--lift);padding:clamp(22px,3.4vw,42px)
+}
+.hero::after {
+  content:"";position:absolute;z-index:-1;width:350px;aspect-ratio:1;right:-140px;top:-140px;
+  border:1px solid #a7eec630;border-radius:40% 60%;
+  box-shadow:0 0 0 20px #9bfad509,0 0 0 44px #9bfad509,0 0 0 68px #9bfad509;
+  transform:rotate(35deg)
+}
+.page-body .hero h1 {font-size:clamp(2rem,3.4vw,3.1rem);color:white}
+.page-body .hero p {color:#e0f8ee;max-width:54ch}
+.page-body .hero .eyebrow {color:#aff4d9}
+.page-body .hero a.primary {color:#0b453b;background:#e2f8ed;border:1px solid transparent}
+.page-body .hero .actions button {color:white;background:#ffffff0d;border:1px solid #99c9bc}
+.page-body .panel,.page-body .shortcut,#welcome .suggestions button {border-radius:var(--radius);box-shadow:0 3px 10px #0b392905}
+.page-body .shortcut {min-height:72px}
+#composer {background:var(--panel);box-shadow:var(--lift)}
+#composer textarea {color:var(--ink);background:var(--panel)}
+#thread .reply:not(.emergency,.urgent) {border-left:3px solid var(--line);padding-left:16px}
+#thread .reply.emergency,.report.emergency {border-top-color:var(--danger)}
+#thread .reply.urgent {border-top-color:var(--warning)}
+#doc-drop {background:var(--mint);border:1px dashed var(--green);padding:var(--gutter)}
+#doc-browse {background:var(--panel)}
+#doc-list .doc-item {border-top:1px solid var(--line);padding:16px 0}
+#doc-labs .study-meta {line-height:1.45;margin-block:5px}
+#doc-labs input[type=search] {flex:1 1 180px}
+#doc-labs .actions select {min-width:0}
+.appearance label {display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);min-height:54px}
+.appearance select {padding:9px 14px;color:var(--ink);border:1px solid var(--field);border-radius:10px}
+@media(forced-colors:none){
+ .appearance input[type=checkbox] {
+   appearance:none;order:2;flex:none;width:44px;height:26px;cursor:pointer;
+   background:var(--muted);border-radius:20px;border:none;padding:3px;margin:0
+ }
+ .appearance input[type=checkbox]::before {content:"";display:block;width:20px;height:20px;border-radius:50%;background:white;transition:transform var(--fast)}
+ .dark .appearance input[type=checkbox]:not(:checked) {background:#576f73}
+ .appearance input[type=checkbox]:checked {background:var(--solid)}
+ .dark .appearance input[type=checkbox]:checked {outline:1px solid var(--green)}
+ .appearance input[type=checkbox]:focus-visible {outline:3px solid var(--focus)!important;outline-offset:3px}
+ .appearance input[type=checkbox]:checked::before {transform:translateX(18px)}
+}
+@media(max-width:540px){
+ .page-body .hero .actions>* {width:100%;justify-content:center}
+ #rail .privacy {padding-top:16px}
+ #doc-labs .actions>* {max-width:100%}
+ .study button {min-height:44px}
+}

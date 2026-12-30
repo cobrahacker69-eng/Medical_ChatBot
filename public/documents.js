@@ -46,6 +46,7 @@
     get("status").classList.toggle("error",failed);
   }
   function controls() {
+    upload.setAttribute("aria-busy",String(!!task));
     upload.disabled = !!task || !file || !ack.checked;
     get("browse").disabled = ack.disabled = !!task;
     cancel.hidden = !file && !task;
@@ -226,6 +227,7 @@
     if (!viewing) return;
     const ticket=++version;
     switchView(true);
+    labs.setAttribute("aria-busy","true");
     labs.textContent=action==="generate"?"Matching measurements to source rows…":"Loading results…";
     try {
       const response=await request("/labs",viewing.id,action?{action,id,fields,revision}:null);
@@ -234,6 +236,8 @@
     } catch(error) {
       if(ticket!==version) return;
       labs.textContent=error.message+" Select Lab results to reload.";
+    } finally {
+      if(ticket===version)labs.removeAttribute("aria-busy");
     }
   }
   function renderLabs(data) {
@@ -531,6 +535,7 @@
   }
   async function extract(item, button) {
     button.disabled = true;
+    button.setAttribute("aria-busy","true");
     status("Starting extraction…");
     const work = request("/extract",item.id);
     const update = setTimeout(refresh,250);
@@ -549,7 +554,7 @@
     const badge = document.createElement("span");
     badge.textContent = "Validated";
     const times = document.createElement("p");
-    times.textContent = "Uploaded " + new Date(item.created).toLocaleTimeString() +
+    times.textContent = "Uploaded " + new Date(item.created).toLocaleDateString()+" · " + new Date(item.created).toLocaleTimeString() +
       " · Expires " + new Date(item.expires).toLocaleTimeString();
     const details = document.createElement("p");
     details.append(badge," · " + (item.kind!=="pdf" && item.extraction==="extracting" ? "Processing OCR…" : labels[item.extraction]));
@@ -562,6 +567,7 @@
     button.onclick = async () => {
       if (!confirm("Delete this temporary document now?")) return;
       button.disabled = true;
+      button.setAttribute("aria-busy","true");
       try {
         await remove(item.id);
         status("Document deleted.");
@@ -595,6 +601,15 @@
     row.append(info,actions);
     return row;
   }
+  const fileQuery=get("filter");
+  function filterFiles(){
+    const term=fileQuery.value.trim().toLowerCase();
+    const cards=[...list.children];
+    for(const card of cards)card.hidden=!card.firstChild.textContent.toLowerCase().includes(term);
+    const matches=cards.filter(card=>!card.hidden).length;
+    get("matches").textContent=term&&cards.length?(matches?matches+" matching files":"No matching files. Clear your search."):"";
+  }
+  fileQuery.oninput=filterFiles;
   async function refresh() {
     clearTimeout(timer);
     const current = ++revision;
@@ -603,6 +618,7 @@
       if (current !== revision) return;
       if (viewing && !items.some(i=>i.id===viewing.id)) closeViewer();
       list.replaceChildren(...items.map(card));
+      filterFiles();
       if (!items.length) list.textContent = "No temporary documents. Browse files above to add one.";
       else timer = setTimeout(refresh, items.some(i=>i.extraction==="extracting") ? 1800 :
         Math.max(1500, Math.min(...items.map(i=>Date.parse(i.expires)))-Date.now()+250));
@@ -646,6 +662,7 @@
       if (!job.cancelled) {
         status("Uploading…");
         await transfer(job);
+        fileQuery.value="";
         status("Upload accepted. File validated.");
       }
     } catch (err) { status(err.message,true); }
@@ -688,6 +705,7 @@
     clearTimeout(timer);
     revision++;
     list.replaceChildren();
+    fileQuery.value="";
     file = null;
     ack.checked = false;
     controls();

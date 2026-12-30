@@ -3,6 +3,7 @@ const google = document.getElementById("google");
 if (google && !google.disabled) {
   google.onclick = async () => {
     google.disabled = true;
+    google.setAttribute("aria-busy","true");
     const status = document.getElementById("google-error");
     status.hidden = false;
     status.textContent = "Opening Google…";
@@ -14,6 +15,7 @@ if (google && !google.disabled) {
       const result = await response.json();
       if (!response.ok || !result.url || !result.state) {
         status.textContent = result.error || "Could not start Google sign-in. Reload this page and try again.";
+        google.removeAttribute("aria-busy");
         google.disabled = false;
         return;
       }
@@ -22,6 +24,7 @@ if (google && !google.disabled) {
       location.assign(result.url);
     } catch {
       status.textContent = "Google could not start. Try again later or use email.";
+      google.removeAttribute("aria-busy");
       google.disabled = false;
     }
   };
@@ -54,11 +57,26 @@ if (registration) {
     registration.textContent = "Submitting your registration…";
   });
 }
+// Keep consent changes explicit. Never send them on input.
+for(const action of document.querySelectorAll('input[name="action"][value="profile"],input[name="action"][value="consent"]')){
+  const form=action.form;
+  const fields=[...form.querySelectorAll("input:not([type=hidden])")];
+  const note=document.createElement("small");
+  note.setAttribute("role","status");
+  form.append(note);
+  form.addEventListener("input",()=>{
+    const changed=fields.some(f=>f.type==="checkbox"?f.checked!==f.defaultChecked:f.value!==f.defaultValue);
+    note.textContent=changed?"Unsaved changes. Save to apply.":"";
+  });
+}
 document.querySelectorAll("form").forEach(form => {
   form.onsubmit = () => {
+    if(form.getAttribute("aria-busy")==="true")return false;
+    form.setAttribute("aria-busy","true");
     const button = form.querySelector("button.primary, button.link, button.guest");
     if (button) {
       button.disabled = true;
+      button.setAttribute("aria-busy","true");
       button.textContent = "Please wait…";
     }
   };

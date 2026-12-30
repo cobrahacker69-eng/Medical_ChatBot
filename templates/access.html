@@ -2,15 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <script src="/theme.js?v=6x"></script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{{ page }} · MedInsight</title>
   <link rel="icon" href="/mark.svg">
   <link rel="stylesheet" href="/access.css?v=5x2">
-  <script defer src="/access.js?v=5x2"></script>
-  <link rel="stylesheet" href="/theme.css">
-  <script src="/theme.js"></script>
+  <script defer src="/access.js?v=6x"></script>
+  <link rel="stylesheet" href="/theme.css?v=6x">
+  <link rel="stylesheet" href="/interface.css">
 </head>
-<body>
+<body class="access-page">
 {% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
 {% macro field(key,label,type='text',auto='off',value='') %}
 <label for="{{ key }}">{{ label }}</label>
@@ -45,6 +47,9 @@
 </header>
 <main>
 <section class="intro">
+<svg class="contours" viewBox="0 0 340 280" aria-hidden="true">
+{% for n in range(12) %}<ellipse cx="165" cy="139" rx="{{ 72+n*9 }}" ry="{{ 28+n*8 }}" transform="rotate({{ -56+n*3 }} 165 139)"/>{% endfor %}
+</svg>
 <div class="story">
 <div class="tag">Your health education assistant</div>
 <h1>Understand more.<br><em>Ask better questions.</em></h1>

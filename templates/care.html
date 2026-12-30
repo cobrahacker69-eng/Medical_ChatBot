@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block scripts %}{% if region %}<script defer src="/care.js"></script>{% endif %}{% endblock %}
+{% block scripts %}{% if region %}<script defer src="/care.js?v=6x"></script>{% endif %}{% endblock %}
 {% block content %}
 <section id="care">
 <p class="eyebrow">{{ icon("pin") }} Local directory</p>
@@ -26,7 +26,9 @@
 </form>
 <p>Listings may be incomplete or outdated. Straight-line distances do not estimate travel time. Confirm hours and services directly. Emergency departments and bed availability have not been verified.</p>
 <small>© <a href="https://www.openstreetmap.org/copyright" rel="noreferrer">OpenStreetMap contributors · ODbL</a> · {{ region.rows|length }} listings{% if region.snapshot %} · {{ region.snapshot[:10] }}{% endif %}. Directions open OpenStreetMap.</small>
-<div class="actions" id="sorting" hidden><label>Order results
+<div class="actions" id="sorting" hidden>
+<label>Filter returned facilities<input class="lookup" id="facility-query" autocomplete="off" placeholder="Name or street address"></label>
+<small>Only returned listings are searched. Specialties are unverified.</small><label>Order results
 <select id="sort"><option value="original">Directory order</option><option value="name">Name (A-Z)</option></select></label></div>
 <div id="care-results" aria-live="polite" aria-atomic="false"></div>
 {% else %}

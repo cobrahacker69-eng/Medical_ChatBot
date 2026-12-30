@@ -1,0 +1,60 @@
+{
+  "controls": {},
+  "issues": [
+    [
+      "network",
+      "/api/chat"
+    ],
+    [
+      "console",
+      "error"
+    ],
+    [
+      "response",
+      "/api/care",
+      503
+    ],
+    [
+      "console",
+      "error"
+    ],
+    [
+      "response",
+      "/api/care",
+      403
+    ],
+    [
+      "console",
+      "error"
+    ]
+  ],
+  "timings": [
+    [
+      "/sign-in",
+      354
+    ],
+    [
+      "/assessment",
+      169
+    ],
+    [
+      "/care",
+      218
+    ],
+    [
+      "/emergency",
+      115
+    ],
+    [
+      "/sign-in",
+      68
+    ],
+    [
+      "/preferences",
+      140
+    ]
+  ],
+  "layouts": 0,
+  "choice": true,
+  "complete": true
+}

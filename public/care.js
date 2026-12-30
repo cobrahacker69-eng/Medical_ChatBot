@@ -6,12 +6,17 @@ let searchId = 0;
 
 function beginSearch() {
   byId("sorting").hidden = true;
+  careResults.setAttribute?.("aria-busy","true");
+  if(byId("facility-query"))byId("facility-query").value="";
+  if(careForm.querySelector)careForm.querySelector("button.primary").setAttribute("aria-busy","true");
   careForm.querySelectorAll("button").forEach(button => button.disabled = true);
   byId("area").disabled = byId("kind").disabled = byId("radius").disabled = true;
   byId("sort").value = "original";
   return ++searchId;
 }
 function finishSearch() {
+  careResults.removeAttribute?.("aria-busy");
+  careForm.querySelector?.("button.primary").removeAttribute("aria-busy");
   byId("area").disabled = byId("kind").disabled = byId("radius").disabled = false;
   const target = byId("sorting").hidden ? careResults : byId("sorting");
   target.scrollIntoView({block:"start"});
@@ -31,9 +36,14 @@ async function findCare(location, id) {
       return;
     }
     byId("sort").options[0].text = location.area ? "Directory order" : "Nearest first";
-    byId("sorting").hidden = result.places.length < 2;
+    byId("sorting").hidden = false;
     const showResults = () => {
-      const rows = [...result.places];
+      const term=byId("facility-query").value.toLowerCase().trim();
+      const rows=result.places.filter(item=>[item.name,item.address].join(" ").toLowerCase().includes(term));
+      if(!rows.length){
+        careResults.textContent="No matching facilities in these listings. Clear the filter or try another area.";
+        return;
+      }
       if (byId("sort").value === "name") rows.sort((a,b) => a.name.localeCompare(b.name));
       careResults.replaceChildren(element("h2", category + " results (" + rows.length + ")"
         + (location.area ? " in " + location.area : " near your device")));
@@ -59,6 +69,7 @@ async function findCare(location, id) {
         careResults.append(card);
       }
     };
+    byId("facility-query").oninput=showResults;
     byId("sort").onchange = showResults;
     showResults();
   } catch (error) {

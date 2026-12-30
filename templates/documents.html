@@ -19,6 +19,8 @@
   </div>
   <progress id="doc-progress" hidden max="100" aria-label="Upload progress"></progress>
   <div class="doc-heading"><h3>Files in this session</h3><button id="doc-refresh">Refresh</button></div>
+  <input id="doc-filter" class="lookup" placeholder="Filter by file name, report ID, date or format" autocomplete="off" aria-label="Filter temporary files">
+  <small id="doc-matches" role="status"></small>
   <div id="doc-list" aria-live="polite">Checking temporary documents…</div>
   <dialog id="doc-viewer" aria-labelledby="doc-heading">
     <div class="doc-heading"><h2 id="doc-heading">Extracted text</h2><button id="doc-close" autofocus>Close</button></div>

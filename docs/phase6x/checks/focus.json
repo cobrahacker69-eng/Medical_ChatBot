@@ -1,0 +1,36 @@
+{
+  "controls": {
+    "focused": [
+      "a.#workspace",
+      "button.show",
+      "button.Switch to dark mode",
+      "a./emergency",
+      "summary.Educational references (1)",
+      "a.https://medlineplus.gov/kidneystones.html",
+      "button.Copy response",
+      "form.composer",
+      "textarea.message",
+      "a./care",
+      "button.send",
+      "button.hide",
+      "button.new",
+      "button.find-pages",
+      "a./",
+      "a./assessment",
+      "a./preferences",
+      "a./sign-in",
+      "summary.Temporary chats",
+      "input.find-history",
+      "button.details",
+      "button.Switch to light mode"
+    ]
+  },
+  "issues": [],
+  "timings": [
+    [
+      "/sign-in",
+      357
+    ]
+  ],
+  "layouts": 10
+}

@@ -1,0 +1,63 @@
+{
+  "controls": {},
+  "issues": [],
+  "timings": [
+    [
+      "/sign-in",
+      1266
+    ],
+    [
+      "/preferences",
+      348
+    ],
+    [
+      "/assessment",
+      253
+    ],
+    [
+      "flow",
+      1280,
+      false
+    ],
+    [
+      "/preferences",
+      148
+    ],
+    [
+      "/assessment",
+      120
+    ],
+    [
+      "flow",
+      1280,
+      true
+    ],
+    [
+      "/preferences",
+      151
+    ],
+    [
+      "/assessment",
+      132
+    ],
+    [
+      "flow",
+      1600,
+      false
+    ],
+    [
+      "/preferences",
+      115
+    ],
+    [
+      "/assessment",
+      159
+    ],
+    [
+      "flow",
+      1600,
+      true
+    ]
+  ],
+  "layouts": 0
+}

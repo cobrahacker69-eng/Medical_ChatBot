@@ -90,7 +90,7 @@ async function readChats(id) {
   let response, value;
   try {
     response = await fetch(id ? "/api/restore" : "/api/conversations", {
-    headers: id ? {"X-Conversation":id} : {}, cache:"no-store"
+    headers: id ? {"X-Conversation":id} : {}, cache:"no-store", signal:AbortSignal.timeout(35000)
   });
     value = await response.json();
   } catch {
@@ -115,20 +115,34 @@ function historyError(error) {
 }
 byId("new").onclick = async () => {
   if (busy) return;
+  if(byId("new").disabled)return;
   byId("new").disabled = true;
+  byId("new").setAttribute("aria-busy","true");
   try {
     if (openChat((await post("new", {})).id) === false) byId("new").disabled = false;
   } catch (error) {
     historyError(error);
     byId("new").disabled = false;
-  }
+  } finally { byId("new").removeAttribute("aria-busy"); }
 };
+const titleQuery=byId("find-history");
+function filterHistory(){
+  const query=titleQuery.value.toLowerCase().trim();
+  const rows=[...byId("history-list").children];
+  for(const row of rows)row.hidden=!row.firstChild.textContent.toLowerCase().includes(query);
+  historyNote.textContent=!rows.length?"No temporary conversations.":
+    rows.every(row=>row.hidden)?"No matching titles.":"Expires after 20 minutes idle";
+}
+titleQuery.oninput=filterHistory;
+let historyVersion=0;
 async function listHistory() {
+  const current=++historyVersion;
+  historyNote.textContent="Loading temporary chats…";
   try {
     const {items} = await readChats();
+    if(current!==historyVersion)return;
     const list = byId("history-list");
     list.replaceChildren();
-    historyNote.textContent = items.length ? "Expires after 20 minutes idle" : "No temporary conversations.";
     for (const item of items) {
       const row = element("div", "", "history-row");
       const button = element("button", item.title);
@@ -159,7 +173,20 @@ async function listHistory() {
       row.append(button, edit, remove);
       list.append(row);
     }
-  } catch (error) {historyError(error);}
+    filterHistory();
+  } catch (error) {
+    if(current===historyVersion){
+      byId("history-list").replaceChildren();
+      historyError(error);
+    }
+  }
 }
-historyMenu.ontoggle = () => { if (historyMenu.open) listHistory(); };
+historyMenu.ontoggle = () => {
+  if(historyMenu.open)listHistory();
+  else {
+    historyVersion++;
+    titleQuery.value="";
+    byId("history-list").replaceChildren();
+  }
+};
 window.addEventListener("pageshow", event => { if (event.persisted) location.reload(); });

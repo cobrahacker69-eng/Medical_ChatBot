@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <script src="/theme.js?v=6x"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>{{ page }} | MedInsight</title>
@@ -10,16 +12,18 @@
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/member.css?v=workspace2">
   <link rel="stylesheet" href="/workspace.css">
-  <script defer src="/shell.js"></script>
+  <script defer src="/shell.js?v=6x"></script>
+  <script defer src="/finder.js"></script>
   <script defer src="/workspace.js"></script>
   {% block scripts %}{% endblock %}
-  <link rel="stylesheet" href="/theme.css">
-  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/theme.css?v=6x">
+  <link rel="stylesheet" href="/interface.css">
 </head>
 <body>
 {% macro icon(name) -%}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#{{ name }}"/></svg>{%- endmacro %}
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
   <defs>
+    <path id="lens" d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/>
     <path id="panel" d="M4 4h16q1 0 1 1v14q0 1-1 1H4q-1 0-1-1V5q0-1 1-1M9 4v16"/>
     <path id="plus" d="M12 4v16M4 12h16"/>
     <path id="bubble" d="M21 11a9 8 0 1 1-17 4l-1 6 6-2M3 11a9 8 0 0 1 18 0M8 11h8"/>
@@ -49,6 +53,7 @@
   {% for r in recent %}<button class="resume" data-saved="{{ r.id }}">{{ r.title }}</button>{% endfor %}
   {% endif %}
   {% endif %}
+  <button id="find-pages" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">{{ icon('lens') }} Search pages <kbd>Ctrl K</kbd></button>
   <nav aria-label="Main">
     {% for path,label,symbol in menu %}
     <a href="{{ path }}" {% if active == path %}aria-current="page"{% endif %}>{{ icon(symbol) }} {{ label }}</a>
@@ -67,6 +72,7 @@
   {% endif %}
   <details class="history" {% if not session.guest and not session.identity %}hidden{% endif %}>
     <summary>Temporary chats</summary>
+    <input id="find-history" class="lookup" autocomplete="off" placeholder="Filter temporary titles" aria-label="Filter temporary chat titles">
     <div id="history-list"></div>
     <p id="history-note" role="status"></p>
   </details>
@@ -77,6 +83,13 @@
     <button id="details">Privacy &amp; data use</button>
   </section>
 </aside>
+<dialog id="page-search" aria-labelledby="find-heading">
+  <button type="button" id="close-search">Close</button>
+  <h2 id="find-heading">Find a page</h2>
+  <input autofocus class="lookup" autocomplete="off" id="page-query" placeholder="Search pages and tools" aria-label="Search pages and tools">
+  <div id="destinations"></div>
+  <small role="status" id="find-status"></small>
+</dialog>
 <main id="workspace" tabindex="-1">
   <header>
     <button id="show" class="plain" aria-label="Open navigation" aria-controls="rail">{{ icon("panel") }}</button>
