@@ -64,7 +64,12 @@ def evidence(engine,image,words):
 
 def validate_extra(extra,size):
     from base64 import b64decode
-    text,crops=extra
+    if len(extra)==3:
+        from .precision import validate_checks
+        validate_checks(extra[2],size)
+    elif len(extra)!=2:
+        raise ValueError("invalid_comparison")
+    text,crops=extra[:2]
     if type(text)!=str or len(text)>2400 or type(crops)!=list or len(crops)>9:
         raise ValueError("invalid_comparison")
     for x,y,r,b,w,h,data in crops:

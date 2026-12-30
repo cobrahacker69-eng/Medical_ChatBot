@@ -1,0 +1,932 @@
+{
+  "counts": {
+    "name_correct": 138,
+    "name_correct_signal": 5,
+    "name_correct_conflict": 0,
+    "value_correct": 112,
+    "value_correct_signal": 8,
+    "value_correct_conflict": 4,
+    "unit_error": 55,
+    "unit_error_signal": 55,
+    "unit_error_conflict": 46,
+    "interval_correct": 144,
+    "interval_correct_signal": 0,
+    "interval_correct_conflict": 0,
+    "unit_correct": 62,
+    "unit_correct_signal": 1,
+    "unit_correct_conflict": 0,
+    "flag_correct": 24,
+    "flag_correct_signal": 0,
+    "flag_correct_conflict": 0,
+    "value_error": 29,
+    "value_error_signal": 23,
+    "value_error_conflict": 11,
+    "withheld_grid": 18,
+    "name_error": 6,
+    "name_error_signal": 6,
+    "name_error_conflict": 6,
+    "withheld_negative": 18
+  },
+  "errors": [
+    {
+      "id": 30,
+      "row": 1,
+      "kind": "headerless",
+      "field": "unit",
+      "literal": "\u00b5g/dL",
+      "read": "yg/dL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 30,
+      "row": 3,
+      "kind": "headerless",
+      "field": "unit",
+      "literal": "\u00d710\u2076/\u00b5L",
+      "read": "\u00ab109/yL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 31,
+      "row": 1,
+      "kind": "rotated",
+      "field": "unit",
+      "literal": "\u00b5g/dL",
+      "read": "yg/dL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 31,
+      "row": 3,
+      "kind": "rotated",
+      "field": "unit",
+      "literal": "\u00d710\u00b3/\u00b5L",
+      "read": "\u00ab109/uL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 31,
+      "row": 4,
+      "kind": "rotated",
+      "field": "value",
+      "literal": ".40",
+      "read": "40",
+      "warning": true,
+      "conflict": false
+    },
+    {
+      "id": 31,
+      "row": 4,
+      "kind": "rotated",
+      "field": "unit",
+      "literal": "\u00b5g/dL",
+      "read": "yg/dL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 33,
+      "row": 1,
+      "kind": "scan",
+      "field": "unit",
+      "literal": "\u00b5IU/mL",
+      "read": "yIU/mL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 33,
+      "row": 3,
+      "kind": "scan",
+      "field": "unit",
+      "literal": "\u00d710\u2076/\u00b5L",
+      "read": "*10\u00b0/uL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 33,
+      "row": 4,
+      "kind": "scan",
+      "field": "value",
+      "literal": ".16",
+      "read": "16",
+      "warning": true,
+      "conflict": false
+    },
+    {
+      "id": 34,
+      "row": 3,
+      "kind": "photo",
+      "field": "unit",
+      "literal": "\u00d710\u00b3/\u00b5L",
+      "read": "*109/uL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 34,
+      "row": 4,
+      "kind": "photo",
+      "field": "value",
+      "literal": ".79",
+      "read": "19",
+      "warning": true,
+      "conflict": false
+    },
+    {
+      "id": 34,
+      "row": 4,
+      "kind": "photo",
+      "field": "unit",
+      "literal": "\u00b5mol/L",
+      "read": "ymol/L",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 34,
+      "row": 5,
+      "kind": "photo",
+      "field": "unit",
+      "literal": "\u00b5IU/mL",
+      "read": "ylU/mL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 36,
+      "row": 1,
+      "kind": "small",
+      "field": "value",
+      "literal": "-9.26",
+      "read": "9.26",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 36,
+      "row": 1,
+      "kind": "small",
+      "field": "unit",
+      "literal": "ng/mL",
+      "read": "ngimL,",
+      "warning": true,
+      "conflict": false
+    },
+    {
+      "id": 36,
+      "row": 2,
+      "kind": "small",
+      "field": "unit",
+      "literal": "\u00b5mol/L",
+      "read": "pmol/L.",
+      "warning": true,
+      "conflict": false
+    },
+    {
+      "id": 36,
+      "row": 3,
+      "kind": "small",
+      "field": "unit",
+      "literal": "\u00d710\u00b3/\u00b5L",
+      "read": "10% iL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 36,
+      "row": 4,
+      "kind": "small",
+      "field": "value",
+      "literal": ".26",
+      "read": "26",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 36,
+      "row": 4,
+      "kind": "small",
+      "field": "unit",
+      "literal": "\u00b5mol/L",
+      "read": "pmol/L.",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 36,
+      "row": 5,
+      "kind": "small",
+      "field": "name",
+      "literal": "LDL",
+      "read": "LOL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 36,
+      "row": 5,
+      "kind": "small",
+      "field": "unit",
+      "literal": "g/dL",
+      "read": "gid",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 37,
+      "row": 3,
+      "kind": "gaps",
+      "field": "unit",
+      "literal": "\u00d710\u00b3/\u00b5L",
+      "read": "\u00ab109/uL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 37,
+      "row": 4,
+      "kind": "gaps",
+      "field": "value",
+      "literal": ".72",
+      "read": "12",
+      "warning": true,
+      "conflict": false
+    },
+    {
+      "id": 38,
+      "row": 2,
+      "kind": "collision",
+      "field": "value",
+      "literal": "<46.38",
+      "read": "",
+      "warning": false,
+      "conflict": false
+    },
+    {
+      "id": 38,
+      "row": 3,
+      "kind": "collision",
+      "field": "value",
+      "literal": ">79.97",
+      "read": "",
+      "warning": false,
+      "conflict": false
+    },
+    {
+      "id": 38,
+      "row": 3,
+      "kind": "collision",
+      "field": "unit",
+      "literal": "\u00d710\u00b3/\u00b5L",
+      "read": "\u00ab109/uL",
+      "warning": true,
+      "conflict": false
+    },
+    {
+      "id": 38,
+      "row": 4,
+      "kind": "collision",
+      "field": "value",
+      "literal": ".81",
+      "read": "81",
+      "warning": true,
+      "conflict": false
+    },
+    {
+      "id": 40,
+      "row": 1,
+      "kind": "headerless",
+      "field": "unit",
+      "literal": "\u00b5mol/L",
+      "read": "umol/L",
+      "warning": true,
+      "conflict": false
+    },
+    {
+      "id": 40,
+      "row": 2,
+      "kind": "headerless",
+      "field": "unit",
+      "literal": "\u00b5g/dL",
+      "read": "yg/dL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 40,
+      "row": 3,
+      "kind": "headerless",
+      "field": "unit",
+      "literal": "\u00d710\u00b3/\u00b5L",
+      "read": "\u00ab109/uL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 40,
+      "row": 4,
+      "kind": "headerless",
+      "field": "value",
+      "literal": ".33",
+      "read": "33",
+      "warning": true,
+      "conflict": false
+    },
+    {
+      "id": 40,
+      "row": 4,
+      "kind": "headerless",
+      "field": "unit",
+      "literal": "\u00b5g/dL",
+      "read": "yg/dL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 41,
+      "row": 3,
+      "kind": "rotated",
+      "field": "unit",
+      "literal": "\u00d710\u00b3/\u00b5L",
+      "read": "\u00ab109/uL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 41,
+      "row": 4,
+      "kind": "rotated",
+      "field": "value",
+      "literal": ".53",
+      "read": "53",
+      "warning": true,
+      "conflict": false
+    },
+    {
+      "id": 43,
+      "row": 3,
+      "kind": "scan",
+      "field": "unit",
+      "literal": "\u00d710\u2076/\u00b5L",
+      "read": "\u00ab10\u00b0/uL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 43,
+      "row": 4,
+      "kind": "scan",
+      "field": "value",
+      "literal": ".42",
+      "read": "42",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 43,
+      "row": 5,
+      "kind": "scan",
+      "field": "value",
+      "literal": "77.41e-2",
+      "read": "77. 41e-2",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 43,
+      "row": 5,
+      "kind": "scan",
+      "field": "unit",
+      "literal": "\u00b5g/dL",
+      "read": "yg/dL",
+      "warning": true,
+      "conflict": false
+    },
+    {
+      "id": 44,
+      "row": 1,
+      "kind": "photo",
+      "field": "unit",
+      "literal": "\u00b5IU/mL",
+      "read": "plU/mL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 44,
+      "row": 2,
+      "kind": "photo",
+      "field": "unit",
+      "literal": "\u00b5mol/L",
+      "read": "ymol/L",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 44,
+      "row": 3,
+      "kind": "photo",
+      "field": "unit",
+      "literal": "\u00d710\u2076/\u00b5L",
+      "read": "*108/uL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 44,
+      "row": 4,
+      "kind": "photo",
+      "field": "value",
+      "literal": ".90",
+      "read": "90",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 46,
+      "row": 1,
+      "kind": "small",
+      "field": "value",
+      "literal": "-82.55",
+      "read": "82.55",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 46,
+      "row": 1,
+      "kind": "small",
+      "field": "unit",
+      "literal": "mEq/L",
+      "read": "mEq/L,",
+      "warning": true,
+      "conflict": false
+    },
+    {
+      "id": 46,
+      "row": 2,
+      "kind": "small",
+      "field": "name",
+      "literal": "MCV",
+      "read": "wcv",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 46,
+      "row": 2,
+      "kind": "small",
+      "field": "unit",
+      "literal": "U/L",
+      "read": "un",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 46,
+      "row": 3,
+      "kind": "small",
+      "field": "unit",
+      "literal": "\u00d710\u00b3/\u00b5L",
+      "read": "10% iL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 46,
+      "row": 4,
+      "kind": "small",
+      "field": "value",
+      "literal": ".89",
+      "read": "89",
+      "warning": true,
+      "conflict": false
+    },
+    {
+      "id": 46,
+      "row": 4,
+      "kind": "small",
+      "field": "unit",
+      "literal": "\u00b5g/dL",
+      "read": "g/dl",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 46,
+      "row": 5,
+      "kind": "small",
+      "field": "value",
+      "literal": "9.41e-2",
+      "read": "9.4162",
+      "warning": true,
+      "conflict": false
+    },
+    {
+      "id": 46,
+      "row": 5,
+      "kind": "small",
+      "field": "unit",
+      "literal": "\u00b5IU/mL",
+      "read": "pIU/mL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 47,
+      "row": 1,
+      "kind": "gaps",
+      "field": "unit",
+      "literal": "\u00b5mol/L",
+      "read": "umol/L",
+      "warning": true,
+      "conflict": false
+    },
+    {
+      "id": 47,
+      "row": 3,
+      "kind": "gaps",
+      "field": "unit",
+      "literal": "\u00d710\u00b3/\u00b5L",
+      "read": "\u00ab109/uL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 47,
+      "row": 4,
+      "kind": "gaps",
+      "field": "value",
+      "literal": ".54",
+      "read": "54",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 48,
+      "row": 1,
+      "kind": "collision",
+      "field": "unit",
+      "literal": "\u00b5g/dL",
+      "read": "yg/dL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 48,
+      "row": 2,
+      "kind": "collision",
+      "field": "value",
+      "literal": "<5.74",
+      "read": "",
+      "warning": false,
+      "conflict": false
+    },
+    {
+      "id": 48,
+      "row": 3,
+      "kind": "collision",
+      "field": "value",
+      "literal": ">42.56",
+      "read": "",
+      "warning": false,
+      "conflict": false
+    },
+    {
+      "id": 48,
+      "row": 3,
+      "kind": "collision",
+      "field": "unit",
+      "literal": "\u00d710\u00b3/\u00b5L",
+      "read": "x109/UL",
+      "warning": true,
+      "conflict": false
+    },
+    {
+      "id": 48,
+      "row": 4,
+      "kind": "collision",
+      "field": "value",
+      "literal": ".81",
+      "read": "81",
+      "warning": true,
+      "conflict": false
+    },
+    {
+      "id": 48,
+      "row": 5,
+      "kind": "collision",
+      "field": "unit",
+      "literal": "\u00b5IU/mL",
+      "read": "plU/mL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 50,
+      "row": 1,
+      "kind": "headerless",
+      "field": "unit",
+      "literal": "\u00b5g/dL",
+      "read": "yg/dL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 50,
+      "row": 3,
+      "kind": "headerless",
+      "field": "unit",
+      "literal": "\u00d710\u2076/\u00b5L",
+      "read": "\u00ab109/yL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 50,
+      "row": 4,
+      "kind": "headerless",
+      "field": "value",
+      "literal": ".21",
+      "read": "21",
+      "warning": true,
+      "conflict": false
+    },
+    {
+      "id": 50,
+      "row": 5,
+      "kind": "headerless",
+      "field": "unit",
+      "literal": "\u00b5g/dL",
+      "read": "yg/dL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 51,
+      "row": 3,
+      "kind": "rotated",
+      "field": "unit",
+      "literal": "\u00d710\u00b3/\u00b5L",
+      "read": "\u00ab109/uL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 51,
+      "row": 4,
+      "kind": "rotated",
+      "field": "value",
+      "literal": ".72",
+      "read": "72",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 51,
+      "row": 4,
+      "kind": "rotated",
+      "field": "unit",
+      "literal": "\u00b5g/dL",
+      "read": "yg/dL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 51,
+      "row": 5,
+      "kind": "rotated",
+      "field": "unit",
+      "literal": "\u00b5IU/mL",
+      "read": "plU/mL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 53,
+      "row": 1,
+      "kind": "scan",
+      "field": "unit",
+      "literal": "\u00b5IU/mL",
+      "read": "yIU/mL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 53,
+      "row": 3,
+      "kind": "scan",
+      "field": "unit",
+      "literal": "\u00d710\u00b3/\u00b5L",
+      "read": "\u00ab109/uL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 53,
+      "row": 4,
+      "kind": "scan",
+      "field": "value",
+      "literal": ".27",
+      "read": "27",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 54,
+      "row": 3,
+      "kind": "photo",
+      "field": "unit",
+      "literal": "\u00d710\u2076/\u00b5L",
+      "read": "*108/uL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 54,
+      "row": 4,
+      "kind": "photo",
+      "field": "value",
+      "literal": ".17",
+      "read": "17",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 56,
+      "row": 1,
+      "kind": "small",
+      "field": "unit",
+      "literal": "\u00b5IU/mL",
+      "read": "pIU/mL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 56,
+      "row": 2,
+      "kind": "small",
+      "field": "unit",
+      "literal": "g/dL",
+      "read": "gid.",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 56,
+      "row": 3,
+      "kind": "small",
+      "field": "name",
+      "literal": "T4",
+      "read": "14",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 56,
+      "row": 3,
+      "kind": "small",
+      "field": "unit",
+      "literal": "\u00d710\u2076/\u00b5L",
+      "read": "10% iL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 56,
+      "row": 4,
+      "kind": "small",
+      "field": "name",
+      "literal": "HbA1c",
+      "read": "HbAte",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 56,
+      "row": 4,
+      "kind": "small",
+      "field": "value",
+      "literal": ".80",
+      "read": "80",
+      "warning": true,
+      "conflict": false
+    },
+    {
+      "id": 56,
+      "row": 4,
+      "kind": "small",
+      "field": "unit",
+      "literal": "mEq/L",
+      "read": "mEq/L,",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 56,
+      "row": 5,
+      "kind": "small",
+      "field": "name",
+      "literal": "LDL",
+      "read": "LOL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 56,
+      "row": 5,
+      "kind": "small",
+      "field": "value",
+      "literal": "23.77e-2",
+      "read": "23.7762",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 56,
+      "row": 5,
+      "kind": "small",
+      "field": "unit",
+      "literal": "g/dL",
+      "read": "gid",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 57,
+      "row": 1,
+      "kind": "gaps",
+      "field": "name",
+      "literal": "HbA1c",
+      "read": "HbAt1c",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 57,
+      "row": 3,
+      "kind": "gaps",
+      "field": "unit",
+      "literal": "\u00d710\u00b3/\u00b5L",
+      "read": "\u00ab109/uL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 57,
+      "row": 5,
+      "kind": "gaps",
+      "field": "unit",
+      "literal": "\u00b5g/dL",
+      "read": "yg/dL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 58,
+      "row": 1,
+      "kind": "collision",
+      "field": "unit",
+      "literal": "\u00b5IU/mL",
+      "read": "plU/mL",
+      "warning": true,
+      "conflict": true
+    },
+    {
+      "id": 58,
+      "row": 2,
+      "kind": "collision",
+      "field": "value",
+      "literal": "<67.50",
+      "read": "",
+      "warning": false,
+      "conflict": false
+    },
+    {
+      "id": 58,
+      "row": 3,
+      "kind": "collision",
+      "field": "value",
+      "literal": ">35.88",
+      "read": "",
+      "warning": false,
+      "conflict": false
+    },
+    {
+      "id": 58,
+      "row": 3,
+      "kind": "collision",
+      "field": "unit",
+      "literal": "\u00d710\u2076/\u00b5L",
+      "read": "\u00ab109/yL",
+      "warning": true,
+      "conflict": false
+    }
+  ]
+}

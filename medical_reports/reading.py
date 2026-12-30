@@ -16,6 +16,7 @@ def read(body, kind, count):
     remaining = DOCUMENT_CHARS - sum(len(text) for text, _ in rows)
     engine = None
     result = []
+    checks_left=32
     detail_budget = 155000
     try:
         for index, (direct, flags) in enumerate(rows):
@@ -60,8 +61,20 @@ def read(body, kind, count):
                             if detail and cost_available(detail_budget, image):
                                 from .geometry import evidence
                                 extra=evidence(engine,image,detail[1])
+                                if capture["certain"] and not capture["clipped"] and checks_left:
+                                    from .precision import verify
+                                    checks=verify(engine,image,detail[1],capture["headerless"],checks_left)
+                                    checks_left-=len(checks)
+                                    if len(json.dumps(detail+[extra+[checks]]))<=detail_budget:
+                                        extra.append(checks)
                                 if len(json.dumps(detail+[extra]))<=detail_budget:
                                     detail.append(extra)
+                            elif detail and capture["certain"] and not capture["clipped"] and checks_left:
+                                from .precision import verify
+                                checks=verify(engine,image,detail[1],capture["headerless"],checks_left)
+                                checks_left-=len(checks)
+                                if len(json.dumps(detail+[["",[],checks]]))<=detail_budget:
+                                    detail.append(["",[],checks])
                             cost = len(json.dumps(detail).encode())
                             if detail and cost <= detail_budget:
                                 row.append(detail)

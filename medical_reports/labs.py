@@ -3,7 +3,7 @@ from dataclasses import dataclass, asdict
 from decimal import Decimal
 import re
 from uuid import uuid4
-from .reliability import UNITS
+from .units import UNITS, candidate, describe
 
 LIMIT = 80
 FIELDS = ("name","value","unit","interval","flag")
@@ -54,7 +54,7 @@ class Fields:
         n=NUMBER.fullmatch(self.value)
         q=self.value if re.fullmatch(QUAL,self.value,re.I) else None
         number=lower=upper=operator=None
-        unit=self.unit.replace("μ","µ")
+        unit=candidate(self.unit) or self.unit
         if n:
             operator=n[1]
             number=decimal(n[2])
@@ -83,10 +83,12 @@ class Fields:
             else:
                 lower=decimal(ref[4])
         elif self.interval and not re.fullmatch(QUAL,self.interval,re.I):
-            issues.append("Unrecognized interval")
+            # Labelled descriptions are opaque source strings, never numeric bounds.
+            if not re.match(r"(?i)^(?:age|adult|child|male|female|men|women|lab|see|reference)\b",self.interval):
+                issues.append("Unrecognized interval")
         if self.flag and not FLAG.fullmatch(self.flag):
             issues.append("Ambiguous flag")
-        return dict(**asdict(self),canonical=ALIASES.get(self.name.casefold()),number=number,
+        return dict(**asdict(self),unit_metadata=describe(self.unit),canonical=ALIASES.get(self.name.casefold()),number=number,
                     operator=operator,qualitative=q,normalized_unit=unit if unit in UNITS else None,
                     lower=lower,upper=upper,issues=issues)
 
@@ -131,8 +133,11 @@ def split_row(line,header):
         tail=tail[:-len(flag)].strip()
     unit=""
     if tail and not RANGE.fullmatch(tail) and not re.fullmatch(QUAL,tail,re.I):
-        unit,*other=tail.split(maxsplit=1)
-        tail=other[0] if other else ""
+        parts=tail.split()
+        stop=next((i for i in range(min(len(parts),6),0,-1)
+                   if candidate(" ".join(parts[:i]))),1)
+        unit=" ".join(parts[:stop])
+        tail=" ".join(parts[stop:])
     ambiguous=bool((header and header!=list(FIELDS[:4])) or not val or re.search(r"\d",unit) and unit not in UNITS
                    or tail and not RANGE.fullmatch(tail) and not re.fullmatch(QUAL,tail,re.I))
     return Fields(name,value,unit,tail,flag),header,ambiguous
@@ -167,6 +172,7 @@ class Result:
                     source=self.source,page=self.page,method=self.method,date=self.date,
                     engine={"ocr":"Tesseract","manual":"User","pdf_text":"pypdf"}[self.method],
                     boxes=self.boxes,evidence=self.evidence,association_uncertain=self.ambiguous,note=self.note,
+                    confirmed_unit=parsed["unit"] if state=="user_confirmed" else None,
                     state=state,acknowledged_revision=self.acknowledged_revision,
                     can_acknowledge=not self.ambiguous and not (self.correction or self.original).parse()["issues"]
                     and self.acknowledged_revision is None and state!="rejected",interpretation_allowed=False)
@@ -180,7 +186,7 @@ def attach(item,detail,cells):
     alternatives=[]
     if detail:
         if len(detail)>5:
-            second,crops=detail[5]
+            second,crops=detail[5][:2]
             hits=[v[4:] for v in crops if group and all(
                 v[0]<=w[4] and v[1]<=w[5] and w[4]+w[6]<=v[2] and w[5]+w[7]<=v[3]
                 for w in group)]
@@ -194,7 +200,9 @@ def attach(item,detail,cells):
             alternatives.append(detail[4].strip())
     literal=" ".join(w[-1] for w in group)
     differences=[s for s in alternatives if s.split()!=literal.split()]
-    item.evidence=dict(confidence=confidence,preview=crop,disagreements=differences,
+    from .precision import compare
+    checks,signals=compare(cells,detail)
+    item.evidence=dict(fields=checks,signals=signals,confidence=confidence,preview=crop,disagreements=differences,
                        columns={k:[w[4:8] for w in v] for k,v in cells.items()})
     return item
 
@@ -215,8 +223,8 @@ def generate(pages):
             pending=""
             words={}
             if method=="ocr" and page.detail:
-                from .spatial import tables
-                spatial=tables(page.detail[1],HEAD)
+                from .precision import layout
+                spatial=layout(page.detail[1],page.capture.get("headerless",False))
                 if spatial:
                     partial |= len(page.detail[1])==100
                     from .reconstruction import source_point
@@ -236,8 +244,11 @@ def generate(pages):
                                 for x,y,w,h in item.boxes]
                         items[uuid4().hex]=item
                     continue
-                for word in page.detail[1]:
-                    words.setdefault(tuple(word[:3]),[]).append(word)
+                partial=True
+                continue
+            if method=="ocr":
+                partial=True
+                continue
             history=False
             for raw in content.text.splitlines():
                 wrapped=False

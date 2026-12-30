@@ -1,0 +1,7 @@
+# Field evidence and abstention
+
+The verification pass uses Tesseract single-line mode on a 2× Lanczos enlargement with autocontrast. It pads the union of token rectangles by 6–20 pixels and skips regions intersecting neighboring tokens. It never cuts the original page. Up to 32 comparisons per document in value, unit, interval, name and flag priority order. Crop bounds before padding are 600×120. Ambiguous rows or missing/misaligned fields have no automatic promotion. Reusing the engine means shared errors are possible.
+
+The interface shows raw fields, missing indicators, alternative text, recognition warnings, and user edits separately. Source controls use the original mapped polygon center. Where unavailable use full-page comparison. A disagreement may be resolved only by explicit source review or correction followed by acknowledgement. Unknown units and ambiguous associations block confirmation.
+
+[Field-level inventory](field_errors.json) contains all 90 literal field differences on the 144 displayed holdout rows. Specific recognition warnings covered 23/29 wrong values and 55/55 wrong units. The other six missing values are in overlapping rows with separate missing-field and association safeguards. Crop disagreement alone identified 11/29 wrong values and 46/55 wrong units. There were 67 conflicts across all fields. In 16 the alternative matched, in four the primary matched. Choosing alternatives blindly would introduce new errors.

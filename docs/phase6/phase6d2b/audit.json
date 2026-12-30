@@ -1,0 +1,3953 @@
+[
+  {
+    "id": 24,
+    "kind": "clean",
+    "angle": 180,
+    "ms": 1694,
+    "peak": 59494400,
+    "rotation": 180,
+    "count": 6,
+    "rows": [
+      {
+        "expected": [
+          "Random glucose",
+          "86.12",
+          "ng/mL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Random glucose",
+          "86.12",
+          "ng/mL",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "HDL",
+          "<128.80",
+          "IU/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "HDL",
+          "<128.80",
+          "IU/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Haemoglobin",
+          "-129.74",
+          "U/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Haemoglobin",
+          "-129.74",
+          "U/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "LDL",
+          "71.20",
+          "U/L",
+          "2-90",
+          "H"
+        ],
+        "actual": [
+          "LDL",
+          "71.20",
+          "U/L",
+          "2-90",
+          "H"
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Fasting glucose",
+          "61.36",
+          "\u00d710\u00b3/\u00b5L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Fasting glucose",
+          "61.36",
+          "*107%/UL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "MCH",
+          "<77.55",
+          "IU/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "MCH",
+          "<77.55",
+          "IU/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 25,
+    "kind": "clean",
+    "angle": 270,
+    "ms": 1224,
+    "peak": 59564032,
+    "rotation": 90,
+    "count": 6,
+    "rows": [
+      {
+        "expected": [
+          "Triglycerides",
+          "<39.75",
+          "\u00d710\u2076/\u00b5L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Triglycerides",
+          "<39.75",
+          "*10%/UL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "MCH",
+          "122.30",
+          "mg/dL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "MCH",
+          "122.30",
+          "mg/dL",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "T4",
+          "-132.20",
+          "cells/\u00b5L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "T4",
+          "-132.20",
+          "cells/uL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "Fasting glucose",
+          "-21.98",
+          "cells/\u00b5L",
+          "2-90",
+          "H"
+        ],
+        "actual": [
+          "Fasting glucose",
+          "-21.98",
+          "cells/uL",
+          "2-90",
+          "H"
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "HbA1c",
+          "-128.75",
+          "mEq/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "HbA1c",
+          "-128.75",
+          "mEq/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "ALP",
+          ">98.79",
+          "g/dL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "ALP",
+          ">98.79",
+          "g/dL",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 26,
+    "kind": "clean",
+    "angle": 0,
+    "ms": 1062,
+    "peak": 59342848,
+    "rotation": 0,
+    "count": 6,
+    "rows": [
+      {
+        "expected": [
+          "Sodium",
+          "<94.59",
+          "mmol/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Sodium",
+          "<94.59",
+          "mmol/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Hemoglobin",
+          "-30.88",
+          "\u00b5IU/mL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Hemoglobin",
+          "-30.88",
+          "ylU/mL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "TSH",
+          "-71.26",
+          "\u00d710\u00b3/\u00b5L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "TSH",
+          "-71.26",
+          "*109/yL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "T3",
+          "-62.65",
+          "%",
+          "2-90",
+          "H"
+        ],
+        "actual": [
+          "T3",
+          "-62.65",
+          "%",
+          "2-90",
+          "H"
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "LDL",
+          "54.78",
+          "ng/mL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "LDL",
+          "54.78",
+          "ng/mL",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "RBC",
+          "-98.30",
+          "cells/\u00b5L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "RBC",
+          "-98.30",
+          "cells/uL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 27,
+    "kind": "clean",
+    "angle": 90,
+    "ms": 1191,
+    "peak": 59224064,
+    "rotation": 270,
+    "count": 6,
+    "rows": [
+      {
+        "expected": [
+          "Vitamin D",
+          "-3.33",
+          "mmol/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Vitamin D",
+          "-3.33",
+          "mmol/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Vitamin B12",
+          "<47.87",
+          "ng/mL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Vitamin B12",
+          "<47.87",
+          "ng/mL",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Urea",
+          "-40.57",
+          "pg/mL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Urea",
+          "-40.57",
+          "pg/mL",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "TSH",
+          "<125.72",
+          "mg/dL",
+          "2-90",
+          "H"
+        ],
+        "actual": [
+          "TSH",
+          "<125.72",
+          "mg/dL",
+          "2-90",
+          "H"
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "ALT",
+          ">35.68",
+          "cells/\u00b5L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "ALT",
+          ">35.68",
+          "cells/uL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "T3",
+          "83.29",
+          "mg/dL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "T3",
+          "83.29",
+          "mg/dL",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 28,
+    "kind": "skew",
+    "angle": 180,
+    "ms": 1087,
+    "peak": 60571648,
+    "rotation": 180,
+    "count": 6,
+    "rows": [
+      {
+        "expected": [
+          "Sodium",
+          ">105.97",
+          "\u00d710\u2076/\u00b5L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Sodium",
+          ">105.97",
+          "\u00ab10% UL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "Calcium",
+          ">46.82",
+          "g/dL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Calcium",
+          ">46.82",
+          "g/d",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "Hemoglobin",
+          "<124.33",
+          "mEq/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Hemoglobin",
+          "<124.33",
+          "mEq/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Haemoglobin",
+          ">65.77",
+          "U/L",
+          "2-90",
+          "H"
+        ],
+        "actual": [
+          "Haemoglobin",
+          ">65.77",
+          "U/L",
+          "2-90",
+          "H"
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "RBC",
+          "55.35",
+          "\u00b5g/dL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "RBC",
+          "55.35",
+          "ug/dl",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "HDL",
+          "-125.74",
+          "\u00b5IU/mL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "HDL",
+          "~125.74",
+          "ulU/mt",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "value",
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Missing or ambiguous value",
+          "Unknown unit"
+        ]
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 29,
+    "kind": "perspective",
+    "angle": 270,
+    "ms": 1159,
+    "peak": 59052032,
+    "rotation": 90,
+    "count": 6,
+    "rows": [
+      {
+        "expected": [
+          "RBC",
+          "2.42",
+          "mmol/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "RBC",
+          "2.42",
+          "mmol/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Vitamin B12",
+          ">96.80",
+          "ng/mL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Vitamin B12",
+          ">96.80",
+          "ng/mL",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Sodium",
+          "100.37",
+          "mmol/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Sodium",
+          "100.37",
+          "mmol/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "AST",
+          "-40.84",
+          "U/L",
+          "2-90",
+          "H"
+        ],
+        "actual": [
+          "AST",
+          "-40.84",
+          "UIL",
+          "2-90",
+          "H"
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "Fasting glucose",
+          ">33.94",
+          "\u00d710\u00b3/\u00b5L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Fasting glucose",
+          ">33.94",
+          "x107/UL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "Total bilirubin",
+          "47.41",
+          "IU/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Total bilirubin",
+          "4741",
+          "IU/L",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "value"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 30,
+    "kind": "shadow",
+    "angle": 0,
+    "ms": 893,
+    "peak": 58470400,
+    "rotation": 0,
+    "count": 6,
+    "rows": [
+      {
+        "expected": [
+          "Total bilirubin",
+          "-23.74",
+          "mEq/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Total bilirubin",
+          "-23.74",
+          "mEq/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Urea",
+          "<91.87",
+          "\u00d710\u00b3/\u00b5L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Urea",
+          "<91.87",
+          "x109/yuL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "T3",
+          "<54.74",
+          "mEq/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "T3",
+          "<54.74",
+          "mEq/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Potassium",
+          ">106.60",
+          "\u00d710\u00b3/\u00b5L",
+          "2-90",
+          "H"
+        ],
+        "actual": [
+          "Potassium",
+          ">106.60",
+          "*10%/uL",
+          "2-90",
+          "H"
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "Hemoglobin",
+          "-28.49",
+          "ng/mL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Hemoglobin",
+          "-28.49",
+          "ng/mL",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "T4",
+          "54.80",
+          "mmol/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "T4",
+          "54.80",
+          "mmol/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 31,
+    "kind": "low",
+    "angle": 90,
+    "ms": 1156,
+    "peak": 61108224,
+    "rotation": 270,
+    "count": 6,
+    "rows": [
+      {
+        "expected": [
+          "Cholesterol",
+          "-19.28",
+          "\u00d710\u00b3/\u00b5L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Cholesterol",
+          "-19.28",
+          "*10\u00b0%/puL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "Triglycerides",
+          ">94.13",
+          "mmol/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Triglycerides",
+          ">94.13",
+          "mmol/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "ALT",
+          "67.37",
+          "ng/mL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "ALT",
+          "67.37",
+          "ng/mL",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Total bilirubin",
+          "106.65",
+          "\u00d710\u00b3/\u00b5L",
+          "2-90",
+          "H"
+        ],
+        "actual": [
+          "Total bilirubin",
+          "106.65",
+          "*10%/pL",
+          "2-90",
+          "H"
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "T3",
+          "104.47",
+          "mEq/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "T3",
+          "104.47",
+          "mEq/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Urea",
+          "80.43",
+          "mmol/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Urea",
+          "80.43",
+          "mmol/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 32,
+    "kind": "clipped",
+    "angle": 180,
+    "ms": 1198,
+    "peak": 58552320,
+    "rotation": 180,
+    "count": 0,
+    "rows": [
+      {
+        "expected": [
+          "Calcium",
+          "<126.87",
+          "\u00b5IU/mL",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Potassium",
+          "64.54",
+          "\u00b5IU/mL",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Sodium",
+          ">57.63",
+          "mEq/L",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "HDL",
+          ">32.15",
+          "mmol/L",
+          "2-90",
+          "H"
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Urea",
+          "-116.80",
+          "\u00d710\u00b3/\u00b5L",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Vitamin B12",
+          "-53.21",
+          "\u00b5IU/mL",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 33,
+    "kind": "columns",
+    "angle": 270,
+    "ms": 961,
+    "peak": 62308352,
+    "rotation": 90,
+    "count": 6,
+    "rows": [
+      {
+        "expected": [
+          "Creatinine",
+          "<51.92",
+          "g/dL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Creatinine",
+          "<51.92",
+          "g/dL",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "AST",
+          "127.61",
+          "\u00b5g/dL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "AST",
+          "127.61",
+          "ug/dL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "Vitamin D",
+          "<87.93",
+          "\u00b5IU/mL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Vitamin D",
+          "<87.93",
+          "ylU/mL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "Sodium",
+          ">23.78",
+          "cells/\u00b5L",
+          "2-90",
+          "H"
+        ],
+        "actual": [
+          "Sodium",
+          ">23.78",
+          "cells/uL",
+          "2-90",
+          "H"
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "HDL",
+          "<117.28",
+          "\u00d710\u2076/\u00b5L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "HDL",
+          "<117.28",
+          "*108/yL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "Total bilirubin",
+          "-95.20",
+          "\u00d710\u00b3/\u00b5L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Total bilirubin",
+          "-95.20",
+          "*109/yL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 34,
+    "kind": "ambiguous",
+    "angle": 0,
+    "ms": 1373,
+    "peak": 58421248,
+    "rotation": 0,
+    "count": 0,
+    "rows": [
+      {
+        "expected": [
+          "Creatinine",
+          "-70.73",
+          "\u00d710\u2076/\u00b5L",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Vitamin B12",
+          "<118.55",
+          "ng/mL",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Hemoglobin",
+          "<50.82",
+          "mmol/L",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Platelet count",
+          ">31.22",
+          "\u00b5g/dL",
+          "2-90",
+          "H"
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Haemoglobin",
+          "-70.24",
+          "mg/dL",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "LDL",
+          "79.55",
+          "mg/dL",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 35,
+    "kind": "grid",
+    "angle": 90,
+    "ms": 1148,
+    "peak": 59072512,
+    "rotation": 0,
+    "count": 0,
+    "rows": [
+      {
+        "expected": [
+          "Urea",
+          "-41.94",
+          "pg/mL",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "HbA1c",
+          "<139.38",
+          "mEq/L",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "RBC",
+          ">138.47",
+          "\u00b5IU/mL",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Hemoglobin",
+          "-81.76",
+          "\u00d710\u00b3/\u00b5L",
+          "2-90",
+          "H"
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "ALT",
+          "104.44",
+          "pg/mL",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Creatinine",
+          "26.26",
+          "mEq/L",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 36,
+    "kind": "clean",
+    "angle": 270,
+    "ms": 1573,
+    "peak": 59379712,
+    "rotation": 90,
+    "count": 6,
+    "rows": [
+      {
+        "expected": [
+          "MCV",
+          "-130.81",
+          "\u00d710\u00b3/\u00b5L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "MCV",
+          "-130.81",
+          "*109/yL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "ALT",
+          "84.92",
+          "g/dL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "ALT",
+          "84.92",
+          "g/dL",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "HbA1c",
+          "-113.53",
+          "ng/mL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "HbA1c",
+          "-113.53",
+          "ng/mL",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Creatinine",
+          ">69.17",
+          "\u00d710\u00b3/\u00b5L",
+          "2-90",
+          "H"
+        ],
+        "actual": [
+          "Creatinine",
+          ">69.17",
+          "*107%/UL",
+          "2-90",
+          "H"
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "ALP",
+          "<77.92",
+          "mEq/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "ALP",
+          "<77.92",
+          "mEq/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Haemoglobin",
+          "-103.11",
+          "mEq/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Haemoglobin",
+          "-103.11",
+          "mEq/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 37,
+    "kind": "clean",
+    "angle": 0,
+    "ms": 1339,
+    "peak": 59281408,
+    "rotation": 0,
+    "count": 6,
+    "rows": [
+      {
+        "expected": [
+          "Vitamin D",
+          "-130.66",
+          "IU/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Vitamin D",
+          "-130.66",
+          "IU/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Calcium",
+          "84.76",
+          "cells/\u00b5L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Calcium",
+          "84.76",
+          "cells/uL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "Haemoglobin",
+          "-79.22",
+          "mEq/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Haemoglobin",
+          "-79.22",
+          "mEq/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "ALT",
+          "126.95",
+          "\u00b5g/dL",
+          "2-90",
+          "H"
+        ],
+        "actual": [
+          "ALT",
+          "126.95",
+          "ug/dL",
+          "2-90",
+          "H"
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "Total bilirubin",
+          ">130.74",
+          "IU/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Total bilirubin",
+          ">130.74",
+          "IU/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "AST",
+          "-105.52",
+          "ng/mL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "AST",
+          "-105.52",
+          "ng/mL",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 38,
+    "kind": "clean",
+    "angle": 90,
+    "ms": 1062,
+    "peak": 59179008,
+    "rotation": 270,
+    "count": 6,
+    "rows": [
+      {
+        "expected": [
+          "Potassium",
+          ">123.72",
+          "mmol/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Potassium",
+          ">123.72",
+          "mmol/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Triglycerides",
+          "-97.15",
+          "\u00b5IU/mL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Triglycerides",
+          "-97.15",
+          "ylU/mL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "T3",
+          "103.57",
+          "ng/mL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "T3",
+          "103.57",
+          "ng/mL",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "RBC",
+          "18.80",
+          "%",
+          "2-90",
+          "H"
+        ],
+        "actual": [
+          "RBC",
+          "18.80",
+          "%",
+          "2-90",
+          "H"
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "AST",
+          "21.71",
+          "cells/\u00b5L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "AST",
+          "21.71",
+          "cells/uL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "ALT",
+          ">109.90",
+          "mEq/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "ALT",
+          ">109.90",
+          "mEq/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 39,
+    "kind": "clean",
+    "angle": 180,
+    "ms": 1083,
+    "peak": 59785216,
+    "rotation": 180,
+    "count": 6,
+    "rows": [
+      {
+        "expected": [
+          "Vitamin D",
+          "<137.64",
+          "mg/dL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Vitamin D",
+          "<137.64",
+          "mg/dL",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Hemoglobin",
+          "66.34",
+          "mEq/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Hemoglobin",
+          "66.34",
+          "mEq/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Potassium",
+          "65.37",
+          "\u00d710\u2076/\u00b5L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Potassium",
+          "65.37",
+          "*10%/UL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "Creatinine",
+          "-78.81",
+          "cells/\u00b5L",
+          "2-90",
+          "H"
+        ],
+        "actual": [
+          "Creatinine",
+          "-78.81",
+          "cells/uL",
+          "2-90",
+          "H"
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "HDL",
+          ">63.61",
+          "cells/\u00b5L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "HDL",
+          ">63.61",
+          "cells/uL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "Cholesterol",
+          ">26.84",
+          "%",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Cholesterol",
+          ">26.84",
+          "%",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 40,
+    "kind": "skew",
+    "angle": 270,
+    "ms": 1090,
+    "peak": 59777024,
+    "rotation": 90,
+    "count": 6,
+    "rows": [
+      {
+        "expected": [
+          "HbA1c",
+          "20.81",
+          "pg/mL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "HbAtc",
+          "20.81",
+          "pg/mL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "name"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "ALT",
+          "<37.17",
+          "U/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "ALT",
+          "<37.17",
+          "U/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "HDL",
+          "83.87",
+          "\u00d710\u00b3/\u00b5L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "HDL",
+          "83.87",
+          "*10% pL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "Total bilirubin",
+          "-126.90",
+          "U/L",
+          "2-90",
+          "H"
+        ],
+        "actual": [
+          "Total bilirubin",
+          "-126.90",
+          "U/L",
+          "2-90",
+          "H"
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Haemoglobin",
+          "<100.37",
+          "mmol/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Haemoglobin",
+          "<100.37",
+          "mmol/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Fasting glucose",
+          "-86.53",
+          "\u00d710\u00b3/\u00b5L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Fasting glucose",
+          "~86.53",
+          "*107/UL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "value",
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Missing or ambiguous value",
+          "Unknown unit"
+        ]
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 41,
+    "kind": "perspective",
+    "angle": 0,
+    "ms": 1157,
+    "peak": 59187200,
+    "rotation": 0,
+    "count": 6,
+    "rows": [
+      {
+        "expected": [
+          "T4",
+          "-35.24",
+          "mg/dL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "T4",
+          "-35.24",
+          "mg/dL",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "MCH",
+          "-110.69",
+          "ng/mL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "MCH",
+          "-110.69",
+          "ng/mL",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Total bilirubin",
+          "-109.27",
+          "pg/mL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Total bilirubin",
+          "-109.27",
+          "pg/mL",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Vitamin D",
+          "<76.25",
+          "g/dL",
+          "2-90",
+          "H"
+        ],
+        "actual": [
+          "Vitamin D",
+          "<76.25",
+          "g/dL",
+          "2-90",
+          "H"
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Urea",
+          ">93.50",
+          "IU/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Urea",
+          ">93.50",
+          "IU/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Haemoglobin",
+          "<108.45",
+          "cells/\u00b5L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Haemoglobin",
+          "<108.45",
+          "cells/uL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 42,
+    "kind": "shadow",
+    "angle": 90,
+    "ms": 1027,
+    "peak": 58855424,
+    "rotation": 270,
+    "count": 6,
+    "rows": [
+      {
+        "expected": [
+          "ALT",
+          "<108.77",
+          "mg/dL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "ALT",
+          "<108.77",
+          "mg/dL",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Cholesterol",
+          "-17.37",
+          "U/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Cholesterol",
+          "-17.37",
+          "U/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "WBC",
+          "-8.53",
+          "cells/\u00b5L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "WBC",
+          "8.53",
+          "cells/uL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "value",
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "Calcium",
+          "-47.73",
+          "IU/L",
+          "2-90",
+          "H"
+        ],
+        "actual": [
+          "Calcium",
+          "-47.73",
+          "IU/L",
+          "2-90",
+          "H"
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "RBC",
+          "<133.58",
+          "cells/\u00b5L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "RBC",
+          "<133.58",
+          "cells/uL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "Fasting glucose",
+          "<55.77",
+          "\u00d710\u2076/\u00b5L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Fasting glucose",
+          "<55.77",
+          "*10%/uL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 43,
+    "kind": "low",
+    "angle": 180,
+    "ms": 1026,
+    "peak": 57466880,
+    "rotation": 180,
+    "count": 6,
+    "rows": [
+      {
+        "expected": [
+          "TSH",
+          "3.87",
+          "%",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "TSH",
+          "3.87",
+          "%",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Urea",
+          "<120.20",
+          "mg/dL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Urea",
+          "<120.20",
+          "mg/dL.",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "Fasting glucose",
+          "-136.20",
+          "U/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Fasting glucose",
+          "-136.20",
+          "ut",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "Potassium",
+          ">14.27",
+          "ng/mL",
+          "2-90",
+          "H"
+        ],
+        "actual": [
+          "Potassium",
+          ">14.27",
+          "ngimL",
+          "2-90",
+          "H"
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "Cholesterol",
+          "<128.66",
+          "mg/dL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Cholesterol",
+          "<128.66",
+          "gid",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "Total bilirubin",
+          "-9.67",
+          "U/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Total bilirubin",
+          "-9.67",
+          "uk",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 44,
+    "kind": "clipped",
+    "angle": 270,
+    "ms": 1117,
+    "peak": 58396672,
+    "rotation": 90,
+    "count": 0,
+    "rows": [
+      {
+        "expected": [
+          "Calcium",
+          "<122.97",
+          "%",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "ALT",
+          "72.53",
+          "mmol/L",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Urea",
+          ">122.57",
+          "IU/L",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Platelet count",
+          "<137.24",
+          "\u00d710\u00b3/\u00b5L",
+          "2-90",
+          "H"
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Fasting glucose",
+          "<88.63",
+          "U/L",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "T3",
+          "<113.85",
+          "\u00b5IU/mL",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 45,
+    "kind": "columns",
+    "angle": 0,
+    "ms": 1457,
+    "peak": 62074880,
+    "rotation": 0,
+    "count": 6,
+    "rows": [
+      {
+        "expected": [
+          "Fasting glucose",
+          "<41.48",
+          "\u00b5g/dL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Fasting glucose",
+          "<41.48",
+          "yg/dL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "ALP",
+          "-22.62",
+          "pg/mL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "ALP",
+          "-22.62",
+          "pg/mL",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Triglycerides",
+          "<107.59",
+          "mmol/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Triglycerides",
+          "<107.59",
+          "mmol/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "TSH",
+          ">110.82",
+          "mmol/L",
+          "2-90",
+          "H"
+        ],
+        "actual": [
+          "TSH",
+          ">110.82",
+          "mmol/L",
+          "2-90",
+          "H"
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Cholesterol",
+          "49.12",
+          "\u00b5IU/mL",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "Cholesterol",
+          "49.12",
+          "ylU/mL",
+          "2-90",
+          ""
+        ],
+        "errors": [
+          "unit"
+        ],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": [
+          "Unknown unit"
+        ]
+      },
+      {
+        "expected": [
+          "MCV",
+          "-82.49",
+          "U/L",
+          "2-90",
+          ""
+        ],
+        "actual": [
+          "MCV",
+          "-82.49",
+          "U/L",
+          "2-90",
+          ""
+        ],
+        "errors": [],
+        "state": "unresolved",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 46,
+    "kind": "ambiguous",
+    "angle": 90,
+    "ms": 1186,
+    "peak": 58404864,
+    "rotation": 0,
+    "count": 0,
+    "rows": [
+      {
+        "expected": [
+          "MCH",
+          "<3.21",
+          "pg/mL",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Total bilirubin",
+          "-21.36",
+          "mg/dL",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "HbA1c",
+          "<18.59",
+          "\u00b5IU/mL",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "T4",
+          ">47.92",
+          "cells/\u00b5L",
+          "2-90",
+          "H"
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Random glucose",
+          "119.12",
+          "mg/dL",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Cholesterol",
+          ">114.32",
+          "\u00b5g/dL",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 47,
+    "kind": "grid",
+    "angle": 180,
+    "ms": 1113,
+    "peak": 59076608,
+    "rotation": 0,
+    "count": 0,
+    "rows": [
+      {
+        "expected": [
+          "LDL",
+          "5.68",
+          "mg/dL",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "ALP",
+          "89.21",
+          "mg/dL",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "T4",
+          "99.44",
+          "mg/dL",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Creatinine",
+          "<20.36",
+          "IU/L",
+          "2-90",
+          "H"
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Vitamin D",
+          "5.83",
+          "\u00d710\u2076/\u00b5L",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Potassium",
+          "39.38",
+          "mEq/L",
+          "2-90",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 0,
+    "kind": "historical",
+    "angle": 0,
+    "ms": 878,
+    "peak": 56815616,
+    "rotation": 0,
+    "count": 0,
+    "rows": [
+      {
+        "expected": [
+          "HGB",
+          "13.70",
+          "g/dL",
+          "11-15",
+          "H"
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "MCV",
+          "81",
+          "fL",
+          "74-94",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "WBC",
+          "4.5",
+          "cells/\u00b5L",
+          "",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 1,
+    "kind": "historical",
+    "angle": 0,
+    "ms": 725,
+    "peak": 56913920,
+    "rotation": 0,
+    "count": 0,
+    "rows": [
+      {
+        "expected": [
+          "Fasting glucose",
+          "<89",
+          "mg/dL",
+          "<98",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "HbA1c",
+          "5.40",
+          "%",
+          "4-6",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "LDL",
+          "102",
+          "mg/dL",
+          "<120",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 2,
+    "kind": "historical",
+    "angle": 0,
+    "ms": 703,
+    "peak": 57397248,
+    "rotation": 0,
+    "count": 0,
+    "rows": [
+      {
+        "expected": [
+          "SGPT",
+          "27",
+          "U/L",
+          "2-40",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Albumin",
+          "4.20",
+          "g/dL",
+          "",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Urea",
+          "-2.8",
+          "mg/L",
+          "-4.0 to 1.0",
+          "L"
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 3,
+    "kind": "historical",
+    "angle": 0,
+    "ms": 740,
+    "peak": 57794560,
+    "rotation": 0,
+    "count": 0,
+    "rows": [
+      {
+        "expected": [
+          "TSH",
+          "0.92",
+          "mIU/L",
+          "0.1-4.2",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Free T4",
+          "1.32",
+          "ng/mL",
+          "",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Vitamin D",
+          "2.8e-2",
+          "ng/mL",
+          "<80",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 4,
+    "kind": "historical",
+    "angle": 0,
+    "ms": 1040,
+    "peak": 57016320,
+    "rotation": 0,
+    "count": 0,
+    "rows": [
+      {
+        "expected": [
+          "Nitrite",
+          "Negative",
+          "",
+          "Negative",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Ketones",
+          "Trace",
+          "",
+          "Absent",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Blood",
+          "Not detected",
+          "",
+          "Negative",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      }
+    ],
+    "accepted": 0
+  },
+  {
+    "id": 5,
+    "kind": "historical",
+    "angle": 0,
+    "ms": 1302,
+    "peak": 57786368,
+    "rotation": 0,
+    "count": 0,
+    "rows": [
+      {
+        "expected": [
+          "Novel marker",
+          "-0.45",
+          "\u00b5g/L",
+          "-1.0-0.0",
+          "*"
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Ferritin",
+          "005",
+          "",
+          "",
+          ""
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      },
+      {
+        "expected": [
+          "Iron",
+          ">42",
+          "\u00b5g/dL",
+          "20-90",
+          "High"
+        ],
+        "actual": null,
+        "errors": [
+          "name",
+          "value",
+          "unit",
+          "interval",
+          "flag"
+        ],
+        "state": "withheld",
+        "signals": [],
+        "checks": {},
+        "issues": []
+      }
+    ],
+    "accepted": 0
+  }
+]

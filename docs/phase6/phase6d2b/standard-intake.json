@@ -1,0 +1,56 @@
+{
+  "layouts": [
+    [
+      320,
+      "light"
+    ],
+    [
+      320,
+      "dark"
+    ],
+    [
+      390,
+      "light"
+    ],
+    [
+      390,
+      "dark"
+    ],
+    [
+      768,
+      "light"
+    ],
+    [
+      768,
+      "dark"
+    ],
+    [
+      1280,
+      "light"
+    ],
+    [
+      1280,
+      "dark"
+    ],
+    [
+      1600,
+      "light"
+    ],
+    [
+      1600,
+      "dark"
+    ]
+  ],
+  "ms": {
+    "pdf": 851,
+    "delete": 66,
+    "jpg": 512,
+    "png": 436
+  },
+  "errors": [],
+  "cancellation": true,
+  "refreshed": true,
+  "isolated": true,
+  "drop": true,
+  "logout": true
+}

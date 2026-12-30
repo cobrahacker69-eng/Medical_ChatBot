@@ -1,0 +1,9 @@
+# Authorization and review security
+
+Phase 6D.2A backend transitions remain authoritative. Document owner, session binding, row ID, page, revision and affirmative acknowledgement are required. An unchanged save or edit invalidates acknowledgement. Old IDs cannot be used after regeneration. Rejection locks a row. Ambiguous association and unresolved data issues prevent confirmation. No bulk action, clinical verification, automatic interpretation or persistent health record. Acknowledgement is a user assertion only.
+
+The 428-test replay includes direct confirmation denial, stale revision, concurrent acknowledgement, cross-account denial, page binding, deletion, expiration, unchanged edit, changed edit and malformed preview evidence. No successful bypass observed. Displayed OCR remains unresolved before source acknowledgement. Scoring does not count a corrected or user-confirmed string as raw OCR success.
+
+Account diagnostics confirmed Google and email providers with confirmation required. Six restricted PostgreSQL probes passed, warm median 502.7 ms. verify-full retained, project CA present and Git-ignored. RLS passed. Upstream pooler SSL still unconfirmed. Browser provider UI and synthetic account regressions do not constitute a new hosted sign-in.
+
+Keep the temporary registry single-process. Timeout 30 s, 256 MiB worker, max ten pages, 5 MiB upload, 155000-byte detail budget and 512 KiB worker message limit remain. New readings are validated for shape, field key, coordinates, length and score. No external processing or raw document logging added. Inputs stay under existing file, cookie, CSRF and expiry controls. Native worker isolation is incomplete. The existing [Pillow ImageMath advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) remains a dependency concern, with no ImageMath integer arithmetic added.

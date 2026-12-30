@@ -2,8 +2,7 @@
 import re
 from base64 import b64decode, b64encode
 
-UNITS = frozenset(("mEq/L µIU/mL ×10⁶/µL mg/dL g/dL mg/L g/L mmol/L µmol/L µg/dL µg/L ng/mL pg/mL IU/L "
-                   "U/L mIU/L mIU/mL fL pg cells/µL ×10³/µL ×10⁹/L ×10¹²/L % µg/mL mm²").split())
+from .units import UNITS
 NUMBER = re.compile(r"[<>≤≥]?[+\-−]?(?:\d+(?:[.,]\d+)*|[.,]\d+)(?:[eE][+-]?\d+)?%?")
 
 

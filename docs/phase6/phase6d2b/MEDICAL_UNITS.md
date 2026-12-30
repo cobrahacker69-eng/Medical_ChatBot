@@ -1,0 +1,7 @@
+# Printed medical units
+
+The project vocabulary is case-sensitive. The service stores printed text, literal extracted unit, typography candidate, current correction, and confirmed unit only after individual user confirmation. The candidate may unify Greek mu with the micro symbol and space around an explicit slash or multiplication symbol. No ASCII u substitution, automatic exponent repair, prefix conversion or inference from a name. Unknown forms stay unresolved. Missing units may be valid for qualitative results and existing unitless exceptions.
+
+The [official UCUM license](https://ucum.org/license) permits interoperability work under conditions and restricts changes and derivative works. Distribution of the full work carries notice, attribution, disclaimer and license obligations. The [specification §2](https://ucum.org/ucum) distinguishes literal comparison from full semantic equivalence. A standards code could aid later interoperability, but cannot recover lost pixels. No UCUM files, subset redistribution, new library or conformance claim. A separate licensing and implementation review would be needed before adopting a curated standard mapping.
+
+The principal release blocker is recognition. Only 2/50 printed micro units matched on the new holdout. Three of 24 exponent units matched. These failures precede normalization. A display of pg instead of a micro prefix can look syntactically valid. Compare source pixels even when the spelling passes validation.

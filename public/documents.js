@@ -262,6 +262,44 @@
             paintPreview(canvas,evidence.preview);
           } else add(panel,"p","Exact region unavailable. Inspect the page and check your original file.");
           add(panel,"p","OCR scores describe text recognition only. Check every field against your original before saving.");
+          const proof=add(panel,"section");
+          proof.className="field-proof";
+          add(proof,"strong","Compare with the original");
+          for(const [i,key] of names.entries()){
+            const field=add(proof,"div");
+            const check=evidence?.fields?.[key];
+            const raw=row.original[key];
+            add(field,"strong",labels[i]);
+            add(field,"span",raw||"Not printed or not read");
+            if(check){
+              const note=add(field,"span",check.different?
+                "Enlarged reading differs · "+(check.alternative||"unreadable"):
+                "Same text in enlarged reading");
+              if(check.different)note.className="reader-warning";
+            }else if(raw)add(field,"span","No separate reading");
+            if(key==="unit" && row.original.unit_metadata?.status==="typography")
+              add(field,"span","Typography candidate · "+row.original.normalized_unit);
+            if(row.confirmed_unit && key==="unit")add(field,"span","User-confirmed · "+row.confirmed_unit);
+            if(!["unit","value"].includes(key))continue;
+            const regions=evidence?.columns?.[key]||[];
+            const points=regions.flatMap(box=>{
+              const n=row.boxes.findIndex(b=>b.every((v,j)=>v===box[j]));
+              return evidence.source_polygons?.[n]||[];
+            });
+            if(points.length && !row.association_uncertain){
+              const at=[0,1].map(axis=>Math.min(9999,Math.max(0,
+                Math.round(10000*points.reduce((s,p)=>s+p[axis],0)/points.length)))).join("-");
+              button(field,"Inspect "+(key==="value"?"result":"unit")+" region",async()=>{
+                const id=viewing?.id;
+                await showPage(row.page,row);
+                if(viewing?.id===id && selected===row && viewer.open){
+                  await inspectPage(false,at);
+                  if(selected===row)get("inspector").scrollIntoView({block:"nearest"});
+                }
+              });
+            }
+          }
+          for(const reason of evidence?.signals||[])add(proof,"p",reason).className="reader-warning";
           for(const alt of evidence?.disagreements||[])
             add(panel,"p","Different OCR reading · "+alt).className="reader-warning";
         }

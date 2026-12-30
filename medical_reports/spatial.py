@@ -30,7 +30,7 @@ def tables(words, vocabulary):
                 keys=[k for _,k in cols]
                 if len(set(keys))!=len(keys) or not {"value","unit","name"}.issubset(keys):
                     return []
-                panels.append(dict(cols=cols,items=[],pending=[]))
+                panels.append(dict(cols=cols,items=[],pending=[],orphan=False))
             continue
         if not panels:
             continue
@@ -60,8 +60,19 @@ def tables(words, vocabulary):
                 cells["name"]=panel["pending"]+cells["name"]
                 panel["pending"]=[]
                 uncertain=True
-            if not cells["name"] and not cells["value"]:
+            if any(a[4]+a[6]>b[4]+3 for a,b in zip(group,group[1:])):
+                uncertain=True
+            if not cells["name"]:
+                if cells["value"]:
+                    # A floating value between rows cannot be assigned to either.
+                    panel["orphan"]=True
+                    if panel["items"]:
+                        v,c,_=panel["items"][-1]
+                        panel["items"][-1]=(v,c,True)
                 continue
+            if panel["orphan"]:
+                uncertain=True
+                panel["orphan"]=False
             values={k:" ".join(w[-1] for w in v) for k,v in cells.items()}
             panel["items"].append((values,cells,uncertain))
     return output+[item for panel in panels for item in panel["items"]]

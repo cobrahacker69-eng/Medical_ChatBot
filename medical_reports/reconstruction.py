@@ -29,10 +29,13 @@ def orientation(im,engine):
         warnings.append("Possible clipping. Include every page edge.")
     # Never infer a quadrilateral from the extent of text alone.
     candidates=[]
+    directions={}
     start=perf_counter()
     for angle in (0,90,180,270):
         with probe.rotate(angle,expand=True) as frame:
             text,score=engine.recognize(frame)
+            from .precision import direction
+            directions[angle]=direction(engine.words)
             hits=0
             for line in text.lower().splitlines():
                 keys=set(line.split())
@@ -44,9 +47,17 @@ def orientation(im,engine):
             candidates.append((hits if span>.22 else 0,score or 0,angle))
     best,next_best=sorted(candidates,reverse=True)[:2]
     sure=best[0]>=3 and best[0]-next_best[0]>=2 and best[1]>=35
+    headerless=False
+    if not sure and best[0]<2:
+        viable=[a for _,score,a in candidates if score>=60 and directions[a][1]
+                and all(not known for other,(known,_) in directions.items() if other!=a)]
+        if len(viable)==1:
+            best=next(c for c in candidates if c[2]==viable[0])
+            sure=headerless=True
+            warnings.append("Headerless rows. Check column boundaries and reading order.")
     if not sure:
         warnings.append("Orientation or table unclear. Rotate the original and re-upload or transcribe manually.")
-    return dict(clipped=clipped,perspective="Unverified · keep camera parallel to paper",rotation=best[2] if sure else 0,certain=sure,skew=0,
+    return dict(headerless=headerless,clipped=clipped,perspective="Unverified · keep camera parallel to paper",rotation=best[2] if sure else 0,certain=sure,skew=0,
                 probe_ms=round((perf_counter()-start)*1000),warnings=warnings,
                 scores=[[angle,hits,score] for hits,score,angle in candidates])
 
