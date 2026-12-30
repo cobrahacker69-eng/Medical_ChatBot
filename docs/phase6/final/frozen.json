@@ -1,0 +1,2042 @@
+[
+  {
+    "id": 0,
+    "kind": "headerless",
+    "rows": [
+      [
+        "HDL",
+        "-29.26",
+        "ng/mL",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "T4",
+        "<3.58",
+        "\u00b5IU/mL",
+        "1-95",
+        ""
+      ],
+      [
+        "Cholesterol",
+        ">26.08",
+        "\u00d710\u2076/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "Creatinine",
+        ".49",
+        "mg/dL",
+        "1-95",
+        "L"
+      ],
+      [
+        "Haemoglobin",
+        "40.40e-9",
+        "\u00b5mol/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Positive",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "png",
+    "sha": "3a46bd4f6ef78dd8e657d2d53d24431e094ff21192d68b31869d39e266e8365d"
+  },
+  {
+    "id": 1,
+    "kind": "rotated",
+    "rows": [
+      [
+        "Cholesterol",
+        "-84.13",
+        "\u00b5g/dL",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "Potassium",
+        "<57.91",
+        "\u00b5IU/mL",
+        "1-95",
+        ""
+      ],
+      [
+        "ALT",
+        ">82.60",
+        "\u00d710\u2076/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "Fasting glucose",
+        ".13",
+        "\u00b5mol/L",
+        "1-95",
+        "L"
+      ],
+      [
+        "Creatinine",
+        "3.34e-9",
+        "U/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Negative",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 90,
+    "ext": "png",
+    "sha": "336aa907ff4ed9012cc54a7916b6c14c8f7191d5adef679a8eb5fa241eec42cd"
+  },
+  {
+    "id": 2,
+    "kind": "pdf",
+    "rows": [
+      [
+        "Triglycerides",
+        "-29.12",
+        "mmol/L",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "Creatinine",
+        "<39.56",
+        "mmol/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Random glucose",
+        ">39.46",
+        "cells/mm\u00b3",
+        "1-95",
+        ""
+      ],
+      [
+        "AST",
+        ".02",
+        "\u00b5mol/L",
+        "1-95",
+        "L"
+      ],
+      [
+        "T4",
+        "07.32e-9",
+        "\u00b5IU/mL",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Detected",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "pdf",
+    "sha": "f58452f0e9b448d8494130cd8bbd7f702f4f6bfac65b70f94f478d2e43c77ed8"
+  },
+  {
+    "id": 3,
+    "kind": "scan",
+    "rows": [
+      [
+        "Haematocrit",
+        "-33.15",
+        "mg/dL",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "Sodium",
+        "<95.99",
+        "mmol/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Hemoglobin",
+        ">22.62",
+        "\u00d710\u2076/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "LDL",
+        ".03",
+        "\u00b5IU/mL",
+        "1-95",
+        "L"
+      ],
+      [
+        "WBC",
+        "52.65e-9",
+        "mmol/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Not detected",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "pdf",
+    "sha": "d92d3201b936f60ff46af7328e4674863c4eea1274effd4e8b659358de714be1"
+  },
+  {
+    "id": 4,
+    "kind": "photo",
+    "rows": [
+      [
+        "AST",
+        "-31.20",
+        "ng/mL",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "MCV",
+        "<8.31",
+        "mEq/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Platelet count",
+        ">82.57",
+        "\u00d710\u2076/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "Sodium",
+        ".21",
+        "\u00b5mol/L",
+        "1-95",
+        "L"
+      ],
+      [
+        "LDL",
+        "30.03e-9",
+        "g/dL",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Reactive",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "jpeg",
+    "sha": "20d1d856290646a5cf039097bf1addc2828169db41c13cc1aea817bf34e6fce6"
+  },
+  {
+    "id": 5,
+    "kind": "grid",
+    "rows": [
+      [
+        "AST",
+        "-06.62",
+        "g/dL",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "Potassium",
+        "<43.08",
+        "ng/mL",
+        "1-95",
+        ""
+      ],
+      [
+        "WBC",
+        ">1.95",
+        "\u00d710\u2076/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "Triglycerides",
+        ".54",
+        "mg/dL",
+        "1-95",
+        "L"
+      ],
+      [
+        "HDL",
+        "45.41e-9",
+        "mg/dL",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Non-reactive",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "png",
+    "sha": "3339b0915c8403305eb7b38f40a6fd31117317ca285ea3bc1c9459d0a2626f43"
+  },
+  {
+    "id": 6,
+    "kind": "small",
+    "rows": [
+      [
+        "Calcium",
+        "-98.18",
+        "\u00b5g/dL",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "MCHC",
+        "<14.65",
+        "ng/mL",
+        "1-95",
+        ""
+      ],
+      [
+        "Triglycerides",
+        ">55.84",
+        "\u00d710\u2076/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "RBC",
+        ".98",
+        "\u00b5IU/mL",
+        "1-95",
+        "L"
+      ],
+      [
+        "WBC",
+        "56.99e-9",
+        "mEq/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Present",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "png",
+    "sha": "7e7deeac7520ef3e969e95b12dd171697e0be43efebc6efac3b6d5d7fde61b54"
+  },
+  {
+    "id": 7,
+    "kind": "gaps",
+    "rows": [
+      [
+        "Vitamin D",
+        "",
+        "ng/mL",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "Creatinine",
+        "<24.26",
+        "",
+        "1-95",
+        ""
+      ],
+      [
+        "ALT",
+        ">99.14",
+        "\u00d710\u2076/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "Vitamin B12",
+        ".27",
+        "\u00b5IU/mL",
+        "1-95",
+        "L"
+      ],
+      [
+        "HDL",
+        "31.30e-9",
+        "ng/mL",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Absent",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "png",
+    "sha": "c486b089bcea4ee6d63e1c3cb25d9630b832f09ca25b01598177445c4bad581d"
+  },
+  {
+    "id": 8,
+    "kind": "collision",
+    "rows": [
+      [
+        "Hemoglobin",
+        "-25.62",
+        "mEq/L",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "MCHC",
+        "<85.41",
+        "\u00b5IU/mL",
+        "1-95",
+        ""
+      ],
+      [
+        "T3",
+        ">35.22",
+        "\u00d710\u2076/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "Cholesterol",
+        ".44",
+        "mg/dL",
+        "1-95",
+        "L"
+      ],
+      [
+        "Platelet count",
+        "28.47e-9",
+        "mg/dL",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Trace",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "png",
+    "sha": "7783d4b2fc3dd94f50dcdcf8536131745bffeaee95a3d777cab58afb330ce4d0"
+  },
+  {
+    "id": 9,
+    "kind": "negative",
+    "rows": [
+      [
+        "MCHC",
+        "-87.16",
+        "mmol/L",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "Urea",
+        "<92.48",
+        "mmol/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Total bilirubin",
+        ">4.01",
+        "\u00d710\u00b3/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "T4",
+        ".95",
+        "mmol/L",
+        "1-95",
+        "L"
+      ],
+      [
+        "Potassium",
+        "4.26e-9",
+        "\u00b5mol/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Indeterminate",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "png",
+    "sha": "676c070bf45becc0e4ad3e7741ab81d2267838ae307d44d3ad9c2a6d0b20d999"
+  },
+  {
+    "id": 10,
+    "kind": "headerless",
+    "rows": [
+      [
+        "T4",
+        "-2.06",
+        "U/L",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "Haematocrit",
+        "<05.56",
+        "ng/mL",
+        "1-95",
+        ""
+      ],
+      [
+        "RBC",
+        ">09.19",
+        "\u00d710\u2076/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "Sodium",
+        ".37",
+        "mg/dL",
+        "1-95",
+        "L"
+      ],
+      [
+        "MCHC",
+        "0.10e-9",
+        "\u00b5IU/mL",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Inconclusive",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "png",
+    "sha": "d5a39e4542ec2d8eaa2804b5b8fce54fc20583bea2e64e7181ec2fec3e1ea154"
+  },
+  {
+    "id": 11,
+    "kind": "rotated",
+    "rows": [
+      [
+        "Platelet count",
+        "-38.64",
+        "mEq/L",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "Urea",
+        "<04.58",
+        "mg/dL",
+        "1-95",
+        ""
+      ],
+      [
+        "Vitamin B12",
+        ">2.82",
+        "\u00d710\u00b3/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "T4",
+        ".83",
+        "\u00b5IU/mL",
+        "1-95",
+        "L"
+      ],
+      [
+        "ALT",
+        "21.53e-9",
+        "\u00b5g/dL",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Positive",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 180,
+    "ext": "png",
+    "sha": "62742f3100e8d3d4e1c5fe6dbf7b5ebb921757dc313ae7e4f37e9ee2d1d3709c"
+  },
+  {
+    "id": 12,
+    "kind": "multipage",
+    "rows": [
+      [
+        "T4",
+        "-2.85",
+        "ng/mL",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "ALT",
+        "<6.90",
+        "g/dL",
+        "1-95",
+        ""
+      ],
+      [
+        "TSH",
+        ">91.01",
+        "cells/mm\u00b3",
+        "1-95",
+        ""
+      ],
+      [
+        "T3",
+        ".89",
+        "\u00b5g/dL",
+        "1-95",
+        "L"
+      ],
+      [
+        "AST",
+        "40.34e-9",
+        "U/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Negative",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "pdf",
+    "sha": "90471d4aa4a7663afdfd58ee29b547a9c3c8c0d9dbf4af76a1e66981f78db2f1"
+  },
+  {
+    "id": 13,
+    "kind": "scan",
+    "rows": [
+      [
+        "Haemoglobin",
+        "-18.98",
+        "\u00b5mol/L",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "AST",
+        "<6.56",
+        "\u00b5g/dL",
+        "1-95",
+        ""
+      ],
+      [
+        "Total bilirubin",
+        ">01.46",
+        "\u00d710\u00b3/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "Haematocrit",
+        ".53",
+        "\u00b5mol/L",
+        "1-95",
+        "L"
+      ],
+      [
+        "Triglycerides",
+        "93.84e-9",
+        "mmol/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Detected",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "pdf",
+    "sha": "4e4e1642cfcc8d2c37976927956902ee6c8934c45d806d1f7f3657e21d0c79b6"
+  },
+  {
+    "id": 14,
+    "kind": "photo",
+    "rows": [
+      [
+        "Total bilirubin",
+        "-14.02",
+        "\u00b5g/dL",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "Hemoglobin",
+        "<58.69",
+        "U/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Haematocrit",
+        ">56.05",
+        "\u00d710\u00b3/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "MCHC",
+        ".82",
+        "ng/mL",
+        "1-95",
+        "L"
+      ],
+      [
+        "Sodium",
+        "89.47e-9",
+        "\u00b5IU/mL",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Not detected",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "jpeg",
+    "sha": "05ceaffa1f94d92e0c0c7296c6e4383e0bbbb132eb50c5b322f8febb2f69ef30"
+  },
+  {
+    "id": 15,
+    "kind": "grid",
+    "rows": [
+      [
+        "HbA1c",
+        "-19.02",
+        "U/L",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "Triglycerides",
+        "<21.28",
+        "ng/mL",
+        "1-95",
+        ""
+      ],
+      [
+        "Fasting glucose",
+        ">84.55",
+        "\u00d710\u00b3/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "Haematocrit",
+        ".16",
+        "g/dL",
+        "1-95",
+        "L"
+      ],
+      [
+        "Hemoglobin",
+        "23.63e-9",
+        "\u00b5mol/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Reactive",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "png",
+    "sha": "a00b638092d5bc3e7280b8477717a52b01a500a44419d600ee5987ab068a9c02"
+  },
+  {
+    "id": 16,
+    "kind": "small",
+    "rows": [
+      [
+        "Vitamin B12",
+        "-97.39",
+        "\u00b5mol/L",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "Potassium",
+        "<11.01",
+        "mg/dL",
+        "1-95",
+        ""
+      ],
+      [
+        "Random glucose",
+        ">58.54",
+        "\u00d710\u2076/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "Total bilirubin",
+        ".25",
+        "mEq/L",
+        "1-95",
+        "L"
+      ],
+      [
+        "AST",
+        "86.90e-9",
+        "\u00b5g/dL",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Non-reactive",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "png",
+    "sha": "fd9bfe9a7ccfc2252d4e932f74f62653ea587ff1ad36f0d81bdfd44734c8aa58"
+  },
+  {
+    "id": 17,
+    "kind": "gaps",
+    "rows": [
+      [
+        "Vitamin B12",
+        "",
+        "\u00b5mol/L",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "ALP",
+        "<24.33",
+        "",
+        "1-95",
+        ""
+      ],
+      [
+        "WBC",
+        ">3.14",
+        "\u00d710\u00b3/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "HDL",
+        ".93",
+        "\u00b5g/dL",
+        "1-95",
+        "L"
+      ],
+      [
+        "MCV",
+        "87.35e-9",
+        "mmol/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Present",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "png",
+    "sha": "12f8f7932cb449ddbf406805d3a34ead412300d7bfa04f0f4bc228eb0dd49ce6"
+  },
+  {
+    "id": 18,
+    "kind": "collision",
+    "rows": [
+      [
+        "Haemoglobin",
+        "-86.58",
+        "g/dL",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "Hemoglobin",
+        "<89.11",
+        "\u00b5IU/mL",
+        "1-95",
+        ""
+      ],
+      [
+        "Vitamin D",
+        ">99.11",
+        "\u00d710\u2076/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "Calcium",
+        ".56",
+        "ng/mL",
+        "1-95",
+        "L"
+      ],
+      [
+        "LDL",
+        "95.41e-9",
+        "mEq/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Absent",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "png",
+    "sha": "a23070ede982a3c5d5d66b56219d7406c8a62c52dc6c894f36bb147ea524a8bb"
+  },
+  {
+    "id": 19,
+    "kind": "negative",
+    "rows": [
+      [
+        "Random glucose",
+        "-04.18",
+        "\u00b5g/dL",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "Creatinine",
+        "<96.96",
+        "mmol/L",
+        "1-95",
+        ""
+      ],
+      [
+        "MCH",
+        ">82.05",
+        "\u00d710\u00b3/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "Total bilirubin",
+        ".83",
+        "\u00b5g/dL",
+        "1-95",
+        "L"
+      ],
+      [
+        "HbA1c",
+        "07.14e-9",
+        "\u00b5g/dL",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Trace",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "png",
+    "sha": "9bdec0a22c299d72d752ca51877e84a356d4215131187cfe95be5637fab31fd6"
+  },
+  {
+    "id": 20,
+    "kind": "headerless",
+    "rows": [
+      [
+        "Vitamin B12",
+        "-32.39",
+        "\u00b5g/dL",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "Platelet count",
+        "<36.15",
+        "mg/dL",
+        "1-95",
+        ""
+      ],
+      [
+        "Hemoglobin",
+        ">90.85",
+        "\u00d710\u2076/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "MCV",
+        ".55",
+        "\u00b5IU/mL",
+        "1-95",
+        "L"
+      ],
+      [
+        "Total bilirubin",
+        "59.45e-9",
+        "ng/mL",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Indeterminate",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "png",
+    "sha": "db0caed9a2d2785bd28dd2393b3f814c4691bc5b59ec36addde4a94204da423a"
+  },
+  {
+    "id": 21,
+    "kind": "rotated",
+    "rows": [
+      [
+        "Triglycerides",
+        "-20.99",
+        "mg/dL",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "Cholesterol",
+        "<8.81",
+        "\u00b5g/dL",
+        "1-95",
+        ""
+      ],
+      [
+        "Hemoglobin",
+        ">53.85",
+        "\u00d710\u00b3/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "T4",
+        ".45",
+        "\u00b5mol/L",
+        "1-95",
+        "L"
+      ],
+      [
+        "Sodium",
+        "2.45e-9",
+        "g/dL",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Inconclusive",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 270,
+    "ext": "png",
+    "sha": "9e89a72c6b14b912c4cb7f8204443fc94bf20c64db3fe94b703ce8797ff367db"
+  },
+  {
+    "id": 22,
+    "kind": "pdf",
+    "rows": [
+      [
+        "ALP",
+        "-05.40",
+        "\u00b5mol/L",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "Vitamin B12",
+        "<47.96",
+        "\u00b5IU/mL",
+        "1-95",
+        ""
+      ],
+      [
+        "WBC",
+        ">47.36",
+        "cells/mm\u00b3",
+        "1-95",
+        ""
+      ],
+      [
+        "Calcium",
+        ".12",
+        "g/dL",
+        "1-95",
+        "L"
+      ],
+      [
+        "LDL",
+        "51.87e-9",
+        "\u00b5mol/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Positive",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "pdf",
+    "sha": "ba6d1b639f2af06288c4de19a22b8dd4577499cc7b427d140e7ca7e16cafe0f7"
+  },
+  {
+    "id": 23,
+    "kind": "scan",
+    "rows": [
+      [
+        "AST",
+        "-01.35",
+        "\u00b5g/dL",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "MCHC",
+        "<93.34",
+        "mmol/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Random glucose",
+        ">18.34",
+        "\u00d710\u00b3/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "Hemoglobin",
+        ".03",
+        "\u00b5IU/mL",
+        "1-95",
+        "L"
+      ],
+      [
+        "Fasting glucose",
+        "50.28e-9",
+        "mEq/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Negative",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "pdf",
+    "sha": "54ecd1f12a28337f1a6abb8f31802afa28e0dc12cf61a980b3ba36f681e5ea6a"
+  },
+  {
+    "id": 24,
+    "kind": "photo",
+    "rows": [
+      [
+        "TSH",
+        "-36.55",
+        "mEq/L",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "AST",
+        "<96.95",
+        "g/dL",
+        "1-95",
+        ""
+      ],
+      [
+        "Urea",
+        ">33.91",
+        "\u00d710\u00b3/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "Sodium",
+        ".01",
+        "\u00b5mol/L",
+        "1-95",
+        "L"
+      ],
+      [
+        "Random glucose",
+        "3.54e-9",
+        "ng/mL",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Detected",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "jpeg",
+    "sha": "ca9d45828da3388bbd3336b38b67abdee67047ce29ef29bea8a8395aeb9873a8"
+  },
+  {
+    "id": 25,
+    "kind": "grid",
+    "rows": [
+      [
+        "Urea",
+        "-2.45",
+        "mmol/L",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "Random glucose",
+        "<97.37",
+        "\u00b5g/dL",
+        "1-95",
+        ""
+      ],
+      [
+        "Hemoglobin",
+        ">5.55",
+        "\u00d710\u00b3/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "T3",
+        ".01",
+        "ng/mL",
+        "1-95",
+        "L"
+      ],
+      [
+        "MCH",
+        "89.87e-9",
+        "ng/mL",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Not detected",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "png",
+    "sha": "94449c8d681449836f9ca92bb0a33465039adb557b9af2a807951e63a013b3ee"
+  },
+  {
+    "id": 26,
+    "kind": "small",
+    "rows": [
+      [
+        "MCV",
+        "-85.32",
+        "mg/dL",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "Hemoglobin",
+        "<2.97",
+        "\u00b5g/dL",
+        "1-95",
+        ""
+      ],
+      [
+        "MCH",
+        ">16.35",
+        "\u00d710\u2076/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "MCHC",
+        ".51",
+        "mEq/L",
+        "1-95",
+        "L"
+      ],
+      [
+        "ALP",
+        "91.93e-9",
+        "\u00b5g/dL",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Reactive",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "png",
+    "sha": "eb2338f0fe2bc384814a4e92fa798c18cd07f8b1f393642d2c7228de5984bd00"
+  },
+  {
+    "id": 27,
+    "kind": "gaps",
+    "rows": [
+      [
+        "TSH",
+        "",
+        "\u00b5mol/L",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "ALP",
+        "<90.26",
+        "",
+        "1-95",
+        ""
+      ],
+      [
+        "Haematocrit",
+        ">23.49",
+        "\u00d710\u00b3/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "Vitamin B12",
+        ".85",
+        "ng/mL",
+        "1-95",
+        "L"
+      ],
+      [
+        "Cholesterol",
+        "27.01e-9",
+        "U/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Non-reactive",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "png",
+    "sha": "fc69dc56c8935b79c4fd6c17884cdb798709e6aeac49c049a7baf1ed1f66485a"
+  },
+  {
+    "id": 28,
+    "kind": "collision",
+    "rows": [
+      [
+        "MCV",
+        "-47.85",
+        "\u00b5mol/L",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "Vitamin D",
+        "<88.69",
+        "\u00b5IU/mL",
+        "1-95",
+        ""
+      ],
+      [
+        "Platelet count",
+        ">12.96",
+        "\u00d710\u00b3/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "Urea",
+        ".61",
+        "U/L",
+        "1-95",
+        "L"
+      ],
+      [
+        "HDL",
+        "36.61e-9",
+        "\u00b5g/dL",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Present",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "png",
+    "sha": "10b065a931b5f761bc0eb27e4c99a9265ad3f30781c602f769ad75617b0fa291"
+  },
+  {
+    "id": 29,
+    "kind": "negative",
+    "rows": [
+      [
+        "Urea",
+        "-11.87",
+        "ng/mL",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "MCHC",
+        "<56.05",
+        "U/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Vitamin D",
+        ">37.62",
+        "\u00d710\u00b3/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "Random glucose",
+        ".43",
+        "mEq/L",
+        "1-95",
+        "L"
+      ],
+      [
+        "Cholesterol",
+        "12.97e-9",
+        "\u00b5IU/mL",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Absent",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "png",
+    "sha": "08247a28f8b70c685c9ea9238ff4aa5c512438d8fff2fb0f6cd949fc85b7553e"
+  },
+  {
+    "id": 30,
+    "kind": "headerless",
+    "rows": [
+      [
+        "TSH",
+        "-22.22",
+        "\u00b5g/dL",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "AST",
+        "<59.81",
+        "g/dL",
+        "1-95",
+        ""
+      ],
+      [
+        "HbA1c",
+        ">93.07",
+        "\u00d710\u2076/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "Hemoglobin",
+        ".97",
+        "mmol/L",
+        "1-95",
+        "L"
+      ],
+      [
+        "T4",
+        "9.53e-9",
+        "U/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Trace",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "png",
+    "sha": "547c57e02a158d00b24611313fcbe1fcf5fcc8751c5a04fad72f0997ce2c30a0"
+  },
+  {
+    "id": 31,
+    "kind": "rotated",
+    "rows": [
+      [
+        "MCV",
+        "-83.44",
+        "\u00b5g/dL",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "Creatinine",
+        "<18.20",
+        "mg/dL",
+        "1-95",
+        ""
+      ],
+      [
+        "Platelet count",
+        ">26.22",
+        "\u00d710\u00b3/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "MCHC",
+        ".17",
+        "\u00b5g/dL",
+        "1-95",
+        "L"
+      ],
+      [
+        "HbA1c",
+        "1.50e-9",
+        "mEq/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Indeterminate",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 90,
+    "ext": "png",
+    "sha": "7061f3650b4d2fa198e8d0341960c1b98d388280fd1524b30db6636f556e2bc0"
+  },
+  {
+    "id": 32,
+    "kind": "multipage",
+    "rows": [
+      [
+        "T4",
+        "-84.51",
+        "\u00b5IU/mL",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "LDL",
+        "<97.14",
+        "U/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Vitamin D",
+        ">45.07",
+        "cells/mm\u00b3",
+        "1-95",
+        ""
+      ],
+      [
+        "T3",
+        ".35",
+        "mg/dL",
+        "1-95",
+        "L"
+      ],
+      [
+        "Fasting glucose",
+        "50.48e-9",
+        "U/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Inconclusive",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "pdf",
+    "sha": "b49666714eee02b2141e7c3eecdfc1951296440b61e3901bae36a0dea4710419"
+  },
+  {
+    "id": 33,
+    "kind": "scan",
+    "rows": [
+      [
+        "ALT",
+        "-14.58",
+        "\u00b5IU/mL",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "Haematocrit",
+        "<55.45",
+        "U/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Cholesterol",
+        ">27.64",
+        "\u00d710\u2076/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "RBC",
+        ".83",
+        "g/dL",
+        "1-95",
+        "L"
+      ],
+      [
+        "HbA1c",
+        "02.29e-9",
+        "mmol/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Positive",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "pdf",
+    "sha": "dfa382ef9119103ee79db473cd38e5311f02229d6d8afdf187b74ce91ef42f03"
+  },
+  {
+    "id": 34,
+    "kind": "photo",
+    "rows": [
+      [
+        "Haemoglobin",
+        "-41.81",
+        "mEq/L",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "T4",
+        "<40.44",
+        "U/L",
+        "1-95",
+        ""
+      ],
+      [
+        "AST",
+        ">29.03",
+        "\u00d710\u00b3/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "Urea",
+        ".46",
+        "\u00b5mol/L",
+        "1-95",
+        "L"
+      ],
+      [
+        "MCH",
+        "20.40e-9",
+        "\u00b5IU/mL",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Negative",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "jpeg",
+    "sha": "b5e29545dcf0ad57f8bb59d16d36e3e470bf0df97a2e4820bd21845ca1434196"
+  },
+  {
+    "id": 35,
+    "kind": "grid",
+    "rows": [
+      [
+        "Fasting glucose",
+        "-35.42",
+        "\u00b5mol/L",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "Sodium",
+        "<89.40",
+        "ng/mL",
+        "1-95",
+        ""
+      ],
+      [
+        "T4",
+        ">80.01",
+        "\u00d710\u00b3/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "ALT",
+        ".99",
+        "\u00b5mol/L",
+        "1-95",
+        "L"
+      ],
+      [
+        "TSH",
+        "0.01e-9",
+        "\u00b5mol/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Detected",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "png",
+    "sha": "29b3aa93e535be79a9d5c0a52199bcee69f59b76f8727df0c3bfe71cdbded12e"
+  },
+  {
+    "id": 36,
+    "kind": "small",
+    "rows": [
+      [
+        "Sodium",
+        "-6.93",
+        "ng/mL",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "Creatinine",
+        "<51.99",
+        "\u00b5mol/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Haemoglobin",
+        ">09.03",
+        "\u00d710\u00b3/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "Vitamin D",
+        ".93",
+        "\u00b5mol/L",
+        "1-95",
+        "L"
+      ],
+      [
+        "LDL",
+        "35.53e-9",
+        "g/dL",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Not detected",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "png",
+    "sha": "72b33b3f2047768239cab74f6e667b575cc4ae96d63f9e2438b5767deb0f3ee7"
+  },
+  {
+    "id": 37,
+    "kind": "gaps",
+    "rows": [
+      [
+        "MCV",
+        "",
+        "U/L",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "Hemoglobin",
+        "<23.42",
+        "",
+        "1-95",
+        ""
+      ],
+      [
+        "ALP",
+        ">05.43",
+        "\u00d710\u00b3/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "Platelet count",
+        ".49",
+        "U/L",
+        "1-95",
+        "L"
+      ],
+      [
+        "Random glucose",
+        "86.44e-9",
+        "mmol/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Reactive",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "png",
+    "sha": "22d65fd10999cd048c6a64e604d2588ab18b980752bccb9522075c2e8fc7cd4d"
+  },
+  {
+    "id": 38,
+    "kind": "collision",
+    "rows": [
+      [
+        "Calcium",
+        "-84.24",
+        "g/dL",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "Fasting glucose",
+        "<13.05",
+        "mmol/L",
+        "1-95",
+        ""
+      ],
+      [
+        "RBC",
+        ">46.64",
+        "\u00d710\u00b3/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "Total bilirubin",
+        ".58",
+        "U/L",
+        "1-95",
+        "L"
+      ],
+      [
+        "Haemoglobin",
+        "85.50e-9",
+        "g/dL",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Non-reactive",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "png",
+    "sha": "81fad51c5a02fc2a190dd0222645c343f17b8d32f13f251fbd37c503a8c962a3"
+  },
+  {
+    "id": 39,
+    "kind": "negative",
+    "rows": [
+      [
+        "Vitamin B12",
+        "-23.47",
+        "mg/dL",
+        "-9.0-9.0",
+        ""
+      ],
+      [
+        "HbA1c",
+        "<29.32",
+        "mmol/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Vitamin D",
+        ">85.44",
+        "\u00d710\u00b3/\u00b5L",
+        "1-95",
+        ""
+      ],
+      [
+        "T4",
+        ".96",
+        "\u00b5mol/L",
+        "1-95",
+        "L"
+      ],
+      [
+        "Haematocrit",
+        "26.02e-9",
+        "mEq/L",
+        "1-95",
+        ""
+      ],
+      [
+        "Nitrite",
+        "Present",
+        "",
+        "Negative",
+        ""
+      ]
+    ],
+    "angle": 0,
+    "ext": "png",
+    "sha": "65d97ec99d9215aae2e404c857a27e1e9acf24012954f257e8a0036fbd31fa1b"
+  }
+]

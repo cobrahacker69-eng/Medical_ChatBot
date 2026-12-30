@@ -3,14 +3,42 @@ from statistics import median
 from time import perf_counter
 
 
+def suppress_grid(im):
+    """Remove only repeated thin, nearly full-span rules on a working copy."""
+    from PIL import Image, ImageDraw
+
+    def rules(size):
+        with im.resize(size, Image.Resampling.BOX) as strip:
+            hits = [i for i, p in enumerate(strip.get_flattened_data()) if p < 65]
+        runs = []
+        for i in hits:
+            if not runs or i > runs[-1][-1]+1:
+                runs.append([])
+            runs[-1].append(i)
+        if 3 <= len(runs) <= 40 and all(len(r) <= 5 for r in runs):
+            return hits
+        return []
+
+    ys = rules((1, im.height))
+    xs = rules((im.width, 1)) if ys else []
+    if xs:
+        draw = ImageDraw.Draw(im)
+        for y in ys:
+            draw.line((0, y, im.width, y), fill=255)
+        for x in xs:
+            draw.line((x, 0, x, im.height), fill=255)
+    return bool(xs)
+
+
 def orientation(im,engine):
     from PIL import Image,ImageFilter,ImageStat
     probe=im.copy()
+    ruled = suppress_grid(probe)
     probe.thumbnail((960,960))
     if probe.width<700 and probe.height<700:
         probe=probe.resize((probe.width*2,probe.height*2))
     lo,hi=probe.getextrema()
-    warnings=[]
+    warnings=["Table rules suppressed. Verify column boundaries against the original."] if ruled else []
     if min(im.size)<300:
         warnings.append("Low resolution. Use a larger image.")
     if hi-lo<65:
