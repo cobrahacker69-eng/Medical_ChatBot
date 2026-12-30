@@ -2,7 +2,7 @@
 {% from "controls.html" import token, confirm with context %}
 {% block content %}
 <p class="eyebrow">Health profile / {{ session.label }}</p>
-<h1>Manage health memory</h1>
+<div class="archive-title"><small>Personal context</small><h1>Manage health memory</h1></div>
 <p>Synthetic entries only. Everything here is self-reported. Missing allergies are unknown. No diagnosis or prescription is verified.</p>
 <a href="/settings#data">Manage consent</a>
 {% if not allowed %}<p>Memory is off. No information is collected from chat.</p>

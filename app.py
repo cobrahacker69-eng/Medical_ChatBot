@@ -185,6 +185,14 @@ def unsupported_media(_error):
     return render_dashboard("Unsupported submission format. Use the symptom form; JSON and files are not supported.", 415)
 
 
+@app.errorhandler(404)
+def missing_page(error):
+    if request.path.startswith("/api/") or request.accept_mimetypes.best != "text/html":
+        return error
+    return render_template("unavailable.html", status=404,
+                           message="The page you requested is unavailable. Check the address or return to MedInsight."), 404
+
+
 @app.errorhandler(403)
 @app.errorhandler(429)
 def blocked(error):
@@ -192,6 +200,8 @@ def blocked(error):
                else "Local access only. Refresh the page and retry.")
     if request.path.startswith("/api/"):
         return failure(message, error.code)
+    if request.accept_mimetypes.best == "text/html":
+        return render_template("unavailable.html", status=error.code, message=message), error.code
     return message, error.code
 
 

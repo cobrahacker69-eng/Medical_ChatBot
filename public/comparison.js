@@ -82,6 +82,14 @@ window.showComparison=(root,items,categoryFor)=>{
       path.setAttribute("vector-effect","non-scaling-stroke");
       line.append(path);
       chart.append(line);
+      add(trend,"small",points[0].date+" → "+points.at(-1).date+" · Axis "+low+" – "+high+" "+points[0].row.unit);
+      chart.onkeydown=e=>{
+        if(!["ArrowRight","ArrowLeft","Home","End"].includes(e.key))return;
+        e.preventDefault();
+        const dots=[...chart.querySelectorAll("button")];
+        const next=dots.indexOf(e.target)+(e.key==="ArrowRight"?1:-1);
+        dots[e.key==="Home"?0:e.key==="End"?dots.length-1:Math.max(0,Math.min(dots.length-1,next))].focus();
+      };
       for(const p of points){
         const label=p.date+" · "+p.row.value+" "+p.row.unit+" · "+p.row.report.slice(0,8);
         add(list,"li",label);

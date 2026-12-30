@@ -20,6 +20,7 @@
   <progress id="doc-progress" hidden max="100" aria-label="Upload progress"></progress>
   <div class="doc-heading"><h3>Files in this session</h3><button id="doc-refresh">Refresh</button></div>
   <input id="doc-filter" class="lookup" placeholder="Filter by file name, report ID, date or format" autocomplete="off" aria-label="Filter temporary files">
+  <div class="file-tools"><label>Format<select id="doc-format"><option value="">All formats</option><option value="pdf">PDF</option><option value="image">Images</option></select></label><label>Uploaded on<input type="date" id="doc-date"></label><button type="button" id="doc-clear">Clear</button></div>
   <small id="doc-matches" role="status"></small>
   <div id="doc-list" aria-live="polite">Checking temporary documents…</div>
   <dialog id="doc-viewer" aria-labelledby="doc-heading">

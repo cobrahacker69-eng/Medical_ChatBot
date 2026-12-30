@@ -548,6 +548,9 @@
   function card(item) {
     const row = document.createElement("div");
     row.className = "doc-item";
+    row.dataset.format=item.kind==="pdf"?"pdf":"image";
+    const local=new Date(item.created);
+    row.dataset.day=[local.getFullYear(),String(local.getMonth()+1).padStart(2,"0"),String(local.getDate()).padStart(2,"0")].join("-");
     const info = document.createElement("div");
     const title = document.createElement("strong");
     title.textContent = "Report "+item.id.slice(0,8)+" · "+item.filename + " · " + item.kind.toUpperCase() + " · " + size(item.size);
@@ -605,11 +608,17 @@
   function filterFiles(){
     const term=fileQuery.value.trim().toLowerCase();
     const cards=[...list.children];
-    for(const card of cards)card.hidden=!card.firstChild.textContent.toLowerCase().includes(term);
+    const format=get("format").value, day=get("date").value;
+    for(const card of cards)card.hidden=(format&&card.dataset.format!==format)||(day&&card.dataset.day!==day)||!card.firstChild.textContent.toLowerCase().includes(term);
     const matches=cards.filter(card=>!card.hidden).length;
-    get("matches").textContent=term&&cards.length?(matches?matches+" matching files":"No matching files. Clear your search."):"";
+    get("matches").textContent=(term||format||day)&&cards.length?(matches?matches+" matching files":"No matching files. Clear your search."):"";
   }
-  fileQuery.oninput=filterFiles;
+  fileQuery.oninput=get("format").onchange=get("date").onchange=filterFiles;
+  get("clear").onclick=()=>{
+    fileQuery.value=get("format").value=get("date").value="";
+    filterFiles();
+    fileQuery.focus();
+  };
   function inventory(items){
     const values=items ? [items.length,items.filter(i=>i.extraction_available).length,
       items.filter(i=>i.extraction==="extracting").length] : ["—","—","—"];

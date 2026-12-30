@@ -1,0 +1,344 @@
+{
+  "controls": {
+    "dashboard": [
+      "a.#workspace",
+      "button.hide",
+      "button.new",
+      "a./library",
+      "a./health",
+      "form./library",
+      "input.query",
+      "button.find-pages",
+      "a./dashboard",
+      "a./",
+      "a./assessment",
+      "a./care",
+      "a./emergency",
+      "a./reports",
+      "a./settings",
+      "summary.Temporary chats",
+      "input.find-history",
+      "button.details",
+      "a./settings#account",
+      "button.Switch to dark mode",
+      "button.Start new temporary chat",
+      "button.New saved chat",
+      "a./settings#data",
+      "a./timeline",
+      "a./account#choices",
+      "button.show",
+      "button.search-top",
+      "a.Account settings",
+      "button.Switch to light mode"
+    ],
+    "health": [
+      "a.#workspace",
+      "button.hide",
+      "button.new",
+      "a./library",
+      "a./health",
+      "button.find-pages",
+      "a./dashboard",
+      "a./",
+      "a./assessment",
+      "a./care",
+      "a./emergency",
+      "a./reports",
+      "a./settings",
+      "summary.Temporary chats",
+      "input.find-history",
+      "button.details",
+      "a./settings#account",
+      "button.Switch to dark mode",
+      "a./settings#data",
+      "form.Age group\nUnspecified\nUnder 18\n18-39\n40-64\n65+\nCare pre",
+      "select.age",
+      "input.preference",
+      "button.Save personal details",
+      "summary.Add entry",
+      "form.FORM",
+      "input.name",
+      "select.status",
+      "input.notes",
+      "button.BUTTON",
+      "input.dose",
+      "input.frequency",
+      "button.Clear health profile",
+      "button.show",
+      "button.search-top",
+      "a.Account settings",
+      "button.Switch to light mode"
+    ],
+    "library": [
+      "a.#workspace",
+      "button.hide",
+      "button.new",
+      "a./library",
+      "a./health",
+      "button.find-pages",
+      "a./dashboard",
+      "a./",
+      "a./assessment",
+      "a./care",
+      "a./emergency",
+      "a./reports",
+      "a./settings",
+      "summary.Temporary chats",
+      "input.find-history",
+      "button.details",
+      "a./settings#account",
+      "button.Switch to dark mode",
+      "button.New saved chat",
+      "button.New temporary chat",
+      "form.Search titles\nSearch",
+      "input.query",
+      "button.Search",
+      "form.FORM",
+      "button.Delete all saved conversations",
+      "button.show",
+      "button.search-top",
+      "a.Account settings",
+      "button.Switch to light mode"
+    ],
+    "timeline": [
+      "a.#workspace",
+      "button.show",
+      "button.Switch to dark mode",
+      "a./emergency",
+      "a./library",
+      "form.Day (UTC)\nFilter\nShow all",
+      "input.day",
+      "button.Filter",
+      "a./timeline",
+      "button.hide",
+      "button.new",
+      "a./health",
+      "a./dashboard",
+      "a./",
+      "a./assessment",
+      "a./care",
+      "a./reports",
+      "a./settings",
+      "summary.Temporary chats",
+      "input.find-history",
+      "button.details",
+      "a./settings#account",
+      "button.search-top",
+      "a.Account settings",
+      "button.Switch to light mode"
+    ],
+    "settings": [
+      "a.#workspace",
+      "button.hide",
+      "button.new",
+      "a./library",
+      "a./health",
+      "form./library",
+      "input.query",
+      "button.find-pages",
+      "a./dashboard",
+      "a./",
+      "a./assessment",
+      "a./care",
+      "a./emergency",
+      "a./reports",
+      "a./settings",
+      "summary.Temporary chats",
+      "input.find-history",
+      "button.details",
+      "a./settings#account",
+      "button.Switch to dark mode",
+      "a.#account",
+      "a.#appearance",
+      "a.#data",
+      "a.#manage",
+      "a./account",
+      "a./change-password",
+      "a./account#choices",
+      "form./logout",
+      "button.Sign out",
+      "button.☀ Light",
+      "button.☾ Dark",
+      "button.◫ System",
+      "input.reduce",
+      "input.large",
+      "input.contrast",
+      "button.Withdraw and delete saved conversations",
+      "button.Withdraw and delete health memory",
+      "button.Export my data",
+      "button.Clear saved chats and health profile",
+      "button.privacy-link",
+      "button.show",
+      "button.search-top",
+      "a.Account settings",
+      "button.Switch to light mode"
+    ],
+    "account": [
+      "a./",
+      "button.Switch to dark mode",
+      "a./emergency",
+      "a./settings",
+      "form.Display name\nSave changes →",
+      "input.name",
+      "button.Save changes →",
+      "a./settings#account",
+      "a./settings#data",
+      "form.I acknowledge the terms and privacy notice\nAllow select",
+      "input.notice",
+      "input.external_ai",
+      "a./notice",
+      "button.Save privacy choices →",
+      "a./change-password",
+      "form./logout",
+      "button.Sign out",
+      "button.Switch to light mode"
+    ],
+    "change-password": [
+      "a./",
+      "button.Switch to dark mode",
+      "a./emergency",
+      "a./settings",
+      "form.Email me a code →",
+      "button.Email me a code →",
+      "form.Cancel and return to Settings",
+      "button.Cancel and return to Settings",
+      "a./notice",
+      "button.Switch to light mode"
+    ],
+    "reports": [
+      "a.#workspace",
+      "button.show",
+      "button.Switch to dark mode",
+      "a./emergency",
+      "a./timeline",
+      "button.open-guide",
+      "button.compare-open",
+      "a.#doc-drop",
+      "a.#doc-list",
+      "button.trend-open",
+      "button.doc-browse",
+      "input.doc-ack",
+      "button.doc-upload",
+      "button.doc-refresh",
+      "input.doc-filter",
+      "select.doc-format",
+      "input.doc-date",
+      "button.doc-clear",
+      "button.Open full chat",
+      "button.search-top",
+      "a.Account settings",
+      "button.hide",
+      "button.new",
+      "a./library",
+      "a./health",
+      "a./dashboard",
+      "a./",
+      "a./assessment",
+      "a./care",
+      "a./reports",
+      "a./settings",
+      "summary.Temporary chats",
+      "input.find-history",
+      "button.details",
+      "a./settings#account",
+      "button.Switch to light mode"
+    ]
+  },
+  "issues": [],
+  "timings": [
+    [
+      "/sign-in",
+      652
+    ],
+    [
+      "/health",
+      165
+    ],
+    [
+      "/library",
+      153
+    ],
+    [
+      "/timeline",
+      146
+    ],
+    [
+      "/settings",
+      163
+    ],
+    [
+      "/account",
+      95
+    ],
+    [
+      "/change-password",
+      91
+    ],
+    [
+      "/dashboard",
+      166
+    ],
+    [
+      "/dashboard",
+      138
+    ],
+    [
+      "/dashboard",
+      321
+    ],
+    [
+      "/dashboard",
+      244
+    ],
+    [
+      "/dashboard",
+      195
+    ],
+    [
+      "/dashboard",
+      150
+    ],
+    [
+      "/dashboard",
+      130
+    ],
+    [
+      "/dashboard",
+      178
+    ],
+    [
+      "/library",
+      137
+    ],
+    [
+      "/dashboard",
+      204
+    ],
+    [
+      "/dashboard",
+      243
+    ],
+    [
+      "/reports",
+      216
+    ],
+    [
+      "/reports",
+      209
+    ],
+    [
+      "/settings",
+      176
+    ],
+    [
+      "/health",
+      196
+    ],
+    [
+      "/settings",
+      229
+    ]
+  ],
+  "layouts": 80,
+  "fixtureLogout": true
+}

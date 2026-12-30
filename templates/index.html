@@ -1,23 +1,27 @@
 {% extends "base.html" %}
-{% block scripts %}<script defer src="/script.js"></script>{% endblock %}
+{% block scripts %}<script defer src="/script.js?v=62"></script>{% endblock %}
 {% block content %}
-<p class="eyebrow">{{ icon("pulse") }} Symptom checker</p>
+<div class="assessment-lead"><p class="eyebrow">{{ icon("pulse") }} Symptom checker</p>
 <h1>Describe your symptoms</h1>
 <p>A separate, one-time assessment. This prototype is not clinically validated.</p>
+</div>
 {% if error %}
 <div class="alert" id="validation-error" role="alert">{{ error }}</div>
 {% endif %}
 
 <section class="panel intake-panel" id="triage-form">
-    <div class="safety-notice">
+    <div class="safety-notice"><h2>Before you start</h2>
         <p id="medical-limitations">{{ disclaimer }} Use synthetic examples; do not enter names or real patient information.</p>
         <p><strong>{{ safety_warning }}</strong> <a href="/emergency">Read emergency guidance</a>.</p>
     </div>
     <form action="/analyze" method="POST" class="triage-form">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="step-track"><b>01 · Describe</b><span>02 · Review</span></div>
         <label for="symptoms">Describe current symptoms, duration and severity</label>
         <p id="input-help">Up to {{ max_symptom_length }} characters. State clearly which symptoms are absent or happened in the past.</p>
         <textarea id="symptoms" name="symptoms" maxlength="{{ max_symptom_length }}" aria-describedby="medical-limitations input-help{% if error %} validation-error{% endif %}" {% if error %}aria-invalid="true"{% endif %} placeholder="Enter synthetic symptoms, duration, severity, and relevant context..." required>{{ symptoms }}</textarea>
+        <div class="compose-tools">
+        <input id="chip-search" type="search" placeholder="Find a symptom shortcut" aria-label="Find a symptom shortcut" autocomplete="off">
         <div class="chip-row">
             <button type="button" class="chip">Fever</button>
             <button type="button" class="chip">Cough</button>
@@ -25,12 +29,18 @@
             <button type="button" class="chip">Vomiting</button>
             <button type="button" class="chip">Chest pain</button>
         </div>
+        <small id="chip-note" role="status"></small>
+        <details class="context-tools"><summary>Add severity or duration to your text</summary>
+          <div class="chip-row">{% for phrase in ['Mild','Moderate','Severe','Since today','For two days','For a week'] %}<button class="chip" type="button">{{ phrase }}</button>{% endfor %}</div>
+        </details></div>
         <div class="sample-cases">
             {% for case in quick_cases %}
             <button type="button" class="sample-case" data-text="{{ case.text }}">{{ case.label }}</button>
             {% endfor %}
         </div>
-        <button type="submit">Analyze symptoms</button>
+        <div class="review-tools"><button type="button" id="read-back" aria-expanded="false">Review text</button><output id="word-meter"></output></div>
+        <div id="read-panel" hidden><strong>02 · Check timing, severity and any missing details</strong><p></p><button type="button">Edit description</button></div>
+        <button class="primary" type="submit">Analyze symptoms</button>
     </form>
 </section>
 

@@ -1,0 +1,4 @@
+Baseline fcbaab9. Inventory from Flask and 18 templates covers access, dashboard, chat, assessment and results, care, emergency, reports and reader dialogs, settings, health, library and timeline. Captured 224 configurations. Implementation underway.
+Shared interface, assessment, directory, emergency, files, settings, access and archive layouts implemented. First visual review found narrow settings links, a misplaced care wrapper and gradient fallback flags. Corrections applied. Regression and fixture replays underway.
+433/433 regression tests passed after updating the assessment asset URL assertion. Final Chromium run 224/224 with no reported overflow, warnings or script errors. Account launcher restarted. Final document and archive CSS checks in progress.
+Document, expiry and member browser replays passed after final layout work. See [report](REPORT.md) for timing caveats and review status. Local checkpoint only. Await visual acceptance.

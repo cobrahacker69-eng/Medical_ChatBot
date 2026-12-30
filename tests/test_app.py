@@ -42,7 +42,7 @@ class FlaskTests(unittest.TestCase):
     def test_asset_links_preserved(self):
         html = self.client.get("/assessment").get_data(as_text=True)
         self.assertIn('href="/style.css"', html)
-        self.assertIn('src="/script.js"', html)
+        self.assertIn('src="/script.js?v=62"', html)
 
     def test_valid_submission(self):
         response = self.client.post("/analyze", data={"symptoms": "vomiting and diarrhoea"})

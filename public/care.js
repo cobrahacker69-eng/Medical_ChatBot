@@ -3,6 +3,47 @@
 const careForm = byId("care-search");
 const careResults = byId("care-results");
 let searchId = 0;
+const tabs=careForm.querySelector?.(".facility-tabs");
+if(tabs){
+  const kind=byId("kind");
+  for(const option of kind.options){
+    const b=element("button",option.textContent);
+    b.type="button";
+    b.onclick=()=>{kind.value=option.value;kind.dispatchEvent(new Event("change"));};
+    tabs.append(b);
+  }
+  function sync(){
+    [...tabs.children].forEach((b,i)=>b.setAttribute("aria-pressed",String(kind.selectedIndex===i)));
+  }
+  kind.onchange=sync;
+  sync();
+  tabs.hidden=false;
+}
+function overview(rows){
+  const points=rows.filter(r=>Number.isFinite(r.latitude)&&Number.isFinite(r.longitude));
+  if(!points.length)return;
+  const box=element("details","","geo");
+  const plot=element("div","","geo-plot");
+  box.append(element("summary","Show relative locations"),element("p","North up · Numbered listings with coordinates only. Points can overlap. Open Directions for a street map."),plot);
+  const x=points.map(r=>r.longitude),y=points.map(r=>r.latitude);
+  const at=(a,v)=>Math.max(...a)===Math.min(...a)?50:10+80*(v-Math.min(...a))/(Math.max(...a)-Math.min(...a));
+  for(const r of points){
+    const i=rows.indexOf(r);
+    const pin=element("button",String(i+1));
+    pin.type="button";
+    pin.title=r.name;
+    pin.setAttribute("aria-label","Select "+r.name);
+    pin.style.left=at(x,r.longitude)+"%";
+    pin.style.bottom=at(y,r.latitude)+"%";
+    pin.onclick=()=>{
+      const select=byId("pick-"+i);
+      if(select.getAttribute("aria-pressed")!=="true")select.click();
+      select.focus();
+    };
+    plot.append(pin);
+  }
+  careResults.append(box);
+}
 
 function beginSearch() {
   byId("sorting").hidden = true;
@@ -47,7 +88,8 @@ async function findCare(location, id) {
       if (byId("sort").value === "name") rows.sort((a,b) => a.name.localeCompare(b.name));
       careResults.replaceChildren(element("h2", category + " results (" + rows.length + ")"
         + (location.area ? " in " + location.area : " near your device")));
-      for (const item of rows) {
+      overview(rows);
+      for (const [i,item] of rows.entries()) {
         const card = element("article", "", "source");
         card.append(element("strong", item.name), element("p", item.address || "Street address unavailable"));
         if (item.latitude != null) card.append(element("p", item.latitude + ", " + item.longitude));
@@ -58,7 +100,15 @@ async function findCare(location, id) {
         link.href = item.directions;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
-        card.append(link);
+        const pick=element("button","Select "+(i+1),"pick-place");
+        pick.id="pick-"+i;
+        pick.setAttribute("aria-pressed","false");
+        pick.onclick=()=>{
+          const selected=pick.getAttribute("aria-pressed")==="true";
+          for(const b of careResults.querySelectorAll(".pick-place"))b.setAttribute("aria-pressed","false");
+          pick.setAttribute("aria-pressed",String(!selected));
+        };
+        card.append(pick,link);
         if (item.source) {
           const source = element("a", "OSM record ↗");
           source.href = item.source;

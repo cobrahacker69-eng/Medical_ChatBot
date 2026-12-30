@@ -11,10 +11,10 @@
   <script defer src="/access.js?v=6x"></script>
   <link rel="stylesheet" href="/theme.css?v=6x">
   <link rel="stylesheet" href="/interface.css">
-  <link rel="stylesheet" href="/studio.css?v=61">
-  <script defer src="/studio.js?v=61"></script>
+  <link rel="stylesheet" href="/studio.css?v=62">
+  <script defer src="/studio.js?v=62"></script>
 </head>
-<body class="access-page {% if view=='sign-in' %}front-door{% endif %}">
+<body data-access="{{ view }}" class="access-page {% if view=='sign-in' %}front-door{% endif %}">
 {% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
 {% macro field(key,label,type='text',auto='off',value='') %}
 <label for="{{ key }}">{{ label }}</label>
@@ -68,7 +68,15 @@
 <svg class="contours" viewBox="0 0 340 280" aria-hidden="true">
 {% for n in range(12) %}<ellipse cx="165" cy="139" rx="{{ 72+n*9 }}" ry="{{ 28+n*8 }}" transform="rotate({{ -56+n*3 }} 165 139)"/>{% endfor %}
 </svg>
-<div class="story">
+{% if view!='sign-in' %}
+<div class="access-art">
+  <span>{{ glyph('shield') }} MedInsight AI</span>
+  <h1>{{ {'register':'Your workspace','account':'Your profile','notice':'Your privacy','forgot':'Account recovery','reset':'A fresh start','change-password':'Account security','verify':'Check your inbox','resend':'Email verification'}.get(view,'Secure access') }}</h1>
+  <div class="secure-art">{{ glyph('shield') }}<i></i><i></i></div>
+  <p>Use a fictional profile for this prototype. Never share a password or verification code in chat.</p>
+  {% if view in ['account','change-password'] %}<a href="/settings">← Settings</a>{% endif %}
+</div>
+{% else %}<div class="story">
 <div class="tag">Your health education assistant</div>
 <h1>Understand more.<br><em>Ask better questions.</em></h1>
 <p>Describe symptoms, ask about a condition or unpack a medical term. MedInsight follows your conversation and helps you prepare for a clinician visit.</p>
@@ -86,7 +94,7 @@
 <li>{{ glyph('pin') }}<div><strong>Find care in Bengaluru</strong><p>Search mapped hospitals and clinics by area or location.</p></div></li>
 </ul>
 <p class="limit">Guest access needs no account. Chats are temporary. Use fictional examples only. MedInsight cannot diagnose illness and can miss emergencies.</p>
-</div>
+</div>{% endif %}
 </section>
 <section class="form-side">
 <div class="card" aria-labelledby="title">

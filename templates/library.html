@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "controls.html" import confirm, token with context %}
 {% block content %}
-<h1>Conversation history</h1>
+<div class="archive-title"><small>Saved conversations</small><h1>Conversation history</h1></div>
 {% if problem %}<section class="panel" role="alert">{{ problem }} <a href="/library">Retry</a> or <button data-temporary>Start temporary chat</button></section>
 {% elif allowed %}
 <div class="actions"><button class="primary" data-new-saved>New saved chat</button><button data-temporary>New temporary chat</button></div>

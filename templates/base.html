@@ -18,8 +18,8 @@
   {% block scripts %}{% endblock %}
   <link rel="stylesheet" href="/theme.css?v=6x">
   <link rel="stylesheet" href="/interface.css">
-  <link rel="stylesheet" href="/studio.css?v=61">
-  <script defer src="/studio.js?v=61"></script>
+  <link rel="stylesheet" href="/studio.css?v=62">
+  <script defer src="/studio.js?v=62"></script>
 </head>
 <body class="studio" data-route="{{ active }}">
 {% macro icon(name) -%}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#{{ name }}"/></svg>{%- endmacro %}
@@ -63,14 +63,6 @@
   </nav>
   {% if session.identity or session.guest %}
   {% if session.guest %}<a class="saved-nav" href="/sign-in">Sign in or create account</a>{% endif %}
-  <a class="rail-account" href="{{ '/settings#account' if session.identity else '/preferences' }}">
-    {% if session.identity %}
-    <strong>{{ session.label }}</strong>
-    <span>Signed in with {{ session.identity.provider }}</span>
-    {% else %}
-    <strong>Guest Mode</strong>
-    {% endif %}
-  </a>
   {% endif %}
   <details class="history" {% if not session.guest and not session.identity %}hidden{% endif %}>
     <summary>Temporary chats</summary>
@@ -84,6 +76,16 @@
     <p>Synthetic examples only. {% if synthetic() %}Saved chats use local test storage. Temporary chats are separate{% else %}Chats are temporary{% endif %} and expire after 20 minutes of inactivity.</p>
     <button id="details">Privacy &amp; data use</button>
   </section>
+  {% if session.identity or session.guest %}
+  <a class="rail-account" href="{{ '/settings#account' if session.identity else '/preferences' }}">
+    {% if session.identity %}
+    <strong>{{ session.label }}</strong>
+    <span>Signed in with {{ session.identity.provider }}</span>
+    {% else %}
+    <strong>Guest Mode</strong>
+    {% endif %}
+  </a>
+  {% endif %}
 </aside>
 <dialog id="page-search" aria-labelledby="find-heading">
   <button type="button" id="close-search">Close</button>

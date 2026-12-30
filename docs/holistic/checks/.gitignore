@@ -1,0 +1,10 @@
+screens/*.png
+!screens/compare-1280.png
+!screens/compare-390.png
+!screens/guide-mobile.png
+!screens/lab-1280-false.png
+!screens/lab-390-true.png
+!screens/health-1280-light.png
+!screens/library-1280-dark.png
+!screens/timeline-390-light.png
+screens/persistence/

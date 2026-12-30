@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block scripts %}{% if region %}<script defer src="/care.js?v=6x"></script>{% endif %}{% endblock %}
+{% block scripts %}{% if region %}<script defer src="/care.js?v=62"></script>{% endif %}{% endblock %}
 {% block content %}
 <section id="care">
-<p class="eyebrow">{{ icon("pin") }} Local directory</p>
+<div class="directory-hero"><div class="locator-art" aria-hidden="true">{{ icon("pin") }}</div><p class="eyebrow">{{ icon("pin") }} Local directory</p>
 <h1>Find medical care</h1>
-<p><a href="/emergency">Emergency?</a> Call local emergency services immediately. Do not wait for a search.</p>
+<p><a href="/emergency">Emergency?</a> Call local emergency services immediately. Do not wait for a search.</p></div>
 {% if region %}
 <form id="care-search" class="panel" autocomplete="off">
   <h2>{{ region.region or 'Regional' }} hospitals &amp; clinics</h2>
@@ -13,7 +13,7 @@
       <input id="area" list="areas" required minlength="2" maxlength="60" placeholder="Bengaluru">
       <datalist id="areas">{% for name in region.areas|sort %}<option value="{{ name }}">{% endfor %}</datalist>
     </label>
-    <label>Type of facility
+    <div class="facility-tabs" role="group" aria-label="Type of facility" hidden></div><label>Type of facility
       <select id="kind"><option value="hospital">Hospital</option><option value="medical_clinic">Clinic</option></select>
     </label>
     <label>Radius for device location

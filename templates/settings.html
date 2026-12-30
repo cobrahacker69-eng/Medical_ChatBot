@@ -2,6 +2,8 @@
 {% block content %}
 <p class="eyebrow">{{ icon("settings") }} Settings</p>
 <h1>Preferences &amp; privacy</h1>
+<nav class="settings-nav" aria-label="Settings categories"><a href="#account">Account</a><a href="#appearance">Appearance</a><a href="#data">Privacy</a><a href="#manage">Data</a></nav>
+<div class="preferences-grid">
 <section class="panel membership" id="account">
   <h2>Account</h2>
   {% if profile_saved %}<p role="status"><strong>Profile saved.</strong> Your display name is up to date.</p>{% endif %}
@@ -22,7 +24,7 @@
   <div class="member-actions"><a href="/sign-in">Sign in</a><a href="/register">Create account</a></div>
   {% endif %}
 </section>
-<section class="panel appearance"><h2>Appearance &amp; accessibility</h2>
+<section class="panel appearance" id="appearance"><h2>Appearance &amp; accessibility</h2>
   <p id="display-note" role="status">Display preferences stay in this browser.</p>
   <div hidden class="modes" role="group" aria-label="Quick appearance"><button data-mode="light">☀ Light</button><button data-mode="dark">☾ Dark</button><button data-mode="system">◫ System</button></div>
   <label>Theme <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
@@ -45,16 +47,17 @@
 <h3>External AI permission &middot; {{ "On" if sharing else "Off" }}</h3>
 <p>When enabled, Groq may receive eligible chat text and selected context. Profile records stay local.</p><a href="/account#choices">Manage sharing</a>
 </section>
-<section class="panel"><h2>Export &amp; deletion</h2>
+<section class="panel" id="manage"><h2>Export &amp; deletion</h2>
 <p>Download account name, decisions, saved messages and profile as private NDJSON. Protect the downloaded file. Excludes temporary chats and credentials.</p>
 {{ confirm('Export my data','export','','','Download a private copy to this device?') }}
 {{ confirm('Clear saved chats and health profile','purge') }}
 <p>Clearing leaves permissions intact. To request account deletion, contact the project operator through your verified account email. The operator must verify ownership, delete the Auth user and check linked records. No automated account deletion is available.</p></section>
 {% endif %}
 <div class="pair">
-  <section class="panel"><h2>Privacy</h2>
+  <section class="panel" {% if not grants %}id="data"{% endif %}><h2>Privacy</h2>
   {% if session.identity %}<a href="/account#choices">Manage external AI sharing</a>{% endif %}<p>Temporary chat content stays in server memory. Enabled services can receive selected information.</p><button id="privacy-link">Review data use</button></section>
-  <section class="panel"><h2>Data management</h2><p>Open Temporary chats to rename or delete individual threads. {% if not synthetic() %}Permanent history and exports are unavailable.{% endif %}</p></section>
+  <section class="panel" {% if not grants %}id="manage"{% endif %}><h2>Data management</h2><p>Open Temporary chats to rename or delete individual threads. {% if not synthetic() %}Permanent history and exports are unavailable.{% endif %}</p></section>
   <section class="panel"><h2>Medical safeguards</h2><p>Independent safety checks cannot be disabled. They can miss emergencies and are not clinically validated.</p></section>
+</div>
 </div>
 {% endblock %}

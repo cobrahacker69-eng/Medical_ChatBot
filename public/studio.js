@@ -35,6 +35,15 @@
   const compare=document.querySelector("#trend-open");
   if(compare)compare.onclick=()=>document.querySelector("#compare-open").click();
 
+  const code=document.querySelector("#code[autocomplete=one-time-code]");
+  if(code)code.addEventListener("paste",e=>{
+    const value=e.clipboardData?.getData("text").replace(/[\s-]/g,"");
+    if(/^[0-9]{6}$/.test(value)){
+      e.preventDefault();
+      code.value=value;
+      code.dispatchEvent(new Event("input",{bubbles:true}));
+    }
+  });
   const targets=document.querySelectorAll("[data-motion],[data-magnet],.front-stage,.orb");
   if(!targets.length)return;
   let pending=0, active=null;
