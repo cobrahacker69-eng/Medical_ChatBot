@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="color-scheme" content="light dark">
-  <script src="/theme.js?v=6x"></script>
+  <script src="/theme.js?v=61"></script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{{ page }} · MedInsight</title>
   <link rel="icon" href="/mark.svg">
@@ -11,8 +11,10 @@
   <script defer src="/access.js?v=6x"></script>
   <link rel="stylesheet" href="/theme.css?v=6x">
   <link rel="stylesheet" href="/interface.css">
+  <link rel="stylesheet" href="/studio.css?v=61">
+  <script defer src="/studio.js?v=61"></script>
 </head>
-<body class="access-page">
+<body class="access-page {% if view=='sign-in' %}front-door{% endif %}">
 {% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
 {% macro field(key,label,type='text',auto='off',value='') %}
 <label for="{{ key }}">{{ label }}</label>
@@ -41,10 +43,26 @@
 {%- endmacro %}
 <header>
 <a href="/" class="brand"><img src="/mark.svg" alt="" width="36" height="36">MedInsight AI</a>
-{% if view=='sign-in' %}<nav><a href="#about">About MedInsight</a><a href="#features">Features</a><a href="#steps">How it works</a></nav>{% endif %}
+{% if view=='sign-in' %}<nav><a href="#about">About MedInsight</a><a href="#title">Sign in</a><a href="#features">Features</a><a href="#steps">How it works</a></nav>{% endif %}
 <button type="button" data-theme>Theme</button>
 <a href="/emergency" class="urgent">{{ glyph("alert") }} Emergency<span class="help-word"> help</span></a>
 </header>
+{% if view=='sign-in' %}
+<section class="front-stage">
+  <div class="front-copy">
+    <span>MedInsight &nbsp; / &nbsp; Health education</span>
+    <h1>Make sense of<br>your <em>health.</em></h1>
+    <p>Talk through symptoms, learn what a lab test measures and find care in Bengaluru.</p>
+    <div><a href="#title" class="ask-now" data-magnet>Sign in {{ glyph("chat") }}</a><a href="/register">Create account ↗</a></div>
+    <small>Fictional examples only · No diagnosis or emergency monitoring</small>
+  </div>
+  <div class="front-photo">
+    <img src="/clinician.jpg" width="900" height="1350" alt="Illustrative stock photograph of a clinician" fetchpriority="high">
+    <a class="float-link" href="#demo">{{ glyph("chat") }} Explore a chat example ↗</a>
+    <a class="float-link" href="#reader-demo">{{ glyph("book") }} Preview report review ↗</a>
+  </div>
+</section>
+{% endif %}
 <main>
 <section class="intro">
 <svg class="contours" viewBox="0 0 340 280" aria-hidden="true">
@@ -72,7 +90,7 @@
 </section>
 <section class="form-side">
 <div class="card" aria-labelledby="title">
-<h2 id="title">{{ 'Welcome to MedInsight' if view=='sign-in' else page }}</h2>
+<h2 id="title" tabindex="-1">{{ 'Welcome to MedInsight' if view=='sign-in' else page }}</h2>
 {% if error %}<p role="alert" tabindex="-1">{{ error }}</p>{% endif %}
 {% if view=='account' %}
 {% if account %}

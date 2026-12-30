@@ -48,6 +48,9 @@ window.showComparison=(root,items,categoryFor)=>{
         band.style.width=x(hi)-x(lo)+"%";
         const dot=add(scale,"i");
         dot.style.left=x(v)+"%";
+        const details=add(card,"details");
+        add(details,"summary","Inspect interval");
+        add(details,"p","Lower "+r.lower+" · Reviewed "+r.value+" · Upper "+r.upper+" "+r.unit);
         add(card,"small","Band = interval · Dot = reviewed value");
       }
       const date=add(add(card,"label","Source date "+(i+1)),"input");
@@ -70,16 +73,30 @@ window.showComparison=(root,items,categoryFor)=>{
       tip.setAttribute("role","status");
       const values=points.map(p=>p.v), low=Math.min(...values), high=Math.max(...values);
       const list=add(trend,"ol");
+      const line=document.createElementNS("http://www.w3.org/2000/svg","svg");
+      line.setAttribute("viewBox","0 0 100 100");
+      line.setAttribute("preserveAspectRatio","none");
+      line.setAttribute("aria-hidden","true");
+      const path=document.createElementNS(line.namespaceURI,"polyline");
+      const positions=[];
+      path.setAttribute("vector-effect","non-scaling-stroke");
+      line.append(path);
+      chart.append(line);
       for(const p of points){
         const label=p.date+" · "+p.row.value+" "+p.row.unit+" · "+p.row.report.slice(0,8);
         add(list,"li",label);
         const mark=add(chart,"button","●");
-        mark.style.left=6+88*(p.time-points[0].time)/(points.at(-1).time-points[0].time)+"%";
-        mark.style.bottom=(low===high?50:12+76*(p.v-low)/(high-low))+"%";
+        const x=6+88*(p.time-points[0].time)/(points.at(-1).time-points[0].time);
+        const y=low===high?50:12+76*(p.v-low)/(high-low);
+        positions.push(x+","+(100-y));
+        mark.style.left=x+"%";
+        mark.style.bottom=y+"%";
         mark.title=label;
         mark.setAttribute("aria-label",label);
         mark.onfocus=mark.onmouseenter=mark.onclick=()=>{tip.textContent=label;};
       }
+      path.setAttribute("points",positions.join(" "));
+      add(trend,"small","Dashed lines connect reviewed entries only. No measurements between dates are inferred.");
       tip.textContent="Focus or tap a point for its date and value. Scale spans selected values.";
     }
     plot();

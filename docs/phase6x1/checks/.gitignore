@@ -1,0 +1,5 @@
+screens/*.png
+!screens/compare-1280.png
+!screens/compare-390.png
+!screens/source-390.png
+screens/persistence/

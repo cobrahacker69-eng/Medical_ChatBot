@@ -610,6 +610,13 @@
     get("matches").textContent=term&&cards.length?(matches?matches+" matching files":"No matching files. Clear your search."):"";
   }
   fileQuery.oninput=filterFiles;
+  function inventory(items){
+    const values=items ? [items.length,items.filter(i=>i.extraction_available).length,
+      items.filter(i=>i.extraction==="extracting").length] : ["—","—","—"];
+    ["files","ready","work"].forEach((key,i)=>{
+      document.getElementById("stat-"+key).textContent=values[i];
+    });
+  }
   async function refresh() {
     clearTimeout(timer);
     const current = ++revision;
@@ -617,6 +624,7 @@
       const {items} = await request();
       if (current !== revision) return;
       if (viewing && !items.some(i=>i.id===viewing.id)) closeViewer();
+      inventory(items);
       list.replaceChildren(...items.map(card));
       filterFiles();
       if (!items.length) list.textContent = "No temporary documents. Browse files above to add one.";
@@ -625,6 +633,7 @@
     } catch {
       if (current === revision) {
         closeViewer();
+        inventory(null);
         list.textContent = "Could not load files. Check sign-in and refresh.";
       }
     }
@@ -705,6 +714,7 @@
     clearTimeout(timer);
     revision++;
     list.replaceChildren();
+    inventory(null);
     fileQuery.value="";
     file = null;
     ack.checked = false;

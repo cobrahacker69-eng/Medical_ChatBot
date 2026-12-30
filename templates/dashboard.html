@@ -1,50 +1,65 @@
 {% extends "base.html" %}
 {% block content %}
-<section class="hero">
-  <p class="eyebrow">{{ icon('shield') }} Verified · {{ session.identity.provider }}</p>
-  <h1>Welcome, {{ session.label }}</h1>
-  <p>Ask a health question, review your session or look for care nearby. Use synthetic examples only.</p>
-  <div class="actions">
-  <a class="primary" href="/">Open health chat</a>
-  <button data-temporary>Start new temporary chat</button>
-  {% if grants and grants.chat_retention %}<button data-new-saved>New saved chat</button>{% endif %}
+<div class="hub">
+<section class="greeting" data-motion>
+  <img class="portrait" src="/guide-portrait.svg" alt="">
+  <div class="lead">
+    <small>{{ icon("pulse") }} Your health workspace</small>
+    <h1>Welcome, <em>{{ session.label }}</em></h1>
+    <p>Have a health question? Start with a symptom or explore a medical term.</p>
+    <a class="ask-now" href="/" data-magnet>{{ icon("bubble") }} Ask MedInsight {{ icon("arrow") }}</a>
   </div>
 </section>
-{% if not synthetic() %}
-<section class="panel"><h2>Privacy &amp; health profile</h2>
-<p>Your account is connected. Temporary chats expire after 20 minutes of inactivity. Saved history, health memory and the medical timeline are disabled.</p>
-<div class="actions"><a href="/reports">Session reports</a><a href="/account#choices">Review AI sharing</a><a href="/settings#account">Manage account</a></div></section>
-{% endif %}
-{% if offline %}<p role="alert">Database unavailable. Saving is unavailable.</p>{% endif %}
-{% if grants %}
-<section class="panel"><h2>Your privacy</h2>
-  <p>History {{ "on" if grants.chat_retention else "off" }} &middot; Health memory {{ "on" if grants.health_memory else "off" }} &middot; External AI permission {{ "on" if sharing else "off" }}</p>
-  <div class="actions"><a href="/settings#data">Manage permissions</a>
-  {% if grants.chat_retention %}<a href="/timeline">View timeline</a>{% endif %}</div>
-</section>
-{% endif %}
-<h2>Explore your workspace</h2>
-<div class="pair">
-{% if synthetic() %}
-<a class="shortcut" href="/library">{{ icon("bubble") }} Conversation history</a>
-<a class="shortcut" href="/health">{{ icon("pulse") }} Health profile &middot; {{ "Configured" if configured else "Unavailable" if offline else "Empty" }}</a>
-{% endif %}
-{% for path,title,symbol in menu if path in ['/assessment','/care','/reports','/emergency'] %}
-  <a class="shortcut" href="{{ path }}">{{ icon(symbol) }} {{ title }} {{ icon('arrow') }}</a>
-{% endfor %}
-</div>
-<section class="panel">
-  <h2>Continue a conversation</h2>
+<section class="recents surface">
+  <div class="section-title"><h2>Conversations</h2><button data-temporary aria-label="Start new temporary chat" title="Start new temporary chat">{{ icon("plus") }}</button></div>
   {% if grants %}
-  {% for row in recent %}
-  <button class="resume" data-saved="{{ row.id }}">{{ row.title }} &middot; {{ row.updated_at.strftime('%d %b %H:%M %Z') }} &middot; {{ row.revision }} exchanges</button>
+  {% if grants.chat_retention %}<button data-new-saved>New saved chat</button>{% endif %}
+  {% for row in recent %}<button class="resume" data-saved="{{ row.id }}">{{ row.title }} · {{ row.updated_at.strftime('%d %b %H:%M %Z') }} · {{ row.revision }} exchanges</button>
   {% else %}<p>{{ "No saved chats yet." if grants.chat_retention else "History is off. New chats stay temporary." }}</p>{% endfor %}
   <h3>Temporary chats</h3>
   {% endif %}
-  <p>Each chat expires after 20 minutes of inactivity.</p>
   {% for chat in chats %}
-    <button class="resume" data-chat="{{ chat.id }}"><strong>{{ chat.title }}</strong><small>{{ chat.count // 2 }} exchanges &middot; <time datetime="{{ chat.updated }}">{{ chat.updated[:16]|replace("T"," ") }} UTC</time></small> {{ icon('arrow') }}</button>
-  {% else %}<p>No chats in this session yet.</p>{% endfor %}
+    <button class="resume" data-chat="{{ chat.id }}"><strong>{{ chat.title }}</strong><small>{{ chat.count // 2 }} exchanges · <time datetime="{{ chat.updated }}">{{ chat.updated[:16]|replace("T"," ") }} UTC</time></small> {{ icon('arrow') }}</button>
+  {% else %}
+  <div class="chat-zero"><span>{{ icon("bubble") }}{{ icon("plus") }}</span><strong>No chats in this session yet.</strong><p>Temporary chats expire after 20 minutes of inactivity.</p></div>
+  {% endfor %}
 </section>
-<div class="actions"><a href="/account#choices">Privacy &amp; consent</a><a href="/settings">Account settings</a></div>
+<a href="/reports" class="module records surface" data-motion>
+  <span class="module-icon">{{ icon("paper") }}</span>{{ icon("arrow") }}
+  <h2>Medical reports</h2><p>Read a PDF or photo and check each result against the original.</p>
+  <div class="stack-art" aria-hidden="true"><i></i><i></i><i>{{ icon("pulse") }}</i></div>
+  <b>Open reader ›</b>
+</a>
+<a href="/care" class="module nearby surface" data-motion>
+  <span class="module-icon">{{ icon("pin") }}</span>{{ icon("arrow") }}
+  <h2>Find care</h2><p>Browse local hospitals and clinics.</p>
+  <svg class="city" preserveAspectRatio="xMidYMid slice" viewBox="0 0 290 90" aria-hidden="true">
+    <path fill="#81cfac" d="M0 52L64 39L77 90H0ZM151 15L224 0L247 45L191 87Z"/>
+    <path stroke="#f5f4dc" stroke-width="8" fill="none" d="M-8 46L285 0M38 0L82 98M109 94L151 -5M4 87L292 40M169 0L223 94M274 0L247 90"/>
+    <path stroke="#198573" stroke-width="3" stroke-dasharray="5 5" fill="none" d="M15 74L170 50L196 45"/>
+    <path fill="#075b53" d="M196 57Q158 15 196 9Q234 15 196 57"/><circle cx="196" cy="26" r="7" fill="white"/>
+  </svg>
+</a>
+<div class="shortcuts surface">
+  <h2>Quick access</h2>
+  <a href="/assessment">{{ icon("pulse") }} Symptom checker {{ icon("arrow") }}</a>
+  <a href="/settings#account">{{ icon("settings") }} Manage account {{ icon("arrow") }}</a>
+  <a href="/emergency">{{ icon("alert") }} Emergency centre {{ icon("arrow") }}</a>
+</div>
+<section class="permissions surface">
+  <h2>{{ icon("shield") }} Privacy &amp; health profile</h2>
+  {% if offline %}<p role="alert">Database unavailable. Saving is unavailable.</p>{% endif %}
+  {% if synthetic() %}
+  <a href="/library">Conversation history</a> · <a href="/health">Health profile · {{ "Configured" if configured else "Unavailable" if offline else "Empty" }}</a>
+  {% else %}
+  <p>Saved history, health memory and the medical timeline are disabled. Use synthetic examples only.</p>
+  {% endif %}
+  {% if grants %}
+  <p>History {{ "on" if grants.chat_retention else "off" }} · Health memory {{ "on" if grants.health_memory else "off" }} · External AI permission {{ "on" if sharing else "off" }}</p>
+  <a href="/settings#data">Manage permissions</a>
+  {% if grants.chat_retention %}<a href="/timeline">View timeline</a>{% endif %}
+  {% endif %}
+  <div class="actions"><a href="/account#choices">Privacy &amp; consent</a><a href="/settings">Account settings</a></div>
+</section>
+</div>
 {% endblock %}

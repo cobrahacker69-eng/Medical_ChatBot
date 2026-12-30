@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="color-scheme" content="light dark">
-  <script src="/theme.js?v=6x"></script>
+  <script src="/theme.js?v=61"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>{{ page }} | MedInsight</title>
@@ -13,13 +13,15 @@
   <link rel="stylesheet" href="/member.css?v=workspace2">
   <link rel="stylesheet" href="/workspace.css">
   <script defer src="/shell.js?v=6x"></script>
-  <script defer src="/finder.js"></script>
+  <script defer src="/finder.js?v=61"></script>
   <script defer src="/workspace.js"></script>
   {% block scripts %}{% endblock %}
   <link rel="stylesheet" href="/theme.css?v=6x">
   <link rel="stylesheet" href="/interface.css">
+  <link rel="stylesheet" href="/studio.css?v=61">
+  <script defer src="/studio.js?v=61"></script>
 </head>
-<body>
+<body class="studio" data-route="{{ active }}">
 {% macro icon(name) -%}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#{{ name }}"/></svg>{%- endmacro %}
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
   <defs>
@@ -54,7 +56,7 @@
   {% endif %}
   {% endif %}
   <button id="find-pages" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">{{ icon('lens') }} Search pages <kbd>Ctrl K</kbd></button>
-  <nav aria-label="Main">
+  <nav aria-label="Main"><small class="nav-label">Workspace</small>
     {% for path,label,symbol in menu %}
     <a href="{{ path }}" {% if active == path %}aria-current="page"{% endif %}>{{ icon(symbol) }} {{ label }}</a>
     {% endfor %}
@@ -95,6 +97,8 @@
     <button id="show" class="plain" aria-label="Open navigation" aria-controls="rail">{{ icon("panel") }}</button>
     {% if active == "/" and synthetic() %}<a href="/library" id="storage">Temporary</a>{% else %}<strong>{{ page }}</strong>{% endif %}
     {% if active == "/" %}<span class="status">{{ 'Groq subject to consent' if ai else 'External AI off' }}{{ ' · Search on' if medline else '' }}</span>{% endif %}
+    <button id="search-top" aria-label="Find a page" aria-haspopup="dialog">{{ icon("lens") }}<span>Search workspace</span><kbd>Ctrl K</kbd></button>
+    {% if session.identity %}<a class="profile-dot" href="/settings#account" aria-label="Account settings">{{ (session.label or 'M')[0]|upper }}</a>{% endif %}
     <button type="button" data-theme>Theme</button>
     <a href="/emergency">{{ icon("alert") }} Emergency<span>&nbsp;help</span></a>
   </header>

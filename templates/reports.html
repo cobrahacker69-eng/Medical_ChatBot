@@ -3,17 +3,29 @@
 <link rel="stylesheet" href="/documents.css">
 <link rel="stylesheet" href="/study.css">
 <script defer src="/guide.js"></script>
-<script defer src="/comparison.js"></script>
-<script defer src="/documents.js?v=6x"></script>
+<script defer src="/comparison.js?v=61"></script>
+<script defer src="/documents.js?v=61"></script>
 {% endblock %}
 {% block content %}
-<p class="eyebrow">{{ icon('paper') }} This session only</p>
-<h1>Temporary reports</h1>
+<section class="lab-head"><div><p class="eyebrow">{{ icon('paper') }} This session only</p>
+<h1>Medical reports</h1><p>Temporary reports · Review the source before comparing results.</p></div>
 {% if synthetic() %}<a class="primary" href="/timeline">Saved timeline</a>{% endif %}
 <div class="study">
   <button id="open-guide">{{ icon('book') }} Explore lab tests and units</button>
   <button id="compare-open">Compare reviewed measurements</button>
 </div>
+</section>
+<div class="report-deck">
+  <section class="report-stats" aria-label="Temporary inventory">
+    <div><span>{{ icon("paper") }} Files in session</span><strong id="stat-files">—</strong></div>
+    <div><span>{{ icon("book") }} Ready to inspect</span><strong id="stat-ready">—</strong></div>
+    <div><span>{{ icon("pulse") }} Processing</span><strong id="stat-work">—</strong></div>
+  </section>
+<section class="lab-lane" aria-label="Review workflow">
+  <a href="#doc-drop"><b>01</b> Upload</a>
+  <a href="#doc-list"><b>02</b> Extract &amp; review</a>
+  <button id="trend-open"><b>03</b> Compare</button>
+</section>
 {% include "lab_guide.html" %}
 <dialog id="compare-view" class="study" aria-labelledby="compare-title">
   <form method="dialog"><button autofocus>Close</button></form>
@@ -22,6 +34,7 @@
   <div id="comparison" aria-live="polite"></div>
 </dialog>
 {% include "documents.html" %}
+</div>
 <h2>Chat assessments</h2>
 <p>Latest symptom or safety assessment with a recommended action from each available chat. These snapshots can be incomplete or outdated. They cannot diagnose or rule out emergencies. Always check the full conversation.</p>
 {% for entry in summaries %}

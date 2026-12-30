@@ -18,7 +18,10 @@
       if (field) field.checked = active;
     }
     const select = document.getElementById("theme");
-    if (select) select.value = choice;
+    if (select && select.value!==choice) {
+      select.value=choice;
+      select.dispatchEvent(new Event("appearance"));
+    }
     const toggle = document.querySelector("[data-theme]");
     if (toggle) {
       const target=root.classList.contains("dark") ? "Light" : "Dark";
