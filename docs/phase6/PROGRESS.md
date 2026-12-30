@@ -1,3 +1,7 @@
+# Phase 6 integration
+
+Phase 6D.2B checkpoint 04fd5ea passed 428 tests. Headerless recovered to 10/18. Accuracy remains blocked. A–B measured 56/120 exact holdout. C–F delivered a guided education and reviewed session comparison workspace. G–I local integration checks finished. Final regression 433/433 in 49.136 s. Disposable PostgreSQL and browser rerun passed after navigation fix. See [final report](FINAL_REPORT.md) for remaining limitations. Next safe action is manual synthetic review. Production, clinical acceptance and Phase 7 remain closed.
+
 # Phase 6D temporary laboratory transcription
 
 Baseline 3ea2b659a020768ef1834869fa4a7b83fd495371. [Implementation and evidence](phase6d/README.md) · [Evaluation](phase6d/EVALUATION.md) · [Security](phase6d/SECURITY.md) · [Performance](phase6d/PERFORMANCE.md).

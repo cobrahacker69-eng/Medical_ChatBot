@@ -129,6 +129,32 @@ def listing():
                           if r.owner == request.document_owner and r.body is not None]}
 
 
+@bp.get("/comparison")
+def comparison():
+    """One read under the same owner lock as revision changes and removal."""
+    with registry() as store:
+        store.prune()
+        items = []
+        ttl = 60
+        for record in store.records.values():
+            if record.owner != request.document_owner or record.body is None:
+                continue
+            for item in (record.labs or {}).values():
+                if item.state != "user_confirmed" or item.acknowledged_revision is None:
+                    continue
+                data = item.public()
+                fields = data["current"]
+                if (data["state"] != "user_confirmed" or not fields["unit"]
+                        or not re.fullmatch(r"[+−-]?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)", fields["value"])
+                        or len(fields["value"]) > 14):
+                    continue
+                ttl = min(ttl, record.deadline-monotonic())
+                items.append(dict(report=str(record.meta.document_id), page=item.page,
+                                  method=item.method, corrected=data["corrected"],
+                                  **{k: fields[k] for k in ("name","unit","value","interval","lower","upper","flag")}))
+        return {"items": items, "seconds": max(0, int(ttl))}, 200, {"Cache-Control":"no-store"}
+
+
 @bp.get("/metadata")
 def metadata():
     with registry() as store:

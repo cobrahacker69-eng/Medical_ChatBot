@@ -1,4 +1,5 @@
 """Literal transcription only. Never derive ranges or infer test meaning."""
+from .education import INTERPRETATION_ENABLED
 from dataclasses import dataclass, asdict
 from decimal import Decimal
 import re
@@ -175,7 +176,7 @@ class Result:
                     confirmed_unit=parsed["unit"] if state=="user_confirmed" else None,
                     state=state,acknowledged_revision=self.acknowledged_revision,
                     can_acknowledge=not self.ambiguous and not (self.correction or self.original).parse()["issues"]
-                    and self.acknowledged_revision is None and state!="rejected",interpretation_allowed=False)
+                    and self.acknowledged_revision is None and state!="rejected",interpretation_allowed=INTERPRETATION_ENABLED)
 
 
 def attach(item,detail,cells):

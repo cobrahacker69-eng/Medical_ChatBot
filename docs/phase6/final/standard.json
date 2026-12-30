@@ -1,0 +1,101 @@
+{
+  "controls": {
+    "standard-dashboard": [
+      "a.#workspace",
+      "button.show",
+      "button.Switch to dark mode",
+      "a./emergency",
+      "a./",
+      "button.Start new temporary chat",
+      "a./reports",
+      "a./account#choices",
+      "a./settings#account",
+      "a./assessment",
+      "a./care",
+      "a./settings",
+      "button.hide",
+      "button.new",
+      "a./dashboard",
+      "summary.Temporary chats",
+      "button.details",
+      "button.Switch to light mode"
+    ],
+    "standard-settings": [
+      "a.#workspace",
+      "button.show",
+      "button.Switch to dark mode",
+      "a./emergency",
+      "a./account",
+      "a./change-password",
+      "a./account#choices",
+      "form./logout",
+      "button.Sign out",
+      "select.theme",
+      "input.reduce",
+      "input.large",
+      "input.contrast",
+      "button.privacy-link",
+      "button.hide",
+      "button.new",
+      "a./dashboard",
+      "a./",
+      "a./assessment",
+      "a./care",
+      "a./reports",
+      "a./settings",
+      "a./settings#account",
+      "summary.Temporary chats",
+      "button.details",
+      "button.Switch to light mode"
+    ]
+  },
+  "issues": [],
+  "timings": [
+    [
+      "/sign-in",
+      740
+    ],
+    [
+      "/dashboard",
+      324
+    ],
+    [
+      "/dashboard",
+      165
+    ],
+    [
+      "/dashboard",
+      271
+    ],
+    [
+      "/dashboard",
+      259
+    ],
+    [
+      "/dashboard",
+      239
+    ],
+    [
+      "/dashboard",
+      292
+    ],
+    [
+      "/dashboard",
+      138
+    ],
+    [
+      "/dashboard",
+      127
+    ],
+    [
+      "/dashboard",
+      164
+    ],
+    [
+      "/reports",
+      376
+    ]
+  ],
+  "layouts": 20,
+  "standard": true
+}

@@ -13,6 +13,7 @@ from evidence import LocalReferences, Medline
 from local_demo import protect, failure
 import workspace
 from medical_reports import api as documents
+from medical_reports.education import TOPICS
 from accounts import install, page as access_page, member_only
 from prompts import DISCLAIMER, GENERAL_WARNING
 from symptom_processing import MAX_SYMPTOM_LENGTH, RULES_VERSION
@@ -111,7 +112,7 @@ def member_chat():
 
 
 def chat_page():
-    return render_template("chat.html", **workspace.overview(), ai=bool(app.extensions.get("ai")),
+    return render_template("chat.html", lab_topics=TOPICS, **workspace.overview(), ai=bool(app.extensions.get("ai")),
                            medline=app.config["MEDLINE"], places=bool(app.extensions.get("places")))
 
 
@@ -233,7 +234,7 @@ def reports():
                     break
         finally:
             state.lock.release()
-    return render_template("reports.html", summaries=summaries)
+    return render_template("reports.html", lab_topics=TOPICS, summaries=summaries)
 
 
 @app.get("/preferences")

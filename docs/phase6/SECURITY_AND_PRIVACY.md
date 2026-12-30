@@ -1,0 +1,9 @@
+# Security and privacy
+
+Synthetic documents only. Current storage is temporary, session-bound server RAM. The report API checks identity and session binding. Mutations require existing CSRF controls. Stale edits, missing acknowledgement, ambiguous rows, page mismatches, cross-session access and expired data are covered by the document suites. Acknowledgement is a user declaration. A server cannot prove that a person read an image. The page, result and revision checks do not establish medical correctness.
+
+Comparison is a read-only, no-store snapshot. It omits source bodies, crops, notes and unrelated fields. It is limited to the current identity and browser session. Exact names and units do not prove that specimens or methods match. No local storage or remote model. A concurrently invalidated snapshot in another visible window can remain until close or timeout (at most 60 seconds in an active tab). The next request rechecks live state. Browser suspension and memory erasure are outside the guarantee.
+
+Supabase preflight found Google, email, registration and required confirmation enabled. Client TLS verification and RLS passed. Configured verify-full and the ignored CA remain in place. Backend PostgreSQL session reported TLS off behind the pool. Resolve with provider evidence or verified transport before release. No hosted settings or schema changed. External AI disabled.
+
+The [Pillow advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) remains open in the dependency review. No new ImageMath integer operations. No new dependencies. Isolation of native OCR, image and PDF parsing is incomplete. Process limits and timers do not provide full OS sandboxing. Do not ingest untrusted private files. Single-process memory cannot support distributed revocation or reliable multi-worker routing.

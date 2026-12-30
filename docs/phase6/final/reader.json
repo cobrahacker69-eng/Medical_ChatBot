@@ -1,0 +1,88 @@
+{
+  "ms": {
+    "mixed": 1933,
+    "remove": 81,
+    "png": 1932,
+    "jpg": 1908,
+    "small": 1400,
+    "unreadable": 1390,
+    "blankImage": 870,
+    "long": 871,
+    "chat": 250,
+    "cancel": 1005
+  },
+  "layouts": [
+    [
+      320,
+      "light"
+    ],
+    [
+      320,
+      "dark"
+    ],
+    [
+      390,
+      "light"
+    ],
+    [
+      390,
+      "dark"
+    ],
+    [
+      768,
+      "light"
+    ],
+    [
+      768,
+      "dark"
+    ],
+    [
+      1280,
+      "light"
+    ],
+    [
+      1280,
+      "dark"
+    ],
+    [
+      1600,
+      "light"
+    ],
+    [
+      1600,
+      "dark"
+    ]
+  ],
+  "errors": [],
+  "external": 0,
+  "generation": [
+    100
+  ],
+  "correction": [
+    84,
+    79
+  ],
+  "render": [
+    91,
+    61,
+    50,
+    53,
+    53,
+    72,
+    66,
+    54,
+    40,
+    43
+  ],
+  "education": true,
+  "comparison": true,
+  "preview": [
+    2251,
+    1077,
+    1090
+  ],
+  "labs": true,
+  "isolated": true,
+  "review": true,
+  "logout": true
+}

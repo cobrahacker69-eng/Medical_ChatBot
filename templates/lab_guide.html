@@ -1,0 +1,34 @@
+<dialog id="lab-guide" class="study" aria-labelledby="guide-title">
+  <form method="dialog"><button autofocus>Close</button></form>
+  <small>Local guide · General education</small>
+  <h2 id="guide-title">Ask about a lab test</h2>
+  <p>Choose a topic and follow up below. This guide never reads your report or sends messages to AI. For symptoms, use Health chat or <a href="/emergency">Emergency Assistance</a>.</p>
+  <label>Topic
+    <select id="guide-topic">
+      {% for title, aliases, body, question, slug in lab_topics %}
+      <option value="{{ loop.index0 }}" data-tests="{{ aliases }}">{{ title }} · {{ aliases.split('|')[0] }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <div aria-live="polite">
+  {% for title, aliases, body, question, slug in lab_topics %}
+    <section hidden>
+      <h3>What does it measure?</h3>
+      <p>{{ body }}</p>
+      <a target="_blank" rel="noreferrer" href="{{ 'https://medlineplus.gov/lab-tests/'+slug+'/' if slug else 'https://www.medlineplus.gov/ency/article/003579.htm' }}">MedlinePlus · {{ title }} ↗</a>
+      <details><summary>What can I ask my clinician?</summary>
+        <p>{{ question }} What should I bring to our next appointment?</p>
+      </details>
+    </section>
+  {% endfor %}
+  </div>
+  <details><summary>What do the units mean?</summary>
+    <p>mg/dL means milligrams per deciliter, mmol/L means millimoles per liter and % means parts per hundred. µg and mg have different scales. Keep the exact printed unit, including prefixes and exponents.</p>
+  </details>
+  <details><summary>How do I read a reference interval?</summary>
+    <p>A laboratory may print a range based on a comparison group. Methods and groups vary, so use the range beside that test. A flag alone cannot determine illness or rule it out.</p>
+    <a target="_blank" rel="noreferrer" href="https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/">MedlinePlus · Understanding results ↗</a>
+  </details>
+  {% if request.path == '/reports' %}<a id="continue-guide" href="/#lab-0">Continue topic in Health chat</a>
+  {% elif session.get('identity') %}<a href="/reports">Open temporary reports</a>{% endif %}
+</dialog>

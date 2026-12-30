@@ -1,0 +1,12 @@
+# The replay generates a full local layout matrix. Retain representative views.
+*.png
+!compare-1280.png
+!compare-390.png
+!guide-mobile.png
+!reports-1280-dark.png
+!reports-390-light.png
+!source-1280.png
+!source-390.png
+!lab-1280-false.png
+!lab-390-true.png
+!fictional-ocr-390.png

@@ -9,6 +9,38 @@
   const size = n => n < 1024 ? n + " bytes" : (n/1024).toFixed(1) + " KiB";
   let file, task, timer, revision = 0;
 
+  const categoryFor=name=>{
+    const option=[...document.getElementById("guide-topic").options].find(o=>
+      o.dataset.tests.toLowerCase().split("|").includes(name.trim().toLowerCase()));
+    return option?option.text.split(" · ")[0]:"Other";
+  };
+  const compare=document.getElementById("compare-view");
+  const output=document.getElementById("comparison");
+  let compareVersion=0, purge;
+  compare.onclose=()=>{
+    compareVersion++;
+    clearTimeout(purge);
+    output.replaceChildren();
+  };
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)compare.close();});
+  window.addEventListener("pagehide",()=>compare.close());
+  document.getElementById("compare-open").onclick=async()=>{
+    const current=++compareVersion;
+    const start=performance.now();
+    compare.showModal();
+    output.textContent="Checking reviewed rows…";
+    try{
+      const result=await request("/comparison");
+      if(!compare.open || compareVersion!==current)return;
+      const remaining=result.seconds*1000-(performance.now()-start);
+      if(remaining<=0){compare.close();return;}
+      purge=setTimeout(()=>compare.close(),remaining);
+      window.showComparison(output,result.items,categoryFor);
+    }catch{
+      output.textContent="Comparison unavailable. Check sign-in and reopen.";
+    }
+  };
+
   function status(message, failed=false) {
     get("status").textContent = message;
     get("status").classList.toggle("error",failed);
@@ -37,7 +69,7 @@
     controls();
   }
   async function request(path="", id, data, page) {
-    const options = {method:page || (path==="/labs" && !data) ? "GET" : path || data ? "POST":"GET", headers:headers(id), cache:"no-store",
+    const options = {method:page || (["/labs","/comparison"].includes(path) && !data) ? "GET" : path || data ? "POST":"GET", headers:headers(id), cache:"no-store",
       signal:AbortSignal.timeout(45000)};
     if (page) options.headers["X-Page"] = String(page);
     if (data) {
@@ -348,10 +380,32 @@
     }
     button(actions,"Add manual result",()=>inspect(null));
     button(actions,"Clear results",()=>{if(confirm("Remove all temporary results and corrections?"))send("clear");});
+    const search=add(actions,"input");
+    search.type="search";
+    search.placeholder="Search tests or units";
+    search.setAttribute("aria-label",search.placeholder);
+    const category=add(actions,"select");
+    category.setAttribute("aria-label","Laboratory category");
+    const groups=rows.map(r=>categoryFor(r.current.name));
+    for(const label of ["All categories",...new Set(groups)])category.add(new Option(label,label));
+    const matchCount=add(actions,"small");
+    function applyFilter(){
+      let shown=0;
+      [...body.rows].forEach((tr,i)=>{
+        const row=rows[i];
+        const text=[row.current.name,row.current.unit].join(" ").toLowerCase();
+        tr.hidden=(filtered && row.state!=="unresolved") ||
+          (category.selectedIndex>0 && groups[i]!==category.value) ||
+          !text.includes(search.value.trim().toLowerCase());
+        if(!tr.hidden)shown++;
+      });
+      matchCount.textContent=shown+" matching rows";
+    }
+    search.oninput=category.onchange=applyFilter;
     let filtered=false;
     const toggle=button(actions,"Show unresolved",()=>{
       filtered=!filtered;
-      [...body.rows].forEach((tr,i)=>tr.hidden=filtered && rows[i].state!=="unresolved");
+      applyFilter();
       toggle.textContent=filtered?"Show all results":"Show unresolved";
       toggle.setAttribute("aria-pressed",String(filtered));
       panel.replaceChildren();
@@ -362,10 +416,13 @@
     const cols=[...labels,"Review"];
     cols.forEach(label=>add(head,"th",label));
     const body=add(table,"tbody");
-    rows.forEach(row=>{
+    rows.forEach((row,index)=>{
       const line=add(body,"tr");
       names.forEach((key,i)=>{add(line,"td",row.current[key]||"—").dataset.label=cols[i];});
+      add(line.cells[0],"small",groups[index]+(row.page?" · p. "+row.page:" · manual")).className="study-meta";
+      if(row.corrected)add(line.cells[1],"small","Original "+(row.original.value||"missing")).className="study-meta";
       const review=add(line,"td");
+      if(row.current.issues.length)add(review,"small",row.current.issues[0]).className="study-meta";
       review.dataset.label="Review";
       add(review,"span",row.engine+" · "+row.state.replaceAll("_"," "));
       button(review,"Inspect",()=>inspect(row));
@@ -488,7 +545,7 @@
     row.className = "doc-item";
     const info = document.createElement("div");
     const title = document.createElement("strong");
-    title.textContent = item.filename + " · " + item.kind.toUpperCase() + " · " + size(item.size);
+    title.textContent = "Report "+item.id.slice(0,8)+" · "+item.filename + " · " + item.kind.toUpperCase() + " · " + size(item.size);
     const badge = document.createElement("span");
     badge.textContent = "Validated";
     const times = document.createElement("p");

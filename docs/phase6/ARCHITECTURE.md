@@ -1,5 +1,15 @@
 # Temporary medical documents
 
+## Integrated local design
+
+The Reports page uses the existing account-only document API. Native text and bounded OCR workers supply candidates. Rule suppression is restricted to the orientation copy. The original viewer, row evidence and manual path remain available. The backend checks session binding, document, row, source page and revision before acknowledgement. Corrections revoke acknowledgement. Confirmation records human transcription review only.
+
+The comparison endpoint reads current confirmed rows under the same lock. Simple decimal literals up to 14 characters with a unit are eligible. The browser groups by the exact name and exact printed or corrected unit. No conversion or alias merging. It shows source labels, literal values, flags and optional two-sided intervals. Dates are explicitly entered for each selected source and never submitted. Distinct dates drive a time-scaled dot plot with a keyboard equivalent and exact text list. Closing removes the DOM. It also closes on tab hide or a bounded expiry timer. No long-term history.
+
+A separate guide in Reports and Health chat uses ten fixed topics in medical_reports/education.py. Only an explicitly selected topic index travels in a URL fragment, removed on opening. No measurement passes to the guide. Follow-up controls cover units, intervals and clinician questions. The normal chat thread, emergency routing and Groq consent logic are unchanged. Source links go to public articles only when chosen. The [lab guide](../../templates/lab_guide.html) and topic inventory supply source links. Categories are literal labels for browsing, never diagnostic classifications.
+
+The interpretation flag remains false. There is no individualized interpreter. A future implementation must independently authorize and validate an interpretation path. Changing a display flag would not implement one.
+
 ## Boundary in 6A
 
 medical_reports is a pure Python package, like the existing database package with a narrower remit. config owns disabled policy, contracts owns immutable data, lifecycle owns transitions and public errors. No import by app.py, blueprint, upload, worker, storage, OCR, interpretation or new UI. Tests use fictional objects only. Field validation cannot determine whether extracted data is true.

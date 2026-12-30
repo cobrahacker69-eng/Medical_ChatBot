@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block scripts %}<script defer src="/chat.js"></script>{% endblock %}
+{% block scripts %}<link rel="stylesheet" href="/study.css"><script defer src="/guide.js"></script><script defer src="/chat.js"></script>{% endblock %}
 {% block main %}
   <div id="scroll" tabindex="0" role="region" aria-label="Current conversation">
     <div id="welcome">
@@ -24,9 +24,11 @@
           <span><strong>{{ title }}</strong>{{ prompt }}</span>{{ icon("arrow") }}</button>
         {% endfor %}
       </div>
+      <button type="button" id="open-guide">Explore lab tests and units</button>
     </div>
     <div {% if grants and grants.health_memory %}data-review{% endif %} id="thread" role="log" aria-live="polite" aria-label="Messages"></div>
   </div>
+  {% include "lab_guide.html" %}
   <footer>
     <div id="error" role="alert" hidden></div>
     <form id="composer">

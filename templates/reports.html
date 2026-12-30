@@ -1,12 +1,26 @@
 {% extends "base.html" %}
 {% block scripts %}
 <link rel="stylesheet" href="/documents.css">
+<link rel="stylesheet" href="/study.css">
+<script defer src="/guide.js"></script>
+<script defer src="/comparison.js"></script>
 <script defer src="/documents.js"></script>
 {% endblock %}
 {% block content %}
 <p class="eyebrow">{{ icon('paper') }} This session only</p>
 <h1>Temporary reports</h1>
 {% if synthetic() %}<a class="primary" href="/timeline">Saved timeline</a>{% endif %}
+<div class="study">
+  <button id="open-guide">{{ icon('book') }} Explore lab tests and units</button>
+  <button id="compare-open">Compare reviewed measurements</button>
+</div>
+{% include "lab_guide.html" %}
+<dialog id="compare-view" class="study" aria-labelledby="compare-title">
+  <form method="dialog"><button autofocus>Close</button></form>
+  <h2 id="compare-title">Session comparison</h2>
+  <p>Only source-reviewed, simple numbers with identical names and units. Check specimen, method and dates yourself. A review confirms transcription only. Dates entered here disappear on close.</p>
+  <div id="comparison" aria-live="polite"></div>
+</dialog>
 {% include "documents.html" %}
 <h2>Chat assessments</h2>
 <p>Latest symptom or safety assessment with a recommended action from each available chat. These snapshots can be incomplete or outdated. They cannot diagnose or rule out emergencies. Always check the full conversation.</p>

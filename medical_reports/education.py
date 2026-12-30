@@ -1,0 +1,36 @@
+"""Static, curated topic cards. No document, message or patient inputs."""
+from typing import Final
+
+INTERPRETATION_ENABLED: Final = False
+TOPICS = (
+    ("Blood count", "CBC|Hb|Hemoglobin|WBC|RBC|Platelets|Hematocrit",
+     "A complete blood count describes blood cells, including red cells that carry oxygen, white cells involved in immune defense and platelets involved in clotting. Clinicians may order it for routine screening or to investigate fatigue.",
+     "Which parts of the count matter for the reason it was ordered?", "complete-blood-count-cbc"),
+    ("Blood glucose", "Glucose|Blood glucose|Fasting glucose",
+     "This test measures sugar in blood at the time of sampling. It can be used to screen for or monitor problems with blood sugar.",
+     "Was this sample meant to be taken after fasting?", "blood-glucose-test"),
+    ("HbA1c", "A1C|HbA1c|Hemoglobin A1c",
+     "A1c measures the proportion of hemoglobin with glucose attached. It helps clinicians assess average blood sugar over about two to three months.",
+     "Could anything affect how well A1c reflects average glucose?", "hemoglobin-a1c-hba1c-test"),
+    ("Lipids", "HDL|LDL|Cholesterol|Triglycerides|Total cholesterol",
+     "A lipid panel measures blood fats, including cholesterol carried in different particles and triglycerides. It helps assess cardiovascular risk alongside other information.",
+     "What other factors should we consider alongside the lipid panel?", "cholesterol-levels"),
+    ("Liver", "ALT|AST|ALP|Bilirubin|GGT",
+     "A liver panel checks substances such as enzymes and bilirubin in blood. Clinicians use the pattern across tests to investigate liver health or monitor changes.",
+     "Which tests are intended to be read together?", "liver-function-tests"),
+    ("Kidneys", "Creatinine|Serum creatinine",
+     "Creatinine is waste from muscle activity. Measuring it in blood or urine helps assess how well the kidneys filter waste.",
+     "How does the type of sample affect this test?", "creatinine-test"),
+    ("Thyroid", "TSH|Thyroid stimulating hormone",
+     "TSH is a signal from the pituitary gland that controls thyroid hormone production. Clinicians measure it to check thyroid function.",
+     "Are other thyroid tests needed to understand this measurement?", "tsh-thyroid-stimulating-hormone-test"),
+    ("Electrolytes", "Sodium|Potassium|Chloride|Bicarbonate",
+     "This panel measures charged minerals such as sodium and potassium in blood. It helps check fluid and acid–base balance.",
+     "What was this panel intended to monitor?", "electrolyte-panel"),
+    ("Vitamins", "Vitamin D|25-OH vitamin D",
+     "A vitamin D test usually measures 25-hydroxyvitamin D in blood. It can help assess vitamin D status in a bone health evaluation.",
+     "Which form of vitamin D did this lab measure?", "vitamin-d-test"),
+    ("Urine tests", "Urinalysis|Nitrite|Urine protein|Urine glucose",
+     "Urinalysis examines physical and chemical features of urine and may include a microscope check for cells or crystals. It can help investigate urinary symptoms.",
+     "Could the collection method affect the sample?", None),
+)
