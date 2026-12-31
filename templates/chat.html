@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block scripts %}<link rel="stylesheet" href="/study.css"><script defer src="/guide.js"></script><script defer src="/chat.js?v=64"></script>{% endblock %}
+{% block scripts %}<link rel="stylesheet" href="/study.css"><script defer src="/guide.js"></script><script defer src="/chat.js?v=7"></script>{% endblock %}
 {% block main %}
   <div id="scroll" tabindex="0" role="region" aria-label="Current conversation">
     <div id="welcome">
@@ -12,6 +12,7 @@
         </div>
         <div class="chat-start-panel">
           <h2>Start a conversation</h2>
+          <nav aria-label="Find care"><a href="/care?kind=hospital">Find hospitals</a> · <a href="/care?kind=clinic">Search clinics</a></nav>
           <div class="suggestions">
             {% for symbol, title, prompt in [
               ('pulse', 'Talk through symptoms', 'I have a cough and a fever.'),

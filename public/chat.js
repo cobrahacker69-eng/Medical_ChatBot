@@ -169,6 +169,11 @@ function render(reply, latest = true) {
     const care = element("a", "Find medical care", "care-link");
     care.href = "/care";
     box.append(care);
+    for(const [category,label] of [["hospital","Nearby hospitals"],["clinic","Search clinics"]]){
+      const action=element("a",label,"care-link");
+      action.href="/care?kind="+category;
+      box.append(action);
+    }
   }
   if (!latest) return;
   if (reply.question && reply.choices?.length) {

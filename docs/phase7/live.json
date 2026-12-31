@@ -1,0 +1,16 @@
+{
+  "responses": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+  ],
+  "failures": [],
+  "errors": [],
+  "status": "Map ready · Straight-line distances only"
+}

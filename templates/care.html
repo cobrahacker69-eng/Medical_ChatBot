@@ -1,36 +1,64 @@
 {% extends "base.html" %}
-{% block scripts %}{% if region %}<script defer src="/care.js?v=62"></script>{% endif %}{% endblock %}
+{% block scripts %}
+<link rel="stylesheet" href="/care.css?v=7">
+{% if region %}
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=">
+<script defer src="/vendor/leaflet/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="></script>
+<script defer src="/directory-map.js?v=7"></script>
+<script defer src="/care.js?v=7"></script>
+{% endif %}
+{% endblock %}
 {% block content %}
-<section id="care">
-<div class="directory-hero"><div class="locator-art" aria-hidden="true">{{ icon("pin") }}</div><p class="eyebrow">{{ icon("pin") }} Local directory</p>
-<h1>Find medical care</h1>
-<p><a href="/emergency">Emergency?</a> Call local emergency services immediately. Do not wait for a search.</p></div>
+<section id="care" class="discovery">
+<div class="care-heading">
+ <div><p class="eyebrow">{{ icon("pin") }} {{ region.region if region else 'Local' }} directory</p>
+ <h1>Find medical care</h1></div>
+ <p class="care-alert"><a href="/emergency">Emergency?</a> Call local emergency services now. Do not wait for a search.</p>
+</div>
 {% if region %}
 <form id="care-search" class="panel" autocomplete="off">
-  <h2>{{ region.region or 'Regional' }} hospitals &amp; clinics</h2>
-  <fieldset>
-    <label>City, mapped area or postal code
-      <input id="area" list="areas" required minlength="2" maxlength="60" placeholder="Bengaluru">
-      <datalist id="areas">{% for name in region.areas|sort %}<option value="{{ name }}">{% endfor %}</datalist>
-    </label>
-    <div class="facility-tabs" role="group" aria-label="Type of facility" hidden></div><label>Type of facility
-      <select id="kind"><option value="hospital">Hospital</option><option value="medical_clinic">Clinic</option></select>
-    </label>
-    <label>Radius for device location
-      <select id="radius">{% for km in (2,5,10,25) %}<option value="{{ km }}" {% if km == 10 %}selected{% endif %}>{{ km }} km</option>{% endfor %}</select>
-    </label>
-    <small class="wide">Manual search matches up to ten listings by name of area or postal code. Choosing device location sends coordinates only to your local Flask server for a straight-line search. We do not save them.</small>
-    <button class="primary" type="submit">Search area</button>
-    <button type="button" id="locate">Use my location &amp; search</button>
-  </fieldset>
+ <div class="care-fields">
+  <label>Area or postal code<input id="area" list="areas" required maxlength="240" value="{{ region.region or '' }}" placeholder="Bengaluru"></label>
+  <datalist id="areas">{% for name in region.areas|sort %}<option value="{{ name }}">{% endfor %}</datalist>
+  <label class="care-name">Facility name or street<input type="search" id="facility-query" list="local-names" maxlength="120" placeholder="Search this directory"></label>
+  <datalist id="local-names"></datalist>
+  <button type="submit" class="primary">{{ icon("lens") }} Search area</button>
+ </div>
+ <div class="care-controls">
+  <label>Type of facility<select id="kind"><option value="hospital">Hospital</option><option value="medical_clinic">Clinic</option></select></label>
+  <div class="facility-tabs" role="group" aria-label="Type of facility" hidden></div>
+  <button type="button" id="locate">{{ icon("pin") }} Use my location &amp; search</button>
+  <label>Nearby radius<select id="radius">{% for km in (2,5,10,25) %}<option value="{{ km }}" {% if km == 10 %}selected{% endif %}>{{ km }} km</option>{% endfor %}</select></label>
+  <button type="button" id="clear-care">Clear filters &amp; location</button>
+ </div>
+ <small id="location-note">Radius applies to coordinates only. Device coordinates go to this local server for your search. They are not saved.</small>
+ <details id="pin-entry"><summary>Search around coordinates</summary>
+  <div class="care-controls"><label>Latitude<input id="lat" inputmode="decimal" maxlength="20" placeholder="12.97"></label><label>Longitude<input id="lon" inputmode="decimal" maxlength="20" placeholder="77.59"></label>
+  <button type="button" id="use-pin">Search this point</button></div>
+ </details>
+ <template id="catalog">{{ {"hospital":region.names.hospital|sort,"medical_clinic":region.names.clinic|sort}|tojson }}</template>
 </form>
-<p>Listings may be incomplete or outdated. Straight-line distances do not estimate travel time. Confirm hours and services directly. Emergency departments and bed availability have not been verified.</p>
-<small>© <a href="https://www.openstreetmap.org/copyright" rel="noreferrer">OpenStreetMap contributors · ODbL</a> · {{ region.rows|length }} listings{% if region.snapshot %} · {{ region.snapshot[:10] }}{% endif %}. Directions open OpenStreetMap.</small>
-<div class="actions" id="sorting" hidden>
-<label>Filter returned facilities<input class="lookup" id="facility-query" autocomplete="off" placeholder="Name or street address"></label>
-<small>Only returned listings are searched. Specialties are unverified.</small><label>Order results
-<select id="sort"><option value="original">Directory order</option><option value="name">Name (A-Z)</option></select></label></div>
-<div id="care-results" aria-live="polite" aria-atomic="false"></div>
+<div class="directory-info">
+ <small>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors · ODbL</a> · {{ region.rows|length }} listings · Snapshot {{ region.snapshot[:10] if region.snapshot else 'unknown' }}</small>
+ <small>Not live. Confirm hours and services directly. No verified emergency departments, beds or specialties.</small>
+</div>
+<div id="sorting" hidden>
+ <label>Order results<select id="sort"><option value="original">Directory order</option><option value="name">Name (A–Z)</option><option value="distance" disabled>Nearest first</option></select></label>
+ <button id="show-map" type="button" aria-controls="map-pane" aria-expanded="false">{{ icon('pin') }} Show map</button>
+</div>
+<p id="map-disclosure" hidden>Opening the street map contacts OpenStreetMap with your IP and the viewed map area. Your exact search text and chat are not shared. The map area can reveal your vicinity. Directions open a separate provider.</p>
+<div id="directory-grid">
+ <section aria-label="Search results">
+  <div id="care-results" aria-live="polite" aria-atomic="false">Choose a category and search an area or use your location.</div>
+  <div id="pages" hidden><button id="prev-page">Previous</button><span id="page-number"></span><button id="next-page">Next</button></div>
+ </section>
+ <section id="map-pane" hidden aria-label="Location map">
+  <div class="map-bar"><button id="fit-map">Fit results</button><button id="reset-map">Reset map</button><button id="search-centre">Search map centre</button><button id="close-map">List only</button></div>
+  <div id="care-map" aria-label="Facility locations. Arrow keys pan, plus and minus zoom." role="region"></div>
+  <div id="map-status" role="status"></div><button id="retry-map" hidden>Retry tiles</button>
+  <p id="map-picked"></p><button id="back-list">Go to selected listing</button>
+ </section>
+</div>
 {% else %}
 <div class="panel"><h2>Location search unavailable</h2><p>No regional extract is loaded. No location will be requested.</p></div>
 {% endif %}

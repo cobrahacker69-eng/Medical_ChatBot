@@ -1,0 +1,48 @@
+{
+  "type": "FeatureCollection",
+  "region": "Bengaluru",
+  "bounds": [
+    12.84,
+    77.45,
+    13.13,
+    77.77
+  ],
+  "source": "https://download.geofabrik.de/asia/india/southern-zone-latest.osm.pbf",
+  "attribution": "OpenStreetMap contributors, ODbL 1.0",
+  "snapshot": "2026-12-13T21:20:59Z",
+  "generated": "2026-12-14T11:09:01.803969+00:00",
+  "scope": "OSM nodes only",
+  "total": 1837,
+  "categories": {
+    "hospital": 864,
+    "clinic": 973
+  },
+  "named": 1837,
+  "valid": 1837,
+  "duplicateIDs": 0,
+  "coincident": 1,
+  "repeatedNameCell": 0,
+  "noAddress": 593,
+  "missingPhone": 1581,
+  "fields": {
+    "name": 1837,
+    "amenity": 1837,
+    "healthcare": 676,
+    "osm": 1837,
+    "addr:street": 341,
+    "addr:housenumber": 211,
+    "addr:city": 267,
+    "addr:postcode": 1180,
+    "phone": 245,
+    "emergency": 87,
+    "addr:district": 982,
+    "name:en": 38,
+    "opening_hours": 63,
+    "contact:phone": 11,
+    "addr:suburb": 9,
+    "addr:place": 1
+  },
+  "areas": 121,
+  "legacyInvalidAreas": 11,
+  "conflictingClinicHospital": 2
+}

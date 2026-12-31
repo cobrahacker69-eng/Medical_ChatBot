@@ -1,0 +1,16 @@
+{
+  "distinctPagedIDs": 1837,
+  "iterations": 100,
+  "city": {
+    "medianMs": 0.14915,
+    "p95Ms": 0.5274
+  },
+  "filter": {
+    "medianMs": 0.73385,
+    "p95Ms": 2.2769
+  },
+  "nearby": {
+    "medianMs": 2.0620000000000003,
+    "p95Ms": 4.6154
+  }
+}

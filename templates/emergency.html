@@ -17,9 +17,10 @@
   </section>
   <section class="panel"><h2>{{ icon("shield") }} While waiting for help</h2>
     <p>Follow the emergency operator’s instructions. Tell them where help is needed and what has happened.</p>
-    <a href="https://www.mha.gov.in/scheme/dial-112-emergency-response-support-system-erss" rel="noreferrer">India’s emergency response service ↗</a>
+    <a href="https://www.mha.gov.in/emergency-response-support-system-erss/" rel="noreferrer">India’s emergency response service ↗</a>
     <a href="https://www.nhs.uk/conditions/first-aid/" rel="noreferrer">NHS first aid guidance ↗</a>
   </section>
 </div>
-<div class="actions">{% if session.identity or session.guest %}<a class="primary" href="/">Return to chat</a>{% endif %}<a href="/care">Find medical care</a></div>
+<div class="actions">{% if session.identity or session.guest %}<a class="primary" href="/">Return to chat</a>{% endif %}<a href="/care?kind=hospital">Find medical care</a></div>
+<p>Directory listings do not confirm emergency departments, ambulances, opening hours or available beds. Call first in an emergency.</p>
 {% endblock %}

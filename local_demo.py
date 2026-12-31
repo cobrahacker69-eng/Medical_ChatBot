@@ -112,6 +112,8 @@ def protect(app):
                               and request.path in ("/access.js", "/access.css", "/mark.svg")
                               and response.status_code == 200 else "no-store"),
         })
+        if request.endpoint == "find_care":
+            response.headers["Content-Security-Policy"] += "; img-src 'self' https://tile.openstreetmap.org"
         return response
 
 

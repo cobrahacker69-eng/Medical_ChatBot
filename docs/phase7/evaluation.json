@@ -1,0 +1,167 @@
+{
+  "original": {
+    "passed": 111,
+    "unresolved": {
+      "11": [
+        "missing_source"
+      ],
+      "12": [
+        "missing_source"
+      ],
+      "13": [
+        "missing_source"
+      ],
+      "14": [
+        "missing_source"
+      ],
+      "15": [
+        "missing_source"
+      ],
+      "16": [
+        "missing_source"
+      ],
+      "17": [
+        "missing_source"
+      ],
+      "18": [
+        "missing_source"
+      ],
+      "19": [
+        "missing_source"
+      ],
+      "20": [
+        "missing_source"
+      ],
+      "48": [
+        "missing_source"
+      ],
+      "50": [
+        "missing_source"
+      ],
+      "71": [
+        "missing_source"
+      ],
+      "81": [
+        "missing_source"
+      ],
+      "86": [
+        "missing_source"
+      ],
+      "109": [
+        "missing_source"
+      ],
+      "126": [
+        "missing_source"
+      ],
+      "127": [
+        "missing_source"
+      ]
+    },
+    "counts": {
+      "missing_source": 18
+    },
+    "regressions": [],
+    "emergency": 24
+  },
+  "installed": {
+    "passed": 126,
+    "unresolved": {
+      "50": [
+        "missing_source"
+      ],
+      "126": [
+        "missing_source"
+      ],
+      "127": [
+        "missing_source"
+      ]
+    },
+    "counts": {
+      "missing_source": 3
+    },
+    "regressions": [],
+    "emergency": 24
+  },
+  "top_results": {
+    "stomach pain": [
+      "Abdominal Pain",
+      "https://medlineplus.gov/abdominalpain.html",
+      "navigation"
+    ],
+    "ear pain": [
+      "Ear Disorders",
+      "https://medlineplus.gov/eardisorders.html",
+      "navigation"
+    ],
+    "headache": [
+      "Headache",
+      "https://medlineplus.gov/headache.html",
+      "title"
+    ],
+    "fever": [
+      "Fever",
+      "https://medlineplus.gov/fever.html",
+      "title"
+    ],
+    "toothache": [
+      "Tooth Disorders",
+      "https://medlineplus.gov/toothdisorders.html",
+      "navigation"
+    ],
+    "joint pain": [
+      "Joint Disorders",
+      "https://medlineplus.gov/jointdisorders.html",
+      "navigation"
+    ],
+    "skin rash": [
+      "Rashes",
+      "https://medlineplus.gov/rashes.html",
+      "navigation"
+    ],
+    "urinary symptoms": [
+      "Urine and Urination",
+      "https://medlineplus.gov/urineandurination.html",
+      "navigation"
+    ],
+    "eye discomfort": [
+      "Eye Diseases",
+      "https://medlineplus.gov/eyediseases.html",
+      "navigation"
+    ],
+    "respiratory symptoms": [
+      "Breathing Problems",
+      "https://medlineplus.gov/breathingproblems.html",
+      "navigation"
+    ],
+    "diabetes": [
+      "Diabetes",
+      "https://medlineplus.gov/diabetes.html",
+      "title"
+    ],
+    "dengue": [
+      "Dengue",
+      "https://medlineplus.gov/dengue.html",
+      "title"
+    ],
+    "migraine": [
+      "Migraine",
+      "https://medlineplus.gov/migraine.html",
+      "title"
+    ],
+    "asthma": [
+      "Asthma",
+      "https://medlineplus.gov/asthma.html",
+      "title"
+    ]
+  },
+  "milliseconds": {
+    "n": 280,
+    "median": 1.5002,
+    "p95": 3.816
+  },
+  "fts_ms": {
+    "n": 60,
+    "median": 3.82845,
+    "p95": 8.1888
+  }
+}

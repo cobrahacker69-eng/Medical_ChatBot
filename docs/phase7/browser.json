@@ -1,0 +1,150 @@
+{
+  "layouts": [
+    {
+      "theme": "light",
+      "width": 1440,
+      "excess": 0
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "excess": 0
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "excess": 0
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "excess": 0
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "excess": 0
+    },
+    {
+      "theme": "warm",
+      "width": 1440,
+      "excess": 0
+    },
+    {
+      "theme": "warm",
+      "width": 1024,
+      "excess": 0
+    },
+    {
+      "theme": "warm",
+      "width": 768,
+      "excess": 0
+    },
+    {
+      "theme": "warm",
+      "width": 390,
+      "excess": 0
+    },
+    {
+      "theme": "warm",
+      "width": 320,
+      "excess": 0
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "excess": 0
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "excess": 0
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "excess": 0
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "excess": 0
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "excess": 0
+    },
+    {
+      "theme": "midnight",
+      "width": 1440,
+      "excess": 0
+    },
+    {
+      "theme": "midnight",
+      "width": 1024,
+      "excess": 0
+    },
+    {
+      "theme": "midnight",
+      "width": 768,
+      "excess": 0
+    },
+    {
+      "theme": "midnight",
+      "width": 390,
+      "excess": 0
+    },
+    {
+      "theme": "midnight",
+      "width": 320,
+      "excess": 0
+    },
+    {
+      "theme": "system",
+      "width": 1440,
+      "excess": 0
+    },
+    {
+      "theme": "system",
+      "width": 1024,
+      "excess": 0
+    },
+    {
+      "theme": "system",
+      "width": 768,
+      "excess": 0
+    },
+    {
+      "theme": "system",
+      "width": 390,
+      "excess": 0
+    },
+    {
+      "theme": "system",
+      "width": 320,
+      "excess": 0
+    }
+  ],
+  "errors": [],
+  "tiles": 48,
+  "searchMs": [
+    242,
+    379,
+    173,
+    116,
+    161
+  ],
+  "denialMs": 116,
+  "markerMs": 203,
+  "fallbackMs": 221,
+  "selectionMs": 100,
+  "scrollToLastMs": 39,
+  "nearbyMs": 124,
+  "isolated": true,
+  "concurrent": {
+    "ms": 49,
+    "level": "emergency",
+    "results": 10
+  }
+}

@@ -5,7 +5,7 @@ from werkzeug.exceptions import BadRequest, RequestEntityTooLarge, UnsupportedMe
 
 from chatbot_logic import analyze_symptoms
 from chat import Chats, api, payload
-from care import valid
+from care import valid, coordinates
 from providers import Unavailable
 from free_services import RegionalCare, Medicines
 from groq_ai import free_ai
@@ -121,9 +121,26 @@ def care():
     finder = app.extensions["places"]
     if not finder:
         return failure("Location search is not configured.", 503)
-    data = payload({"location", "kind"}) or payload({"location", "kind", "radius"})
-    if not data or not valid(data["location"], data["kind"]):
-        return failure("Enter just a city or postal code, or allow location access.", 400)
+    advanced = payload({"location", "kind", "radius", "query", "order", "offset"})
+    data = advanced or payload({"location", "kind"}) or payload({"location", "kind", "radius"})
+    regional = isinstance(finder, RegionalCare)
+    if not data or data["kind"] not in ("hospital", "medical_clinic"):
+        return failure("Choose a facility type and a location.", 400)
+    location = data["location"]
+    listed = (regional and isinstance(location, dict) and set(location) == {"area"}
+              and isinstance(location["area"], str) and 1 <= len(location["area"]) <= 240
+              and finder.supports(location))
+    if not listed and not valid(location, data["kind"]):
+        return failure("Enter a listed area or a valid coordinate pair.", 400)
+    if advanced:
+        query = data["query"]
+        if (not regional or not isinstance(query, str) or len(query) > 120
+                or any(ord(c) < 32 for c in query)
+                or data["order"] not in ("original", "name", "distance")
+                or (data["order"] == "distance" and not coordinates(location))
+                or type(data["offset"]) is not int or not 0 <= data["offset"] <= 100000
+                or data["offset"] % 10):
+            return failure("Check your search text, ordering and page.", 400)
     radius = data.get("radius", 25)
     if type(radius) is not int or radius not in (2, 5, 10, 25):
         return failure("Choose a supported radius.", 400)
@@ -132,6 +149,8 @@ def care():
             location = data["location"]
             if not finder.supports(location):
                 return failure("Outside coverage or unknown area. Try Bengaluru, a listed neighbourhood or a mapped postal code.", 422)
+            if advanced:
+                return finder.search(**advanced)
             return {"places": finder.find(location, data["kind"], radius)}
         return {"places": finder.find(data["location"], data["kind"])}
     except (Unavailable, TimeoutError):

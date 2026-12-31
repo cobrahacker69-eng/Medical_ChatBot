@@ -10,7 +10,8 @@ SOURCE = "https://download.geofabrik.de/asia/india/southern-zone-latest.osm.pbf"
 BOUNDS = [12.84, 77.45, 13.13, 77.77]
 FIELDS = ("name", "name:en", "amenity", "healthcare", "addr:street", "addr:housenumber",
           "addr:city", "addr:postcode", "addr:suburb", "addr:place", "addr:district",
-          "addr:neighbourhood", "contact:phone", "phone", "opening_hours", "emergency")
+          "addr:neighbourhood", "contact:phone", "phone", "opening_hours", "emergency",
+          "website", "contact:website", "healthcare:speciality")
 
 
 def convert(data):

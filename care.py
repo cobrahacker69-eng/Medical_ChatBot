@@ -30,11 +30,15 @@ def valid(location, kind):
             and any(c.isalnum() for c in area))
 
 
-def distance(a, b):
+def kilometres(a, b):
     lat1, lat2 = radians(a["latitude"]), radians(b["latitude"])
     delta = radians(b["longitude"] - a["longitude"])
     value = sin((lat2 - lat1) / 2)**2 + cos(lat1) * cos(lat2) * sin(delta / 2)**2
-    return round(12742 * asin(sqrt(min(1, value))), 1)
+    return 12742 * asin(sqrt(min(1, value)))
+
+
+def distance(a, b):
+    return round(kilometres(a, b), 1)
 
 
 class Places:
