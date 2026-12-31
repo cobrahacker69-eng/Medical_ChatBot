@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="color-scheme" content="light dark">
-  <script src="/theme.js?v=61"></script>
+  <script src="/theme.js?v=64"></script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{{ page }} · MedInsight</title>
   <link rel="icon" href="/mark.svg">
@@ -12,7 +12,9 @@
   <link rel="stylesheet" href="/theme.css?v=6x">
   <link rel="stylesheet" href="/interface.css">
   <link rel="stylesheet" href="/studio.css?v=62">
-  <script defer src="/studio.js?v=62"></script>
+  <link rel="stylesheet" href="/atelier.css?v=3">
+  <script defer src="/atelier.js?v=3"></script>
+  <script defer src="/studio.js?v=64"></script>
 </head>
 <body data-access="{{ view }}" class="access-page {% if view=='sign-in' %}front-door{% endif %}">
 {% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
@@ -50,16 +52,16 @@
 {% if view=='sign-in' %}
 <section class="front-stage">
   <div class="front-copy">
-    <span>MedInsight &nbsp; / &nbsp; Health education</span>
-    <h1>Make sense of<br>your <em>health.</em></h1>
-    <p>Talk through symptoms, learn what a lab test measures and find care in Bengaluru.</p>
+    <span>Health education, thoughtfully designed</span>
+    <h1>Clarity for your<br><em>health questions.</em></h1>
+    <p>Understand medical terms, review fictional reports and explore care options in Bengaluru, all in one workspace.</p>
     <div><a href="#title" class="ask-now" data-magnet>Sign in {{ glyph("chat") }}</a><a href="/register">Create account ↗</a></div>
     <small>Fictional examples only · No diagnosis or emergency monitoring</small>
   </div>
   <div class="front-photo">
     <img src="/clinician.jpg" width="900" height="1350" alt="Illustrative stock photograph of a clinician" fetchpriority="high">
-    <a class="float-link" href="#demo">{{ glyph("chat") }} Explore a chat example ↗</a>
-    <a class="float-link" href="#reader-demo">{{ glyph("book") }} Preview report review ↗</a>
+    <a class="float-link" href="#demo">{{ glyph("chat") }} <span><strong>Health chat</strong><small>Try a conversation</small></span> ↗</a>
+    <a class="float-link" href="#reader-demo">{{ glyph("book") }} <span><strong>Report reader</strong><small>Inspect a sample</small></span> ↗</a>
   </div>
 </section>
 {% endif %}

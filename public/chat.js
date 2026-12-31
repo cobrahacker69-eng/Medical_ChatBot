@@ -2,6 +2,8 @@
 const saving = Boolean(byId("storage") && savedId);
 if (saving) {
   conversation = savedId;
+  const threadType=byId("thread-type");
+  if(threadType)threadType.textContent="Saved conversation";
   byId("storage").textContent = "Restoring saved chat";
 }
 const skipGroq = document.getElementById("skip-groq");
@@ -246,7 +248,7 @@ byId("composer").onsubmit = event => {
 };
 message.oninput = update;
 message.onkeydown = event => {
-  if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+  if (event.key === "Enter" && !event.shiftKey && !event.isComposing && (document.documentElement.dataset.sendKey !== "ctrl" || event.ctrlKey || event.metaKey)) {
     event.preventDefault();
     byId("composer").requestSubmit();
   }

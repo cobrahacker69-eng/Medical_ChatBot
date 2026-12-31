@@ -1,0 +1,113 @@
+{
+  "controls": {
+    "standard-dashboard": [
+      "a.#workspace",
+      "button.show",
+      "button.Switch to dark mode",
+      "a./emergency",
+      "a./settings#appearance",
+      "button.New chat",
+      "a./assessment",
+      "button.Start new temporary chat",
+      "button.Start a chat",
+      "a./reports",
+      "a./care",
+      "a./settings#account",
+      "a./account#choices",
+      "a./settings",
+      "button.hide",
+      "button.new",
+      "a./dashboard",
+      "a./",
+      "summary.Temporary chats",
+      "input.find-history",
+      "button.details",
+      "button.search-top",
+      "a.Account settings",
+      "button.Switch to light mode"
+    ],
+    "standard-settings": [
+      "a.#workspace",
+      "button.show",
+      "button.Switch to dark mode",
+      "a./emergency",
+      "input.settings-query",
+      "a.#account",
+      "a.#appearance",
+      "a.#accessibility",
+      "a.#workspace-options",
+      "a.#data",
+      "a.#manage",
+      "a.#safeguards",
+      "a./account",
+      "a./change-password",
+      "a./account#choices",
+      "form./logout",
+      "button.Sign out",
+      "button.hide",
+      "button.new",
+      "a./dashboard",
+      "a./",
+      "a./assessment",
+      "a./care",
+      "a./reports",
+      "a./settings",
+      "summary.Temporary chats",
+      "input.find-history",
+      "button.details",
+      "a./settings#account",
+      "button.search-top",
+      "a.Account settings",
+      "button.Switch to light mode"
+    ]
+  },
+  "issues": [],
+  "timings": [
+    [
+      "/sign-in",
+      1366
+    ],
+    [
+      "/dashboard",
+      238
+    ],
+    [
+      "/dashboard",
+      217
+    ],
+    [
+      "/dashboard",
+      305
+    ],
+    [
+      "/dashboard",
+      227
+    ],
+    [
+      "/dashboard",
+      210
+    ],
+    [
+      "/dashboard",
+      499
+    ],
+    [
+      "/dashboard",
+      235
+    ],
+    [
+      "/dashboard",
+      309
+    ],
+    [
+      "/dashboard",
+      357
+    ],
+    [
+      "/reports",
+      277
+    ]
+  ],
+  "layouts": 20,
+  "standard": true
+}

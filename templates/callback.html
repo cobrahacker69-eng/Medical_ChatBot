@@ -3,21 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="color-scheme" content="light dark">
-  <script src="/theme.js?v=61"></script>
+  <script src="/theme.js?v=64"></script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="icon" href="/mark.svg">
   <title>Returning to MedInsight</title>
-  <script defer src="/callback.js"></script>
-  <link rel="stylesheet" href="/access.css?v=5x2">
   <link rel="stylesheet" href="/theme.css?v=6x">
-  <link rel="stylesheet" href="/interface.css">
-  <link rel="stylesheet" href="/studio.css?v=62">
-  <script defer src="/studio.js?v=62"></script>
+  <link rel="stylesheet" href="/atelier.css?v=3">
+  <link rel="stylesheet" href="/auth-transition.css?v=1">
+  <script defer src="/callback.js?v=2"></script>
 </head>
-<body class="access-page"><main class="return">
-<img src="/mark.svg" width="42" height="42" alt="MedInsight">
-<h1>Google sign-in</h1>
-<p role="status">Checking your Google sign-in…</p>
-<noscript>Google sign-in requires JavaScript.</noscript>
-<a href="/sign-in">Return to sign in</a>
-</main></body></html>
+<body class="auth-callback" data-auth-phase="connect">
+  <header class="transition-brand">
+    <img src="/mark.svg" width="34" height="34" alt="">
+    <span>MedInsight</span>
+  </header>
+  <main class="auth-transit" aria-labelledby="auth-title">
+    <div class="transit-visual" aria-hidden="true">
+      <div class="transit-grid"></div>
+      <div class="transit-halo"></div>
+      <div class="transit-orbit orbit-a"></div>
+      <div class="transit-orbit orbit-b"></div>
+      <div class="transit-orbit orbit-c"></div>
+      <div class="transit-core">
+        <img src="/mark.svg" width="56" height="56" alt="">
+        <span class="transit-result-icon" aria-hidden="true"></span>
+      </div>
+    </div>
+    <section class="transit-copy">
+      <div class="transit-provider"><span class="provider-dot" aria-hidden="true">G</span> Google sign-in</div>
+      <h1 id="auth-title">Connecting you to MedInsight</h1>
+      <p id="auth-status" role="status">Checking your Google sign-in…</p>
+      <div class="transit-progress" aria-hidden="true"><i></i></div>
+      <ol class="transit-stages" aria-label="Sign-in stages">
+        <li data-step="connect" aria-current="step"><span>1</span> Connect</li>
+        <li data-step="verify"><span>2</span> Verify</li>
+      </ol>
+      <noscript><p class="transit-noscript">Google sign-in requires JavaScript. You can return to sign in and use email instead.</p></noscript>
+      <a class="transit-return" href="/sign-in">Return to sign in <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,109 @@
+/* MedInsight authentication transition — dedicated layout, no auth logic. */
+body.auth-callback{
+  margin:0;min-height:100vh;min-height:100dvh;box-sizing:border-box;
+  display:grid;grid-template-rows:auto 1fr;align-items:center;
+  padding:clamp(18px,3vw,42px);gap:20px;
+  color:var(--ink);font:400 1rem/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--mint) 85%,transparent),transparent 54%),
+    radial-gradient(ellipse at 98% 100%,color-mix(in srgb,var(--green) 10%,transparent),transparent 45%),
+    var(--paper);
+  isolation:isolate;
+}
+.auth-callback *{box-sizing:border-box}
+html[data-ambient=off] body.auth-callback{background:var(--paper)}
+.auth-callback .transition-brand{display:flex;align-items:center;gap:11px;justify-self:start;font-size:1.18rem;font-weight:700;letter-spacing:-.035em}
+.transition-brand img{border:1px solid var(--line);border-radius:10px}
+.auth-callback .auth-transit{
+  width:min(100%,490px);min-width:0;min-height:0;align-self:center;justify-self:center;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:0;overflow:hidden;
+  border:1px solid var(--line);border-radius:30px;
+  background:var(--panel);color:var(--ink);text-align:center;
+  box-shadow:0 1px 2px #10291c12,0 24px 70px #10291c20;position:relative;margin:0;
+}
+.dark .auth-callback .auth-transit{box-shadow:0 1px 2px #0006,0 28px 80px #0005}
+.transit-visual{
+  min-height:238px;position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 68%,color-mix(in srgb,var(--green) 20%,var(--panel)),transparent 64%);
+  border-bottom:1px solid var(--line);
+}
+.transit-grid{
+  position:absolute;inset:0;z-index:-1;opacity:.54;pointer-events:none;
+  background:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:26px 26px;mask-image:radial-gradient(ellipse at center,black 10%,transparent 74%);
+}
+html[data-ambient=off] .transit-grid{display:none}
+.transit-halo{
+  position:absolute;width:165px;height:165px;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,color-mix(in srgb,var(--green) 23%,transparent),transparent 69%);
+  box-shadow:0 0 0 24px color-mix(in srgb,var(--green) 8%,transparent),0 0 0 47px color-mix(in srgb,var(--green) 4%,transparent);
+  animation:auth-breathe 3.6s ease-in-out infinite;
+}
+.transit-orbit{position:absolute;width:174px;height:174px;border-radius:50%;border:1px solid color-mix(in srgb,var(--green) 38%,var(--line));pointer-events:none}
+.orbit-a{animation:auth-orbit 3.2s linear infinite;border-top-color:var(--green);border-right-color:var(--green);border-width:2px}
+.orbit-a::after{content:"";position:absolute;top:11px;right:22px;width:9px;height:9px;display:block;border-radius:50%;background:var(--green);box-shadow:0 0 13px 3px color-mix(in srgb,var(--green) 35%,transparent)}
+.orbit-b{width:204px;height:204px;border-style:dashed;animation:auth-orbit 13s linear infinite reverse}
+.orbit-c{width:136px;height:136px;border-color:color-mix(in srgb,var(--green) 30%,transparent)}
+.transit-core{
+  display:grid;place-items:center;width:104px;height:104px;position:relative;
+  border:1px solid color-mix(in srgb,var(--green) 45%,var(--line));border-radius:29px;
+  background:linear-gradient(150deg,var(--panel),var(--mint));
+  box-shadow:0 15px 36px #163b3028,inset 0 1px 1px #ffffff45;
+  transform:rotate(-7deg);
+}
+.transit-core img{display:block;transform:rotate(7deg);border-radius:14px;box-shadow:0 5px 16px #064a3036}
+.transit-result-icon{display:none;font-size:3rem;line-height:1;color:var(--green);transform:rotate(7deg)}
+.transit-copy{padding:clamp(20px,4vw,34px) clamp(18px,5vw,42px) 30px;min-width:0;overflow-wrap:anywhere}
+.transit-provider{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:.84rem;font-weight:650;color:var(--muted);margin-bottom:12px}
+.provider-dot{display:grid;place-items:center;width:22px;height:22px;background:var(--paper);border:1px solid var(--line);border-radius:50%;color:var(--green);font-weight:750;font-size:.85rem}
+.auth-callback #auth-title{font:650 clamp(1.55rem,3.5vw,2.05rem)/1.14 var(--display,system-ui,sans-serif);letter-spacing:-.05em;margin:0 auto 12px;max-width:16ch;color:var(--ink)}
+.auth-callback #auth-status{margin:0;color:var(--muted);font-size:.92rem;min-height:2.8em;line-height:1.55}
+.transit-progress{
+  height:5px;max-width:300px;margin:22px auto 18px;position:relative;overflow:hidden;
+  border-radius:12px;background:var(--mint);
+}
+.transit-progress i{
+  position:absolute;inset:0 auto 0 0;width:38%;border-radius:inherit;
+  background:linear-gradient(90deg,transparent,var(--green),transparent);
+  animation:auth-scan 1.6s ease-in-out infinite;
+}
+.transit-stages{display:flex;justify-content:center;align-items:center;gap:12px;list-style:none;padding:0;margin:0 auto 24px;color:var(--muted);font-size:.8rem;flex-wrap:wrap}
+.transit-stages li{display:flex;align-items:center;gap:6px}
+.transit-stages li+li::before{content:"";width:20px;height:1px;background:var(--field);margin-right:6px}
+.transit-stages li span{display:grid;place-items:center;width:23px;height:23px;border:1px solid var(--line);border-radius:50%;font-size:.73rem}
+.transit-stages li[aria-current=step]{color:var(--green);font-weight:700}
+.transit-stages li[aria-current=step] span,.transit-stages li[data-done=true] span{background:var(--solid);border-color:var(--solid);color:#fff}
+.transit-return{display:inline-flex;align-items:center;gap:9px;justify-content:center;min-height:44px;padding:9px 15px;color:var(--green);background:var(--paper);border:1px solid var(--field);border-radius:11px;font-size:.87rem;font-weight:650;text-decoration:none}
+.transit-return:hover{background:var(--mint)}
+.transit-return:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.transit-noscript{color:var(--danger);font-size:.9rem}
+.auth-callback[data-auth-phase=error] .transit-progress,.auth-callback[data-auth-phase=error] .transit-stages{display:none}
+.auth-callback[data-auth-phase=error] #auth-status{color:var(--danger);margin-bottom:20px}
+.auth-callback[data-auth-phase=error] .transit-core{background:var(--danger-bg);border-color:var(--danger)}
+.auth-callback[data-auth-phase=error] .transit-core img,.auth-callback[data-auth-phase=success] .transit-core img{display:none}
+.auth-callback[data-auth-phase=error] .transit-result-icon,.auth-callback[data-auth-phase=success] .transit-result-icon{display:block}
+.auth-callback[data-auth-phase=error] .transit-result-icon::before{content:"!";color:var(--danger);font-weight:700}
+.auth-callback[data-auth-phase=success] .transit-result-icon::before{content:"✓"}
+.auth-callback:is([data-auth-phase=error],[data-auth-phase=success]) :is(.transit-halo,.transit-orbit,.transit-progress i){animation:none}
+.auth-callback[data-auth-phase=success] .transit-progress i{width:100%;background:var(--green)}
+@keyframes auth-orbit{to{transform:rotate(360deg)}}
+@keyframes auth-breathe{0%,100%{opacity:.65;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes auth-scan{0%{transform:translateX(-110%)}100%{transform:translateX(370%)}}
+html.reduce .auth-callback *,html.reduce .auth-callback *::after,html.reduce .auth-callback *::before{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.auth-callback *,.auth-callback *::after,.auth-callback *::before{animation:none!important;transition:none!important}}
+@media(max-width:500px){
+ body.auth-callback{padding:16px;gap:16px}
+ .auth-callback .auth-transit{border-radius:22px}
+ .transit-visual{min-height:210px}
+ .transit-copy{padding:23px 20px}
+ .transit-orbit.orbit-b{width:182px;height:182px}
+}
+@media(max-height:660px) and (min-width:501px){
+ body.auth-callback{padding:16px;gap:10px}
+ .transit-visual{min-height:210px}
+ .transit-copy{padding:20px 24px}
+ .transit-progress{margin:15px auto}
+ .transit-stages{margin-bottom:15px}
+}
+
+.auth-callback:not([data-auth-active=true]) :is(.transit-halo,.transit-orbit,.transit-progress i){animation:none}

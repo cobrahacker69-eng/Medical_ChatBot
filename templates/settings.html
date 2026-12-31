@@ -1,10 +1,23 @@
 {% extends "base.html" %}
 {% block content %}
-<p class="eyebrow">{{ icon("settings") }} Settings</p>
-<h1>Preferences &amp; privacy</h1>
-<nav class="settings-nav" aria-label="Settings categories"><a href="#account">Account</a><a href="#appearance">Appearance</a><a href="#data">Privacy</a><a href="#manage">Data</a></nav>
-<div class="preferences-grid">
-<section class="panel membership" id="account">
+<div class="settings-heading"><h1>Settings</h1><p>Manage your account, personalize your workspace and control your data.</p></div>
+<div class="settings-shell">
+<aside class="settings-directory" aria-label="Settings navigation">
+  <label for="settings-query">Find a setting</label>
+  <div class="settings-search">{{ icon("lens") }}<input id="settings-query" type="search" placeholder="Search settings" autocomplete="off"></div>
+  <nav class="settings-nav" aria-label="Settings categories">
+    <a href="#account" data-keywords="profile email sign in password google logout account">{{ icon("shield") }} Account &amp; security</a>
+    <a href="#appearance" data-keywords="theme light dark warm midnight color colour accent atmosphere">{{ icon("moon") }} Appearance</a>
+    <a href="#accessibility" data-keywords="font readability text size contrast animation motion cursor accessibility">{{ icon("settings") }} Accessibility</a>
+    <a href="#workspace-options" data-keywords="chat width density layout messages enter keyboard shortcut workspace">{{ icon("bubble") }} Chat &amp; workspace</a>
+    <a href="#data" data-keywords="privacy consent history retention health memory external AI">{{ icon("shield") }} Privacy &amp; consent</a>
+    <a href="#manage" data-keywords="data export delete storage">{{ icon("paper") }} Data management</a>
+    <a href="#safeguards" data-keywords="emergency medical safety protection">{{ icon("alert") }} Medical safeguards</a>
+  </nav>
+  <p id="settings-matches" role="status" hidden></p>
+</aside>
+<div class="preferences-grid" id="settings-content">
+<section class="panel membership" id="account" data-settings-panel="account">
   <h2>Account</h2>
   {% if profile_saved %}<p role="status"><strong>Profile saved.</strong> Your display name is up to date.</p>{% endif %}
   {% if session.identity %}
@@ -13,7 +26,7 @@
     <div><strong>{{ session.label }}</strong> <span>Verified</span><br>{{ session.identity.email }}<br>Signed in with {{ session.identity.provider }}</div>
   </div>
   <div class="member-actions">
-    <a href="/account">Edit profile</a>
+    <a href="/account" class="account-primary">{{ icon("settings") }} Edit profile</a>
     {% if session.identity.provider == "Email" %}<a href="/change-password">Change password</a>{% else %}<a href="https://myaccount.google.com/security" rel="noreferrer">Google security</a>{% endif %}
     <a href="/account#choices">Privacy &amp; consent</a>
     <form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Sign out</button></form>
@@ -24,18 +37,47 @@
   <div class="member-actions"><a href="/sign-in">Sign in</a><a href="/register">Create account</a></div>
   {% endif %}
 </section>
-<section class="panel appearance" id="appearance"><h2>Appearance &amp; accessibility</h2>
-  <p id="display-note" role="status">Display preferences stay in this browser.</p>
-  <div hidden class="modes" role="group" aria-label="Quick appearance"><button data-mode="light">☀ Light</button><button data-mode="dark">☾ Dark</button><button data-mode="system">◫ System</button></div>
-  <label>Theme <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-  <label><input type="checkbox" id="reduce"> Reduce motion</label>
-  <label><input type="checkbox" id="large"> Larger text</label>
-  <label><input type="checkbox" id="contrast"> Stronger contrast</label>
+<section class="panel appearance" id="appearance" data-settings-panel="appearance">
+  <h2>Appearance</h2><p id="display-note" role="status">Display preferences stay in this browser.</p>
+  <h3>Workspace theme</h3>
+  <div hidden class="modes" role="group" aria-label="Quick appearance">
+    <button type="button" data-mode="light">Soft light</button><button type="button" data-mode="warm">Warm</button><button type="button" data-mode="dark">Forest</button><button type="button" data-mode="midnight">Midnight</button><button type="button" data-mode="system">System</button>
+  </div>
+  <label>Theme <select id="theme"><option value="system">System</option><option value="light">Soft light</option><option value="warm">Warm comfort</option><option value="dark">Dark forest</option><option value="midnight">Midnight</option></select></label>
+  <label class="preference-row"><span>Accent color<small>Customize interactive controls.</small></span><select data-display="accent"><option value="emerald">Emerald</option><option value="ocean">Ocean teal</option><option value="violet">Iris</option><option value="amber">Amber</option></select></label>
+  <label class="preference-row"><span>Background detail<small>Ambient light and subtle texture.</small></span><input type="checkbox" data-display="ambient" checked></label>
+  <div class="appearance-preview"><span class="preview-mini">{{ icon("pulse") }}</span><div><strong>Live workspace preview</strong><small>Inspect your theme and layout on a sample screen.</small></div><button type="button" id="open-appearance-preview" class="preview-action" aria-haspopup="dialog">Open preview {{ icon("arrow") }}</button></div>
+  <dialog id="appearance-preview-dialog" aria-labelledby="preview-heading">
+    <div class="dialog-heading"><div><h2 id="preview-heading">Workspace preview</h2><p>Sample interface — no patient data.</p></div><form method="dialog"><button type="submit" aria-label="Close preview">Close</button></form></div>
+    <div class="preview-tabs" role="group" aria-label="Preview screen"><button type="button" data-preview-screen="dashboard" aria-pressed="true">Dashboard</button><button type="button" data-preview-screen="chat" aria-pressed="false">Chat</button></div>
+    <div class="preview-window">
+      <div class="preview-rail" aria-hidden="true"><span>{{ icon("cross") }}</span><i>{{ icon("panel") }}</i><i>{{ icon("bubble") }}</i><i>{{ icon("paper") }}</i></div>
+      <div class="preview-main">
+        <section data-preview-view="dashboard"><div class="preview-top"><strong>Overview</strong><span>{{ icon("settings") }}</span></div><div class="preview-hero"><strong>Explore your workspace</strong><small>Find care and learn about health topics.</small></div><div class="preview-grid"><div>{{ icon("bubble") }} <b>Chat</b></div><div>{{ icon("paper") }} <b>Reports</b></div></div></section>
+        <section data-preview-view="chat" hidden><div class="preview-top"><strong>Health chat</strong>{{ icon("bubble") }}</div><div class="preview-message">Illustrative conversation</div><div class="preview-reply">The assistant’s answer would appear here.</div><div class="preview-composer">Message field {{ icon("up") }}</div></section>
+      </div>
+    </div>
+    <div class="preview-controls"><label>Preview theme <select id="preview-theme"><option value="light">Soft light</option><option value="warm">Warm</option><option value="dark">Forest</option><option value="midnight">Midnight</option><option value="system">System</option></select></label><small>Changes apply immediately to this browser.</small></div>
+  </dialog>
+</section>
+<section class="panel appearance" id="accessibility" data-settings-panel="accessibility"><h2>Accessibility &amp; interaction</h2><p>Adjust visual comfort and interaction effects.</p>
+  <label class="preference-row"><span>Text size<small>Adjust the entire workspace.</small></span><select data-display="text-size"><option value="normal">Standard</option><option value="medium">Comfortable</option><option value="large">Large</option></select></label>
+  <label class="preference-row"><span>Larger text<small>Quick accessibility switch.</small></span><input type="checkbox" id="large"></label>
+  <label class="preference-row"><span>Stronger contrast<small>Make boundaries and text more visible.</small></span><input type="checkbox" id="contrast"></label>
+  <label class="preference-row"><span>Reduce motion<small>Disable decorative transitions.</small></span><input type="checkbox" id="reduce"></label>
+  <label class="preference-row"><span>Cursor effects<small>Soft pointer spotlight and button movement on compatible devices.</small></span><input type="checkbox" data-display="pointer" checked></label>
+</section>
+<section class="panel appearance" id="workspace-options" data-settings-panel="workspace-options"><h2>Chat &amp; workspace</h2><p>Choose how the interface feels. Medical safety rules stay unchanged.</p>
+  <label class="preference-row"><span>Layout density<small>Adjust spacing in navigation and cards.</small></span><select data-display="density"><option value="comfortable">Comfortable</option><option value="compact">Compact</option><option value="spacious">Spacious</option></select></label>
+  <label class="preference-row"><span>Conversation width<small>Choose a focused or expanded reading area.</small></span><select data-display="chat-width"><option value="focused">Focused</option><option value="wide">Wide</option></select></label>
+  <label class="preference-row"><span>Send messages<small>Choose how the Enter key works.</small></span><select data-display="send-key"><option value="enter">Enter to send</option><option value="ctrl">Ctrl / Cmd + Enter</option></select></label>
+  <div class="shortcut-reference"><span>Search workspace <kbd>Ctrl / Cmd K</kbd></span><span>Close dialog <kbd>Esc</kbd></span></div>
+  <button type="button" id="restore-display">Reset display preferences</button>
 </section>
 {% if offline %}<section role="alert" class="panel">Database unavailable. Check permissions again later.</section>{% endif %}
 {% if grants %}
 {% from "controls.html" import confirm with context %}
-<section class="panel" id="data"><h2>Privacy &amp; retention</h2>
+<section class="panel" id="data" data-settings-panel="data"><h2>Privacy &amp; retention</h2>
 <p>Synthetic testing only. Temporary chats expire after 20 minutes idle and never transfer. Saved chats include your messages, replies, sources and complaint context. Memory contains only entries you add yourself.</p>
 <p>Local PostgreSQL keeps records to resume chats or review your profile until deletion, withdrawal or test teardown. Withdrawal deletes the selected live records. Dated decisions remain. Backups and information already shared may persist.</p>
 {% for key,label,link in [('chat_retention','Saved conversations','/library'),('health_memory','Health memory','/health')] %}
@@ -47,17 +89,33 @@
 <h3>External AI permission &middot; {{ "On" if sharing else "Off" }}</h3>
 <p>When enabled, Groq may receive eligible chat text and selected context. Profile records stay local.</p><a href="/account#choices">Manage sharing</a>
 </section>
-<section class="panel" id="manage"><h2>Export &amp; deletion</h2>
+<section class="panel" id="manage" data-settings-panel="manage"><h2>Export &amp; deletion</h2>
 <p>Download account name, decisions, saved messages and profile as private NDJSON. Protect the downloaded file. Excludes temporary chats and credentials.</p>
 {{ confirm('Export my data','export','','','Download a private copy to this device?') }}
 {{ confirm('Clear saved chats and health profile','purge') }}
 <p>Clearing leaves permissions intact. To request account deletion, contact the project operator through your verified account email. The operator must verify ownership, delete the Auth user and check linked records. No automated account deletion is available.</p></section>
 {% endif %}
-<div class="pair">
-  <section class="panel" {% if not grants %}id="data"{% endif %}><h2>Privacy</h2>
+<div class="settings-supplement">
+  <section class="panel" data-settings-panel="data" {% if not grants %}id="data"{% endif %}><h2>Privacy</h2>
   {% if session.identity %}<a href="/account#choices">Manage external AI sharing</a>{% endif %}<p>Temporary chat content stays in server memory. Enabled services can receive selected information.</p><button id="privacy-link">Review data use</button></section>
-  <section class="panel" {% if not grants %}id="manage"{% endif %}><h2>Data management</h2><p>Open Temporary chats to rename or delete individual threads. {% if not synthetic() %}Permanent history and exports are unavailable.{% endif %}</p></section>
-  <section class="panel"><h2>Medical safeguards</h2><p>Independent safety checks cannot be disabled. They can miss emergencies and are not clinically validated.</p></section>
+  <section class="panel" data-settings-panel="manage" {% if not grants %}id="manage"{% endif %}><h2>Data management</h2><p>Control your temporary workspace and review storage limits.</p>
+    <div class="settings-info-list">
+      <div><span class="settings-feature-icon">{{ icon("bubble") }}</span><div><strong>Temporary conversations</strong><small>Open, rename or delete individual threads. Inactivity limit: 20 minutes.</small></div>{% if session.identity or session.guest %}<button type="button" class="settings-action" id="manage-temporary" aria-haspopup="dialog">Manage chats</button>{% else %}<a class="settings-action" href="/sign-in">Sign in</a>{% endif %}</div>
+      {% if session.identity %}<div><span class="settings-feature-icon">{{ icon("paper") }}</span><div><strong>Temporary medical reports</strong><small>Inspect and delete uploaded synthetic files in the private report reader.</small></div><a class="settings-action" href="/reports">Open reports</a></div>{% endif %}
+      <div><span class="settings-feature-icon">{{ icon("shield") }}</span><div><strong>Permanent medical storage</strong><small>{% if synthetic() %}Available only in the authorized synthetic test workspace, subject to consent.{% else %}Disabled. Permanent history, medical memory and exports cannot be activated here.{% endif %}</small></div><span class="feature-state">{{ "Test mode" if synthetic() else "Disabled" }}</span></div>
+    </div>
+    {% if session.identity or session.guest %}<dialog id="temporary-manager" aria-labelledby="temporary-manager-title"><div class="dialog-heading"><h2 id="temporary-manager-title">Manage temporary conversations</h2><form method="dialog"><button>Close</button></form></div><div id="temporary-manager-content"></div></dialog>{% endif %}
+  </section>
+  <section class="panel" id="safeguards" data-settings-panel="safeguards"><h2>Medical safeguards</h2><p>Independent safety checks cannot be disabled. The educational prototype is not clinically validated and can miss emergencies.</p>
+    <div class="settings-info-list">
+      <div><span class="settings-feature-icon">{{ icon("alert") }}</span><div><strong>Emergency screening</strong><small>Independent warning-sign checks do not depend on external AI.</small></div><span class="feature-state">Required</span></div>
+      <div><span class="settings-feature-icon">{{ icon("book") }}</span><div><strong>Evidence and uncertainty</strong><small>Medical explanations are educational, not a diagnosis or prescription.</small></div><span class="feature-state">Required</span></div>
+      <div><span class="settings-feature-icon">{{ icon("paper") }}</span><div><strong>Document source review</strong><small>Verify extracted text against the original. Automated medical interpretation remains disabled.</small></div><span class="feature-state">Required</span></div>
+    </div>
+    <div class="safety-links"><a class="settings-action" href="/emergency">{{ icon("alert") }} Emergency guidance</a><a class="settings-action" href="/care">{{ icon("pin") }} Find care</a><button type="button" class="settings-action" id="open-safety-info" aria-haspopup="dialog">Review limitations</button></div>
+    <dialog id="safety-info" aria-labelledby="safety-info-title"><div class="dialog-heading"><h2 id="safety-info-title">Safety limitations</h2><form method="dialog"><button>Close</button></form></div><p>MedInsight provides educational information, not professional medical assessment. Safety rules can miss warning signs. There is no emergency monitoring or ambulance dispatch.</p><p>In immediate danger, contact local emergency services without waiting for this chat. Do not enter real medical or identifying information in this prototype.</p><a href="/emergency">Open Emergency Assistance</a></dialog>
+  </section>
+</div>
 </div>
 </div>
 {% endblock %}

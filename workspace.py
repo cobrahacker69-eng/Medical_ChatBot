@@ -131,7 +131,7 @@ def manage():
         g.repo.delete(cid(data.get("id")))
     elif action == "purge":
         g.repo.purge()
-        return redirect("/settings")
+        return redirect("/settings#manage")
     elif action == "export":
         output = bytearray()
         for kind, row in g.repo.export():
@@ -151,7 +151,7 @@ def manage():
         g.repo.clear()
     elif action in ("grant", "withdraw"):
         g.repo.decide(data.get("purpose"), action == "grant")
-        return redirect("/settings")
+        return redirect("/settings#data")
     else:
         raise ValueError()
     return redirect("/library")

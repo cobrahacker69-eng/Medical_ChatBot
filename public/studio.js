@@ -44,7 +44,10 @@
       code.dispatchEvent(new Event("input",{bubbles:true}));
     }
   });
-  const targets=document.querySelectorAll("[data-motion],[data-magnet],.front-stage,.orb");
+  // Both visual layers share a single pointer listener and frame budget.
+  const spot=".atelier-spot,.hub .surface,.preferences-grid .panel,#welcome .suggestions button,.tour .grid article";
+  const hit="[data-motion],[data-magnet],"+spot;
+  const targets=document.querySelectorAll(hit+",.front-stage,.orb");
   if(!targets.length)return;
   let pending=0, active=null;
   const observer=new IntersectionObserver(entries=>{
@@ -53,21 +56,30 @@
   function reset(){
     cancelAnimationFrame(pending);
     if(active){
-      for(const prop of ["--px","--py","--tilt","--raise","--drift"])active.style.removeProperty(prop);
-      active.classList.remove("lit");
+      for(const prop of ["--px","--py","--tilt","--raise","--drift","--spot-x","--spot-y","--mag-x","--mag-y"])active.style.removeProperty(prop);
+      active.classList.remove("lit","pointer-lit");
       active=null;
     }
   }
   function move(e){
     if(e.pointerType!=="mouse")return;
-    const target=e.target.closest("[data-motion],[data-magnet]");
+    const target=e.target.closest(hit);
     if(target!==active)reset();
     if(!target)return;
     active=target;
     cancelAnimationFrame(pending);
     pending=requestAnimationFrame(()=>{
       const box=target.getBoundingClientRect();
+      if(!box.width||!box.height)return;
       const x=(e.clientX-box.left)/box.width,y=(e.clientY-box.top)/box.height;
+      if(target.matches(spot)){
+        target.style.setProperty("--spot-x",Math.max(0,Math.min(100,x*100))+"%");
+        target.style.setProperty("--spot-y",Math.max(0,Math.min(100,y*100))+"%");
+        target.style.setProperty("--mag-x",((x-.5)*5)+"px");
+        target.style.setProperty("--mag-y",((y-.5)*5)+"px");
+        target.classList.add("pointer-lit");
+      }
+      if(!target.matches("[data-motion],[data-magnet]"))return;
       target.style.setProperty("--px",x*100+"%");
       target.style.setProperty("--py",y*100+"%");
       target.style.setProperty("--tilt",(x-.5)*4+"deg");
@@ -77,7 +89,7 @@
     });
   }
   function refresh(){
-    const enabled=media.matches&&!root.classList.contains("reduce")&&!document.hidden;
+    const enabled=media.matches&&!root.classList.contains("reduce")&&root.dataset.pointer!=="off"&&!document.hidden;
     document.removeEventListener("pointermove",move);
     root.classList.toggle("effects",enabled);
     if(enabled)document.addEventListener("pointermove",move,{passive:true});
@@ -89,7 +101,7 @@
     media.addEventListener("change",refresh);
     document.addEventListener("visibilitychange",refresh);
     document.addEventListener("pointerleave",reset);
-    watch.observe(root,{attributes:true,attributeFilter:["class"]});
+    watch.observe(root,{attributes:true,attributeFilter:["class","data-pointer"]});
     refresh();
   }
   window.addEventListener("pagehide",()=>{
