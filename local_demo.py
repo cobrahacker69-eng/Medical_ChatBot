@@ -112,6 +112,12 @@ def protect(app):
                               and request.path in ("/access.js", "/access.css", "/mark.svg")
                               and response.status_code == 200 else "no-store"),
         })
+        # Revalidate only bundled UI assets. Never cache HTML, API results or uploaded content.
+        if (request.endpoint == "static" and request.path.endswith((".css", ".js"))
+                and response.status_code in (200, 304) and response.get_etag()[0]
+                and request.path not in ("/access.js", "/access.css")):
+            response.headers["Cache-Control"] = ("private, max-age=300" if request.args.get("v") == "8"
+                                                 else "private, no-cache")
         if request.endpoint == "find_care":
             response.headers["Content-Security-Policy"] += "; img-src 'self' https://tile.openstreetmap.org"
         return response

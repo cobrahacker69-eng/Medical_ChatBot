@@ -103,7 +103,7 @@ def home():
 @app.get("/dashboard")
 @member_only
 def dashboard():
-    return render_template("dashboard.html", chats=app.extensions["chats"].list_owned(session["csrf"]), **workspace.overview())
+    return render_template("dashboard.html", pending_reviews=documents.pending_reviews(), chats=app.extensions["chats"].list_owned(session["csrf"]), **workspace.overview())
 
 
 @member_only

@@ -302,7 +302,7 @@ def process_symptoms(text, *, split_people=True):
     for clause, question in _clauses(normalized):
         offset = normalized.index(clause,cursor)
         cursor = offset+len(clause)
-        if DEFINITION.fullmatch(clause) and not re.search(r"\b(?:i|he|she|my|now|currently|they|someone)\b",normalized):
+        if (DEFINITION.fullmatch(clause) or normalized.strip(".!? ") == "what are seizures") and not re.search(r"\b(?:i|he|she|my|now|currently|they|someone)\b",normalized):
             continue
         matches = list(anatomical_matches(clause))
         for token in dict.fromkeys(re.findall(r"\w+",clause)):

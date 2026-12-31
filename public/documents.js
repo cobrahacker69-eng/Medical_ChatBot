@@ -354,9 +354,18 @@
         el.spellcheck=false;
         el.id="lab-"+key;
         el.value=row?.current[key]||"";
+        if(key==="unit" || key==="interval" || key==="value"){
+          const help=add(wrap,"small",{
+            unit:"Compare letter case, µ and exponents. Never guess a missing prefix.",
+            interval:"Copy both bounds and signs, or the single printed inequality.",
+            value:"Check the decimal point, minus sign and any comparison symbol."
+          }[key]);
+          help.id="lab-hint-"+key;
+          el.setAttribute("aria-describedby",help.id);
+        }
         inputs[key]=el;
       }
-      add(panel,"p","Clear a field to mark it missing. Save edits before confirming.");
+      add(panel,"p","Clear a field to mark it missing. Save edits before confirming. Your confirmation checks transcription only, not clinical validity.");
       const grid=add(panel,"div");
       grid.className="lab-grid";
       names.forEach((k,i)=>field(k,labels[i]));

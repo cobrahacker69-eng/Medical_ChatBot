@@ -334,3 +334,17 @@ def content():
             with store.sessions.lock:
                 if store.records.get(doc) is row:
                     store.drop(doc, State.FAILED)
+
+
+def pending_reviews():
+    """Counts only, using the existing session binding. Never open a new document session."""
+    binding = session.get("document_binding")
+    if not binding or not session.get("identity"):
+        return 0
+    owner = (session.sid, session["identity"]["uid"], binding)
+    store = current_app.extensions["documents"]
+    with store.sessions.lock:
+        store.prune()
+        return sum(item.state not in ("user_confirmed", "rejected")
+                   for r in store.records.values() if r.owner == owner and r.body is not None
+                   for item in (r.labs or {}).values())

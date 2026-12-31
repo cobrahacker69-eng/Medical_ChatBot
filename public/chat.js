@@ -57,7 +57,11 @@ function medicationCard(card) {
 }
 
 function sourceCard(source) {
-  const url = new URL(source.url);
+  if (!source || typeof source.title !== "string" || typeof source.origin !== "string"
+      || typeof source.url !== "string" || typeof URL.canParse === "function" && !URL.canParse(source.url)) return null;
+  let url;
+  try { url = new URL(source.url); } catch { return null; }
+  if (url.username || url.password) return null;
   if (url.origin !== "https://medlineplus.gov" &&
       !(url.origin === "https://dailymed.nlm.nih.gov" && url.pathname === "/dailymed/drugInfo.cfm")) return null;
   const link = element("a", "", "source");
@@ -117,6 +121,29 @@ function render(reply, latest = true) {
     box.append(emergency);
   }
   box.append(explanation(reply));
+  if (!priority) {
+    const routes = new Map([
+      ["reports", ["Open medical reports", "/reports"]],
+      ["hospital", ["Find hospitals", "/care?kind=hospital"]],
+      ["clinic", ["Find clinics", "/care?kind=clinic"]],
+      ["care", ["Find care", "/care"]]
+    ]);
+    const reading = new Map([["ear", ["Earache","003046"]],["wrist", ["Wrist pain","003175"]]]);
+    if (routes.has(reply.navigation)) {
+      const [label,path] = routes.get(reply.navigation);
+      const a = element("a", label, "care-link");
+      a.href = path;
+      box.append(a);
+    }
+    if (reading.has(reply.reading)) {
+      const [title,id] = reading.get(reply.reading);
+      const a = element("a", "Background reading · MedlinePlus · "+title, "care-link");
+      a.href = "https://medlineplus.gov/ency/article/"+id+".htm";
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      box.append(a);
+    }
+  }
   if (reply.crisis) {
     const support = element("p", "You deserve support. In India, Tele MANAS is available around the clock. ");
     const phone = element("a", "14416");
@@ -318,3 +345,53 @@ restoreChat();
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden && !busy && conversation) restoreChat();
 });
+
+// Temporary conversations only. Never persist summaries in browser storage.
+(() => {
+  const open=byId("review-open"), dialog=byId("review-chat");
+  if(!open || saving)return;
+  const facts=byId("review-facts"), note=byId("review-note"), status=byId("review-status");
+  const save=byId("review-save");
+  let snapshot, owner, serial=0;
+  open.hidden=false;
+  function clear(){
+    serial++;
+    snapshot=null;
+    facts.replaceChildren();
+    note.value=status.textContent="";
+  }
+  dialog.onclose=clear;
+  byId("review-close").onclick=()=>dialog.close();
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)dialog.close();});
+  addEventListener("pagehide",()=>dialog.close());
+  async function load(edit){
+    const id=++serial;
+    save.disabled=note.disabled=true;
+    status.textContent=edit?"Saving…":"Reading this conversation…";
+    try{
+      if(!owner)throw new Error("Send a message to start a temporary conversation.");
+      const data=await post("summary",edit?{conversation:owner,turn:snapshot.turn,
+        revision:snapshot.revision,correction:note.value}:{conversation:owner});
+      if(id!==serial||!dialog.open||owner!==conversation)return;
+      snapshot=data;
+      facts.replaceChildren();
+      function line(title,value){
+        if(!value)return;
+        facts.append(element("strong",title),element("p",value));
+      }
+      line("Your correction",data.correction);
+      line("Opening message for this topic",data.concern);
+      for(const [key,value] of Object.entries(data.details))line("Reported "+key,value);
+      for(const entry of data.notes)line("Earlier wording · turn "+entry.turn,entry.text);
+      line("Last guidance",data.action);
+      line("Open question",data.question);
+      note.value=data.correction;
+      save.disabled=note.disabled=false;
+      status.textContent=edit?"Summary updated for this temporary chat.":"";
+    }catch(error){
+      if(id===serial){facts.replaceChildren();status.textContent=error.message;}
+    }
+  }
+  open.onclick=()=>{clear();owner=conversation;dialog.showModal();load(false);};
+  save.onclick=()=>load(true);
+})();

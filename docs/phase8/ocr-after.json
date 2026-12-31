@@ -1,0 +1,182 @@
+{
+  "dev": [
+    {
+      "expected": "Glucose -0.42 mg/dL",
+      "raw": "Glucose -0.42 mg/dL",
+      "fields": [
+        true,
+        true,
+        true
+      ],
+      "exact": true,
+      "ms": 26.07
+    },
+    {
+      "expected": "WBC 4.51 \u00d710^3/\u00b5L",
+      "raw": "WBC 4.51 *1043/uL",
+      "fields": [
+        true,
+        true,
+        false
+      ],
+      "exact": false,
+      "ms": 5.34
+    },
+    {
+      "expected": "TSH <0.07 \u00b5IU/mL",
+      "raw": "TSH <0.07 ylU/mL",
+      "fields": [
+        true,
+        true,
+        false
+      ],
+      "exact": false,
+      "ms": 5.09
+    },
+    {
+      "expected": "ALT 12.7 U/L",
+      "raw": "ALT 12.7 U/L",
+      "fields": [
+        true,
+        true,
+        true
+      ],
+      "exact": true,
+      "ms": 3.79
+    },
+    {
+      "expected": "Creatinine 1.2E-3 mg/dL",
+      "raw": "Creatinine 1.2E-3 mg/dL",
+      "fields": [
+        true,
+        true,
+        true
+      ],
+      "exact": true,
+      "ms": 7.48
+    },
+    {
+      "expected": "RBC 3.8 \u00d710^6/\u00b5L",
+      "raw": "RBC 3.8 x106/uL",
+      "fields": [
+        true,
+        true,
+        false
+      ],
+      "exact": false,
+      "ms": 4.94
+    }
+  ],
+  "independent": [
+    {
+      "expected": "Platelets 18.09 \u00d710^9/L",
+      "raw": "Platelets 18.09 x1049/L",
+      "fields": [
+        true,
+        true,
+        false
+      ],
+      "exact": false,
+      "ms": 6.03
+    },
+    {
+      "expected": "Sodium -2.76 mmol/L",
+      "raw": "Sodium -2.76 mmol/L",
+      "fields": [
+        true,
+        true,
+        true
+      ],
+      "exact": true,
+      "ms": 5.4
+    },
+    {
+      "expected": "TSH \u22650.14 \u03bcIU/mL",
+      "raw": "TSH 20.14 pIU/mL",
+      "fields": [
+        true,
+        false,
+        false
+      ],
+      "exact": false,
+      "ms": 4.57
+    },
+    {
+      "expected": "RBC 5.23 \u00d710^12/L",
+      "raw": "RBC 5.23 x10412/L",
+      "fields": [
+        true,
+        true,
+        false
+      ],
+      "exact": false,
+      "ms": 5.73
+    },
+    {
+      "expected": "Iron 0.017 \u00b5g/dL",
+      "raw": "Iron 0.017 ug/dL",
+      "fields": [
+        true,
+        true,
+        false
+      ],
+      "exact": false,
+      "ms": 4.49
+    },
+    {
+      "expected": "Potassium 4.07 mmol/L",
+      "raw": "Potassium 4.07 mmol/L",
+      "fields": [
+        true,
+        true,
+        true
+      ],
+      "exact": true,
+      "ms": 6.42
+    },
+    {
+      "expected": "WBC 6.93 \u00d710^3/\u00b5L",
+      "raw": "WBC 6.93 x1043/uL",
+      "fields": [
+        true,
+        true,
+        false
+      ],
+      "exact": false,
+      "ms": 4.97
+    },
+    {
+      "expected": "Protein 2.9E-2 g/L",
+      "raw": "Protein 2.9E-2 g/L",
+      "fields": [
+        true,
+        true,
+        true
+      ],
+      "exact": true,
+      "ms": 4.66
+    },
+    {
+      "expected": "MCV 74.1 fL",
+      "raw": "MCV 74.1 fL",
+      "fields": [
+        true,
+        true,
+        true
+      ],
+      "exact": true,
+      "ms": 4.79
+    },
+    {
+      "expected": "ALT <9 U/L",
+      "raw": "ALT <9 U/L",
+      "fields": [
+        true,
+        true,
+        true
+      ],
+      "exact": true,
+      "ms": 3.27
+    }
+  ]
+}

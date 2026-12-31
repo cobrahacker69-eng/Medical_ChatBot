@@ -73,7 +73,7 @@ class Fields:
             issues.append("Unknown unit")
         if not unit and not q and self.name.casefold() not in ("ph","specific gravity"):
             issues.append("Missing unit")
-        ref=RANGE.fullmatch(self.interval)
+        ref=RANGE.fullmatch(self.interval.replace("−", "-"))
         if ref:
             if ref[1]:
                 lower,upper=decimal(ref[1]),decimal(ref[2])

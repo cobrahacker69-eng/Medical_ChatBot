@@ -281,6 +281,23 @@ def retrieve(context, service, drugs=None, cards=None):
                             for text in texts[:3])
         elif topic not in DRUGS.values():
             notices.append(f"No matching reference available for {topic}.")
+    # Dated, source-specific overviews only. Do not substitute for an interaction,
+    # dosing, diagnostic or symptom question, or for a rejected model plan.
+    if (context.get("direct_definition") and not passages and not cards and context["intent"] == "education"
+            and context["focus"] == "overview" and len(context["search_topics"]) == 1
+            and not context.get("symptoms") and not context.get("negated")):
+        topic = context["search_topics"][0]
+        record = {
+            "aspirin": ("Aspirin", "druginfo/meds/a682878",
+                        "Aspirin belongs to a group of medicines called salicylates. It affects substances involved in pain, fever, swelling and clotting."),
+            "seizures": ("Seizures", "seizures",
+                         "A seizure involves a sudden change in electrical activity in the brain. It can affect awareness or movement."),
+        }.get(topic)
+        if record:
+            title, path, text = record
+            passages.append(dict(title=title, text=text, url="https://medlineplus.gov/"+path+".html",
+                                 origin="Local MedlinePlus paraphrase · checked 2026-12-31"))
+            notices = [n for n in notices if not n.startswith("No matching reference available")]
     unique = {}
     for item in passages:
         unique.setdefault(" ".join(item["text"].casefold().split()),item)

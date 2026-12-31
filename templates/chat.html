@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block scripts %}<link rel="stylesheet" href="/study.css"><script defer src="/guide.js"></script><script defer src="/chat.js?v=7"></script>{% endblock %}
+{% block scripts %}<link rel="stylesheet" href="/study.css"><script defer src="/guide.js"></script><script defer src="/chat.js?v=8"></script>{% endblock %}
 {% block main %}
   <div id="scroll" tabindex="0" role="region" aria-label="Current conversation">
     <div id="welcome">
@@ -29,12 +29,23 @@
     <div {% if grants and grants.health_memory %}data-review{% endif %} id="thread" role="log" aria-live="polite" aria-label="Messages"></div>
   </div>
   {% include "lab_guide.html" %}
+  <dialog id="review-chat" aria-labelledby="review-title">
+    <h2 id="review-title">Temporary chat summary</h2>
+    <p>This summary follows the active topic. Check the original messages. It is not a verified record.</p>
+    <div id="review-facts"></div>
+    <label>Your correction <input id="review-note" maxlength="400" autocomplete="off"></label>
+    <p>Only this summary changes. To update the assistant, send a correction in chat. Clearing the text removes your note.</p>
+    <p role="status" id="review-status"></p>
+    <button id="review-save" type="button">Save correction</button>
+    <button id="review-close" type="button">Close</button>
+  </dialog>
   <footer><button id="latest" type="button" hidden>↓ Latest message</button>
     <div id="error" role="alert" hidden></div>
     <form id="composer">
       <textarea rows="2" id="message" aria-describedby="keys" aria-label="Message MedInsight" maxlength="1000" placeholder="Describe a fictional symptom or ask a health question…" required></textarea>
       <div class="tools">
         {% if session.identity %}<a class="paperclip" href="/reports" title="Open the private report reader" aria-label="Upload a file in Reports">{{ icon("paper") }}</a>{% endif %}
+        <button type="button" id="review-open" hidden>Summary</button>
         <a href="/care" data-care>{{ icon("pin") }} Find care</a>
         <small id="keys">Shift + Enter for a new line</small><span id="count">0 / 1,000</span>
         <button id="send" aria-label="Send message" disabled>{{ icon("up") }}</button>

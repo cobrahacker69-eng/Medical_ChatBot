@@ -375,3 +375,10 @@ html[data-chat-width=wide] #scroll #welcome,html[data-chat-width=wide] #thread,h
 :root.dark :is(.studio,.access-page){--wash:color-mix(in srgb,var(--panel) 76%,var(--mint))}
 .studio .hub .greeting,.dark .studio .hub .greeting,.front-door .front-stage{background-color:#233f31}
 .settings-directory .settings-nav a[hidden]{display:none!important}
+
+#review-chat{background:var(--panel);color:var(--ink);width:min(92vw,530px);max-height:82dvh;border:1px solid var(--line);border-radius:20px;padding:22px;overflow:auto;overflow-wrap:anywhere}
+#review-chat::backdrop{background:#08191299}
+#review-chat p{margin:6px 0 16px;line-height:1.5}
+#review-chat input{width:100%;margin-block:8px}
+#review-chat button,#composer #review-open{background:var(--mint);color:var(--green);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:max-content;width:auto}
+#composer .tools:has(#review-open:not([hidden])){flex-wrap:wrap}

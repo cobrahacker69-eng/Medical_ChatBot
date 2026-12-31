@@ -1,0 +1,7 @@
+# Conversation behavior
+
+Observed before implementation with the installed local library, AI and drug services disabled. “Find a nearby clinic” and “Help me review a lab report” both fell through to unknown-term clarification. Now a full navigation request returns a local directory or Reports link with limits on what that destination can do. The navigation grammar does not execute mixed instructions. Emergency rules run first.
+
+“Explain aspirin” and “What is a seizure?” previously lacked verified offline explanations. Direct definitions can now use dated MedlinePlus paraphrases. These passages do not supply doses, personalized management or risk scores. An exact standalone “What are seizures?” previously raised an emergency flag. Its definition handling now matches the singular form. A combined current convulsion report remains an emergency test.
+
+The earlier controller already handled duration, clarification, person, symptom changes and selected follow-up questions. A medication mention could be overwritten by a subsequent allergy statement. Narrow first-person allergy disclosures now preserve medication context, bypass drug and model calls and can ask about past versus current symptoms. More complex wording remains imperfect. Selected symptoms and educational follow-ups keep existing conservative urgency floors. Unsupported or ambiguous terms can still abstain. See [challenge outputs](independent.json).

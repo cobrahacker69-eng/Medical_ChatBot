@@ -153,6 +153,9 @@ def rank(library, concern, unsafe, strategy="hybrid"):
                 choices = snippets(target,body,unsafe)
             for text,kind in choices:
                 score = 40 + max(0,12-order)
+                if concern.focus == "overview" and re.match(
+                        re.escape(target) + r" (?:is|are|means|occurs)\b", text.casefold()):
+                    score += 20
                 if strategy!="lexical":
                     score += 12 if concern.symptom and concern.symptom in sample else 0
                     score += 18 if concern.site and {concern.site.rstrip("s"),concern.site.rstrip("s")+"s"} & words else 0

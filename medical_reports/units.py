@@ -10,6 +10,12 @@ UNITS=frozenset((
 
 def candidate(raw):
     token=re.sub(r"\s*([/×])\s*",r"\1",raw.strip().replace("μ","µ"))
+    # Require a visible caret and an exact exponent. Never infer a lost
+    # superscript, a prefix or a sign from an OCR lookalike.
+    explicit = re.fullmatch(r"×10\s*\^\s*(3|6|9|12)/(.+)", token)
+    if explicit:
+        power = explicit[1].translate(str.maketrans("12369", "¹²³⁶⁹"))
+        token = "×10"+power+"/"+explicit[2]
     return token if token in UNITS else None
 
 

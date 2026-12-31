@@ -116,6 +116,8 @@ class Conversation:
     reasons: list = field(default_factory=list)
     shared: set = field(default_factory=set)
     last_id: str = ""
+    review_note: str = ""
+    note_revision: int = 0
     last_input: str = ""
     last_reply: dict = field(default_factory=dict)
     touched: float = field(default_factory=monotonic)
@@ -317,6 +319,12 @@ def _advance(state, message):
         for key in ("severity","duration","onset","progression","location","side","frequency"):
             state.details.pop(key,None)
     extract_details(state, message, latest)
+    allergy_report = bool(re.fullmatch(r"(?:i am|i'm|im) allergic to [a-z -]+[.!]?", original, re.I))
+    if allergy_report:
+        if "medications" in before:
+            state.details["medications"] = before["medications"]
+        else:
+            state.details.pop("medications", None)
     if text in ("left","right","both") and state.pending in ("side","hearing","location"):
         state.details["side"] = text
     if "yesterday" in text and ("not " in text or state.turn_kind=="correction"):
@@ -382,6 +390,8 @@ def _advance(state, message):
             correction = f"I interpreted the spelling as {topics[0]}. Please correct me if that’s wrong. "
     if latest["negated_symptoms"]:
         state.topics = [key for key in state.topics if key not in absent]
+    if allergy_report:
+        topics = [key for key in topics if key not in DRUGS.values()]
     drugs = [key for key in topics if key in DRUGS.values()]
     current = set(latest["recognized_symptoms"]) - {"pregnancy"}
     history = bool(re.search(r"\b(?:i take|i took|taking|on medication|prescribed|started taking)\b", text))

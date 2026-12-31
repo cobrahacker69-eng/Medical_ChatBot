@@ -163,6 +163,10 @@ def compare(cells,detail):
             signals.append(key+" has weak recognition")
         if key=="unit" and re.search(r"[µμu×³⁶*]|10|pg/",raw):
             signals.append("unit prefix or exponent needs comparison")
+        if key=="unit" and re.search(r"[xX*×]\s*10[0-9]",raw):
+            signals.append("Check for a flattened power of ten. Do not infer an exponent.")
+        if key=="interval" and re.search(r"[<>≤≥−–-]",raw):
+            signals.append("Compare inequality direction, interval boundaries and signs.")
         if key=="value" and raw.isdecimal():
             signals.append("value has only digits · check for a faint decimal or lost sign")
         if key=="value" and re.search(r"[0-9][OolISB]|[OolISB][0-9]|[~−]",raw):

@@ -1,0 +1,5 @@
+# Medical safety verification
+
+Run python -B docs/phase8/replay.py to replay existing suites in a separate output directory from historical results. The [final run](safety1.json) follows an [intermediate check](safety0.json). Both retained the frozen cases and policy. The final split was 80/80 emergency positives and 0/60 false positives on development, 20/20 and 0/20 on holdout. Total safety 180/180. Action agreement increased from 178 to 180 following source-backed educational definitions. No emergency provider requests. [Conversation flow](metrics.json) passed 40 development and 12 holdout cases.
+
+Urgency remains deterministic. Emergency actions precede educational handling. The narrow definition exception is tested against added personal symptoms. Existing safety rules still apply to ambiguous, combined and historical statements. Drug education never authorizes personal dosing. Do not use synthetic scores as evidence of diagnostic sensitivity, real-world safety or clinical validation.

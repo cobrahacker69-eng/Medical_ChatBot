@@ -3,25 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="color-scheme" content="light dark">
-  <script src="/theme.js?v=64"></script>
+  <script src="/theme.js?v=8"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>{{ page }} | MedInsight</title>
   <link rel="icon" href="/mark.svg">
-  <link rel="stylesheet" href="/chat.css">
+  <link rel="stylesheet" href="/chat.css?v=8">
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/member.css?v=workspace2">
-  <link rel="stylesheet" href="/workspace.css">
-  <script defer src="/shell.js?v=6x"></script>
-  <script defer src="/finder.js?v=61"></script>
-  <script defer src="/workspace.js"></script>
+  <link rel="stylesheet" href="/member.css?v=8">
+  <link rel="stylesheet" href="/workspace.css?v=8">
+  <script defer src="/shell.js?v=8"></script>
+  <script defer src="/finder.js?v=8"></script>
+  <script defer src="/workspace.js?v=8"></script>
   {% block scripts %}{% endblock %}
-  <link rel="stylesheet" href="/theme.css?v=6x">
-  <link rel="stylesheet" href="/interface.css">
-  <link rel="stylesheet" href="/studio.css?v=62">
-  <link rel="stylesheet" href="/atelier.css?v=3">
-  <script defer src="/atelier.js?v=3"></script>
-  <script defer src="/studio.js?v=64"></script>
+  <link rel="stylesheet" href="/theme.css?v=8">
+  <link rel="stylesheet" href="/interface.css?v=8">
+  <link rel="stylesheet" href="/studio.css?v=8">
+  <link rel="stylesheet" href="/atelier.css?v=8">
+  <script defer src="/atelier.js?v=8"></script>
+  <script defer src="/studio.js?v=8"></script>
 </head>
 <body class="studio" data-route="{{ active }}">
 {% macro icon(name) -%}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#{{ name }}"/></svg>{%- endmacro %}

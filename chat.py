@@ -14,6 +14,7 @@ from accounts import allow_ai
 
 from conversation import Conversation, LABELS, QUESTIONS, TOPICS, advance
 from evidence import retrieve
+from chat_review import background, navigation, project
 from local_demo import failure
 from providers import ProviderFailure
 from groq_ai import Groq, configuration_issue, diagnostic, followup
@@ -135,7 +136,15 @@ ANSWERS = {
 
 
 def respond(state, message):
+    previous_concern = state.active_id
     reply = compose_reply(state, message)
+    if previous_concern != state.active_id:
+        state.review_note = ""
+        state.note_revision += 1
+    if reply["level"] not in ("emergency", "urgent") and not reply["sources"]:
+        site = background(state)
+        if site:
+            reply["reading"] = site
     if state.assessments:
         # Evidence abstention can turn a general information request into an incomplete assessment.
         state.assessment.update(level=reply["level"],action=reply["action"])
@@ -150,6 +159,21 @@ def respond(state, message):
 
 def compose_reply(state, message):
     reply, work = advance(state, message)
+    reply.setdefault("medications", [])
+    # A disclosure is not a medication question. Never send it to the drug
+    # adapter or a composer. Keep existing urgent and emergency actions intact.
+    if re.fullmatch(r"(?:i am|i'm|im) allergic to [a-z -]+[.!]?", message, re.I) and work:
+        if reply["level"] in ("information", "undetermined"):
+            text = "You mentioned an allergy. Is this past history or are symptoms happening now?"
+            reply.update(answer=text, guidance=text, question="", education=[])
+        return reply
+    destination = navigation(message)
+    if destination and reply["level"] in ("undetermined", "information") and not state.safety:
+        kind, text = destination
+        reply.update(navigation=kind, answer=text, guidance=text, question="", education=[],
+                     level="information", label=LABELS["information"], reasons=[], action="")
+        state.pending = ""
+        return reply
     if not work:
         if reply["level"] in ("emergency","urgent"):
             reply["evidence_state"] = "safety"
@@ -177,7 +201,9 @@ def compose_reply(state, message):
             reply["diagnostic"] = diagnostic(exc)
             reply["answer"] = "Groq terminology lookup unavailable."
     cards = reply["medications"] = []
-    passages, notices = retrieve(context, services["references"], services.get("drugs"), cards)
+    lookup = dict(context, direct_definition=bool(re.fullmatch(
+        r"(?:explain|define|what (?:is|are)) (?:a |an )?(?:aspirin|seizures?)[.?!]?", message, re.I)))
+    passages, notices = retrieve(lookup, services["references"], services.get("drugs"), cards)
     observations = context.pop("observations",[])
     generated = ""
     educational = context["intent"] in ("education", "diagnosed")
@@ -364,6 +390,30 @@ def restore():
     try:
         state.touched = monotonic()
         return {"id": cid, "messages": list(state.messages), "turn": len(state.transcript)}
+    finally:
+        state.lock.release()
+
+
+@api.post("/summary")
+def summary():
+    data = payload({"conversation"}) or payload({"conversation", "turn", "revision", "correction"})
+    key = chat_key(data)
+    if not key:
+        return failure("Invalid conversation.", 400)
+    state = current_app.extensions["chats"].acquire(key, False)
+    if not state:
+        return failure("Temporary chat unavailable. Reopen the conversation.", 409)
+    try:
+        if "correction" in data:
+            note = data["correction"]
+            if not isinstance(note, str) or len(note) > 400 or (note and not note.isprintable()):
+                return failure("Use up to 400 printable characters.", 400)
+            if (type(data["turn"]) is not int or data["turn"] != len(state.transcript)
+                    or type(data["revision"]) is not int or data["revision"] != state.note_revision):
+                return failure("The summary changed. Reopen it before editing.", 409)
+            state.review_note = note.strip()
+            state.note_revision += 1
+        return project(state)
     finally:
         state.lock.release()
 
