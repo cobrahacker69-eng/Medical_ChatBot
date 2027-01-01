@@ -31,7 +31,7 @@ MESSAGES = {504: "Provider timed out. Check your inbox before trying again.", 50
 class RedactRequestSecrets(logging.Filter):
     def filter(self, record):
         message = record.getMessage()
-        if "/auth/callback" in message or "?" in message:
+        if record.args or "/auth/callback" in message or "?" in message:
             # Never echo query strings, including misdirected verification links.
             record.msg, record.args = "Request URL withheld", ()
         return True

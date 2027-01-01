@@ -47,7 +47,7 @@ def transaction(db, owner):
         with Session(db, expire_on_commit=False) as session, session.begin():
             valid = session.scalar(text("""
                 SELECT current_user = 'medinsight_runtime' AND session_user = current_user
-                AND NOT (rolsuper OR rolbypassrls OR rolcreaterole OR rolcreatedb)
+                AND NOT (rolsuper OR rolbypassrls OR rolcreaterole OR rolcreatedb OR rolreplication)
                 FROM pg_roles WHERE rolname=current_user"""))
             if not valid:
                 raise PermissionError()
@@ -58,6 +58,10 @@ def transaction(db, owner):
         return
     except (PermissionError, LookupError, ValueError):
         raise
-    except Exception:
-        pass
+    except Exception as exc:
+        from operations import record
+        from sqlalchemy.exc import TimeoutError as PoolTimeout
+        code = getattr(getattr(exc, "orig", None), "sqlstate", None)
+        record("database_timeout" if isinstance(exc, (PoolTimeout, TimeoutError))
+               or code in ("57014", "55P03") else "database_failure")
     raise DatabaseUnavailable("Database operation failed. Save unconfirmed.")

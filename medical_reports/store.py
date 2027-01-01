@@ -89,6 +89,8 @@ class Store:
         row = self.records.pop(key, None)
         if row is None:
             return
+        from operations import record
+        record("cleanup")
         # Detach first. Even a failed transition cannot restore access.
         row.body = None
         row.results = ()

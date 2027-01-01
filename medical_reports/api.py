@@ -1,12 +1,10 @@
 """Local account-only transport. Payloads never enter chat, multipart or a database."""
 from contextlib import contextmanager
-import os
 from pathlib import Path
 import re
-import subprocess
 import sys
 import sysconfig
-from threading import Timer
+from threading import Event
 from time import monotonic
 from uuid import uuid4
 
@@ -36,23 +34,11 @@ def validate(kind, data):
     args = [getattr(sys, "_base_executable", sys.executable), "-I", "-S", "-B",
             str(Path(__file__).with_name("probe.py")), sysconfig.get_path("platlib"), kind,
             str(LIMITS.max_bytes), str(LIMITS.max_pages), str(LIMITS.max_side), str(LIMITS.max_pixels)]
-    env = {k: v for k, v in os.environ.items() if k.upper() in {"SYSTEMROOT", "WINDIR"}}
     try:
-        with subprocess.Popen(args, stdin=subprocess.PIPE, env=env, stdout=subprocess.PIPE,
-                              stderr=subprocess.DEVNULL,
-                              creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)) as child:
-            # On Windows communicate() may block writing a full pipe before its timeout.
-            watchdog = Timer(LIMITS.timeout_seconds, child.kill)
-            watchdog.start()
-            try:
-                output, _ = child.communicate(data, timeout=LIMITS.timeout_seconds)
-            finally:
-                watchdog.cancel()
-                if child.poll() is None:
-                    child.kill()
-    except subprocess.TimeoutExpired:
-        raise IntakeError(503, "Validation timed out. Try a smaller file.") from None
-    if child.returncode or not output.strip().isdigit():
+        output = extraction.execute(args, data, Event(), LIMITS.timeout_seconds, 16)
+    except (IntakeError, OSError):
+        raise IntakeError(503, "Validation unavailable. Try again later.") from None
+    if not output.strip().isdigit():
         raise IntakeError(503, "Validation unavailable. Try again later.")
     pages = int(output)
     if not 1 <= pages <= LIMITS.max_pages:

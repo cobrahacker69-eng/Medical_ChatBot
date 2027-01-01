@@ -6,7 +6,12 @@ import warnings
 
 
 def local_only(event, args):
-    if event.startswith(("socket.", "subprocess.", "os.spawn", "os.system")):
+    if event == "import" and args[0] in {"PIL.ImageMath", "PIL._imagingmath"}:
+        raise PermissionError()
+    if event == "open" and args[2] & (os.O_CREAT | os.O_TRUNC | os.O_WRONLY | os.O_RDWR | os.O_APPEND):
+        raise PermissionError()
+    if event.startswith(("socket.", "subprocess.", "os.spawn", "os.system", "os.exec",
+                         "os.fork", "os.remove", "os.rename", "os.mkdir", "os.rmdir")):
         raise PermissionError()
 
 
@@ -30,7 +35,8 @@ def restrict():
         kernel.CreateJobObjectW.restype = w.HANDLE
         job = w.HANDLE(kernel.CreateJobObjectW(None, None))
         limits = Limits()
-        limits.basic.flags = 0x100 | 0x8  # process memory and active process limits
+        limits.basic.flags = 0x100 | 0x8 | 0x2  # memory, process count and CPU time
+        limits.basic.process_time = 30 * 10_000_000
         limits.basic.processes = 1
         limits.memory = budget
         if not (job and kernel.SetInformationJobObject(job, 9, c.byref(limits), c.sizeof(limits))
@@ -40,6 +46,8 @@ def restrict():
         import resource
         resource.setrlimit(resource.RLIMIT_AS, (budget, budget))
         resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+        resource.setrlimit(resource.RLIMIT_CPU, (30, 30))
+        resource.setrlimit(resource.RLIMIT_FSIZE, (0, 0))
 
 
 def check_pdf(data, limit):

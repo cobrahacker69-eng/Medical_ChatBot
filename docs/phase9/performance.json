@@ -1,0 +1,47 @@
+{
+  "importAndFixtureMs": 2347.76,
+  "fourChatsMs": [
+    44.0,
+    36.93,
+    5.89,
+    4.71
+  ],
+  "batchMs": 45.98,
+  "injectedOutageMs": 3.3,
+  "development": [
+    {
+      "id": 0,
+      "kind": "headerless",
+      "ms": 1162,
+      "peak": 60870656,
+      "accepted": 0
+    },
+    {
+      "id": 1,
+      "kind": "rotated",
+      "ms": 1183,
+      "peak": 60878848,
+      "accepted": 0
+    },
+    {
+      "id": 2,
+      "kind": "pdf",
+      "ms": 600,
+      "peak": 33476608,
+      "accepted": 0
+    },
+    {
+      "id": 3,
+      "kind": "scan",
+      "ms": 1276,
+      "peak": 91795456,
+      "accepted": 0
+    }
+  ],
+  "reportMedianMs": 1172.5,
+  "shutdownHookMs": 0.09,
+  "counts": {
+    "cleanup": 16,
+    "shutdown": 1
+  }
+}

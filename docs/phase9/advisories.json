@@ -1,0 +1,167 @@
+[
+  {
+    "package": "Flask",
+    "version": "3.1.3",
+    "status": "received",
+    "advisories": []
+  },
+  {
+    "package": "Jinja2",
+    "version": "3.1.6",
+    "status": "received",
+    "advisories": []
+  },
+  {
+    "package": "Mako",
+    "version": "1.4.3",
+    "status": "received",
+    "advisories": []
+  },
+  {
+    "package": "MarkupSafe",
+    "version": "3.0.4",
+    "status": "received",
+    "advisories": []
+  },
+  {
+    "package": "SQLAlchemy",
+    "version": "2.0.59",
+    "status": "received",
+    "advisories": []
+  },
+  {
+    "package": "Werkzeug",
+    "version": "3.1.9",
+    "status": "received",
+    "advisories": []
+  },
+  {
+    "package": "alembic",
+    "version": "1.20.1",
+    "status": "received",
+    "advisories": []
+  },
+  {
+    "package": "blinker",
+    "version": "1.9.0",
+    "status": "received",
+    "advisories": []
+  },
+  {
+    "package": "certifi",
+    "version": "2026.11.20",
+    "status": "received",
+    "advisories": []
+  },
+  {
+    "package": "charset-normalizer",
+    "version": "3.5.3",
+    "status": "received",
+    "advisories": []
+  },
+  {
+    "package": "click",
+    "version": "8.5.1",
+    "status": "received",
+    "advisories": []
+  },
+  {
+    "package": "greenlet",
+    "version": "3.5.6",
+    "status": "received",
+    "advisories": []
+  },
+  {
+    "package": "gunicorn",
+    "version": "27.0.1",
+    "status": "received",
+    "advisories": []
+  },
+  {
+    "package": "idna",
+    "version": "3.22",
+    "status": "received",
+    "advisories": []
+  },
+  {
+    "package": "itsdangerous",
+    "version": "2.2.0",
+    "status": "received",
+    "advisories": []
+  },
+  {
+    "package": "osmium",
+    "version": "4.4.0",
+    "status": "received",
+    "advisories": []
+  },
+  {
+    "package": "pillow",
+    "version": "13.0.0",
+    "status": "received",
+    "advisories": [
+      {
+        "id": "GHSA-rr9w-vmjp-9cg9",
+        "aliases": [
+          "CVE-2026-137940"
+        ],
+        "withdrawn": null,
+        "fixed_in": []
+      }
+    ]
+  },
+  {
+    "package": "pip",
+    "version": "26.3.1",
+    "status": "received",
+    "advisories": []
+  },
+  {
+    "package": "psycopg",
+    "version": "3.3.10",
+    "status": "received",
+    "advisories": []
+  },
+  {
+    "package": "psycopg-binary",
+    "version": "3.3.10",
+    "status": "received",
+    "advisories": []
+  },
+  {
+    "package": "pypdf",
+    "version": "7.4.2",
+    "status": "received",
+    "advisories": []
+  },
+  {
+    "package": "pypdfium2",
+    "version": "5.16.0",
+    "status": "received",
+    "advisories": []
+  },
+  {
+    "package": "requests",
+    "version": "2.34.2",
+    "status": "received",
+    "advisories": []
+  },
+  {
+    "package": "typing_extensions",
+    "version": "4.16.0",
+    "status": "received",
+    "advisories": []
+  },
+  {
+    "package": "tzdata",
+    "version": "2026.6",
+    "status": "received",
+    "advisories": []
+  },
+  {
+    "package": "urllib3",
+    "version": "2.8.0",
+    "status": "received",
+    "advisories": []
+  }
+]

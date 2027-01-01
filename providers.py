@@ -14,6 +14,8 @@ class Unavailable(Exception):
 class ProviderFailure(Unavailable):
     """Only application-defined diagnostic codes and numeric HTTP status."""
     def __init__(self, code, status=None):
+        from operations import record
+        record("provider_timeout" if code == "timeout" else "provider_failure")
         self.code = code
         self.status = status
         super().__init__(code)

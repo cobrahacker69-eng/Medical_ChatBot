@@ -83,6 +83,14 @@ class Chats:
             self.entries.pop(key, None)
             return True
 
+    def revoke(self, owner):
+        # Detach even a busy state. A staged turn cannot republish a removed object.
+        if owner:
+            with self.lock:
+                for key in list(self.entries):
+                    if key[0] == owner:
+                        del self.entries[key]
+
     def acquire(self, key, first):
         with self.lock:
             self.prune()
@@ -148,6 +156,9 @@ def respond(state, message):
     if state.assessments:
         # Evidence abstention can turn a general information request into an incomplete assessment.
         state.assessment.update(level=reply["level"],action=reply["action"])
+    if reply.get("evidence_state") in ("database_unavailable", "provider_unavailable", "insufficient", "partial"):
+        from operations import record
+        record("retrieval_gap")
     reply["status"] = response_status(reply)
     if has_request_context():
         if reply.get("question") and reply["level"] not in ("urgent", "emergency"):

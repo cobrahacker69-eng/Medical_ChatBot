@@ -35,7 +35,7 @@ def postgres():
     elapsed = []
     backend_states = set()
     pooled = (db.url.host or "").endswith(".pooler.supabase.com")
-    print("Managed pooler endpoint", pooled)
+    print("Managed pooler endpoint", pooled, "port", db.url.port or 5432)
     for attempt in range(6):
         start = perf_counter()
         with transaction(db, uuid4()) as s:
@@ -52,13 +52,39 @@ def postgres():
             if not ready or not connection.pgconn.ssl_in_use:
                 return "account checks failed"
             if attempt == 0:
-                print("Client TLS active, verification required by engine")
+                if connection.info.get_parameters().get("sslmode") != "verify-full":
+                    return "invalid TLS policy"
+                print("Client TLS active, verify-full")
             # A missing statistics row is distinct from an explicit false.
             backend_states.add({True:"on", False:"off", None:"unknown"}[upstream_tls])
         elapsed.append(round(1000 * (perf_counter() - start), 1))
     print("Restricted transaction ms", elapsed, "warm median", median(elapsed[1:]))
     return ("client TLS, RLS and pool OK, backend session TLS " + "/".join(sorted(backend_states))
             + ", optional preference column " + ("present" if optional else "absent"))
+
+
+def certificate():
+    """Separate SSLRequest to the configured managed endpoint. Never sends credentials."""
+    import os
+    import ssl
+    import socket
+    import struct
+    url = app.extensions["account_db"].url
+    if not url.host.endswith(".pooler.supabase.com") or url.port not in (5432, 6543):
+        return "not a recognized managed endpoint"
+    context = ssl.create_default_context(cafile=os.environ["PGSSLROOTCERT"])
+    with socket.create_connection((url.host, url.port), timeout=6) as sock:
+        sock.sendall(struct.pack("!II", 8, 80877103))
+        if sock.recv(1) != b"S":
+            return "TLS negotiation rejected"
+        with context.wrap_socket(sock, server_hostname=url.host) as secure:
+            return f"chain and hostname verified, {secure.version()}, leaf expires {secure.getpeercert()['notAfter']}"
+
+
+def privileges():
+    from database.verify import main
+    main()
+    return "role restrictions, forced RLS and identity-free denial verified"
 
 
 def fallback():
@@ -70,7 +96,9 @@ def fallback():
 if __name__ == "__main__":
     print("Flask routes", len(list(app.url_map.iter_rules())))
     report("Supabase Auth", account)
+    report("Pooler certificate", certificate)
     report("PostgreSQL", postgres)
+    report("Runtime grants", privileges)
     report("Knowledge", lambda: "available" if app.extensions["references"].search("cough") else "no result")
     report("Regional directory", lambda: len(app.extensions["places"].rows))
     print("External AI", "configured" if app.extensions.get("ai") else "disabled")

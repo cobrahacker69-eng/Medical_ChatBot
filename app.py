@@ -1,3 +1,5 @@
+import os
+import operations
 import unicodedata
 
 from flask import Flask, redirect, render_template, request, session
@@ -29,6 +31,7 @@ app.config.update(
     MAX_FORM_PARTS=10,
 )
 
+operations.install(app)
 protect(app)
 install(app)
 documents.install(app)
@@ -283,4 +286,8 @@ def settings():
 
 
 if __name__ == "__main__":
-    app.run(debug=False)
+    operations.validate(app, os.environ)
+    try:
+        app.run(debug=False, use_reloader=False)
+    finally:
+        operations.shutdown(app)

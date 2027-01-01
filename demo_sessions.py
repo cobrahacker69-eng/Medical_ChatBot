@@ -18,7 +18,13 @@ class LocalSession(dict, SessionMixin):
 
 class MemorySessions(SessionInterface):
     def discard(self, app, sid):
-        self.entries.pop(sid, None)
+        removed = self.entries.pop(sid, None)
+        if removed is not None:
+            from operations import record
+            record("cleanup")
+            chats = app.extensions.get("chats")
+            if chats is not None:
+                chats.revoke(removed.get("csrf"))
         documents = app.extensions.get("documents")
         if documents is not None:
             documents.revoke(sid)
@@ -37,7 +43,7 @@ class MemorySessions(SessionInterface):
             item = self.entries.get(sid)
             if item is None:
                 return LocalSession()
-            if request.path != "/emergency" and "." not in request.path:
+            if request.path not in ("/emergency", "/livez", "/readyz") and "." not in request.path:
                 item.last = now
             return item
 

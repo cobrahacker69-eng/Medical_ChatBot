@@ -229,8 +229,12 @@ def retrieve(context, service, drugs=None, cards=None):
                 results = (service.select(concern,notices) if isinstance(service,LocalReferences)
                            else remote_results(service, topic))
             except Quota:
+                from operations import record
+                record("rate_limit")
                 notices.append("Medical search quota reached.")
             except (Unavailable, TimeoutError):
+                from operations import record
+                record("retrieval_failure")
                 notices.append("Live medical search is unavailable.")
         # Validate every adapter's results before offering them to either selector.
         allowed = {topic,"b vitamins"} if topic=="vitamin b12 deficiency" else {topic}

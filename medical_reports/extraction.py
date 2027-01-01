@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import sysconfig
+from tempfile import TemporaryDirectory
 from threading import Event, Thread
 from time import monotonic
 
@@ -22,43 +23,7 @@ def run(data, kind, count, stop, timeout=LIMITS.timeout_seconds):
     args = [getattr(sys, "_base_executable", sys.executable), "-I", "-S", "-B",
             str(Path(__file__).with_name("extraction_worker.py")),
             sysconfig.get_path("platlib"), kind, str(count)]
-    env = {k:v for k,v in os.environ.items() if k.upper() in {"SYSTEMROOT", "WINDIR"}}
-    env["OMP_THREAD_LIMIT"] = "1"
-    deadline = monotonic()+timeout
-    if stop.is_set():
-        raise IntakeError(409, "Extraction cancelled.")
-    with subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                          stderr=subprocess.DEVNULL, env=env,
-                          creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)) as child:
-        output = bytearray()
-
-        def exchange():
-            try:
-                with child.stdin:
-                    child.stdin.write(data)
-                output.extend(child.stdout.read(WIRE_BYTES+1))
-            except (OSError, ValueError):
-                return
-
-        transfer = Thread(target=exchange, daemon=True)
-        transfer.start()
-        try:
-            while transfer.is_alive() or child.poll() is None:
-                if stop.wait(0.025):
-                    raise IntakeError(409, "Extraction cancelled.")
-                if monotonic() >= deadline:
-                    raise IntakeError(504, "Extraction timed out.")
-                if len(output) > WIRE_BYTES:
-                    raise IntakeError(422, "Extraction resource limit reached.")
-        finally:
-            if child.poll() is None:
-                child.kill()
-            child.wait()
-            transfer.join()
-    if child.returncode == 3 or len(output) > WIRE_BYTES:
-        raise IntakeError(422, "Extraction resource limit reached.")
-    if child.returncode:
-        raise IntakeError(503, "Extraction failed. Check the document and retry.")
+    output = execute(args, data, stop, timeout, WIRE_BYTES)
     if preview:
         if not output.startswith(b"\x89PNG\r\n\x1a\n"):
             raise IntakeError(422,"Source preview unavailable.")
@@ -108,6 +73,8 @@ def start(store, owner, key):
                 raise IntakeError(422, "No page could be read. Check image quality or PDF rendering.")
             problem = None
         except IntakeError as exc:
+            from operations import record
+            record("worker_failure" if exc.status != 422 else "resource_limit")
             problem = exc
         except Exception:
             problem = IntakeError(503, "Extraction failed. Try again.")
@@ -138,3 +105,56 @@ def start(store, owner, key):
         with store.sessions.lock:
             row.job = None
             store.slot.release()
+
+
+def execute(args, data, stop, timeout, limit):
+    # Random task workspace, never a user-controlled filename or working directory.
+    try:
+        with TemporaryDirectory(prefix="medinsight-") as directory:
+            return exchange_limited(args, data, stop, timeout, limit, directory)
+    except OSError:
+        from operations import record
+        record("worker_failure")
+        raise IntakeError(503, "Private document worker unavailable.") from None
+
+
+def exchange_limited(args, data, stop, timeout, limit, directory):
+    env = {k:v for k,v in os.environ.items() if k.upper() in {"SYSTEMROOT", "WINDIR"}}
+    env["OMP_THREAD_LIMIT"] = "1"
+    env.update(TEMP=directory, TMP=directory, TMPDIR=directory)
+    deadline = monotonic()+timeout
+    if stop.is_set():
+        raise IntakeError(409, "Extraction cancelled.")
+    with subprocess.Popen(args, cwd=directory, close_fds=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                          stderr=subprocess.DEVNULL, env=env,
+                          creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)) as child:
+        output = bytearray()
+
+        def exchange():
+            try:
+                with child.stdin:
+                    child.stdin.write(data)
+                output.extend(child.stdout.read(limit+1))
+            except (OSError, ValueError):
+                return
+
+        transfer = Thread(target=exchange, daemon=True)
+        transfer.start()
+        try:
+            while transfer.is_alive() or child.poll() is None:
+                if stop.wait(0.025):
+                    raise IntakeError(409, "Extraction cancelled.")
+                if monotonic() >= deadline:
+                    raise IntakeError(504, "Extraction timed out.")
+                if len(output) > limit:
+                    raise IntakeError(422, "Extraction resource limit reached.")
+        finally:
+            if child.poll() is None:
+                child.kill()
+            child.wait()
+            transfer.join()
+    if child.returncode == 3 or len(output) > limit:
+        raise IntakeError(422, "Extraction resource limit reached.")
+    if child.returncode:
+        raise IntakeError(503, "Extraction failed. Check the document and retry.")
+    return bytes(output)
