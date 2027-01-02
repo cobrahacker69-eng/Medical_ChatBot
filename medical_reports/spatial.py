@@ -63,7 +63,7 @@ def tables(words, vocabulary):
             if any(a[4]+a[6]>b[4]+3 for a,b in zip(group,group[1:])):
                 uncertain=True
             if not cells["name"]:
-                if cells["value"]:
+                if any(cells.get(k) for k in ("value","unit","interval","flag")):
                     # A floating value between rows cannot be assigned to either.
                     panel["orphan"]=True
                     if panel["items"]:

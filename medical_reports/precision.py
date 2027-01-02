@@ -119,7 +119,8 @@ def verify(engine,image,words,headerless,budget):
             if not 0<right-left<=600 or not 0<bottom-top<=120:
                 continue
             pad=min(20,max(6,(bottom-top)//2))
-            box=(max(0,left-pad),max(0,top-pad),min(image.width,right+pad),min(image.height,bottom+pad))
+            lead=min(36,bottom-top) if key in ("value","unit") else pad
+            box=(max(0,left-max(lead,pad)),max(0,top-pad),min(image.width,right+pad),min(image.height,bottom+pad))
             # Skip competing ink instead of slicing it off.
             if any(w not in group and w[4]<box[2] and w[4]+w[6]>box[0]
                    and w[5]<box[3] and w[5]+w[7]>box[1] for w in words):
@@ -127,7 +128,10 @@ def verify(engine,image,words,headerless,budget):
             with image.crop(box) as crop, ImageOps.autocontrast(crop) as contrasted:
                 with contrasted.resize((2*crop.width,2*crop.height),Image.Resampling.LANCZOS) as enlarged:
                     alt,score=engine.recognize(enlarged,mode=7)
-            checks.append([key,list(bounds(group)),alt.strip()[:96],score])
+                from .transcription import margin_ink
+                extra = key in ("unit","value") and margin_ink(crop,left-box[0],top-box[1],bottom-top)
+            # An absent score on a matching read does not establish agreement.
+            checks.append([key,list(bounds(group)),alt.strip()[:96],None if extra else score])
             budget-=1
     return checks
 
@@ -157,6 +161,9 @@ def compare(cells,detail):
         match=next((v for v in readings if v[:2]==[key,box]),None)
         if match:
             result[key]=dict(raw=raw,alternative=match[2],score=match[3],different=raw!=match[2])
+            if match[3] is None:
+                signals.append(key+" crop inconclusive or extra ink at the left edge. Check the source.")
+                result[key]["inconclusive"]=True
             if raw!=match[2]:
                 signals.append(key+" disagrees with enlarged crop")
         if min(w[8] for w in words)<80:

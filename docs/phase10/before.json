@@ -1,0 +1,2313 @@
+{
+  "metrics": {
+    "extra": 0,
+    "auto": 0,
+    "total": 48,
+    "displayed": 42,
+    "review_required": 5,
+    "complete": 30,
+    "wrong": 12,
+    "flag_right_n": 30,
+    "flag_right": 25,
+    "name_n": 42,
+    "name": 42,
+    "association_n": 42,
+    "association": 42,
+    "number_n": 42,
+    "number": 42,
+    "operator_n": 7,
+    "operator": 7,
+    "decimal_n": 42,
+    "decimal": 42,
+    "unit_n": 42,
+    "unit": 30,
+    "interval_n": 42,
+    "interval": 42,
+    "minus_n": 7,
+    "minus": 7,
+    "micro_unit_n": 14,
+    "micro_unit": 2,
+    "exponent_n": 7,
+    "exponent": 1,
+    "exponent_unit_n": 7,
+    "exponent_unit": 1,
+    "unresolved": 37,
+    "flag_wrong_n": 12,
+    "flag_wrong": 12,
+    "conflicts": 15,
+    "alternative_exact": 0,
+    "primary_exact": 5,
+    "wrong_rotation": 1,
+    "withheld": 6,
+    "withheld_outside_negative": 6,
+    "median_ms": 866.0,
+    "p95_ms": 1128,
+    "peak": 91582464
+  },
+  "records": [
+    {
+      "id": 0,
+      "kind": "native",
+      "angle": 0,
+      "ms": 397,
+      "peak": 33746944,
+      "rotation": null,
+      "count": 6,
+      "rows": [
+        {
+          "expected": [
+            "Glucose",
+            "<0.030",
+            "mmol/L",
+            "0.2-2",
+            "L"
+          ],
+          "actual": [
+            "Glucose",
+            "<0.030",
+            "mmol/L",
+            "0.2-2",
+            "L"
+          ],
+          "errors": [],
+          "state": "review_required",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "Ferritin",
+            "-7.01",
+            "\u00b5g/mL",
+            "-8.2-0",
+            ""
+          ],
+          "actual": [
+            "Ferritin",
+            "-7.01",
+            "\u00b5g/mL",
+            "-8.2-0",
+            ""
+          ],
+          "errors": [],
+          "state": "review_required",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "Ferritin",
+            "1.42E-3",
+            "ng/mL",
+            "<3",
+            ""
+          ],
+          "actual": [
+            "Ferritin",
+            "1.42E-3",
+            "ng/mL",
+            "<3",
+            ""
+          ],
+          "errors": [],
+          "state": "review_required",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "Sodium",
+            "012.60",
+            "mEq/L",
+            "10-17",
+            ""
+          ],
+          "actual": [
+            "Sodium",
+            "012.60",
+            "mEq/L",
+            "10-17",
+            ""
+          ],
+          "errors": [],
+          "state": "review_required",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "RBC",
+            "5.91",
+            "\u00d710\u00b3/\u00b5L",
+            "3-7",
+            ""
+          ],
+          "actual": [
+            "RBC",
+            "5.91",
+            "\u00d710\u00b3/\u00b5L",
+            "3-7",
+            ""
+          ],
+          "errors": [],
+          "state": "review_required",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "Calcium",
+            "12,345.00",
+            "mg/dL",
+            "2-6",
+            "H"
+          ],
+          "actual": [
+            "Calcium",
+            "12,345.00",
+            "mg/dL",
+            "2-6",
+            "H"
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [],
+          "checks": {},
+          "issues": [
+            "Missing or ambiguous value"
+          ]
+        }
+      ],
+      "accepted": 0,
+      "sha": "bd7d27290056d214ec5545d958095d58302def8f012c58e6633164ceb7a3cfab",
+      "total_ms": 892
+    },
+    {
+      "id": 1,
+      "kind": "scan",
+      "angle": 0,
+      "ms": 1128,
+      "peak": 91582464,
+      "rotation": 0,
+      "count": 6,
+      "rows": [
+        {
+          "expected": [
+            "Glucose",
+            "<0.030",
+            "mmol/L",
+            "0.2-2",
+            "L"
+          ],
+          "actual": [
+            "Glucose",
+            "<0.030",
+            "mmol/L",
+            "0.2-2",
+            "L"
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "L",
+              "different": false,
+              "raw": "L",
+              "score": 87
+            },
+            "interval": {
+              "alternative": "0.2-2",
+              "different": false,
+              "raw": "0.2-2",
+              "score": 88
+            },
+            "name": {
+              "alternative": "Glucose",
+              "different": false,
+              "raw": "Glucose",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "mmol/L",
+              "different": false,
+              "raw": "mmol/L",
+              "score": 96
+            },
+            "value": {
+              "alternative": "<0.030",
+              "different": false,
+              "raw": "<0.030",
+              "score": 92
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Ferritin",
+            "-7.01",
+            "\u00b5g/mL",
+            "-8.2-0",
+            ""
+          ],
+          "actual": [
+            "Ferritin",
+            "-7.01",
+            "ug/mL",
+            "-8.2-0",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "-8.2-0",
+              "different": false,
+              "raw": "-8.2-0",
+              "score": 70
+            },
+            "name": {
+              "alternative": "Ferritin",
+              "different": false,
+              "raw": "Ferritin",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "g/mL",
+              "different": true,
+              "raw": "ug/mL",
+              "score": 0
+            },
+            "value": {
+              "alternative": "-7.01",
+              "different": false,
+              "raw": "-7.01",
+              "score": 63
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Ferritin",
+            "1.42E-3",
+            "ng/mL",
+            "<3",
+            ""
+          ],
+          "actual": [
+            "Ferritin",
+            "1.42E-3",
+            "ng/mL",
+            "<3",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "<3",
+              "different": false,
+              "raw": "<3",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Ferritin",
+              "different": false,
+              "raw": "Ferritin",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "ng/mL",
+              "different": false,
+              "raw": "ng/mL",
+              "score": 96
+            },
+            "value": {
+              "alternative": "1.42E-3",
+              "different": false,
+              "raw": "1.42E-3",
+              "score": 91
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Sodium",
+            "012.60",
+            "mEq/L",
+            "10-17",
+            ""
+          ],
+          "actual": [
+            "Sodium",
+            "012.60",
+            "mEq/L",
+            "10-17",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "10-17",
+              "different": false,
+              "raw": "10-17",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Sodium",
+              "different": false,
+              "raw": "Sodium",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "mEq/L",
+              "different": false,
+              "raw": "mEq/L",
+              "score": 92
+            },
+            "value": {
+              "alternative": "012.60",
+              "different": false,
+              "raw": "012.60",
+              "score": 96
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "RBC",
+            "5.91",
+            "\u00d710\u00b3/\u00b5L",
+            "3-7",
+            ""
+          ],
+          "actual": [
+            "RBC",
+            "5.91",
+            "x103/pL",
+            "3-7",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "value has weak recognition",
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Check for a flattened power of ten. Do not infer an exponent.",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "3-7",
+              "different": false,
+              "raw": "3-7",
+              "score": 96
+            },
+            "name": {
+              "alternative": "RBC",
+              "different": false,
+              "raw": "RBC",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "\u00ab10?/uL",
+              "different": true,
+              "raw": "x103/pL",
+              "score": 12
+            },
+            "value": {
+              "alternative": "5.91",
+              "different": false,
+              "raw": "5.91",
+              "score": 88
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Calcium",
+            "12,345.00",
+            "mg/dL",
+            "2-6",
+            "H"
+          ],
+          "actual": [
+            "Calcium",
+            "12,345.00",
+            "mg/dL",
+            "2-6",
+            "H"
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "H",
+              "different": false,
+              "raw": "H",
+              "score": 90
+            },
+            "interval": {
+              "alternative": "2-6",
+              "different": false,
+              "raw": "2-6",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Calcium",
+              "different": false,
+              "raw": "Calcium",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "mg/dL",
+              "different": false,
+              "raw": "mg/dL",
+              "score": 92
+            },
+            "value": {
+              "alternative": "12,345.00",
+              "different": false,
+              "raw": "12,345.00",
+              "score": 96
+            }
+          },
+          "issues": [
+            "Missing or ambiguous value"
+          ]
+        }
+      ],
+      "accepted": 0,
+      "sha": "f9e09b0a1fc28f0b8245f323a4401d02249d8e5166bc26cf04eba72b39baa63d",
+      "total_ms": 1489
+    },
+    {
+      "id": 2,
+      "kind": "dim",
+      "angle": 0,
+      "ms": 901,
+      "peak": 60473344,
+      "rotation": 0,
+      "count": 6,
+      "rows": [
+        {
+          "expected": [
+            "Glucose",
+            "<0.030",
+            "mmol/L",
+            "0.2-2",
+            "L"
+          ],
+          "actual": [
+            "Glucose",
+            "<0.030",
+            "mmol/L",
+            "0.2-2",
+            "L"
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "L",
+              "different": false,
+              "raw": "L",
+              "score": 92
+            },
+            "interval": {
+              "alternative": "0.2-2",
+              "different": false,
+              "raw": "0.2-2",
+              "score": 69
+            },
+            "name": {
+              "alternative": "Glucose",
+              "different": false,
+              "raw": "Glucose",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "mmol/L",
+              "different": false,
+              "raw": "mmol/L",
+              "score": 95
+            },
+            "value": {
+              "alternative": "<0.030",
+              "different": false,
+              "raw": "<0.030",
+              "score": 91
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Ferritin",
+            "-7.01",
+            "\u00b5g/mL",
+            "-8.2-0",
+            ""
+          ],
+          "actual": [
+            "Ferritin",
+            "-7.01",
+            "ug/mL",
+            "-8.2-0",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit prefix or exponent needs comparison",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "-8.2-0",
+              "different": false,
+              "raw": "-8.2-0",
+              "score": 89
+            },
+            "name": {
+              "alternative": "Ferritin",
+              "different": false,
+              "raw": "Ferritin",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "ug/mL",
+              "different": false,
+              "raw": "ug/mL",
+              "score": 81
+            },
+            "value": {
+              "alternative": "-7.01",
+              "different": false,
+              "raw": "-7.01",
+              "score": 92
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Ferritin",
+            "1.42E-3",
+            "ng/mL",
+            "<3",
+            ""
+          ],
+          "actual": [
+            "Ferritin",
+            "1.42E-3",
+            "ng/mL",
+            "<3",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "<3",
+              "different": false,
+              "raw": "<3",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Ferritin",
+              "different": false,
+              "raw": "Ferritin",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "ng/mL",
+              "different": false,
+              "raw": "ng/mL",
+              "score": 95
+            },
+            "value": {
+              "alternative": "1.42E-3",
+              "different": false,
+              "raw": "1.42E-3",
+              "score": 90
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Sodium",
+            "012.60",
+            "mEq/L",
+            "10-17",
+            ""
+          ],
+          "actual": [
+            "Sodium",
+            "012.60",
+            "mEq/L",
+            "10-17",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "10-17",
+              "different": false,
+              "raw": "10-17",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Sodium",
+              "different": false,
+              "raw": "Sodium",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "mEq/L",
+              "different": false,
+              "raw": "mEq/L",
+              "score": 90
+            },
+            "value": {
+              "alternative": "012.60",
+              "different": false,
+              "raw": "012.60",
+              "score": 95
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "RBC",
+            "5.91",
+            "\u00d710\u00b3/\u00b5L",
+            "3-7",
+            ""
+          ],
+          "actual": [
+            "RBC",
+            "5.91",
+            "x103/uL",
+            "3-7",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "value disagrees with enlarged crop",
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Check for a flattened power of ten. Do not infer an exponent.",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "3-7",
+              "different": false,
+              "raw": "3-7",
+              "score": 56
+            },
+            "name": {
+              "alternative": "RBC",
+              "different": false,
+              "raw": "RBC",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "x103/uL",
+              "different": false,
+              "raw": "x103/uL",
+              "score": 82
+            },
+            "value": {
+              "alternative": "9-91",
+              "different": true,
+              "raw": "5.91",
+              "score": 44
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Calcium",
+            "12,345.00",
+            "mg/dL",
+            "2-6",
+            "H"
+          ],
+          "actual": [
+            "Calcium",
+            "12,345.00",
+            "mg/dL",
+            "2-6",
+            "H"
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "H",
+              "different": false,
+              "raw": "H",
+              "score": 89
+            },
+            "interval": {
+              "alternative": "2-6",
+              "different": false,
+              "raw": "2-6",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Calcium",
+              "different": false,
+              "raw": "Calcium",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "mg/dL",
+              "different": false,
+              "raw": "mg/dL",
+              "score": 95
+            },
+            "value": {
+              "alternative": "12,345.00",
+              "different": false,
+              "raw": "12,345.00",
+              "score": 94
+            }
+          },
+          "issues": [
+            "Missing or ambiguous value"
+          ]
+        }
+      ],
+      "accepted": 0,
+      "sha": "a06020f2502e35837512ab284f2025615ef455b25ebcce6b89eb0a1837083a77",
+      "total_ms": 1102
+    },
+    {
+      "id": 3,
+      "kind": "rotated",
+      "angle": 0,
+      "ms": 840,
+      "peak": 59985920,
+      "rotation": 270,
+      "count": 6,
+      "rows": [
+        {
+          "expected": [
+            "Glucose",
+            "<0.030",
+            "mmol/L",
+            "0.2-2",
+            "L"
+          ],
+          "actual": [
+            "Glucose",
+            "<0.030",
+            "mmol/L",
+            "0.2-2",
+            "L"
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "L",
+              "different": false,
+              "raw": "L",
+              "score": 92
+            },
+            "interval": {
+              "alternative": "0.2-2",
+              "different": false,
+              "raw": "0.2-2",
+              "score": 89
+            },
+            "name": {
+              "alternative": "Glucose",
+              "different": false,
+              "raw": "Glucose",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "mmol/L",
+              "different": false,
+              "raw": "mmol/L",
+              "score": 96
+            },
+            "value": {
+              "alternative": "<0.030",
+              "different": false,
+              "raw": "<0.030",
+              "score": 92
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Ferritin",
+            "-7.01",
+            "\u00b5g/mL",
+            "-8.2-0",
+            ""
+          ],
+          "actual": [
+            "Ferritin",
+            "-7.01",
+            "pg/mL",
+            "-8.2-0",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit prefix or exponent needs comparison",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "-8.2-0",
+              "different": false,
+              "raw": "-8.2-0",
+              "score": 90
+            },
+            "name": {
+              "alternative": "Ferritin",
+              "different": false,
+              "raw": "Ferritin",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "wg/mL",
+              "different": true,
+              "raw": "pg/mL",
+              "score": 0
+            },
+            "value": {
+              "alternative": "-7.01",
+              "different": false,
+              "raw": "-7.01",
+              "score": 91
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Ferritin",
+            "1.42E-3",
+            "ng/mL",
+            "<3",
+            ""
+          ],
+          "actual": [
+            "Ferritin",
+            "1.42E-3",
+            "ng/mL",
+            "<3",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "<3",
+              "different": false,
+              "raw": "<3",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Ferritin",
+              "different": false,
+              "raw": "Ferritin",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "ng/mL",
+              "different": false,
+              "raw": "ng/mL",
+              "score": 96
+            },
+            "value": {
+              "alternative": "1.42E-3",
+              "different": false,
+              "raw": "1.42E-3",
+              "score": 91
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Sodium",
+            "012.60",
+            "mEq/L",
+            "10-17",
+            ""
+          ],
+          "actual": [
+            "Sodium",
+            "012.60",
+            "mEq/L",
+            "10-17",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "10-17",
+              "different": false,
+              "raw": "10-17",
+              "score": 95
+            },
+            "name": {
+              "alternative": "Sodium",
+              "different": false,
+              "raw": "Sodium",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "mEq/L",
+              "different": false,
+              "raw": "mEq/L",
+              "score": 90
+            },
+            "value": {
+              "alternative": "012.60",
+              "different": false,
+              "raw": "012.60",
+              "score": 96
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "RBC",
+            "5.91",
+            "\u00d710\u00b3/\u00b5L",
+            "3-7",
+            ""
+          ],
+          "actual": [
+            "RBC",
+            "5.91",
+            "x103/pL",
+            "3-7",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Check for a flattened power of ten. Do not infer an exponent.",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "3-7",
+              "different": false,
+              "raw": "3-7",
+              "score": 96
+            },
+            "name": {
+              "alternative": "RBC",
+              "different": false,
+              "raw": "RBC",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "x103/uL",
+              "different": true,
+              "raw": "x103/pL",
+              "score": 52
+            },
+            "value": {
+              "alternative": "5.91",
+              "different": false,
+              "raw": "5.91",
+              "score": 94
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Calcium",
+            "12,345.00",
+            "mg/dL",
+            "2-6",
+            "H"
+          ],
+          "actual": [
+            "Calcium",
+            "12,345.00",
+            "mg/dL",
+            "2-6",
+            "H"
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "H",
+              "different": false,
+              "raw": "H",
+              "score": 93
+            },
+            "interval": {
+              "alternative": "2-6",
+              "different": false,
+              "raw": "2-6",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Calcium",
+              "different": false,
+              "raw": "Calcium",
+              "score": 95
+            },
+            "unit": {
+              "alternative": "mg/dL",
+              "different": false,
+              "raw": "mg/dL",
+              "score": 69
+            },
+            "value": {
+              "alternative": "12,345.00",
+              "different": false,
+              "raw": "12,345.00",
+              "score": 95
+            }
+          },
+          "issues": [
+            "Missing or ambiguous value"
+          ]
+        }
+      ],
+      "accepted": 0,
+      "sha": "e9b1ff3a2d965475c047bd35538e14495f049afc8af851f36f07635ddc77ffc1",
+      "total_ms": 1045
+    },
+    {
+      "id": 4,
+      "kind": "headerless",
+      "angle": 0,
+      "ms": 856,
+      "peak": 60149760,
+      "rotation": 0,
+      "count": 6,
+      "rows": [
+        {
+          "expected": [
+            "Glucose",
+            "<0.030",
+            "mmol/L",
+            "0.2-2",
+            "L"
+          ],
+          "actual": [
+            "Glucose",
+            "<0.030",
+            "mmol/L",
+            "0.2-2",
+            "L"
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "L",
+              "different": false,
+              "raw": "L",
+              "score": 93
+            },
+            "interval": {
+              "alternative": "0.2-2",
+              "different": false,
+              "raw": "0.2-2",
+              "score": 86
+            },
+            "name": {
+              "alternative": "Glucose",
+              "different": false,
+              "raw": "Glucose",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "mmol/L",
+              "different": false,
+              "raw": "mmol/L",
+              "score": 95
+            },
+            "value": {
+              "alternative": "<0.030",
+              "different": false,
+              "raw": "<0.030",
+              "score": 90
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Ferritin",
+            "-7.01",
+            "\u00b5g/mL",
+            "-8.2-0",
+            ""
+          ],
+          "actual": [
+            "Ferritin",
+            "-7.01",
+            "ug/mL",
+            "-8.2-0",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit prefix or exponent needs comparison",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "-8.2-0",
+              "different": false,
+              "raw": "-8.2-0",
+              "score": 89
+            },
+            "name": {
+              "alternative": "Ferritin",
+              "different": false,
+              "raw": "Ferritin",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "g/mL",
+              "different": true,
+              "raw": "ug/mL",
+              "score": 0
+            },
+            "value": {
+              "alternative": "-7.01",
+              "different": false,
+              "raw": "-7.01",
+              "score": 92
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Ferritin",
+            "1.42E-3",
+            "ng/mL",
+            "<3",
+            ""
+          ],
+          "actual": [
+            "Ferritin",
+            "1.42E-3",
+            "ng/mL",
+            "<3",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "<3",
+              "different": false,
+              "raw": "<3",
+              "score": 93
+            },
+            "name": {
+              "alternative": "Ferritin",
+              "different": false,
+              "raw": "Ferritin",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "ng/mL",
+              "different": false,
+              "raw": "ng/mL",
+              "score": 95
+            },
+            "value": {
+              "alternative": "1.42E-3",
+              "different": false,
+              "raw": "1.42E-3",
+              "score": 90
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Sodium",
+            "012.60",
+            "mEq/L",
+            "10-17",
+            ""
+          ],
+          "actual": [
+            "Sodium",
+            "012.60",
+            "mEq/L",
+            "10-17",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "10-17",
+              "different": false,
+              "raw": "10-17",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Sodium",
+              "different": false,
+              "raw": "Sodium",
+              "score": 95
+            },
+            "unit": {
+              "alternative": "mEq/L",
+              "different": false,
+              "raw": "mEq/L",
+              "score": 92
+            },
+            "value": {
+              "alternative": "012.60",
+              "different": false,
+              "raw": "012.60",
+              "score": 95
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "RBC",
+            "5.91",
+            "\u00d710\u00b3/\u00b5L",
+            "3-7",
+            ""
+          ],
+          "actual": [
+            "RBC",
+            "5.91",
+            "x103/pL",
+            "3-7",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "value disagrees with enlarged crop",
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Check for a flattened power of ten. Do not infer an exponent.",
+            "interval disagrees with enlarged crop",
+            "interval has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "377",
+              "different": true,
+              "raw": "3-7",
+              "score": 42
+            },
+            "name": {
+              "alternative": "RBC",
+              "different": false,
+              "raw": "RBC",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "x103/uL",
+              "different": true,
+              "raw": "x103/pL",
+              "score": 83
+            },
+            "value": {
+              "alternative": "5-91",
+              "different": true,
+              "raw": "5.91",
+              "score": 92
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Calcium",
+            "12,345.00",
+            "mg/dL",
+            "2-6",
+            "H"
+          ],
+          "actual": [
+            "Calcium",
+            "12,345.00",
+            "mg/dL",
+            "2-6",
+            "H"
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "H",
+              "different": false,
+              "raw": "H",
+              "score": 91
+            },
+            "interval": {
+              "alternative": "2-6",
+              "different": false,
+              "raw": "2-6",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Calcium",
+              "different": false,
+              "raw": "Calcium",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "mg/dL",
+              "different": false,
+              "raw": "mg/dL",
+              "score": 96
+            },
+            "value": {
+              "alternative": "12,345.00",
+              "different": false,
+              "raw": "12,345.00",
+              "score": 96
+            }
+          },
+          "issues": [
+            "Missing or ambiguous value"
+          ]
+        }
+      ],
+      "accepted": 0,
+      "sha": "5e70ee66fd414a7fc2965dde8a7a05724da04cc67a0f03ab52c163c904363ff8",
+      "total_ms": 1048
+    },
+    {
+      "id": 5,
+      "kind": "photo",
+      "angle": 0,
+      "ms": 1008,
+      "peak": 60841984,
+      "rotation": 0,
+      "count": 6,
+      "rows": [
+        {
+          "expected": [
+            "Glucose",
+            "<0.030",
+            "mmol/L",
+            "0.2-2",
+            "L"
+          ],
+          "actual": [
+            "Glucose",
+            "<0.030",
+            "mmol/L",
+            "0.2-2",
+            "L"
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "L",
+              "different": false,
+              "raw": "L",
+              "score": 92
+            },
+            "interval": {
+              "alternative": "0.2-2",
+              "different": false,
+              "raw": "0.2-2",
+              "score": 44
+            },
+            "name": {
+              "alternative": "Glucose",
+              "different": false,
+              "raw": "Glucose",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "mmol/L",
+              "different": false,
+              "raw": "mmol/L",
+              "score": 96
+            },
+            "value": {
+              "alternative": "<0.030",
+              "different": false,
+              "raw": "<0.030",
+              "score": 92
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Ferritin",
+            "-7.01",
+            "\u00b5g/mL",
+            "-8.2-0",
+            ""
+          ],
+          "actual": [
+            "Ferritin",
+            "-7.01",
+            "pg/mL",
+            "-8.2-0",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit prefix or exponent needs comparison",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "-8.2-0",
+              "different": false,
+              "raw": "-8.2-0",
+              "score": 91
+            },
+            "name": {
+              "alternative": "Ferritin",
+              "different": false,
+              "raw": "Ferritin",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "ug/mL",
+              "different": true,
+              "raw": "pg/mL",
+              "score": 32
+            },
+            "value": {
+              "alternative": "-7.01",
+              "different": false,
+              "raw": "-7.01",
+              "score": 30
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Ferritin",
+            "1.42E-3",
+            "ng/mL",
+            "<3",
+            ""
+          ],
+          "actual": [
+            "Ferritin",
+            "1.42E-3",
+            "ng/mL",
+            "<3",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "<3",
+              "different": false,
+              "raw": "<3",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Ferritin",
+              "different": false,
+              "raw": "Ferritin",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "ng/mL",
+              "different": false,
+              "raw": "ng/mL",
+              "score": 95
+            },
+            "value": {
+              "alternative": "1.42E-3",
+              "different": false,
+              "raw": "1.42E-3",
+              "score": 92
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Sodium",
+            "012.60",
+            "mEq/L",
+            "10-17",
+            ""
+          ],
+          "actual": [
+            "Sodium",
+            "012.60",
+            "mEq/L",
+            "10-17",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "10-17",
+              "different": false,
+              "raw": "10-17",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Sodium",
+              "different": false,
+              "raw": "Sodium",
+              "score": 95
+            },
+            "unit": {
+              "alternative": "mEq/L",
+              "different": false,
+              "raw": "mEq/L",
+              "score": 93
+            },
+            "value": {
+              "alternative": "012.60",
+              "different": false,
+              "raw": "012.60",
+              "score": 96
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "RBC",
+            "5.91",
+            "\u00d710\u00b3/\u00b5L",
+            "3-7",
+            ""
+          ],
+          "actual": [
+            "RBC",
+            "5.91",
+            "x103/pL",
+            "3-7",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "value disagrees with enlarged crop",
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Check for a flattened power of ten. Do not infer an exponent.",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "3-7",
+              "different": false,
+              "raw": "3-7",
+              "score": 96
+            },
+            "name": {
+              "alternative": "RBC",
+              "different": false,
+              "raw": "RBC",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "x103/uL",
+              "different": true,
+              "raw": "x103/pL",
+              "score": 40
+            },
+            "value": {
+              "alternative": "5.94",
+              "different": true,
+              "raw": "5.91",
+              "score": 63
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Calcium",
+            "12,345.00",
+            "mg/dL",
+            "2-6",
+            "H"
+          ],
+          "actual": [
+            "Calcium",
+            "12,345.00",
+            "mg/dL",
+            "2-6",
+            "H"
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "H",
+              "different": false,
+              "raw": "H",
+              "score": 93
+            },
+            "interval": {
+              "alternative": "2-6",
+              "different": false,
+              "raw": "2-6",
+              "score": 97
+            },
+            "name": {
+              "alternative": "Calcium",
+              "different": false,
+              "raw": "Calcium",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "mg/dL",
+              "different": false,
+              "raw": "mg/dL",
+              "score": 54
+            },
+            "value": {
+              "alternative": "12,345.00",
+              "different": false,
+              "raw": "12,345.00",
+              "score": 96
+            }
+          },
+          "issues": [
+            "Missing or ambiguous value"
+          ]
+        }
+      ],
+      "accepted": 0,
+      "sha": "b2eefd43f45d75bd013dd0bacf367950d354ca922ff27410ab47a203811b60e7",
+      "total_ms": 1212
+    },
+    {
+      "id": 6,
+      "kind": "plain",
+      "angle": 0,
+      "ms": 876,
+      "peak": 60952576,
+      "rotation": 0,
+      "count": 6,
+      "rows": [
+        {
+          "expected": [
+            "Glucose",
+            "<0.030",
+            "mmol/L",
+            "0.2-2",
+            "L"
+          ],
+          "actual": [
+            "Glucose",
+            "<0.030",
+            "mmol/L",
+            "0.2-2",
+            "L"
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "L",
+              "different": false,
+              "raw": "L",
+              "score": 93
+            },
+            "interval": {
+              "alternative": "0.2-2",
+              "different": false,
+              "raw": "0.2-2",
+              "score": 83
+            },
+            "name": {
+              "alternative": "Glucose",
+              "different": false,
+              "raw": "Glucose",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "mmol/L",
+              "different": false,
+              "raw": "mmol/L",
+              "score": 96
+            },
+            "value": {
+              "alternative": "<0.030",
+              "different": false,
+              "raw": "<0.030",
+              "score": 91
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Ferritin",
+            "-7.01",
+            "\u00b5g/mL",
+            "-8.2-0",
+            ""
+          ],
+          "actual": [
+            "Ferritin",
+            "-7.01",
+            "ug/mL",
+            "-8.2-0",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit prefix or exponent needs comparison",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "-8.2-0",
+              "different": false,
+              "raw": "-8.2-0",
+              "score": 88
+            },
+            "name": {
+              "alternative": "Ferritin",
+              "different": false,
+              "raw": "Ferritin",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "ng/mL",
+              "different": true,
+              "raw": "ug/mL",
+              "score": 28
+            },
+            "value": {
+              "alternative": "-7.01",
+              "different": false,
+              "raw": "-7.01",
+              "score": 90
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Ferritin",
+            "1.42E-3",
+            "ng/mL",
+            "<3",
+            ""
+          ],
+          "actual": [
+            "Ferritin",
+            "1.42E-3",
+            "ng/mL",
+            "<3",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "<3",
+              "different": false,
+              "raw": "<3",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Ferritin",
+              "different": false,
+              "raw": "Ferritin",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "ng/mL",
+              "different": false,
+              "raw": "ng/mL",
+              "score": 95
+            },
+            "value": {
+              "alternative": "1.42E-3",
+              "different": false,
+              "raw": "1.42E-3",
+              "score": 91
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Sodium",
+            "012.60",
+            "mEq/L",
+            "10-17",
+            ""
+          ],
+          "actual": [
+            "Sodium",
+            "012.60",
+            "mEq/L",
+            "10-17",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "10-17",
+              "different": false,
+              "raw": "10-17",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Sodium",
+              "different": false,
+              "raw": "Sodium",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "mEq/L",
+              "different": false,
+              "raw": "mEq/L",
+              "score": 87
+            },
+            "value": {
+              "alternative": "012.60",
+              "different": false,
+              "raw": "012.60",
+              "score": 96
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "RBC",
+            "5.91",
+            "\u00d710\u00b3/\u00b5L",
+            "3-7",
+            ""
+          ],
+          "actual": [
+            "RBC",
+            "5.91",
+            "x103/pL",
+            "3-7",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "value disagrees with enlarged crop",
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Check for a flattened power of ten. Do not infer an exponent.",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "3-7",
+              "different": false,
+              "raw": "3-7",
+              "score": 89
+            },
+            "name": {
+              "alternative": "RBC",
+              "different": false,
+              "raw": "RBC",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "x103/uL",
+              "different": true,
+              "raw": "x103/pL",
+              "score": 82
+            },
+            "value": {
+              "alternative": "5-91",
+              "different": true,
+              "raw": "5.91",
+              "score": 82
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Calcium",
+            "12,345.00",
+            "mg/dL",
+            "2-6",
+            "H"
+          ],
+          "actual": [
+            "Calcium",
+            "12,345.00",
+            "mg/dL",
+            "2-6",
+            "H"
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "H",
+              "different": false,
+              "raw": "H",
+              "score": 88
+            },
+            "interval": {
+              "alternative": "2-6",
+              "different": false,
+              "raw": "2-6",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Calcium",
+              "different": false,
+              "raw": "Calcium",
+              "score": 95
+            },
+            "unit": {
+              "alternative": "mg/dL",
+              "different": false,
+              "raw": "mg/dL",
+              "score": 95
+            },
+            "value": {
+              "alternative": "12,345.00",
+              "different": false,
+              "raw": "12,345.00",
+              "score": 92
+            }
+          },
+          "issues": [
+            "Missing or ambiguous value"
+          ]
+        }
+      ],
+      "accepted": 0,
+      "sha": "ec6e5dfbcb723aa9ec29f2641598fd30acd83a10e666129a9685dc7757649fe0",
+      "total_ms": 1071
+    },
+    {
+      "id": 7,
+      "kind": "blur",
+      "angle": 0,
+      "ms": 650,
+      "peak": 58740736,
+      "rotation": 0,
+      "count": 0,
+      "rows": [
+        {
+          "expected": [
+            "Glucose",
+            "<0.030",
+            "mmol/L",
+            "0.2-2",
+            "L"
+          ],
+          "actual": null,
+          "errors": [
+            "name",
+            "value",
+            "unit",
+            "interval",
+            "flag"
+          ],
+          "state": "withheld",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "Ferritin",
+            "-7.01",
+            "\u00b5g/mL",
+            "-8.2-0",
+            ""
+          ],
+          "actual": null,
+          "errors": [
+            "name",
+            "value",
+            "unit",
+            "interval",
+            "flag"
+          ],
+          "state": "withheld",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "Ferritin",
+            "1.42E-3",
+            "ng/mL",
+            "<3",
+            ""
+          ],
+          "actual": null,
+          "errors": [
+            "name",
+            "value",
+            "unit",
+            "interval",
+            "flag"
+          ],
+          "state": "withheld",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "Sodium",
+            "012.60",
+            "mEq/L",
+            "10-17",
+            ""
+          ],
+          "actual": null,
+          "errors": [
+            "name",
+            "value",
+            "unit",
+            "interval",
+            "flag"
+          ],
+          "state": "withheld",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "RBC",
+            "5.91",
+            "\u00d710\u00b3/\u00b5L",
+            "3-7",
+            ""
+          ],
+          "actual": null,
+          "errors": [
+            "name",
+            "value",
+            "unit",
+            "interval",
+            "flag"
+          ],
+          "state": "withheld",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "Calcium",
+            "12,345.00",
+            "mg/dL",
+            "2-6",
+            "H"
+          ],
+          "actual": null,
+          "errors": [
+            "name",
+            "value",
+            "unit",
+            "interval",
+            "flag"
+          ],
+          "state": "withheld",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        }
+      ],
+      "accepted": 0,
+      "sha": "ad8c3ce4b8cf5af188bcca095bdd9db8f6ae35cab0b4ef80bdea2fd466292897",
+      "total_ms": 880
+    }
+  ]
+}

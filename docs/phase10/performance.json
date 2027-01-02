@@ -1,0 +1,24 @@
+{
+  "nativeUpload": 1582.94,
+  "scanUpload": 980.28,
+  "concurrent": [
+    [
+      200,
+      4964.02
+    ],
+    [
+      409,
+      1.38
+    ]
+  ],
+  "retry": [
+    200,
+    1833.46
+  ],
+  "childCPUms": [
+    2812.5,
+    546.88
+  ],
+  "peakBytes": 93396992,
+  "generateMs": 16.48
+}

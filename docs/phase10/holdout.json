@@ -1,0 +1,5606 @@
+{
+  "metrics": {
+    "extra": 0,
+    "auto": 0,
+    "total": 120,
+    "displayed": 108,
+    "unresolved": 96,
+    "complete": 56,
+    "wrong": 52,
+    "flag_wrong_n": 52,
+    "flag_wrong": 52,
+    "name_n": 108,
+    "name": 106,
+    "association_n": 108,
+    "association": 87,
+    "number_n": 88,
+    "number": 68,
+    "minus_n": 16,
+    "minus": 14,
+    "decimal_n": 88,
+    "decimal": 68,
+    "unit_n": 88,
+    "unit": 43,
+    "micro_unit_n": 45,
+    "micro_unit": 4,
+    "interval_n": 108,
+    "interval": 108,
+    "conflicts": 48,
+    "alternative_exact": 9,
+    "primary_exact": 2,
+    "flag_right_n": 56,
+    "flag_right": 29,
+    "operator_n": 36,
+    "operator": 32,
+    "exponent_n": 18,
+    "exponent": 2,
+    "exponent_unit_n": 18,
+    "exponent_unit": 2,
+    "scientific_n": 18,
+    "scientific": 18,
+    "qual_n": 18,
+    "qual": 18,
+    "wrong_rotation": 0,
+    "review_required": 12,
+    "blank_n": 4,
+    "blank": 4,
+    "negative_controls": 2,
+    "negative_displayed": 0,
+    "withheld": 12,
+    "median_ms": 1306.0,
+    "p95_ms": 3150,
+    "peak": 91504640
+  },
+  "records": [
+    {
+      "id": 20,
+      "kind": "headerless",
+      "angle": 0,
+      "ms": 2226,
+      "peak": 60993536,
+      "rotation": 0,
+      "count": 6,
+      "rows": [
+        {
+          "expected": [
+            "Vitamin B12",
+            "-32.39",
+            "\u00b5g/dL",
+            "-9.0-9.0",
+            ""
+          ],
+          "actual": [
+            "Vitamin B12",
+            "-32.39",
+            "yg/dL",
+            "-9.0-9.0",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "-9.0-9.0",
+              "different": false,
+              "raw": "-9.0-9.0",
+              "score": 91
+            },
+            "name": {
+              "alternative": "Vitamin B12",
+              "different": false,
+              "raw": "Vitamin B12",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "ug/dL",
+              "different": true,
+              "raw": "yg/dL",
+              "score": 16
+            },
+            "value": {
+              "alternative": "-32.39",
+              "different": false,
+              "raw": "-32.39",
+              "score": 89
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Platelet count",
+            "<36.15",
+            "mg/dL",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Platelet count",
+            "<36.15",
+            "mg/dL",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Platelet count",
+              "different": false,
+              "raw": "Platelet count",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "mg/dL",
+              "different": false,
+              "raw": "mg/dL",
+              "score": 94
+            },
+            "value": {
+              "alternative": "<36.15",
+              "different": false,
+              "raw": "<36.15",
+              "score": 92
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Hemoglobin",
+            ">90.85",
+            "\u00d710\u2076/\u00b5L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Hemoglobin",
+            ">90.85",
+            "\u00ab10\u00b0/uL",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Hemoglobin",
+              "different": false,
+              "raw": "Hemoglobin",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "x108/pL",
+              "different": true,
+              "raw": "\u00ab10\u00b0/uL",
+              "score": 33
+            },
+            "value": {
+              "alternative": ">90.85",
+              "different": false,
+              "raw": ">90.85",
+              "score": 92
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "MCV",
+            ".55",
+            "\u00b5IU/mL",
+            "1-95",
+            "L"
+          ],
+          "actual": [
+            "MCV",
+            "55",
+            "ylU/mL",
+            "1-95",
+            "L"
+          ],
+          "errors": [
+            "value",
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "value disagrees with enlarged crop",
+            "value has only digits \u00b7 check for a faint decimal or lost sign",
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "L",
+              "different": false,
+              "raw": "L",
+              "score": 88
+            },
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "MCV",
+              "different": false,
+              "raw": "MCV",
+              "score": 95
+            },
+            "unit": {
+              "alternative": "ywIU/mL",
+              "different": true,
+              "raw": "ylU/mL",
+              "score": 22
+            },
+            "value": {
+              "alternative": "Rels)",
+              "different": true,
+              "raw": "55",
+              "score": 0
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Total bilirubin",
+            "59.45e-9",
+            "ng/mL",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Total bilirubin",
+            "59.45e-9",
+            "ng/mL",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Total bilirubin",
+              "different": false,
+              "raw": "Total bilirubin",
+              "score": 95
+            },
+            "unit": {
+              "alternative": "ng/mL",
+              "different": false,
+              "raw": "ng/mL",
+              "score": 95
+            },
+            "value": {
+              "alternative": "59.45e-9",
+              "different": false,
+              "raw": "59.45e-9",
+              "score": 73
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Nitrite",
+            "Indeterminate",
+            "",
+            "Negative",
+            ""
+          ],
+          "actual": [
+            "Nitrite",
+            "Indeterminate",
+            "",
+            "Negative",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [],
+          "checks": {
+            "interval": {
+              "alternative": "Negative",
+              "different": false,
+              "raw": "Negative",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Nitrite",
+              "different": false,
+              "raw": "Nitrite",
+              "score": 96
+            },
+            "value": {
+              "alternative": "Indeterminate",
+              "different": false,
+              "raw": "Indeterminate",
+              "score": 95
+            }
+          },
+          "issues": []
+        }
+      ],
+      "accepted": 0
+    },
+    {
+      "id": 21,
+      "kind": "rotated",
+      "angle": 270,
+      "ms": 1306,
+      "peak": 61202432,
+      "rotation": 90,
+      "count": 6,
+      "rows": [
+        {
+          "expected": [
+            "Triglycerides",
+            "-20.99",
+            "mg/dL",
+            "-9.0-9.0",
+            ""
+          ],
+          "actual": [
+            "Triglycerides",
+            "-20.99",
+            "mg/dL",
+            "-9.0-9.0",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "-9.0-9.0",
+              "different": false,
+              "raw": "-9.0-9.0",
+              "score": 91
+            },
+            "name": {
+              "alternative": "Triglycerides",
+              "different": false,
+              "raw": "Triglycerides",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "mg/dL",
+              "different": false,
+              "raw": "mg/dL",
+              "score": 94
+            },
+            "value": {
+              "alternative": "-20.99",
+              "different": false,
+              "raw": "-20.99",
+              "score": 92
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Cholesterol",
+            "<8.81",
+            "\u00b5g/dL",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Cholesterol",
+            "<8.81",
+            "yg/dL",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Cholesterol",
+              "different": false,
+              "raw": "Cholesterol",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "ug/dL",
+              "different": true,
+              "raw": "yg/dL",
+              "score": 16
+            },
+            "value": {
+              "alternative": "<8.81",
+              "different": false,
+              "raw": "<8.81",
+              "score": 91
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Hemoglobin",
+            ">53.85",
+            "\u00d710\u00b3/\u00b5L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Hemoglobin",
+            ">53.85",
+            "\u00ab109/uL",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Hemoglobin",
+              "different": false,
+              "raw": "Hemoglobin",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "x103/pL",
+              "different": true,
+              "raw": "\u00ab109/uL",
+              "score": 37
+            },
+            "value": {
+              "alternative": ">53.85",
+              "different": false,
+              "raw": ">53.85",
+              "score": 88
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "T4",
+            ".45",
+            "\u00b5mol/L",
+            "1-95",
+            "L"
+          ],
+          "actual": [
+            "T4",
+            "45",
+            "umol/L",
+            "1-95",
+            "L"
+          ],
+          "errors": [
+            "value",
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "value disagrees with enlarged crop",
+            "value has weak recognition",
+            "value has only digits \u00b7 check for a faint decimal or lost sign",
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "L",
+              "different": false,
+              "raw": "L",
+              "score": 88
+            },
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "T4",
+              "different": false,
+              "raw": "T4",
+              "score": 89
+            },
+            "unit": {
+              "alternative": "umol/L",
+              "different": false,
+              "raw": "umol/L",
+              "score": 30
+            },
+            "value": {
+              "alternative": "AS",
+              "different": true,
+              "raw": "45",
+              "score": 96
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Sodium",
+            "2.45e-9",
+            "g/dL",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Sodium",
+            "2.45e-9",
+            "g/dL",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Sodium",
+              "different": false,
+              "raw": "Sodium",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "g/dL",
+              "different": false,
+              "raw": "g/dL",
+              "score": 91
+            },
+            "value": {
+              "alternative": "2.45e-9",
+              "different": false,
+              "raw": "2.45e-9",
+              "score": 89
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Nitrite",
+            "Inconclusive",
+            "",
+            "Negative",
+            ""
+          ],
+          "actual": [
+            "Nitrite",
+            "Inconclusive",
+            "",
+            "Negative",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [],
+          "checks": {
+            "interval": {
+              "alternative": "Negative",
+              "different": false,
+              "raw": "Negative",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Nitrite",
+              "different": false,
+              "raw": "Nitrite",
+              "score": 96
+            },
+            "value": {
+              "alternative": "Inconclusive",
+              "different": false,
+              "raw": "Inconclusive",
+              "score": 88
+            }
+          },
+          "issues": []
+        }
+      ],
+      "accepted": 0
+    },
+    {
+      "id": 22,
+      "kind": "pdf",
+      "angle": 0,
+      "ms": 598,
+      "peak": 33288192,
+      "rotation": null,
+      "count": 6,
+      "rows": [
+        {
+          "expected": [
+            "ALP",
+            "-05.40",
+            "\u00b5mol/L",
+            "-9.0-9.0",
+            ""
+          ],
+          "actual": [
+            "ALP",
+            "-05.40",
+            "\u00b5mol/L",
+            "-9.0-9.0",
+            ""
+          ],
+          "errors": [],
+          "state": "review_required",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "Vitamin B12",
+            "<47.96",
+            "\u00b5IU/mL",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Vitamin B12",
+            "<47.96",
+            "\u00b5IU/mL",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "review_required",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "WBC",
+            ">47.36",
+            "cells/mm\u00b3",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "WBC",
+            ">47.36",
+            "cells/mm\u00b3",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "review_required",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "Calcium",
+            ".12",
+            "g/dL",
+            "1-95",
+            "L"
+          ],
+          "actual": [
+            "Calcium",
+            ".12",
+            "g/dL",
+            "1-95",
+            "L"
+          ],
+          "errors": [],
+          "state": "review_required",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "LDL",
+            "51.87e-9",
+            "\u00b5mol/L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "LDL",
+            "51.87e-9",
+            "\u00b5mol/L",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "review_required",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "Nitrite",
+            "Positive",
+            "",
+            "Negative",
+            ""
+          ],
+          "actual": [
+            "Nitrite",
+            "Positive",
+            "",
+            "Negative",
+            ""
+          ],
+          "errors": [],
+          "state": "review_required",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        }
+      ],
+      "accepted": 0
+    },
+    {
+      "id": 23,
+      "kind": "scan",
+      "angle": 0,
+      "ms": 3643,
+      "peak": 91504640,
+      "rotation": 0,
+      "count": 6,
+      "rows": [
+        {
+          "expected": [
+            "AST",
+            "-01.35",
+            "\u00b5g/dL",
+            "-9.0-9.0",
+            ""
+          ],
+          "actual": [
+            "AST",
+            "-01.35",
+            "yg/dL",
+            "-9.0-9.0",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "-9.0-9.0",
+              "different": false,
+              "raw": "-9.0-9.0",
+              "score": 92
+            },
+            "name": {
+              "alternative": "AST",
+              "different": false,
+              "raw": "AST",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "ug/dL",
+              "different": true,
+              "raw": "yg/dL",
+              "score": 23
+            },
+            "value": {
+              "alternative": "-01.35",
+              "different": false,
+              "raw": "-01.35",
+              "score": 90
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "MCHC",
+            "<93.34",
+            "mmol/L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "MCHC",
+            "<93.34",
+            "mmol/L",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "MCHC",
+              "different": false,
+              "raw": "MCHC",
+              "score": 95
+            },
+            "unit": {
+              "alternative": "mmol/L",
+              "different": false,
+              "raw": "mmol/L",
+              "score": 96
+            },
+            "value": {
+              "alternative": "<93.34",
+              "different": false,
+              "raw": "<93.34",
+              "score": 91
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Random glucose",
+            ">18.34",
+            "\u00d710\u00b3/\u00b5L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Random glucose",
+            ">18.34",
+            "*107/uL",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Check for a flattened power of ten. Do not infer an exponent.",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Random glucose",
+              "different": false,
+              "raw": "Random glucose",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "*10\u00b0/uL",
+              "different": true,
+              "raw": "*107/uL",
+              "score": 0
+            },
+            "value": {
+              "alternative": ">18.34",
+              "different": false,
+              "raw": ">18.34",
+              "score": 89
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Hemoglobin",
+            ".03",
+            "\u00b5IU/mL",
+            "1-95",
+            "L"
+          ],
+          "actual": [
+            "Hemoglobin",
+            "03",
+            "plU/mL",
+            "1-95",
+            "L"
+          ],
+          "errors": [
+            "value",
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "value disagrees with enlarged crop",
+            "value has weak recognition",
+            "value has only digits \u00b7 check for a faint decimal or lost sign",
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "L",
+              "different": false,
+              "raw": "L",
+              "score": 90
+            },
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Hemoglobin",
+              "different": false,
+              "raw": "Hemoglobin",
+              "score": 95
+            },
+            "unit": {
+              "alternative": "wlU/mL",
+              "different": true,
+              "raw": "plU/mL",
+              "score": 5
+            },
+            "value": {
+              "alternative": ".03",
+              "different": true,
+              "raw": "03",
+              "score": 82
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Fasting glucose",
+            "50.28e-9",
+            "mEq/L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Fasting glucose",
+            "50.28e-9",
+            "mEq/L",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Fasting glucose",
+              "different": false,
+              "raw": "Fasting glucose",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "mEq/L",
+              "different": false,
+              "raw": "mEq/L",
+              "score": 84
+            },
+            "value": {
+              "alternative": "50.28e-9",
+              "different": false,
+              "raw": "50.28e-9",
+              "score": 88
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Nitrite",
+            "Negative",
+            "",
+            "Negative",
+            ""
+          ],
+          "actual": [
+            "Nitrite",
+            "Negative",
+            "",
+            "Negative",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [],
+          "checks": {
+            "interval": {
+              "alternative": "Negative",
+              "different": false,
+              "raw": "Negative",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Nitrite",
+              "different": false,
+              "raw": "Nitrite",
+              "score": 96
+            },
+            "value": {
+              "alternative": "Negative",
+              "different": false,
+              "raw": "Negative",
+              "score": 96
+            }
+          },
+          "issues": []
+        }
+      ],
+      "accepted": 0
+    },
+    {
+      "id": 24,
+      "kind": "photo",
+      "angle": 0,
+      "ms": 2628,
+      "peak": 62414848,
+      "rotation": 0,
+      "count": 6,
+      "rows": [
+        {
+          "expected": [
+            "TSH",
+            "-36.55",
+            "mEq/L",
+            "-9.0-9.0",
+            ""
+          ],
+          "actual": [
+            "TSH",
+            "-36.55",
+            "mEq/L",
+            "-9.0-9.0",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "-9.0-9.0",
+              "different": false,
+              "raw": "-9.0-9.0",
+              "score": 90
+            },
+            "name": {
+              "alternative": "TSH",
+              "different": false,
+              "raw": "TSH",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "mEq/L",
+              "different": false,
+              "raw": "mEq/L",
+              "score": 86
+            },
+            "value": {
+              "alternative": "-36.55",
+              "different": false,
+              "raw": "-36.55",
+              "score": 92
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "AST",
+            "<96.95",
+            "g/dL",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "AST",
+            "<96.95",
+            "g/dL",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "AST",
+              "different": false,
+              "raw": "AST",
+              "score": 95
+            },
+            "unit": {
+              "alternative": "g/dL",
+              "different": false,
+              "raw": "g/dL",
+              "score": 92
+            },
+            "value": {
+              "alternative": "<96.95",
+              "different": false,
+              "raw": "<96.95",
+              "score": 90
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Urea",
+            ">33.91",
+            "\u00d710\u00b3/\u00b5L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Urea",
+            ">33.91",
+            "*109/uL",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Check for a flattened power of ten. Do not infer an exponent.",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Urea",
+              "different": false,
+              "raw": "Urea",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "x103/pL",
+              "different": true,
+              "raw": "*109/uL",
+              "score": 44
+            },
+            "value": {
+              "alternative": ">33.91",
+              "different": false,
+              "raw": ">33.91",
+              "score": 91
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Sodium",
+            ".01",
+            "\u00b5mol/L",
+            "1-95",
+            "L"
+          ],
+          "actual": [
+            "Sodium",
+            ".01",
+            "ymol/L",
+            "1-95",
+            "L"
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "value disagrees with enlarged crop",
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "L",
+              "different": false,
+              "raw": "L",
+              "score": 89
+            },
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Sodium",
+              "different": false,
+              "raw": "Sodium",
+              "score": 95
+            },
+            "unit": {
+              "alternative": "umol/L",
+              "different": true,
+              "raw": "ymol/L",
+              "score": 40
+            },
+            "value": {
+              "alternative": "01",
+              "different": true,
+              "raw": ".01",
+              "score": 49
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Random glucose",
+            "3.54e-9",
+            "ng/mL",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Random glucose",
+            "3.54e-9",
+            "ng/mL",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Random glucose",
+              "different": false,
+              "raw": "Random glucose",
+              "score": 95
+            },
+            "unit": {
+              "alternative": "ng/mL",
+              "different": false,
+              "raw": "ng/mL",
+              "score": 96
+            },
+            "value": {
+              "alternative": "3.54e-9",
+              "different": false,
+              "raw": "3.54e-9",
+              "score": 90
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Nitrite",
+            "Detected",
+            "",
+            "Negative",
+            ""
+          ],
+          "actual": [
+            "Nitrite",
+            "Detected",
+            "",
+            "Negative",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [],
+          "checks": {
+            "interval": {
+              "alternative": "Negative",
+              "different": false,
+              "raw": "Negative",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Nitrite",
+              "different": false,
+              "raw": "Nitrite",
+              "score": 96
+            },
+            "value": {
+              "alternative": "Detected",
+              "different": false,
+              "raw": "Detected",
+              "score": 96
+            }
+          },
+          "issues": []
+        }
+      ],
+      "accepted": 0
+    },
+    {
+      "id": 25,
+      "kind": "grid",
+      "angle": 0,
+      "ms": 1737,
+      "peak": 61349888,
+      "rotation": 0,
+      "count": 6,
+      "rows": [
+        {
+          "expected": [
+            "Urea",
+            "-2.45",
+            "mmol/L",
+            "-9.0-9.0",
+            ""
+          ],
+          "actual": [
+            "Urea",
+            "-2.45",
+            "mmol/L",
+            "-9.0-9.0",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "-9.0-9.0",
+              "different": false,
+              "raw": "-9.0-9.0",
+              "score": 91
+            },
+            "name": {
+              "alternative": "Urea",
+              "different": false,
+              "raw": "Urea",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "mmol/L",
+              "different": false,
+              "raw": "mmol/L",
+              "score": 95
+            },
+            "value": {
+              "alternative": "-2.45",
+              "different": false,
+              "raw": "-2.45",
+              "score": 91
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Random glucose",
+            "<97.37",
+            "\u00b5g/dL",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Random glucose",
+            "<97.37",
+            "yg/dL",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Random glucose",
+              "different": false,
+              "raw": "Random glucose",
+              "score": 95
+            },
+            "unit": {
+              "alternative": "ug/dL",
+              "different": true,
+              "raw": "yg/dL",
+              "score": 16
+            },
+            "value": {
+              "alternative": "<97.37",
+              "different": false,
+              "raw": "<97.37",
+              "score": 89
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Hemoglobin",
+            ">5.55",
+            "\u00d710\u00b3/\u00b5L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Hemoglobin",
+            ">5.55",
+            "\u00ab109/uL",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Hemoglobin",
+              "different": false,
+              "raw": "Hemoglobin",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "x103/pL",
+              "different": true,
+              "raw": "\u00ab109/uL",
+              "score": 37
+            },
+            "value": {
+              "alternative": ">5.55",
+              "different": false,
+              "raw": ">5.55",
+              "score": 91
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "T3",
+            ".01",
+            "ng/mL",
+            "1-95",
+            "L"
+          ],
+          "actual": [
+            "T3",
+            ".01",
+            "ng/mL",
+            "1-95",
+            "L"
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "value disagrees with enlarged crop",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "L",
+              "different": false,
+              "raw": "L",
+              "score": 88
+            },
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "T3",
+              "different": false,
+              "raw": "T3",
+              "score": 90
+            },
+            "unit": {
+              "alternative": "ng/mL",
+              "different": false,
+              "raw": "ng/mL",
+              "score": 95
+            },
+            "value": {
+              "alternative": "01",
+              "different": true,
+              "raw": ".01",
+              "score": 39
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "MCH",
+            "89.87e-9",
+            "ng/mL",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "MCH",
+            "89.87e-9",
+            "ng/mL",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "MCH",
+              "different": false,
+              "raw": "MCH",
+              "score": 93
+            },
+            "unit": {
+              "alternative": "ng/mL",
+              "different": false,
+              "raw": "ng/mL",
+              "score": 95
+            },
+            "value": {
+              "alternative": "89.87e-9",
+              "different": false,
+              "raw": "89.87e-9",
+              "score": 90
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Nitrite",
+            "Not detected",
+            "",
+            "Negative",
+            ""
+          ],
+          "actual": [
+            "Nitrite",
+            "Not detected",
+            "",
+            "Negative",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [],
+          "checks": {
+            "interval": {
+              "alternative": "Negative",
+              "different": false,
+              "raw": "Negative",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Nitrite",
+              "different": false,
+              "raw": "Nitrite",
+              "score": 96
+            },
+            "value": {
+              "alternative": "Not detected",
+              "different": false,
+              "raw": "Not detected",
+              "score": 96
+            }
+          },
+          "issues": []
+        }
+      ],
+      "accepted": 0
+    },
+    {
+      "id": 26,
+      "kind": "small",
+      "angle": 0,
+      "ms": 2267,
+      "peak": 60010496,
+      "rotation": 0,
+      "count": 6,
+      "rows": [
+        {
+          "expected": [
+            "MCV",
+            "-85.32",
+            "mg/dL",
+            "-9.0-9.0",
+            ""
+          ],
+          "actual": [
+            "mcv",
+            "85.32",
+            "mg/d.",
+            "-9.0-9.0",
+            ""
+          ],
+          "errors": [
+            "name",
+            "value",
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "name disagrees with enlarged crop",
+            "name has weak recognition",
+            "value disagrees with enlarged crop",
+            "value has weak recognition",
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "interval has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "-9.0-9.0",
+              "different": false,
+              "raw": "-9.0-9.0",
+              "score": 92
+            },
+            "name": {
+              "alternative": "MCV",
+              "different": true,
+              "raw": "mcv",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "mg/dL",
+              "different": true,
+              "raw": "mg/d.",
+              "score": 92
+            },
+            "value": {
+              "alternative": "-85.32",
+              "different": true,
+              "raw": "85.32",
+              "score": 90
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Hemoglobin",
+            "<2.97",
+            "\u00b5g/dL",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Hemoglobin",
+            "<2.97",
+            "g/d.",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "interval has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Hemoglobin",
+              "different": false,
+              "raw": "Hemoglobin",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "yg/dL",
+              "different": true,
+              "raw": "g/d.",
+              "score": 0
+            },
+            "value": {
+              "alternative": "<2.97",
+              "different": false,
+              "raw": "<2.97",
+              "score": 91
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "MCH",
+            ">16.35",
+            "\u00d710\u2076/\u00b5L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "MCH",
+            ">16.35",
+            "x10%pL",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "interval has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "MCH",
+              "different": false,
+              "raw": "MCH",
+              "score": 91
+            },
+            "unit": {
+              "alternative": "\u00ab10\u00b0/pL",
+              "different": true,
+              "raw": "x10%pL",
+              "score": 5
+            },
+            "value": {
+              "alternative": ">16.35",
+              "different": false,
+              "raw": ">16.35",
+              "score": 85
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "MCHC",
+            ".51",
+            "mEq/L",
+            "1-95",
+            "L"
+          ],
+          "actual": [
+            "MCHC",
+            "cc",
+            "mEq",
+            "1-95",
+            "L"
+          ],
+          "errors": [
+            "value",
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "value disagrees with enlarged crop",
+            "value has weak recognition",
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "interval has weak recognition",
+            "Compare inequality direction, interval boundaries and signs.",
+            "flag has weak recognition"
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "L",
+              "different": false,
+              "raw": "L",
+              "score": 92
+            },
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "MCHC",
+              "different": false,
+              "raw": "MCHC",
+              "score": 93
+            },
+            "unit": {
+              "alternative": "mEq/L",
+              "different": true,
+              "raw": "mEq",
+              "score": 95
+            },
+            "value": {
+              "alternative": "O1",
+              "different": true,
+              "raw": "cc",
+              "score": 4
+            }
+          },
+          "issues": [
+            "Missing or ambiguous value",
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "ALP",
+            "91.93e-9",
+            "\u00b5g/dL",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "ALP",
+            "91.93e-9",
+            "g/d.",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "interval has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "ALP",
+              "different": false,
+              "raw": "ALP",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "yg/dL",
+              "different": true,
+              "raw": "g/d.",
+              "score": 0
+            },
+            "value": {
+              "alternative": "91.93e-9",
+              "different": false,
+              "raw": "91.93e-9",
+              "score": 92
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Nitrite",
+            "Reactive",
+            "",
+            "Negative",
+            ""
+          ],
+          "actual": [
+            "Nitrite",
+            "Reactive",
+            "",
+            "Negative",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "name has weak recognition"
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "Negative",
+              "different": false,
+              "raw": "Negative",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Nitrite",
+              "different": false,
+              "raw": "Nitrite",
+              "score": 96
+            },
+            "value": {
+              "alternative": "Reactive",
+              "different": false,
+              "raw": "Reactive",
+              "score": 96
+            }
+          },
+          "issues": []
+        }
+      ],
+      "accepted": 0
+    },
+    {
+      "id": 27,
+      "kind": "gaps",
+      "angle": 0,
+      "ms": 2458,
+      "peak": 61587456,
+      "rotation": 0,
+      "count": 6,
+      "rows": [
+        {
+          "expected": [
+            "TSH",
+            "",
+            "\u00b5mol/L",
+            "-9.0-9.0",
+            ""
+          ],
+          "actual": [
+            "TSH",
+            "",
+            "umol/L",
+            "-9.0-9.0",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "-9.0-9.0",
+              "different": false,
+              "raw": "-9.0-9.0",
+              "score": 91
+            },
+            "name": {
+              "alternative": "TSH",
+              "different": false,
+              "raw": "TSH",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "umol/L",
+              "different": false,
+              "raw": "umol/L",
+              "score": 30
+            }
+          },
+          "issues": [
+            "Missing or ambiguous value",
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "ALP",
+            "<90.26",
+            "",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "ALP",
+            "<90.26",
+            "",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "ALP",
+              "different": false,
+              "raw": "ALP",
+              "score": 96
+            },
+            "value": {
+              "alternative": "<90.26",
+              "different": false,
+              "raw": "<90.26",
+              "score": 89
+            }
+          },
+          "issues": [
+            "Missing unit"
+          ]
+        },
+        {
+          "expected": [
+            "Haematocrit",
+            ">23.49",
+            "\u00d710\u00b3/\u00b5L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Haematocrit",
+            ">23.49",
+            "\u00ab109/uL",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Haematocrit",
+              "different": false,
+              "raw": "Haematocrit",
+              "score": 92
+            },
+            "unit": {
+              "alternative": "x103/pL",
+              "different": true,
+              "raw": "\u00ab109/uL",
+              "score": 37
+            },
+            "value": {
+              "alternative": ">23.49",
+              "different": false,
+              "raw": ">23.49",
+              "score": 91
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Vitamin B12",
+            ".85",
+            "ng/mL",
+            "1-95",
+            "L"
+          ],
+          "actual": [
+            "Vitamin B12",
+            "85",
+            "ng/mL",
+            "1-95",
+            "L"
+          ],
+          "errors": [
+            "value"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "value has weak recognition",
+            "value has only digits \u00b7 check for a faint decimal or lost sign",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "L",
+              "different": false,
+              "raw": "L",
+              "score": 88
+            },
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Vitamin B12",
+              "different": false,
+              "raw": "Vitamin B12",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "ng/mL",
+              "different": false,
+              "raw": "ng/mL",
+              "score": 95
+            },
+            "value": {
+              "alternative": "85",
+              "different": false,
+              "raw": "85",
+              "score": 77
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Cholesterol",
+            "27.01e-9",
+            "U/L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Cholesterol",
+            "27.01e-9",
+            "U/L",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Cholesterol",
+              "different": false,
+              "raw": "Cholesterol",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "U/L",
+              "different": false,
+              "raw": "U/L",
+              "score": 95
+            },
+            "value": {
+              "alternative": "27.01e-9",
+              "different": false,
+              "raw": "27.01e-9",
+              "score": 87
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Nitrite",
+            "Non-reactive",
+            "",
+            "Negative",
+            ""
+          ],
+          "actual": [
+            "Nitrite",
+            "Non-reactive",
+            "",
+            "Negative",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [],
+          "checks": {
+            "interval": {
+              "alternative": "Negative",
+              "different": false,
+              "raw": "Negative",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Nitrite",
+              "different": false,
+              "raw": "Nitrite",
+              "score": 96
+            },
+            "value": {
+              "alternative": "Non-reactive",
+              "different": false,
+              "raw": "Non-reactive",
+              "score": 91
+            }
+          },
+          "issues": []
+        }
+      ],
+      "accepted": 0
+    },
+    {
+      "id": 28,
+      "kind": "collision",
+      "angle": 0,
+      "ms": 1673,
+      "peak": 61239296,
+      "rotation": 0,
+      "count": 6,
+      "rows": [
+        {
+          "expected": [
+            "MCV",
+            "-47.85",
+            "\u00b5mol/L",
+            "-9.0-9.0",
+            ""
+          ],
+          "actual": [
+            "MCV",
+            "-47.85",
+            "umol/L",
+            "-9.0-9.0",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "-9.0-9.0",
+              "different": false,
+              "raw": "-9.0-9.0",
+              "score": 91
+            },
+            "name": {
+              "alternative": "MCV",
+              "different": false,
+              "raw": "MCV",
+              "score": 95
+            },
+            "unit": {
+              "alternative": "umol/L",
+              "different": false,
+              "raw": "umol/L",
+              "score": 30
+            },
+            "value": {
+              "alternative": "-47.85",
+              "different": false,
+              "raw": "-47.85",
+              "score": 91
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Vitamin D",
+            "<88.69",
+            "\u00b5IU/mL",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Vitamin D",
+            "",
+            "plU/mL",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "value",
+            "unit",
+            "layout"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {},
+          "issues": [
+            "Missing or ambiguous value",
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Platelet count",
+            ">12.96",
+            "\u00d710\u00b3/\u00b5L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Platelet count",
+            "",
+            "\u00ab109/uL",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "value",
+            "unit",
+            "layout"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {},
+          "issues": [
+            "Missing or ambiguous value",
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Urea",
+            ".61",
+            "U/L",
+            "1-95",
+            "L"
+          ],
+          "actual": [
+            "Urea",
+            "61",
+            "U/L",
+            "1-95",
+            "L"
+          ],
+          "errors": [
+            "value"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "value has weak recognition",
+            "value has only digits \u00b7 check for a faint decimal or lost sign",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "L",
+              "different": false,
+              "raw": "L",
+              "score": 88
+            },
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Urea",
+              "different": false,
+              "raw": "Urea",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "U/L",
+              "different": false,
+              "raw": "U/L",
+              "score": 95
+            },
+            "value": {
+              "alternative": "61",
+              "different": false,
+              "raw": "61",
+              "score": 69
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "HDL",
+            "36.61e-9",
+            "\u00b5g/dL",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "HDL",
+            "36.61e-9",
+            "yg/dL",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "HDL",
+              "different": false,
+              "raw": "HDL",
+              "score": 95
+            },
+            "unit": {
+              "alternative": "ug/dL",
+              "different": true,
+              "raw": "yg/dL",
+              "score": 16
+            },
+            "value": {
+              "alternative": "36.61e-9",
+              "different": false,
+              "raw": "36.61e-9",
+              "score": 84
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Nitrite",
+            "Present",
+            "",
+            "Negative",
+            ""
+          ],
+          "actual": [
+            "Nitrite",
+            "Present",
+            "",
+            "Negative",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [],
+          "checks": {
+            "interval": {
+              "alternative": "Negative",
+              "different": false,
+              "raw": "Negative",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Nitrite",
+              "different": false,
+              "raw": "Nitrite",
+              "score": 96
+            },
+            "value": {
+              "alternative": "Present",
+              "different": false,
+              "raw": "Present",
+              "score": 96
+            }
+          },
+          "issues": []
+        }
+      ],
+      "accepted": 0
+    },
+    {
+      "id": 29,
+      "kind": "negative",
+      "angle": 0,
+      "ms": 3150,
+      "peak": 60407808,
+      "rotation": 0,
+      "count": 0,
+      "rows": [
+        {
+          "expected": [
+            "Urea",
+            "-11.87",
+            "ng/mL",
+            "-9.0-9.0",
+            ""
+          ],
+          "actual": null,
+          "errors": [
+            "name",
+            "value",
+            "unit",
+            "interval",
+            "flag"
+          ],
+          "state": "withheld",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "MCHC",
+            "<56.05",
+            "U/L",
+            "1-95",
+            ""
+          ],
+          "actual": null,
+          "errors": [
+            "name",
+            "value",
+            "unit",
+            "interval",
+            "flag"
+          ],
+          "state": "withheld",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "Vitamin D",
+            ">37.62",
+            "\u00d710\u00b3/\u00b5L",
+            "1-95",
+            ""
+          ],
+          "actual": null,
+          "errors": [
+            "name",
+            "value",
+            "unit",
+            "interval",
+            "flag"
+          ],
+          "state": "withheld",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "Random glucose",
+            ".43",
+            "mEq/L",
+            "1-95",
+            "L"
+          ],
+          "actual": null,
+          "errors": [
+            "name",
+            "value",
+            "unit",
+            "interval",
+            "flag"
+          ],
+          "state": "withheld",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "Cholesterol",
+            "12.97e-9",
+            "\u00b5IU/mL",
+            "1-95",
+            ""
+          ],
+          "actual": null,
+          "errors": [
+            "name",
+            "value",
+            "unit",
+            "interval",
+            "flag"
+          ],
+          "state": "withheld",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "Nitrite",
+            "Absent",
+            "",
+            "Negative",
+            ""
+          ],
+          "actual": null,
+          "errors": [
+            "name",
+            "value",
+            "unit",
+            "interval",
+            "flag"
+          ],
+          "state": "withheld",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        }
+      ],
+      "accepted": 0
+    },
+    {
+      "id": 30,
+      "kind": "headerless",
+      "angle": 0,
+      "ms": 1455,
+      "peak": 60813312,
+      "rotation": 0,
+      "count": 6,
+      "rows": [
+        {
+          "expected": [
+            "TSH",
+            "-22.22",
+            "\u00b5g/dL",
+            "-9.0-9.0",
+            ""
+          ],
+          "actual": [
+            "TSH",
+            "-22.22",
+            "yg/dL",
+            "-9.0-9.0",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "-9.0-9.0",
+              "different": false,
+              "raw": "-9.0-9.0",
+              "score": 91
+            },
+            "name": {
+              "alternative": "TSH",
+              "different": false,
+              "raw": "TSH",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "ug/dL",
+              "different": true,
+              "raw": "yg/dL",
+              "score": 16
+            },
+            "value": {
+              "alternative": "-22.22",
+              "different": false,
+              "raw": "-22.22",
+              "score": 89
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "AST",
+            "<59.81",
+            "g/dL",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "AST",
+            "<59.81",
+            "g/dL",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "AST",
+              "different": false,
+              "raw": "AST",
+              "score": 95
+            },
+            "unit": {
+              "alternative": "g/dL",
+              "different": false,
+              "raw": "g/dL",
+              "score": 91
+            },
+            "value": {
+              "alternative": "<59.81",
+              "different": false,
+              "raw": "<59.81",
+              "score": 91
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "HbA1c",
+            ">93.07",
+            "\u00d710\u2076/\u00b5L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "HbA1c",
+            ">93.07",
+            "\u00ab109/yL",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "name has weak recognition",
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "HbA1c",
+              "different": false,
+              "raw": "HbA1c",
+              "score": 76
+            },
+            "unit": {
+              "alternative": "x108/pL",
+              "different": true,
+              "raw": "\u00ab109/yL",
+              "score": 33
+            },
+            "value": {
+              "alternative": ">93.07",
+              "different": false,
+              "raw": ">93.07",
+              "score": 91
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Hemoglobin",
+            ".97",
+            "mmol/L",
+            "1-95",
+            "L"
+          ],
+          "actual": [
+            "Hemoglobin",
+            "97",
+            "mmol/L",
+            "1-95",
+            "L"
+          ],
+          "errors": [
+            "value"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "value has only digits \u00b7 check for a faint decimal or lost sign",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "L",
+              "different": false,
+              "raw": "L",
+              "score": 88
+            },
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Hemoglobin",
+              "different": false,
+              "raw": "Hemoglobin",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "mmol/L",
+              "different": false,
+              "raw": "mmol/L",
+              "score": 95
+            },
+            "value": {
+              "alternative": "97",
+              "different": false,
+              "raw": "97",
+              "score": 62
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "T4",
+            "9.53e-9",
+            "U/L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "T4",
+            "9.53e-9",
+            "U/L",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "T4",
+              "different": false,
+              "raw": "T4",
+              "score": 89
+            },
+            "unit": {
+              "alternative": "U/L",
+              "different": false,
+              "raw": "U/L",
+              "score": 95
+            },
+            "value": {
+              "alternative": "9.53e-9",
+              "different": false,
+              "raw": "9.53e-9",
+              "score": 92
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Nitrite",
+            "Trace",
+            "",
+            "Negative",
+            ""
+          ],
+          "actual": [
+            "Nitrite",
+            "Trace",
+            "",
+            "Negative",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [],
+          "checks": {
+            "interval": {
+              "alternative": "Negative",
+              "different": false,
+              "raw": "Negative",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Nitrite",
+              "different": false,
+              "raw": "Nitrite",
+              "score": 96
+            },
+            "value": {
+              "alternative": "Trace",
+              "different": false,
+              "raw": "Trace",
+              "score": 96
+            }
+          },
+          "issues": []
+        }
+      ],
+      "accepted": 0
+    },
+    {
+      "id": 31,
+      "kind": "rotated",
+      "angle": 90,
+      "ms": 1306,
+      "peak": 61222912,
+      "rotation": 270,
+      "count": 6,
+      "rows": [
+        {
+          "expected": [
+            "MCV",
+            "-83.44",
+            "\u00b5g/dL",
+            "-9.0-9.0",
+            ""
+          ],
+          "actual": [
+            "MCV",
+            "-83.44",
+            "yg/dL",
+            "-9.0-9.0",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "-9.0-9.0",
+              "different": false,
+              "raw": "-9.0-9.0",
+              "score": 91
+            },
+            "name": {
+              "alternative": "MCV",
+              "different": false,
+              "raw": "MCV",
+              "score": 95
+            },
+            "unit": {
+              "alternative": "ug/dL",
+              "different": true,
+              "raw": "yg/dL",
+              "score": 16
+            },
+            "value": {
+              "alternative": "-83.44",
+              "different": false,
+              "raw": "-83.44",
+              "score": 92
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Creatinine",
+            "<18.20",
+            "mg/dL",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Creatinine",
+            "<18.20",
+            "mg/dL",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Creatinine",
+              "different": false,
+              "raw": "Creatinine",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "mg/dL",
+              "different": false,
+              "raw": "mg/dL",
+              "score": 94
+            },
+            "value": {
+              "alternative": "<18.20",
+              "different": false,
+              "raw": "<18.20",
+              "score": 91
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Platelet count",
+            ">26.22",
+            "\u00d710\u00b3/\u00b5L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Platelet count",
+            ">26.22",
+            "\u00ab109/uL",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Platelet count",
+              "different": false,
+              "raw": "Platelet count",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "x103/pL",
+              "different": true,
+              "raw": "\u00ab109/uL",
+              "score": 37
+            },
+            "value": {
+              "alternative": ">26.22",
+              "different": false,
+              "raw": ">26.22",
+              "score": 91
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "MCHC",
+            ".17",
+            "\u00b5g/dL",
+            "1-95",
+            "L"
+          ],
+          "actual": [
+            "MCHC",
+            "17",
+            "yg/dL",
+            "1-95",
+            "L"
+          ],
+          "errors": [
+            "value",
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "value has weak recognition",
+            "value has only digits \u00b7 check for a faint decimal or lost sign",
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "L",
+              "different": false,
+              "raw": "L",
+              "score": 88
+            },
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "MCHC",
+              "different": false,
+              "raw": "MCHC",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "ug/dL",
+              "different": true,
+              "raw": "yg/dL",
+              "score": 16
+            },
+            "value": {
+              "alternative": "17",
+              "different": false,
+              "raw": "17",
+              "score": 66
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "HbA1c",
+            "1.50e-9",
+            "mEq/L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "HbA1c",
+            "1.50e-9",
+            "mEq/L",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "name has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "HbA1c",
+              "different": false,
+              "raw": "HbA1c",
+              "score": 76
+            },
+            "unit": {
+              "alternative": "mEq/L",
+              "different": false,
+              "raw": "mEq/L",
+              "score": 83
+            },
+            "value": {
+              "alternative": "1.50e-9",
+              "different": false,
+              "raw": "1.50e-9",
+              "score": 88
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Nitrite",
+            "Indeterminate",
+            "",
+            "Negative",
+            ""
+          ],
+          "actual": [
+            "Nitrite",
+            "Indeterminate",
+            "",
+            "Negative",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [],
+          "checks": {
+            "interval": {
+              "alternative": "Negative",
+              "different": false,
+              "raw": "Negative",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Nitrite",
+              "different": false,
+              "raw": "Nitrite",
+              "score": 96
+            },
+            "value": {
+              "alternative": "Indeterminate",
+              "different": false,
+              "raw": "Indeterminate",
+              "score": 95
+            }
+          },
+          "issues": []
+        }
+      ],
+      "accepted": 0
+    },
+    {
+      "id": 32,
+      "kind": "multipage",
+      "angle": 0,
+      "ms": 395,
+      "peak": 33341440,
+      "rotation": null,
+      "count": 6,
+      "rows": [
+        {
+          "expected": [
+            "T4",
+            "-84.51",
+            "\u00b5IU/mL",
+            "-9.0-9.0",
+            ""
+          ],
+          "actual": [
+            "T4",
+            "-84.51",
+            "\u00b5IU/mL",
+            "-9.0-9.0",
+            ""
+          ],
+          "errors": [],
+          "state": "review_required",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "LDL",
+            "<97.14",
+            "U/L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "LDL",
+            "<97.14",
+            "U/L",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "review_required",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "Vitamin D",
+            ">45.07",
+            "cells/mm\u00b3",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Vitamin D",
+            ">45.07",
+            "cells/mm\u00b3",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "review_required",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "T3",
+            ".35",
+            "mg/dL",
+            "1-95",
+            "L"
+          ],
+          "actual": [
+            "T3",
+            ".35",
+            "mg/dL",
+            "1-95",
+            "L"
+          ],
+          "errors": [],
+          "state": "review_required",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "Fasting glucose",
+            "50.48e-9",
+            "U/L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Fasting glucose",
+            "50.48e-9",
+            "U/L",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "review_required",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "Nitrite",
+            "Inconclusive",
+            "",
+            "Negative",
+            ""
+          ],
+          "actual": [
+            "Nitrite",
+            "Inconclusive",
+            "",
+            "Negative",
+            ""
+          ],
+          "errors": [],
+          "state": "review_required",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        }
+      ],
+      "accepted": 0
+    },
+    {
+      "id": 33,
+      "kind": "scan",
+      "angle": 0,
+      "ms": 1180,
+      "peak": 91197440,
+      "rotation": 0,
+      "count": 6,
+      "rows": [
+        {
+          "expected": [
+            "ALT",
+            "-14.58",
+            "\u00b5IU/mL",
+            "-9.0-9.0",
+            ""
+          ],
+          "actual": [
+            "ALT",
+            "-14.58",
+            "yIU/mL",
+            "-9.0-9.0",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "-9.0-9.0",
+              "different": false,
+              "raw": "-9.0-9.0",
+              "score": 92
+            },
+            "name": {
+              "alternative": "ALT",
+              "different": false,
+              "raw": "ALT",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "ylU/mL",
+              "different": true,
+              "raw": "yIU/mL",
+              "score": 20
+            },
+            "value": {
+              "alternative": "-14.58",
+              "different": false,
+              "raw": "-14.58",
+              "score": 89
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Haematocrit",
+            "<55.45",
+            "U/L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Haematocrit",
+            "<55.45",
+            "U/L",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Haematocrit",
+              "different": false,
+              "raw": "Haematocrit",
+              "score": 91
+            },
+            "unit": {
+              "alternative": "U/L",
+              "different": false,
+              "raw": "U/L",
+              "score": 96
+            },
+            "value": {
+              "alternative": "<55.45",
+              "different": false,
+              "raw": "<55.45",
+              "score": 19
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Cholesterol",
+            ">27.64",
+            "\u00d710\u2076/\u00b5L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Cholesterol",
+            ">27.64",
+            "*10\u00b0/uL",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Cholesterol",
+              "different": false,
+              "raw": "Cholesterol",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "\u00ab108/yL",
+              "different": true,
+              "raw": "*10\u00b0/uL",
+              "score": 0
+            },
+            "value": {
+              "alternative": ">27.64",
+              "different": false,
+              "raw": ">27.64",
+              "score": 83
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "RBC",
+            ".83",
+            "g/dL",
+            "1-95",
+            "L"
+          ],
+          "actual": [
+            "RBC",
+            "83",
+            "g/dL",
+            "1-95",
+            "L"
+          ],
+          "errors": [
+            "value"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "value has weak recognition",
+            "value has only digits \u00b7 check for a faint decimal or lost sign",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "L",
+              "different": false,
+              "raw": "L",
+              "score": 90
+            },
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "RBC",
+              "different": false,
+              "raw": "RBC",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "g/dL",
+              "different": false,
+              "raw": "g/dL",
+              "score": 77
+            },
+            "value": {
+              "alternative": "83",
+              "different": false,
+              "raw": "83",
+              "score": 39
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "HbA1c",
+            "02.29e-9",
+            "mmol/L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "HbA1c",
+            "02.29e-9",
+            "mmol/L",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "name has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "HbA1c",
+              "different": false,
+              "raw": "HbA1c",
+              "score": 81
+            },
+            "unit": {
+              "alternative": "mmol/L",
+              "different": false,
+              "raw": "mmol/L",
+              "score": 96
+            },
+            "value": {
+              "alternative": "02.29e-9",
+              "different": false,
+              "raw": "02.29e-9",
+              "score": 92
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Nitrite",
+            "Positive",
+            "",
+            "Negative",
+            ""
+          ],
+          "actual": [
+            "Nitrite",
+            "Positive",
+            "",
+            "Negative",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [],
+          "checks": {
+            "interval": {
+              "alternative": "Negative",
+              "different": false,
+              "raw": "Negative",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Nitrite",
+              "different": false,
+              "raw": "Nitrite",
+              "score": 96
+            },
+            "value": {
+              "alternative": "Positive",
+              "different": false,
+              "raw": "Positive",
+              "score": 96
+            }
+          },
+          "issues": []
+        }
+      ],
+      "accepted": 0
+    },
+    {
+      "id": 34,
+      "kind": "photo",
+      "angle": 0,
+      "ms": 935,
+      "peak": 61669376,
+      "rotation": 0,
+      "count": 6,
+      "rows": [
+        {
+          "expected": [
+            "Haemoglobin",
+            "-41.81",
+            "mEq/L",
+            "-9.0-9.0",
+            ""
+          ],
+          "actual": [
+            "Haemoglobin",
+            "-41.81",
+            "mEq/L",
+            "-9.0-9.0",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "-9.0-9.0",
+              "different": false,
+              "raw": "-9.0-9.0",
+              "score": 90
+            },
+            "name": {
+              "alternative": "Haemoglobin",
+              "different": false,
+              "raw": "Haemoglobin",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "mEq/L",
+              "different": false,
+              "raw": "mEq/L",
+              "score": 86
+            },
+            "value": {
+              "alternative": "-41.81",
+              "different": false,
+              "raw": "-41.81",
+              "score": 90
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "T4",
+            "<40.44",
+            "U/L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "T4",
+            "<40.44",
+            "U/L",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "T4",
+              "different": false,
+              "raw": "T4",
+              "score": 89
+            },
+            "unit": {
+              "alternative": "U/L",
+              "different": false,
+              "raw": "U/L",
+              "score": 95
+            },
+            "value": {
+              "alternative": "<40.44",
+              "different": false,
+              "raw": "<40.44",
+              "score": 92
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "AST",
+            ">29.03",
+            "\u00d710\u00b3/\u00b5L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "AST",
+            ">29.03",
+            "*109/uL",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Check for a flattened power of ten. Do not infer an exponent.",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "AST",
+              "different": false,
+              "raw": "AST",
+              "score": 95
+            },
+            "unit": {
+              "alternative": "x103/pL",
+              "different": true,
+              "raw": "*109/uL",
+              "score": 44
+            },
+            "value": {
+              "alternative": ">29.03",
+              "different": false,
+              "raw": ">29.03",
+              "score": 91
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Urea",
+            ".46",
+            "\u00b5mol/L",
+            "1-95",
+            "L"
+          ],
+          "actual": [
+            "Urea",
+            "46",
+            "ymol/L",
+            "1-95",
+            "L"
+          ],
+          "errors": [
+            "value",
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "value disagrees with enlarged crop",
+            "value has weak recognition",
+            "value has only digits \u00b7 check for a faint decimal or lost sign",
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "L",
+              "different": false,
+              "raw": "L",
+              "score": 89
+            },
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Urea",
+              "different": false,
+              "raw": "Urea",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "umol/L",
+              "different": true,
+              "raw": "ymol/L",
+              "score": 40
+            },
+            "value": {
+              "alternative": "A6",
+              "different": true,
+              "raw": "46",
+              "score": 80
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "MCH",
+            "20.40e-9",
+            "\u00b5IU/mL",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "MCH",
+            "20.40e-9",
+            "ylU/mL",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "MCH",
+              "different": false,
+              "raw": "MCH",
+              "score": 93
+            },
+            "unit": {
+              "alternative": "ywIU/mL",
+              "different": true,
+              "raw": "ylU/mL",
+              "score": 11
+            },
+            "value": {
+              "alternative": "20.40e-9",
+              "different": false,
+              "raw": "20.40e-9",
+              "score": 93
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Nitrite",
+            "Negative",
+            "",
+            "Negative",
+            ""
+          ],
+          "actual": [
+            "Nitrite",
+            "Negative",
+            "",
+            "Negative",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [],
+          "checks": {
+            "interval": {
+              "alternative": "Negative",
+              "different": false,
+              "raw": "Negative",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Nitrite",
+              "different": false,
+              "raw": "Nitrite",
+              "score": 96
+            },
+            "value": {
+              "alternative": "Negative",
+              "different": false,
+              "raw": "Negative",
+              "score": 96
+            }
+          },
+          "issues": []
+        }
+      ],
+      "accepted": 0
+    },
+    {
+      "id": 35,
+      "kind": "grid",
+      "angle": 0,
+      "ms": 965,
+      "peak": 61931520,
+      "rotation": 0,
+      "count": 6,
+      "rows": [
+        {
+          "expected": [
+            "Fasting glucose",
+            "-35.42",
+            "\u00b5mol/L",
+            "-9.0-9.0",
+            ""
+          ],
+          "actual": [
+            "Fasting glucose",
+            "-35.42",
+            "ymol/L",
+            "-9.0-9.0",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "-9.0-9.0",
+              "different": false,
+              "raw": "-9.0-9.0",
+              "score": 91
+            },
+            "name": {
+              "alternative": "Fasting glucose",
+              "different": false,
+              "raw": "Fasting glucose",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "umol/L",
+              "different": true,
+              "raw": "ymol/L",
+              "score": 30
+            },
+            "value": {
+              "alternative": "-35.42",
+              "different": false,
+              "raw": "-35.42",
+              "score": 91
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Sodium",
+            "<89.40",
+            "ng/mL",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Sodium",
+            "<89.40",
+            "ng/mL",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Sodium",
+              "different": false,
+              "raw": "Sodium",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "ng/mL",
+              "different": false,
+              "raw": "ng/mL",
+              "score": 95
+            },
+            "value": {
+              "alternative": "<89.40",
+              "different": false,
+              "raw": "<89.40",
+              "score": 91
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "T4",
+            ">80.01",
+            "\u00d710\u00b3/\u00b5L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "T4",
+            ">80.01",
+            "\u00ab109/uL",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "T4",
+              "different": false,
+              "raw": "T4",
+              "score": 89
+            },
+            "unit": {
+              "alternative": "x103/pL",
+              "different": true,
+              "raw": "\u00ab109/uL",
+              "score": 37
+            },
+            "value": {
+              "alternative": ">80.01",
+              "different": false,
+              "raw": ">80.01",
+              "score": 92
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "ALT",
+            ".99",
+            "\u00b5mol/L",
+            "1-95",
+            "L"
+          ],
+          "actual": [
+            "ALT",
+            "99",
+            "umol/L",
+            "1-95",
+            "L"
+          ],
+          "errors": [
+            "value",
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "value disagrees with enlarged crop",
+            "value has weak recognition",
+            "value has only digits \u00b7 check for a faint decimal or lost sign",
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "L",
+              "different": false,
+              "raw": "L",
+              "score": 88
+            },
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "ALT",
+              "different": false,
+              "raw": "ALT",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "umol/L",
+              "different": false,
+              "raw": "umol/L",
+              "score": 30
+            },
+            "value": {
+              "alternative": ".99",
+              "different": true,
+              "raw": "99",
+              "score": 64
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "TSH",
+            "0.01e-9",
+            "\u00b5mol/L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "TSH",
+            "0.01e-9",
+            "umol/L",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "TSH",
+              "different": false,
+              "raw": "TSH",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "umol/L",
+              "different": false,
+              "raw": "umol/L",
+              "score": 30
+            },
+            "value": {
+              "alternative": "0.01e-9",
+              "different": false,
+              "raw": "0.01e-9",
+              "score": 83
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Nitrite",
+            "Detected",
+            "",
+            "Negative",
+            ""
+          ],
+          "actual": [
+            "Nitrite",
+            "Detected",
+            "",
+            "Negative",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [],
+          "checks": {
+            "interval": {
+              "alternative": "Negative",
+              "different": false,
+              "raw": "Negative",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Nitrite",
+              "different": false,
+              "raw": "Nitrite",
+              "score": 96
+            },
+            "value": {
+              "alternative": "Detected",
+              "different": false,
+              "raw": "Detected",
+              "score": 96
+            }
+          },
+          "issues": []
+        }
+      ],
+      "accepted": 0
+    },
+    {
+      "id": 36,
+      "kind": "small",
+      "angle": 0,
+      "ms": 899,
+      "peak": 60391424,
+      "rotation": 0,
+      "count": 6,
+      "rows": [
+        {
+          "expected": [
+            "Sodium",
+            "-6.93",
+            "ng/mL",
+            "-9.0-9.0",
+            ""
+          ],
+          "actual": [
+            "Sodium",
+            "6.93",
+            "ngimL,",
+            "-9.0-9.0",
+            ""
+          ],
+          "errors": [
+            "value",
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "value disagrees with enlarged crop",
+            "value has weak recognition",
+            "unit has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "-9.0-9.0",
+              "different": false,
+              "raw": "-9.0-9.0",
+              "score": 92
+            },
+            "value": {
+              "alternative": "-6.93",
+              "different": true,
+              "raw": "6.93",
+              "score": 85
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Creatinine",
+            "<51.99",
+            "\u00b5mol/L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Creatinine",
+            "<51.99",
+            "pmol/L.",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "value": {
+              "alternative": "<51.99",
+              "different": false,
+              "raw": "<51.99",
+              "score": 92
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Haemoglobin",
+            ">09.03",
+            "\u00d710\u00b3/\u00b5L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Haemoglobin",
+            ">09.03",
+            "10% iL",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "\u00ab10\u00b0/uL",
+              "different": true,
+              "raw": "10% iL",
+              "score": 0
+            },
+            "value": {
+              "alternative": ">09.03",
+              "different": false,
+              "raw": ">09.03",
+              "score": 84
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Vitamin D",
+            ".93",
+            "\u00b5mol/L",
+            "1-95",
+            "L"
+          ],
+          "actual": [
+            "Vitamin D",
+            "93",
+            "pmol/L.",
+            "1-95",
+            "L"
+          ],
+          "errors": [
+            "value",
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "value has weak recognition",
+            "value has only digits \u00b7 check for a faint decimal or lost sign",
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "L",
+              "different": false,
+              "raw": "L",
+              "score": 92
+            },
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Vitamin D",
+              "different": false,
+              "raw": "Vitamin D",
+              "score": 92
+            },
+            "unit": {
+              "alternative": "pmol/L",
+              "different": true,
+              "raw": "pmol/L.",
+              "score": 56
+            },
+            "value": {
+              "alternative": "93",
+              "different": false,
+              "raw": "93",
+              "score": 84
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "LDL",
+            "35.53e-9",
+            "g/dL",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "LOL",
+            "35.53e-9",
+            "gid",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "name",
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "name disagrees with enlarged crop",
+            "value has weak recognition",
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "LDL",
+              "different": true,
+              "raw": "LOL",
+              "score": 94
+            },
+            "unit": {
+              "alternative": "g/dL",
+              "different": true,
+              "raw": "gid",
+              "score": 62
+            },
+            "value": {
+              "alternative": "35.53e-9",
+              "different": false,
+              "raw": "35.53e-9",
+              "score": 91
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Nitrite",
+            "Not detected",
+            "",
+            "Negative",
+            ""
+          ],
+          "actual": [
+            "Nitrite",
+            "Not detected",
+            "",
+            "Negative",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [],
+          "checks": {
+            "interval": {
+              "alternative": "Negative",
+              "different": false,
+              "raw": "Negative",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Nitrite",
+              "different": false,
+              "raw": "Nitrite",
+              "score": 96
+            },
+            "value": {
+              "alternative": "Not detected",
+              "different": false,
+              "raw": "Not detected",
+              "score": 96
+            }
+          },
+          "issues": []
+        }
+      ],
+      "accepted": 0
+    },
+    {
+      "id": 37,
+      "kind": "gaps",
+      "angle": 0,
+      "ms": 906,
+      "peak": 61718528,
+      "rotation": 0,
+      "count": 6,
+      "rows": [
+        {
+          "expected": [
+            "MCV",
+            "",
+            "U/L",
+            "-9.0-9.0",
+            ""
+          ],
+          "actual": [
+            "MCV",
+            "",
+            "U/L",
+            "-9.0-9.0",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "-9.0-9.0",
+              "different": false,
+              "raw": "-9.0-9.0",
+              "score": 91
+            },
+            "name": {
+              "alternative": "MCV",
+              "different": false,
+              "raw": "MCV",
+              "score": 95
+            },
+            "unit": {
+              "alternative": "U/L",
+              "different": false,
+              "raw": "U/L",
+              "score": 95
+            }
+          },
+          "issues": [
+            "Missing or ambiguous value"
+          ]
+        },
+        {
+          "expected": [
+            "Hemoglobin",
+            "<23.42",
+            "",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Hemoglobin",
+            "<23.42",
+            "",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Hemoglobin",
+              "different": false,
+              "raw": "Hemoglobin",
+              "score": 96
+            },
+            "value": {
+              "alternative": "<23.42",
+              "different": false,
+              "raw": "<23.42",
+              "score": 90
+            }
+          },
+          "issues": [
+            "Missing unit"
+          ]
+        },
+        {
+          "expected": [
+            "ALP",
+            ">05.43",
+            "\u00d710\u00b3/\u00b5L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "ALP",
+            ">05.43",
+            "\u00ab109/uL",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "unit"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit disagrees with enlarged crop",
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "ALP",
+              "different": false,
+              "raw": "ALP",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "x103/pL",
+              "different": true,
+              "raw": "\u00ab109/uL",
+              "score": 37
+            },
+            "value": {
+              "alternative": ">05.43",
+              "different": false,
+              "raw": ">05.43",
+              "score": 92
+            }
+          },
+          "issues": [
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Platelet count",
+            ".49",
+            "U/L",
+            "1-95",
+            "L"
+          ],
+          "actual": [
+            "Platelet count",
+            "AQ",
+            "U/L",
+            "1-95",
+            "L"
+          ],
+          "errors": [
+            "value"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "value has weak recognition",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "L",
+              "different": false,
+              "raw": "L",
+              "score": 88
+            },
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Platelet count",
+              "different": false,
+              "raw": "Platelet count",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "U/L",
+              "different": false,
+              "raw": "U/L",
+              "score": 95
+            },
+            "value": {
+              "alternative": "AQ",
+              "different": false,
+              "raw": "AQ",
+              "score": 90
+            }
+          },
+          "issues": [
+            "Missing or ambiguous value"
+          ]
+        },
+        {
+          "expected": [
+            "Random glucose",
+            "86.44e-9",
+            "mmol/L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Random glucose",
+            "86.44e-9",
+            "mmol/L",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Random glucose",
+              "different": false,
+              "raw": "Random glucose",
+              "score": 95
+            },
+            "unit": {
+              "alternative": "mmol/L",
+              "different": false,
+              "raw": "mmol/L",
+              "score": 95
+            },
+            "value": {
+              "alternative": "86.44e-9",
+              "different": false,
+              "raw": "86.44e-9",
+              "score": 90
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Nitrite",
+            "Reactive",
+            "",
+            "Negative",
+            ""
+          ],
+          "actual": [
+            "Nitrite",
+            "Reactive",
+            "",
+            "Negative",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [],
+          "checks": {
+            "interval": {
+              "alternative": "Negative",
+              "different": false,
+              "raw": "Negative",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Nitrite",
+              "different": false,
+              "raw": "Nitrite",
+              "score": 96
+            },
+            "value": {
+              "alternative": "Reactive",
+              "different": false,
+              "raw": "Reactive",
+              "score": 96
+            }
+          },
+          "issues": []
+        }
+      ],
+      "accepted": 0
+    },
+    {
+      "id": 38,
+      "kind": "collision",
+      "angle": 0,
+      "ms": 988,
+      "peak": 61714432,
+      "rotation": 0,
+      "count": 6,
+      "rows": [
+        {
+          "expected": [
+            "Calcium",
+            "-84.24",
+            "g/dL",
+            "-9.0-9.0",
+            ""
+          ],
+          "actual": [
+            "Calcium",
+            "-84.24",
+            "g/dL",
+            "-9.0-9.0",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "-9.0-9.0",
+              "different": false,
+              "raw": "-9.0-9.0",
+              "score": 91
+            },
+            "name": {
+              "alternative": "Calcium",
+              "different": false,
+              "raw": "Calcium",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "g/dL",
+              "different": false,
+              "raw": "g/dL",
+              "score": 91
+            },
+            "value": {
+              "alternative": "-84.24",
+              "different": false,
+              "raw": "-84.24",
+              "score": 88
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Fasting glucose",
+            "<13.05",
+            "mmol/L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Fasting glucose",
+            "",
+            "mmol/L",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "value",
+            "layout"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {},
+          "issues": [
+            "Missing or ambiguous value"
+          ]
+        },
+        {
+          "expected": [
+            "RBC",
+            ">46.64",
+            "\u00d710\u00b3/\u00b5L",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "RBC",
+            "",
+            "\u00ab109/uL",
+            "1-95",
+            ""
+          ],
+          "errors": [
+            "value",
+            "unit",
+            "layout"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "unit has weak recognition",
+            "unit prefix or exponent needs comparison",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {},
+          "issues": [
+            "Missing or ambiguous value",
+            "Unknown unit"
+          ]
+        },
+        {
+          "expected": [
+            "Total bilirubin",
+            ".58",
+            "U/L",
+            "1-95",
+            "L"
+          ],
+          "actual": [
+            "Total bilirubin",
+            "58",
+            "U/L",
+            "1-95",
+            "L"
+          ],
+          "errors": [
+            "value"
+          ],
+          "state": "unresolved",
+          "signals": [
+            "value disagrees with enlarged crop",
+            "value has weak recognition",
+            "value has only digits \u00b7 check for a faint decimal or lost sign",
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "flag": {
+              "alternative": "L",
+              "different": false,
+              "raw": "L",
+              "score": 88
+            },
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Total bilirubin",
+              "different": false,
+              "raw": "Total bilirubin",
+              "score": 95
+            },
+            "unit": {
+              "alternative": "U/L",
+              "different": false,
+              "raw": "U/L",
+              "score": 95
+            },
+            "value": {
+              "alternative": "08",
+              "different": true,
+              "raw": "58",
+              "score": 63
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Haemoglobin",
+            "85.50e-9",
+            "g/dL",
+            "1-95",
+            ""
+          ],
+          "actual": [
+            "Haemoglobin",
+            "85.50e-9",
+            "g/dL",
+            "1-95",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [
+            "Compare inequality direction, interval boundaries and signs."
+          ],
+          "checks": {
+            "interval": {
+              "alternative": "1-95",
+              "different": false,
+              "raw": "1-95",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Haemoglobin",
+              "different": false,
+              "raw": "Haemoglobin",
+              "score": 96
+            },
+            "unit": {
+              "alternative": "g/dL",
+              "different": false,
+              "raw": "g/dL",
+              "score": 91
+            },
+            "value": {
+              "alternative": "85.50e-9",
+              "different": false,
+              "raw": "85.50e-9",
+              "score": 92
+            }
+          },
+          "issues": []
+        },
+        {
+          "expected": [
+            "Nitrite",
+            "Non-reactive",
+            "",
+            "Negative",
+            ""
+          ],
+          "actual": [
+            "Nitrite",
+            "Non-reactive",
+            "",
+            "Negative",
+            ""
+          ],
+          "errors": [],
+          "state": "unresolved",
+          "signals": [],
+          "checks": {
+            "interval": {
+              "alternative": "Negative",
+              "different": false,
+              "raw": "Negative",
+              "score": 96
+            },
+            "name": {
+              "alternative": "Nitrite",
+              "different": false,
+              "raw": "Nitrite",
+              "score": 96
+            },
+            "value": {
+              "alternative": "Non-reactive",
+              "different": false,
+              "raw": "Non-reactive",
+              "score": 91
+            }
+          },
+          "issues": []
+        }
+      ],
+      "accepted": 0
+    },
+    {
+      "id": 39,
+      "kind": "negative",
+      "angle": 0,
+      "ms": 965,
+      "peak": 60583936,
+      "rotation": 0,
+      "count": 0,
+      "rows": [
+        {
+          "expected": [
+            "Vitamin B12",
+            "-23.47",
+            "mg/dL",
+            "-9.0-9.0",
+            ""
+          ],
+          "actual": null,
+          "errors": [
+            "name",
+            "value",
+            "unit",
+            "interval",
+            "flag"
+          ],
+          "state": "withheld",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "HbA1c",
+            "<29.32",
+            "mmol/L",
+            "1-95",
+            ""
+          ],
+          "actual": null,
+          "errors": [
+            "name",
+            "value",
+            "unit",
+            "interval",
+            "flag"
+          ],
+          "state": "withheld",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "Vitamin D",
+            ">85.44",
+            "\u00d710\u00b3/\u00b5L",
+            "1-95",
+            ""
+          ],
+          "actual": null,
+          "errors": [
+            "name",
+            "value",
+            "unit",
+            "interval",
+            "flag"
+          ],
+          "state": "withheld",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "T4",
+            ".96",
+            "\u00b5mol/L",
+            "1-95",
+            "L"
+          ],
+          "actual": null,
+          "errors": [
+            "name",
+            "value",
+            "unit",
+            "interval",
+            "flag"
+          ],
+          "state": "withheld",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "Haematocrit",
+            "26.02e-9",
+            "mEq/L",
+            "1-95",
+            ""
+          ],
+          "actual": null,
+          "errors": [
+            "name",
+            "value",
+            "unit",
+            "interval",
+            "flag"
+          ],
+          "state": "withheld",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        },
+        {
+          "expected": [
+            "Nitrite",
+            "Present",
+            "",
+            "Negative",
+            ""
+          ],
+          "actual": null,
+          "errors": [
+            "name",
+            "value",
+            "unit",
+            "interval",
+            "flag"
+          ],
+          "state": "withheld",
+          "signals": [],
+          "checks": {},
+          "issues": []
+        }
+      ],
+      "accepted": 0
+    }
+  ]
+}

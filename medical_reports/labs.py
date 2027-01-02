@@ -4,6 +4,7 @@ from dataclasses import dataclass, asdict
 from decimal import Decimal
 import re
 from uuid import uuid4
+from .transcription import COMPOUND, GROUPED, field_notes
 from .units import UNITS, candidate, describe
 
 LIMIT = 80
@@ -28,7 +29,7 @@ for cell in "Neutrophils Lymphocytes Eosinophils Basophils Monocytes".split():
 QUAL = r"(?:positive|negative|reactive|non[- ]reactive|not detected|detected|present|absent|trace|indeterminate|inconclusive)"
 NUM = r"[+−-]?(?:[0-9]{1,24}(?:\.[0-9]{1,16})?|\.[0-9]{1,16})(?:[Ee][+-]?[0-9]{1,3})?"
 OP = r"(?:<=|>=|[<>≤≥])"
-NUMBER = re.compile(rf"({OP})?\s*({NUM})(?:\s*×\s*10([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]{{1,3}})(?!/))?(%)?")
+NUMBER = re.compile(rf"({OP})?\s*([+−-]?{GROUPED}|{NUM})(?:\s*×\s*10([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]{{1,3}}|\^[+−-]?[0-9]{{1,3}})(?!/))?(%)?")
 RANGE = re.compile(rf"({NUM})\s*(?:–|-|to)\s*({NUM})|({OP})\s*({NUM})",re.I)
 FLAG = re.compile(r"H|L|High|Low|Abnormal|Critical|\*{1,3}",re.I)
 HEAD = {"test":"name","test name":"name","analyte":"name","result":"value","value":"value",
@@ -56,11 +57,13 @@ class Fields:
         q=self.value if re.fullmatch(QUAL,self.value,re.I) else None
         number=lower=upper=operator=None
         unit=candidate(self.unit) or self.unit
+        if n and n[3] and "e" in n[2].lower():
+            n = None  # Two different exponent conventions on one literal.
         if n:
             operator=n[1]
-            number=decimal(n[2])
+            number=decimal(n[2].replace(",", ""))
             if n[3]:
-                power=int(n[3].translate(str.maketrans("⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹","-+0123456789")))
+                power=int(n[3].removeprefix("^").replace("−","-").translate(str.maketrans("⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹","-+0123456789")))
                 sign,digits,exp=number.as_tuple()
                 number=Decimal((sign,digits,exp+power))
             if n[4]:
@@ -89,7 +92,7 @@ class Fields:
                 issues.append("Unrecognized interval")
         if self.flag and not FLAG.fullmatch(self.flag):
             issues.append("Ambiguous flag")
-        return dict(**asdict(self),unit_metadata=describe(self.unit),canonical=ALIASES.get(self.name.casefold()),number=number,
+        return dict(**asdict(self),review_notes=field_notes(self.value,self.unit),unit_metadata=describe(self.unit),canonical=ALIASES.get(self.name.casefold()),number=number,
                     operator=operator,qualitative=q,normalized_unit=unit if unit in UNITS else None,
                     lower=lower,upper=upper,issues=issues)
 
@@ -101,7 +104,7 @@ def split_row(line,header):
         keys=[HEAD.get(v.casefold()) for v in columns]
         if "name" in keys and "value" in keys:
             return None,keys,False
-        if header and header!=list(FIELDS[:4]) and len(columns)==len(header):
+        if header and len(columns)==len(header) and "value" in header:
             return split_row("|".join(columns),header)
     if len(cells)>1:
         keys=[HEAD.get(v.casefold()) for v in cells]
@@ -127,6 +130,7 @@ def split_row(line,header):
         return None,header,False
     rest=line[match.start():].strip()
     val=re.match(rf"(?i)(?:{QUAL}|{NUMBER.pattern})(?=\s|$)",rest)
+    val=COMPOUND.match(rest) or val
     value=val[0] if val else rest.split()[0]
     tail=rest[len(value):].strip()
     flag=tail.split()[-1] if tail and FLAG.fullmatch(tail.split()[-1]) else ""
@@ -239,6 +243,9 @@ def generate(pages):
                         item=Result(fields,content.source.page_number,raw,method,date,uncertain,
                                     tuple(w[4:8] for w in group))
                         attach(item,page.detail,cells)
+                        from .transcription import corroborate
+                        if not uncertain:
+                            item.original = corroborate(fields, item.evidence, cells, NUMBER, candidate)
                         if not uncertain:
                             item.evidence["source_polygons"]=[
                                 [source_point(page.capture,x+dx,y+dy) for dx,dy in ((0,0),(w,0),(w,h),(0,h))]

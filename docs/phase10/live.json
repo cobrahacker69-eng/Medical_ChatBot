@@ -1,0 +1,12 @@
+[
+  {
+    "width": 390,
+    "destination": "/sign-in",
+    "protected": true
+  },
+  {
+    "width": 1366,
+    "destination": "/sign-in",
+    "protected": true
+  }
+]

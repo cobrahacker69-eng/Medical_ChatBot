@@ -1,0 +1,15 @@
+{
+  "ms": {
+    "image": 2452,
+    "remove": 128
+  },
+  "layouts": [],
+  "errors": [],
+  "external": 0,
+  "rangeKeyboard": true,
+  "scratchCleanupMs": [
+    0.996,
+    0.666,
+    0.759
+  ]
+}

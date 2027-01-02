@@ -307,16 +307,20 @@
             const raw=row.original[key];
             add(field,"strong",labels[i]);
             add(field,"span",raw||"Not printed or not read");
+            const tip=row.original.review_notes?.[key];
+            if(tip)add(field,"span",tip).className="reader-warning";
             if(check){
-              const note=add(field,"span",check.different?
+              if(check.joined)add(field,"span","Page OCR · "+check.raw).className="reader-warning";
+              const note=add(field,"span",check.joined?"Crop supports joined spacing · verify the source":check.inconclusive?
+                "Inconclusive crop · "+(check.alternative||"unreadable"):check.different?
                 "Enlarged reading differs · "+(check.alternative||"unreadable"):
                 "Same text in enlarged reading");
-              if(check.different)note.className="reader-warning";
+              if(check.different||check.inconclusive)note.className="reader-warning";
             }else if(raw)add(field,"span","No separate reading");
             if(key==="unit" && row.original.unit_metadata?.status==="typography")
               add(field,"span","Typography candidate · "+row.original.normalized_unit);
             if(row.confirmed_unit && key==="unit")add(field,"span","User-confirmed · "+row.confirmed_unit);
-            if(!["unit","value"].includes(key))continue;
+            if(!["unit","value","interval"].includes(key))continue;
             const regions=evidence?.columns?.[key]||[];
             const points=regions.flatMap(box=>{
               const n=row.boxes.findIndex(b=>b.every((v,j)=>v===box[j]));
@@ -325,7 +329,7 @@
             if(points.length && !row.association_uncertain){
               const at=[0,1].map(axis=>Math.min(9999,Math.max(0,
                 Math.round(10000*points.reduce((s,p)=>s+p[axis],0)/points.length)))).join("-");
-              button(field,"Inspect "+(key==="value"?"result":"unit")+" region",async()=>{
+              button(field,"Inspect "+(key==="value"?"result":key==="interval"?"range":"unit")+" region",async()=>{
                 const id=viewing?.id;
                 await showPage(row.page,row);
                 if(viewing?.id===id && selected===row && viewer.open){
